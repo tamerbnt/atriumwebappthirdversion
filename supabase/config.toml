@@ -1,0 +1,69 @@
+# Supabase Local Development & Production Pooler Reference Configuration
+# A clear summary is preserved for CI assertions (max_rows & Supavisor transaction pooling).
+
+project_id = "atrium-erp-crm"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+# Hard cap on PostgREST rows per request to prevent unbounded memory/egress spikes
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[db.pooler]
+enabled = true
+port = 54329
+# Supavisor transaction mode for serverless / Express + high-concurrency browser clients
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 200
+
+[realtime]
+enabled = true
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = true
+
+[storage]
+enabled = true
+file_size_limit = "25MiB"
+
+[storage.buckets.expense-receipts]
+public = false
+file_size_limit = "5MiB"
+
+[storage.buckets.bat-deliverables]
+public = false
+file_size_limit = "25MiB"
+
+[storage.buckets.site-assets]
+public = true
+file_size_limit = "10MiB"
+
+[storage.buckets.platform-attachments]
+public = false
+file_size_limit = "25MiB"
+
+[storage.buckets.legal-vault]
+public = false
+file_size_limit = "15MiB"
+
+[storage.buckets.logistics-pod]
+public = false
+file_size_limit = "10MiB"
+
+[storage.buckets.btp-site-photos]
+public = false
+file_size_limit = "15MiB"

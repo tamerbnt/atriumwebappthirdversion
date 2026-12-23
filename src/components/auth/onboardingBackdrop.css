@@ -1,0 +1,1179 @@
+/* ========================================================================= */
+/* ATRIUM ONBOARDING BACKDROP SYSTEM — DARK GLOWING TERRACOTTA-ORANGE MESH   */
+/* Single GPU-Cached Static 4-Color Mesh + Edgeless Ribs (Zero Idle Churn)   */
+/* ========================================================================= */
+.onboarding-backdrop {
+  /* Core Palette Tokens — 4-Color Fiery Orange Degradation on Deep Obsidian */
+  --ob-base: #050203;        /* Deep velvet obsidian canvas anchor */
+  --ob-secondary: #14110F;   /* Secondary warm dark tone */
+  --ob-mahogany: #2E0D05;    /* 1. Scorched Mahogany shadow transition */
+  --ob-ember: #8C2608;       /* 2. Deep molten ember */
+  --ob-terracotta: #C4552A;  /* Brand anchor for UI & accents */
+  --ob-orange: #E64A19;      /* 3. Hero fiery vermilion-orange */
+  --ob-hot: #F4511E;         /* Concentrated flame orange */
+  --ob-peach: #FF7D52;       /* 4. Luminous tangerine-coral crest */
+  --ob-amber: #FF8F63;       /* Warm fiery accent for headers/eyebrows */
+
+  /* Architectural Fluted Ribs & Refraction Tokens */
+  --ob-rib: 14px;
+  --ob-blur: 3px;
+  --ob-rib-light: rgba(244, 81, 30, 0.22);
+  --ob-rib-dark: rgba(0, 0, 0, 0.70);
+
+  /* Translucent Dark Glass Card Tokens */
+  --ob-card-bg: rgba(12, 10, 9, 0.72);
+  --ob-card-blur: 12px;
+  --ob-card-border: rgba(255, 255, 255, 0.08);
+  --ob-card-radius: var(--r-panel, 28px);
+  --ob-card-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.85);
+
+  /* Inner Glass Boxes & Interactive Surfaces */
+  --ob-inner-bg: rgba(255, 255, 255, 0.035);
+  --ob-inner-bg-hover: rgba(255, 255, 255, 0.08);
+  --ob-inner-bg-subtle: rgba(255, 255, 255, 0.04);
+  --ob-inner-bg-elevated: rgba(255, 255, 255, 0.06);
+  --ob-inner-bg-strong: rgba(255, 255, 255, 0.12);
+  --ob-inner-border: rgba(255, 255, 255, 0.08);
+  --ob-inner-border-soft: rgba(255, 255, 255, 0.10);
+  --ob-inner-border-hover: rgba(255, 255, 255, 0.22);
+  --ob-inner-selected-bg: rgba(232, 98, 44, 0.08);
+  --ob-inner-selected-bg-strong: rgba(255, 143, 99, 0.14);
+  --ob-inner-selected-border: rgba(255, 255, 255, 0.14);
+  --ob-accent-tint-bg: rgba(255, 143, 99, 0.12);
+  --ob-accent-tint-strong: rgba(255, 143, 99, 0.22);
+  --ob-accent-tint-border: rgba(255, 143, 99, 0.40);
+  --ob-accent-glow: 0 0 12px rgba(255, 143, 99, 0.5);
+  --ob-accent-fg: #FF8F63;
+  --ob-on-accent: #140F0D;
+  --ob-track-bg: rgba(255, 255, 255, 0.12);
+  --ob-input-bg: rgba(20, 17, 15, 0.45);
+  --ob-autofill-bg: #1C1714;
+  --ob-ring-stroke: rgba(232, 98, 44, 0.28);
+  --ob-label-glow: 0 0 12px rgba(255, 138, 76, 0.45);
+  --ob-ring-glow: drop-shadow(0 0 6px rgba(232, 98, 44, 0.5));
+  --ob-popover-theme: dark;
+
+  /* Showcase Card Tokens */
+  --ob-showcase-frame: rgba(24, 21, 18, 0.90);
+  --ob-showcase-stroke: rgba(255, 255, 255, 0.10);
+  --ob-showcase-well: #100D0B;
+  --ob-showcase-shadow: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.42));
+
+  /* High-Contrast Warm Text Hierarchy (WCAG AAA compliant on dark glass) */
+  --ob-text-heading: #FFF5EE;  /* Headings & Titles */
+  --ob-text-body: #F0DACF;     /* Primary copy & labels */
+  --ob-text-muted: #D9BEB0;    /* Helper text & subtext */
+  --ob-text-dim: #BFA395;      /* Sub-labels & footers */
+
+  /* Viewport-Responsive Fluid Layout & Typography Scale */
+  --ob-gap: clamp(8px, 1.35dvh, 14px);
+  --ob-grid-gap: clamp(8px, 1.3dvh, 14px);
+  --ob-card-pad: clamp(10px, 1.5dvh, 15px);
+  --ob-title-size: clamp(36px, min(7vw, 7.6dvh), 64px);
+  --ob-title-lh: clamp(38px, min(7.2vw, 7.9dvh), 68px);
+
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  background-color: var(--ob-base);
+  color: var(--ob-text-body);
+}
+
+/* ========================================================================= */
+/* LIGHT MODE — PURE WHITE SANCTUARY + LUMINOUS WARM SILK EDGES              */
+/* ========================================================================= */
+.onboarding-backdrop--light {
+  --ob-base: #FFFFFF;
+  --ob-secondary: #F6F2EE;
+  --ob-mahogany: #FFE4D4;
+  --ob-ember: #FF9666;
+  --ob-terracotta: #B8421B;
+  --ob-orange: #C94114;
+  --ob-hot: #C94114;
+  --ob-peach: #FF9666;
+  --ob-amber: #C94114;
+
+  /* Higher-Contrast Atrium Core Token Overrides scoped to light onboarding/auth */
+  --ink: #0F0D0B;
+  --muted: #4A3E38;
+  --line: rgba(20, 17, 15, 0.16);
+  --hover: #EAE4DD;
+  --atr-soft: #F4F0EC;
+  --pri: #C94114;
+  --pri-h: #AD340C;
+  --on-pri: #FFFFFF;
+  --btn-outline-fg: #1F1A17;
+  --btn-outline-bdr: rgba(20, 17, 15, 0.24);
+  --btn-outline-hover: rgba(20, 17, 15, 0.06);
+
+  /* Crisp Frosted White Glass Cards */
+  --ob-card-bg: rgba(255, 255, 255, 0.90);
+  --ob-card-blur: 14px;
+  --ob-card-border: rgba(20, 17, 15, 0.13);
+  --ob-card-shadow: 0 20px 50px -18px rgba(20, 17, 15, 0.14), 0 1px 2px rgba(20, 17, 15, 0.05);
+
+  /* Inner Glass Boxes & Interactive Surfaces */
+  --ob-inner-bg: rgba(255, 255, 255, 0.88);
+  --ob-inner-bg-hover: #FFFFFF;
+  --ob-inner-bg-subtle: rgba(255, 255, 255, 0.88);
+  --ob-inner-bg-elevated: rgba(20, 17, 15, 0.065);
+  --ob-inner-bg-strong: rgba(20, 17, 15, 0.11);
+  --ob-inner-border: rgba(20, 17, 15, 0.14);
+  --ob-inner-border-soft: rgba(20, 17, 15, 0.18);
+  --ob-inner-border-hover: rgba(20, 17, 15, 0.34);
+  --ob-inner-selected-bg: rgba(201, 65, 20, 0.08);
+  --ob-inner-selected-bg-strong: rgba(201, 65, 20, 0.14);
+  --ob-inner-selected-border: rgba(201, 65, 20, 0.58);
+  --ob-accent-tint-bg: rgba(201, 65, 20, 0.09);
+  --ob-accent-tint-strong: rgba(201, 65, 20, 0.16);
+  --ob-accent-tint-border: rgba(201, 65, 20, 0.48);
+  --ob-accent-glow: 0 6px 16px -2px rgba(201, 65, 20, 0.34);
+  --ob-accent-fg: #B83A10;
+  --ob-on-accent: #FFFFFF;
+  --ob-track-bg: rgba(20, 17, 15, 0.15);
+  --ob-input-bg: #FFFFFF;
+  --ob-autofill-bg: #FFFFFF;
+  --ob-ring-stroke: rgba(20, 17, 15, 0.26);
+  --ob-label-glow: none;
+  --ob-ring-glow: drop-shadow(0 0 4px rgba(201, 65, 20, 0.24));
+  --ob-popover-theme: light;
+
+  /* Showcase Media (Full-bleed — zero outer card frame) */
+  --ob-showcase-frame: transparent;
+  --ob-showcase-stroke: transparent;
+  --ob-showcase-well: #14110F;
+  --ob-showcase-shadow: none;
+
+  /* High-Contrast Warm Ink Hierarchy (strong WCAG contrast on pure white) */
+  --ob-text-heading: #0F0D0B;  /* Crisp Espresso Black */
+  --ob-text-body: #221C19;     /* High-contrast Warm Ink */
+  --ob-text-muted: #4A3E38;    /* Clear Umber Secondary */
+  --ob-text-dim: #5E5049;      /* Readable Meta Text */
+}
+
+.onboarding-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--ob-title-size);
+  line-height: var(--ob-title-lh);
+  letter-spacing: var(--tr-display, 0.01em);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .onboarding-title {
+  font-family: 'Cairo', var(--font-display);
+  font-weight: 700;
+  font-size: clamp(28px, min(5.8vw, 6dvh), 50px);
+  letter-spacing: normal;
+  line-height: 1.24;
+  text-transform: none;
+}
+
+.onboarding-auth-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(32px, min(3.8vw, 5.2dvh), 46px);
+  line-height: 1.06;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .onboarding-auth-title {
+  font-family: 'Cairo', var(--font-display);
+  font-weight: 700;
+  font-size: clamp(26px, min(3.4vw, 4.4dvh), 38px);
+  letter-spacing: normal;
+  line-height: 1.26;
+  text-transform: none;
+}
+
+@media (max-height: 740px) {
+  .onboarding-backdrop {
+    --ob-gap: clamp(6px, 1.05dvh, 12px);
+    --ob-grid-gap: clamp(6px, 1.05dvh, 12px);
+    --ob-card-pad: clamp(8px, 1.25dvh, 13px);
+    --ob-title-size: clamp(32px, min(6.2vw, 6.8dvh), 54px);
+    --ob-title-lh: clamp(34px, min(6.4vw, 7.1dvh), 58px);
+  }
+}
+
+@media (max-height: 630px) {
+  .onboarding-backdrop {
+    --ob-gap: 5px;
+    --ob-grid-gap: 6px;
+    --ob-card-pad: 7px;
+    --ob-title-size: clamp(28px, min(5.2vw, 5.8dvh), 44px);
+    --ob-title-lh: clamp(30px, min(5.4vw, 6dvh), 48px);
+  }
+}
+
+/* Layer 1: Solid Near-Black Warm Base Anchor (Strictly Contained) */
+.onboarding-layer-base {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ob-base);
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+}
+
+/* Layer 2: Garnet Border-Hugging WebGL Thermal Gradient */
+.onboarding-layer-thermal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  background-size: 100% 100%;
+  transition: transform 0.52s cubic-bezier(0.76, 0, 0.24, 1);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Layer 3: Launch Tint Veil (Zero idle GPU cost; compositor-only fade during curtain entry) */
+.onboarding-layer-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background-color: var(--ob-base);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.48s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: opacity;
+}
+
+.onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal {
+  transform: scale(1.045);
+}
+
+.onboarding-backdrop[data-launching="true"] .onboarding-layer-veil {
+  opacity: 0.56;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-layer-thermal,
+  .onboarding-layer-veil {
+    transition: none;
+  }
+  .onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal {
+    transform: none;
+  }
+}
+
+html[data-atr-motion="off"] .onboarding-layer-thermal,
+html[data-atr-motion="off"] .onboarding-layer-veil {
+  transition: none;
+}
+
+html[data-atr-motion="off"] .onboarding-backdrop[data-launching="true"] .onboarding-layer-thermal {
+  transform: none;
+}
+
+/* Foreground Content Canvas */
+.onboarding-backdrop-content {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Translucent Dark Glass Card System */
+.onboarding-glass-card {
+  background: var(--ob-card-bg);
+  border: 1px solid var(--ob-card-border);
+  border-radius: var(--ob-card-radius);
+  box-shadow: var(--ob-card-shadow);
+}
+
+/* Scoped LabelInput Contrast Overrides in Onboarding Backdrop */
+.onboarding-backdrop .lbi-label {
+  color: var(--ob-text-muted) !important;
+  font-weight: 500;
+}
+.onboarding-backdrop .lbi[data-focus="true"] .lbi-label {
+  color: var(--ob-hot) !important;
+  text-shadow: var(--ob-label-glow);
+}
+.onboarding-backdrop .lbi-ring path {
+  stroke: var(--ob-ring-stroke) !important;
+}
+.onboarding-backdrop .lbi[data-focus="true"] .lbi-ring path {
+  stroke: var(--ob-orange) !important;
+  filter: var(--ob-ring-glow);
+}
+.onboarding-backdrop .lbi-field {
+  color: var(--ob-text-heading) !important;
+}
+.onboarding-backdrop .lbi-field:-webkit-autofill,
+.onboarding-backdrop .lbi-field:-webkit-autofill:hover,
+.onboarding-backdrop .lbi-field:-webkit-autofill:focus,
+.onboarding-backdrop .lbi-field:autofill,
+.onboarding-backdrop .lbi-field:autofill:hover,
+.onboarding-backdrop .lbi-field:autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--ob-autofill-bg) inset !important;
+  box-shadow: 0 0 0 1000px var(--ob-autofill-bg) inset !important;
+  -webkit-text-fill-color: var(--ob-text-heading, #FFFFFF) !important;
+}
+.onboarding-backdrop .lbi-box {
+  background: transparent !important;
+}
+.onboarding-backdrop .lbi-bg {
+  background: var(--ob-input-bg) !important;
+}
+
+/* Light-mode safety layer for native controls & legacy utility chips inside onboarding */
+.onboarding-backdrop--light .bg-white\/\[0\.02\],
+.onboarding-backdrop--light .bg-white\/\[0\.025\],
+.onboarding-backdrop--light .bg-white\/\[0\.03\],
+.onboarding-backdrop--light .bg-white\/\[0\.035\],
+.onboarding-backdrop--light .bg-white\/\[0\.04\],
+.onboarding-backdrop--light .bg-white\/\[0\.045\],
+.onboarding-backdrop--light .bg-white\/\[0\.05\],
+.onboarding-backdrop--light .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.82);
+}
+.onboarding-backdrop--light .bg-white\/\[0\.055\],
+.onboarding-backdrop--light .bg-white\/\[0\.06\],
+.onboarding-backdrop--light .bg-white\/\[0\.07\],
+.onboarding-backdrop--light .bg-white\/\[0\.08\],
+.onboarding-backdrop--light .bg-white\/\[0\.10\],
+.onboarding-backdrop--light .bg-white\/\[0\.12\],
+.onboarding-backdrop--light .bg-white\/10 {
+  background-color: rgba(20, 17, 15, 0.045);
+}
+.onboarding-backdrop--light .bg-white\/15:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-white\/20:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-white\/25:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-white\/30:not([data-ob-media="photo"] *) {
+  background-color: rgba(20, 17, 15, 0.10);
+}
+.onboarding-backdrop--light .bg-white\/45:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-white\/80:not([data-ob-media="photo"] *) {
+  background-color: rgba(20, 17, 15, 0.18);
+}
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.08\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.09\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.10\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.12\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.14\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.16\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/\[0\.18\]:hover,
+.onboarding-backdrop--light .hover\:bg-white\/10:hover,
+.onboarding-backdrop--light .hover\:bg-white\/15:hover,
+.onboarding-backdrop--light .hover\:bg-white\/20:hover {
+  background-color: rgba(20, 17, 15, 0.075);
+}
+.onboarding-backdrop--light .border-white\/\[0\.06\],
+.onboarding-backdrop--light .border-white\/\[0\.08\],
+.onboarding-backdrop--light .border-white\/\[0\.1\],
+.onboarding-backdrop--light .border-white\/\[0\.12\],
+.onboarding-backdrop--light .border-white\/\[0\.14\],
+.onboarding-backdrop--light .border-white\/10,
+.onboarding-backdrop--light .border-white\/15,
+.onboarding-backdrop--light .border-white\/20,
+.onboarding-backdrop--light .border-white\/25 {
+  border-color: rgba(20, 17, 15, 0.16);
+}
+.onboarding-backdrop--light .text-white:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/95:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/90:not([data-ob-media="photo"] *) {
+  color: var(--ob-text-heading);
+}
+.onboarding-backdrop--light .text-white\/85:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/80:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/75:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/70:not([data-ob-media="photo"] *) {
+  color: var(--ob-text-body);
+}
+.onboarding-backdrop--light .text-white\/60:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/50:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/40:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .text-white\/30:not([data-ob-media="photo"] *) {
+  color: var(--ob-text-dim);
+}
+.onboarding-backdrop--light .hover\:text-white:hover,
+.onboarding-backdrop--light .group:hover .group-hover\:text-white {
+  color: var(--ob-text-heading);
+}
+.onboarding-backdrop--light .text-\[\#FFF5EE\],
+.onboarding-backdrop--light .text-\[\#FFF5EE\]\/90,
+.onboarding-backdrop--light .text-\[\#FAF5F0\],
+.onboarding-backdrop--light .text-\[\#F0DACF\] {
+  color: var(--ob-text-heading);
+}
+.onboarding-backdrop--light .text-\[\#D9BEB0\],
+.onboarding-backdrop--light .text-\[\#CBB6A8\],
+.onboarding-backdrop--light .text-\[\#E9DDD5\],
+.onboarding-backdrop--light .text-\[\#E9DDD5\]\/90 {
+  color: var(--ob-text-muted);
+}
+.onboarding-backdrop--light .text-\[\#BFA395\],
+.onboarding-backdrop--light .text-\[\#A99E92\] {
+  color: var(--ob-text-dim);
+}
+.onboarding-backdrop--light .text-\[\#FF8F63\],
+.onboarding-backdrop--light .text-\[\#E88B38\],
+.onboarding-backdrop--light .text-\[var\(--brand-on-dark\)\],
+.onboarding-backdrop--light .text-\[var\(--brand-on-dark\,\#FF8F63\)\] {
+  color: var(--ob-accent-fg);
+}
+.onboarding-backdrop--light .bg-\[\#FF8F63\],
+.onboarding-backdrop--light .bg-\[var\(--brand-on-dark\)\],
+.onboarding-backdrop--light .bg-\[var\(--brand-on-dark\,\#FF8F63\)\] {
+  background-color: var(--ob-amber);
+}
+.onboarding-backdrop--light .text-\[\#140F0D\] {
+  color: var(--ob-on-accent);
+}
+.onboarding-backdrop--light [class*="--sq-stroke:rgba(255,255,255"] {
+  --sq-stroke: rgba(20, 17, 15, 0.16);
+}
+.onboarding-backdrop--light [class*="hover:[--sq-stroke:rgba(255,255,255"]:hover {
+  --sq-stroke: rgba(20, 17, 15, 0.34);
+}
+.onboarding-backdrop--light [class*="shadow-[0_24px_64px_rgba(0,0,0"] {
+  box-shadow: 0 22px 54px -20px rgba(20, 17, 15, 0.14), 0 1px 2px rgba(20, 17, 15, 0.06);
+}
+.onboarding-backdrop--light [class*="text-emerald-400"] {
+  color: #047857;
+}
+.onboarding-backdrop--light [class*="text-red-200"],
+.onboarding-backdrop--light [class*="text-red-300"] {
+  color: #B91C1C;
+}
+.onboarding-backdrop--light [class*="border-red-400"] {
+  border-color: rgba(220, 38, 38, 0.35);
+}
+.onboarding-backdrop--light [class*="bg-red-500/12"] {
+  background-color: rgba(220, 38, 38, 0.08);
+}
+.onboarding-backdrop--light .bg-black\/60:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-black\/50:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-black\/40:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-black\/30:not([data-ob-media="photo"] *),
+.onboarding-backdrop--light .bg-black\/20:not([data-ob-media="photo"] *) {
+  background-color: rgba(20, 17, 15, 0.06);
+}
+.onboarding-backdrop--light input::placeholder,
+.onboarding-backdrop--light textarea::placeholder {
+  color: rgba(74, 62, 56, 0.62);
+}
+
+/* ========================================================================= */
+/* APPLE-GRADE TACTILE BUTTONS (LIGHT MODE — ZERO MASK CLIPPING, 120FPS GPU) */
+/* ========================================================================= */
+/* Root cause fix: squircleMasks.ts applies multi-SVG mask-image directly on */
+/* [data-sq="ctl"] / [data-sq="ctl-sm"], which clips ALL outer box-shadows   */
+/* and borders (and deletes ::after when data-sq-border="none").             */
+/* Unmasking buttons inside light onboarding uses native border-radius in a  */
+/* single GPU pass — FASTER than stacked SVG masks — while exposing true     */
+/* multi-layer physical shadows, top inner specular rims, and crisp borders. */
+.onboarding-backdrop--light button[data-sq="ctl"],
+.onboarding-backdrop--light button[data-sq="ctl-sm"],
+.onboarding-backdrop--light button[data-ob-btn="google"],
+.onboarding-backdrop--light button[data-ob-btn="surface"] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  --sq-b-inset: 0px;
+  overflow: hidden;
+  border-radius: var(--r-ctl, 12px);
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background-color 160ms ease;
+}
+.onboarding-backdrop--light button[data-sq="ctl"]:disabled,
+.onboarding-backdrop--light button[data-sq="ctl-sm"]:disabled,
+.onboarding-backdrop--light button[data-ob-btn="google"]:disabled,
+.onboarding-backdrop--light button[data-ob-btn="surface"]:disabled {
+  box-shadow: 0 1px 2px rgba(15, 13, 11, 0.05);
+}
+.onboarding-backdrop--light button[data-sq="ctl-sm"] {
+  border-radius: var(--r-ctl-sm, 10px);
+}
+.onboarding-backdrop--light button[data-sq="ctl"]::after,
+.onboarding-backdrop--light button[data-sq="ctl-sm"]::after {
+  display: none !important;
+}
+
+/* Elevated White Tactile Surfaces (Google SSO, Soft, Outline, Back, Skip, Lang, Sign Out) */
+.onboarding-backdrop--light button[data-ob-btn="google"]:not(.bg-emerald-500),
+.onboarding-backdrop--light button[data-ob-btn="surface"],
+.onboarding-backdrop--light button[data-atr-tone="soft"],
+.onboarding-backdrop--light button[data-atr-tone="outline"],
+.onboarding-backdrop--light button[data-sq="ctl-sm"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]),
+.onboarding-backdrop--light button[data-sq="ctl"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]):not([data-ob-btn="google"]):not(.bg-emerald-500):not(.bg-\[var\(--pri\)\]) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F5F2 100%);
+  border: 1px solid rgba(15, 13, 11, 0.14);
+  color: #14110F;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(15, 13, 11, 0.05),
+    0 1px 2px rgba(15, 13, 11, 0.08),
+    0 4px 12px -2px rgba(15, 13, 11, 0.09);
+}
+.onboarding-backdrop--light button[data-ob-btn="google"]:not(.bg-emerald-500):hover:not(:disabled),
+.onboarding-backdrop--light button[data-ob-btn="surface"]:hover:not(:disabled),
+.onboarding-backdrop--light button[data-atr-tone="soft"]:hover:not(:disabled),
+.onboarding-backdrop--light button[data-atr-tone="outline"]:hover:not(:disabled),
+.onboarding-backdrop--light button[data-sq="ctl-sm"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]):hover:not(:disabled),
+.onboarding-backdrop--light button[data-sq="ctl"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]):not([data-ob-btn="google"]):not(.bg-emerald-500):not(.bg-\[var\(--pri\)\]):hover:not(:disabled) {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F5 100%);
+  border-color: rgba(15, 13, 11, 0.24);
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    inset 0 -1px 0 rgba(15, 13, 11, 0.06),
+    0 2px 4px rgba(15, 13, 11, 0.09),
+    0 8px 20px -4px rgba(15, 13, 11, 0.13);
+  transform: translate3d(0, -1px, 0);
+}
+.onboarding-backdrop--light button[data-ob-btn="google"]:not(.bg-emerald-500):active:not(:disabled),
+.onboarding-backdrop--light button[data-ob-btn="surface"]:active:not(:disabled),
+.onboarding-backdrop--light button[data-atr-tone="soft"]:active:not(:disabled),
+.onboarding-backdrop--light button[data-atr-tone="outline"]:active:not(:disabled),
+.onboarding-backdrop--light button[data-sq="ctl-sm"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]):active:not(:disabled),
+.onboarding-backdrop--light button[data-sq="ctl"]:not([data-atr-tone="accent"]):not([data-atr-tone="ghost"]):not([data-atr-tone="success"]):not([data-ob-btn="google"]):not(.bg-emerald-500):not(.bg-\[var\(--pri\)\]):active:not(:disabled) {
+  background: linear-gradient(180deg, #F3F0EC 0%, #F8F6F3 100%);
+  border-color: rgba(15, 13, 11, 0.22);
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 13, 11, 0.10),
+    0 1px 1px rgba(15, 13, 11, 0.05);
+  transform: translate3d(0, 0.5px, 0) scale(0.988);
+}
+
+/* Primary Luminous Brand CTAs (Sign In, Accept, Launch, Enter Workspace) */
+.onboarding-backdrop--light button[data-atr-tone="accent"],
+.onboarding-backdrop--light button.bg-\[var\(--pri\)\],
+.onboarding-backdrop--light button#onb-step-11-launch,
+.onboarding-backdrop--light button[data-testid="onb-returning-play-enter"] {
+  background: linear-gradient(180deg, #E35522 0%, #C53A0E 100%);
+  border: 1px solid rgba(122, 30, 5, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 0 rgba(88, 19, 2, 0.26),
+    0 1px 2px rgba(15, 13, 11, 0.16),
+    0 6px 16px -3px rgba(201, 65, 20, 0.40),
+    0 14px 28px -8px rgba(201, 65, 20, 0.24);
+  font-weight: 600;
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.onboarding-backdrop--light button[data-atr-tone="accent"]:hover:not(:disabled),
+.onboarding-backdrop--light button.bg-\[var\(--pri\)\]:hover:not(:disabled),
+.onboarding-backdrop--light button#onb-step-11-launch:hover:not(:disabled),
+.onboarding-backdrop--light button[data-testid="onb-returning-play-enter"]:hover:not(:disabled) {
+  background: linear-gradient(180deg, #EC5F2C 0%, #CD3E11 100%);
+  border-color: rgba(122, 30, 5, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.40),
+    inset 0 -1.5px 0 rgba(88, 19, 2, 0.28),
+    0 2px 4px rgba(15, 13, 11, 0.18),
+    0 10px 22px -3px rgba(201, 65, 20, 0.46),
+    0 18px 34px -8px rgba(201, 65, 20, 0.28);
+  transform: translate3d(0, -1px, 0);
+}
+.onboarding-backdrop--light button[data-atr-tone="accent"]:active:not(:disabled),
+.onboarding-backdrop--light button.bg-\[var\(--pri\)\]:active:not(:disabled),
+.onboarding-backdrop--light button#onb-step-11-launch:active:not(:disabled),
+.onboarding-backdrop--light button[data-testid="onb-returning-play-enter"]:active:not(:disabled) {
+  background: linear-gradient(180deg, #BE370C 0%, #CE4114 100%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(72, 16, 2, 0.28),
+    0 1px 2px rgba(15, 13, 11, 0.14),
+    0 3px 8px -2px rgba(201, 65, 20, 0.30);
+  transform: translate3d(0, 0.5px, 0) scale(0.988);
+}
+
+/* Connected Emerald State on Google SSO */
+.onboarding-backdrop--light button.bg-emerald-500 {
+  background: linear-gradient(180deg, #16C784 0%, #0D9F68 100%);
+  border: 1px solid rgba(5, 102, 65, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1.5px 0 rgba(4, 78, 50, 0.24),
+    0 1px 2px rgba(15, 13, 11, 0.12),
+    0 6px 16px -3px rgba(16, 185, 129, 0.42);
+}
+
+/* Clean Optical Elevation for LiquidButton (SVG-based Continue CTA) */
+.onboarding-backdrop--light button[data-kind="continue"] {
+  filter: drop-shadow(0 1px 2px rgba(15, 13, 11, 0.18)) drop-shadow(0 7px 16px rgba(201, 65, 20, 0.34));
+  transition: transform 140ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.onboarding-backdrop--light button[data-kind="continue"]:hover:not(:disabled) {
+  filter: drop-shadow(0 2px 4px rgba(15, 13, 11, 0.20)) drop-shadow(0 10px 22px rgba(201, 65, 20, 0.42));
+  transform: translate3d(0, -1px, 0);
+}
+.onboarding-backdrop--light button[data-kind="continue"]:active:not(:disabled) {
+  filter: drop-shadow(0 1px 2px rgba(15, 13, 11, 0.18)) drop-shadow(0 3px 8px rgba(201, 65, 20, 0.28));
+  transform: translate3d(0, 0.5px, 0) scale(0.985);
+}
+
+/* Crisp Focus Rings on Pure White */
+.onboarding-backdrop--light button[data-sq="ctl"]:focus-visible,
+.onboarding-backdrop--light button[data-sq="ctl-sm"]:focus-visible,
+.onboarding-backdrop--light button[data-ob-btn="google"]:focus-visible,
+.onboarding-backdrop--light button[data-ob-btn="surface"]:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #FFFFFF,
+    0 0 0 4px rgba(201, 65, 20, 0.65),
+    0 4px 12px -2px rgba(15, 13, 11, 0.10);
+}
+
+/* Subtle Tactile Depth on Inputs */
+.onboarding-backdrop--light .lbi-bg {
+  box-shadow:
+    inset 0 1px 2px rgba(15, 13, 11, 0.04),
+    0 1px 2px rgba(15, 13, 11, 0.05);
+}
+.onboarding-backdrop--light .lbi-label {
+  font-weight: 600;
+}
+
+/* Respect Reduced Motion / Instant Tier on Tactile Button Transitions */
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-backdrop--light button[data-sq="ctl"],
+  .onboarding-backdrop--light button[data-sq="ctl-sm"],
+  .onboarding-backdrop--light button[data-ob-btn="google"],
+  .onboarding-backdrop--light button[data-ob-btn="surface"],
+  .onboarding-backdrop--light button[data-atr-tone="accent"],
+  .onboarding-backdrop--light button[data-kind="continue"],
+  .onboarding-backdrop--light button#onb-step-11-launch,
+  .onboarding-backdrop--light button[data-testid="onb-returning-play-enter"] {
+    transition: none;
+    transform: none !important;
+  }
+}
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-sq="ctl"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-sq="ctl-sm"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-ob-btn="google"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-ob-btn="surface"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-atr-tone="accent"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-kind="continue"],
+html[data-atr-motion="off"] .onboarding-backdrop--light button#onb-step-11-launch,
+html[data-atr-motion="off"] .onboarding-backdrop--light button[data-testid="onb-returning-play-enter"] {
+  transition: none;
+  transform: none !important;
+}
+
+/* Protect primary/accent solid buttons so their white text stays pure white on orange/green */
+.onboarding-backdrop--light button[data-atr-tone="accent"],
+.onboarding-backdrop--light button[data-atr-tone="accent"] *,
+.onboarding-backdrop--light button.bg-\[var\(--pri\)\],
+.onboarding-backdrop--light button.bg-\[var\(--pri\)\] *,
+.onboarding-backdrop--light button[data-variant="primary"],
+.onboarding-backdrop--light .atrium-btn-primary,
+.onboarding-backdrop--light .bg-emerald-500,
+.onboarding-backdrop--light [class*="bg-gradient-to-"] .text-white,
+.onboarding-backdrop--light .onb-force-white {
+  color: #FFFFFF;
+}
+
+/* ========================================================================= */
+/* ATRIUM DESIGN-SYSTEM CHECKBOX (STROKE-DRAWN CHECK + TACTILE SQUIRCLE)     */
+/* ========================================================================= */
+.atr-checkbox-box {
+  background: var(--ob-input-bg, rgba(255, 255, 255, 0.08));
+  border: 1.5px solid var(--ob-inner-border-hover, rgba(255, 255, 255, 0.24));
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: background 150ms ease, border-color 150ms ease, box-shadow 160ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.atr-checkbox-path {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  opacity: 0;
+  transition: stroke-dashoffset 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 120ms ease;
+}
+.atr-checkbox:hover .atr-checkbox-input:not(:disabled) + .atr-checkbox-box[data-checked="false"] {
+  border-color: var(--ob-orange, #E64A19);
+}
+.atr-checkbox:active .atr-checkbox-input:not(:disabled) + .atr-checkbox-box {
+  transform: scale(0.92);
+}
+.atr-checkbox-box[data-checked="true"] {
+  background: linear-gradient(180deg, #E35522 0%, #C53A0E 100%);
+  border-color: rgba(122, 30, 5, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 rgba(88, 19, 2, 0.22),
+    0 1px 2px rgba(15, 13, 11, 0.14),
+    0 3px 8px -2px rgba(201, 65, 20, 0.36);
+}
+.atr-checkbox-box[data-checked="true"] .atr-checkbox-path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.atr-checkbox-input:focus-visible + .atr-checkbox-box {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--ob-base, #FFFFFF),
+    0 0 0 4px rgba(201, 65, 20, 0.6);
+}
+.onboarding-backdrop--light .atr-checkbox-box[data-checked="false"] {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F6F4F1 100%);
+  border: 1.5px solid rgba(15, 13, 11, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 13, 11, 0.06);
+}
+.onboarding-backdrop--light .atr-checkbox:hover .atr-checkbox-input:not(:disabled) + .atr-checkbox-box[data-checked="false"] {
+  border-color: rgba(201, 65, 20, 0.55);
+  background: #FFFFFF;
+}
+
+/* Crisp Minimal Category Cards (Step 8) in Light Mode */
+.onboarding-backdrop--light article[data-testid^="onb-cat-card-"] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF8F6 100%);
+  border: 1px solid rgba(15, 13, 11, 0.11);
+  border-radius: var(--r-card, 16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(15, 13, 11, 0.05),
+    0 4px 14px -4px rgba(15, 13, 11, 0.07);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 160ms ease,
+    background 160ms ease;
+}
+.onboarding-backdrop--light article[data-testid^="onb-cat-card-"]::after {
+  display: none !important;
+}
+.onboarding-backdrop--light article[data-testid^="onb-cat-card-"]:hover {
+  border-color: rgba(15, 13, 11, 0.22);
+  background: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 #FFFFFF,
+    0 2px 4px rgba(15, 13, 11, 0.07),
+    0 10px 24px -6px rgba(15, 13, 11, 0.11);
+  transform: translate3d(0, -1.5px, 0);
+}
+.onboarding-backdrop--light article[data-testid^="onb-cat-card-"]:active {
+  transform: translate3d(0, 0px, 0) scale(0.985);
+}
+.onboarding-backdrop--light article[data-testid^="onb-cat-card-"][aria-pressed="true"] {
+  border-color: rgba(201, 65, 20, 0.62);
+  background: linear-gradient(180deg, #FFF9F6 0%, #FFF1EB 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(201, 65, 20, 0.12),
+    0 8px 20px -6px rgba(201, 65, 20, 0.20);
+}
+@media (prefers-reduced-motion: reduce) {
+  .atr-checkbox-box,
+  .atr-checkbox-path,
+  .onboarding-backdrop--light article[data-testid^="onb-cat-card-"] {
+    transition: none;
+    transform: none !important;
+  }
+}
+html[data-atr-motion="off"] .atr-checkbox-box,
+html[data-atr-motion="off"] .atr-checkbox-path,
+html[data-atr-motion="off"] .onboarding-backdrop--light article[data-testid^="onb-cat-card-"] {
+  transition: none;
+  transform: none !important;
+}
+
+/* ========================================================================= */
+/* GPU-COMPOSITED CASCADE REVEAL (60-120FPS CARDS & TYPOGRAPHY)              */
+/* ========================================================================= */
+@keyframes obCascadeReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, var(--cascade-y, 28px), 0) scale3d(var(--cascade-scale, 0.962), var(--cascade-scale, 0.962), 1);
+  }
+  52% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+.onb-cascade-item {
+  animation: obCascadeReveal var(--cascade-dur, 540ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--cascade-idx, 0) * var(--cascade-step, 42ms) + var(--cascade-base, 0ms));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.onb-cascade-text {
+  --cascade-y: 22px;
+  --cascade-scale: 0.985;
+  --cascade-dur: 500ms;
+}
+
+/* ========================================================================= */
+/* 2026 GPU-COMPOSITED 2-PHASE ATRIUM MARK ASSEMBLY & RADIAL SPECULAR SWEEP  */
+/* Strictly transform + opacity only — zero CPU SVG filters (60–120fps lock) */
+/* ========================================================================= */
+@keyframes atrPetalAssemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--atr-px, 0px), var(--atr-py, 0px), 0) scale3d(0.9, 0.9, 1);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(calc(var(--atr-px, 0px) * -0.06), calc(var(--atr-py, 0px) * -0.06), 0) scale3d(1.015, 1.015, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrDiamondIgnite {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.5, 0.5, 1) rotate(-45deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale3d(1.09, 1.09, 1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+@keyframes atrPetalSpecularSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 0, 0);
+  }
+  12% {
+    opacity: 0.94;
+  }
+  30% {
+    opacity: 1;
+  }
+  44% {
+    opacity: 0;
+    transform: translate3d(420px, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(420px, 0, 0);
+  }
+}
+
+@keyframes atrPetalEmberWash {
+  0%, 100% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.55;
+  }
+  46% {
+    opacity: 0;
+  }
+}
+
+@keyframes atrPetalRimGlint {
+  0%, 100% {
+    opacity: 0.1;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  46% {
+    opacity: 0.1;
+  }
+}
+
+@keyframes atrDiamondHeartbeat {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale3d(0.985, 0.985, 1);
+  }
+  18%, 35%, 52%, 69% {
+    opacity: 1;
+    transform: scale3d(1.055, 1.055, 1);
+  }
+  26%, 43%, 60%, 78% {
+    opacity: 0.93;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrCoreAuraPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale3d(0.94, 0.94, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.08, 1.08, 1);
+  }
+}
+
+@keyframes atrLoaderOverlayIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.985, 0.985, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrOnbBrandPetalIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--atr-px, 0px), var(--atr-py, 0px), 0) scale3d(0.88, 0.88, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+@keyframes atrOnbBrandDiamondIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.45, 0.45, 1) rotate(-45deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale3d(1.08, 1.08, 1) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale3d(1, 1, 1) rotate(0deg);
+  }
+}
+
+@keyframes atrOnbBrandDiamondBreath {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale3d(0.98, 0.98, 1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.04, 1.04, 1);
+  }
+}
+
+@keyframes atrOnbBrandStepGlint {
+  0% {
+    opacity: 0.9;
+    transform: scale3d(0.85, 0.85, 1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale3d(1.25, 1.25, 1) rotate(45deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale3d(1.5, 1.5, 1) rotate(90deg);
+  }
+}
+
+@keyframes obGreetingSparkleFloat {
+  0%, 100% {
+    opacity: 0.38;
+    transform: translate3d(0, 0, 0) scale3d(0.94, 0.94, 1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: translate3d(0, -6px, 0) scale3d(1.06, 1.06, 1);
+  }
+}
+
+.atr-loader-overlay {
+  animation: atrLoaderOverlayIn 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+.atr-loader-aura {
+  will-change: transform, opacity;
+  animation: atrCoreAuraPulse var(--atr-sweep-dur, 1800ms) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.atr-loader-petal-assemble {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrPetalAssemble 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--atr-asm-delay, 0ms);
+}
+
+.atr-loader-beam {
+  will-change: transform, opacity;
+  transform: translate3d(-40px, 0, 0);
+  animation: atrPetalSpecularSweep var(--atr-sweep-dur, 1800ms) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-wash {
+  will-change: opacity;
+  opacity: 0;
+  animation: atrPetalEmberWash var(--atr-sweep-dur, 1800ms) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-rim {
+  will-change: opacity;
+  opacity: 0.1;
+  animation: atrPetalRimGlint var(--atr-sweep-dur, 1800ms) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: var(--atr-petal-delay, 0ms);
+}
+
+.atr-loader-diamond-wrap {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrDiamondIgnite 480ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.atr-loader-diamond {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrDiamondHeartbeat var(--atr-sweep-dur, 1800ms) cubic-bezier(0.45, 0, 0.55, 1) 420ms infinite;
+}
+
+.atr-onb-brand-petal {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrOnbBrandPetalIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--atr-asm-delay, 0ms);
+}
+
+.atr-onb-brand-diamond-in {
+  transform-origin: 0 0;
+  will-change: transform, opacity;
+  animation: atrOnbBrandDiamondIn 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.atr-onb-brand-diamond {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrOnbBrandDiamondBreath 4200ms cubic-bezier(0.45, 0, 0.55, 1) 640ms infinite;
+}
+
+.atr-onb-brand-step-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation: atrOnbBrandStepGlint 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.atr-loader-overlay[data-paused="true"] .atr-loader-aura,
+.atr-loader-overlay[data-paused="true"] .atr-loader-petal-assemble,
+.atr-loader-overlay[data-paused="true"] .atr-loader-beam,
+.atr-loader-overlay[data-paused="true"] .atr-loader-wash,
+.atr-loader-overlay[data-paused="true"] .atr-loader-rim,
+.atr-loader-overlay[data-paused="true"] .atr-loader-diamond-wrap,
+.atr-loader-overlay[data-paused="true"] .atr-loader-diamond {
+  animation-play-state: paused;
+}
+
+.ob-greeting-sparkle {
+  will-change: transform, opacity;
+  animation: obGreetingSparkleFloat 3400ms cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: var(--sparkle-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onb-cascade-item,
+  .atr-loader-overlay,
+  .atr-loader-aura,
+  .atr-loader-petal-assemble,
+  .atr-loader-beam,
+  .atr-loader-wash,
+  .atr-loader-rim,
+  .atr-loader-diamond-wrap,
+  .atr-loader-diamond,
+  .atr-onb-brand-petal,
+  .atr-onb-brand-diamond-in,
+  .atr-onb-brand-diamond,
+  .atr-onb-brand-step-glint,
+  .ob-greeting-sparkle {
+    animation: none !important;
+  }
+  .onb-cascade-item,
+  .atr-loader-petal-assemble,
+  .atr-loader-diamond-wrap,
+  .atr-onb-brand-petal,
+  .atr-onb-brand-diamond-in {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .atr-loader-beam,
+  .atr-loader-wash,
+  .atr-onb-brand-step-glint {
+    opacity: 0 !important;
+  }
+  .atr-loader-rim {
+    opacity: 0.42 !important;
+  }
+}
+
+html[data-atr-motion="off"] .onb-cascade-item,
+html[data-atr-motion="off"] .atr-loader-overlay,
+html[data-atr-motion="off"] .atr-loader-aura,
+html[data-atr-motion="off"] .atr-loader-petal-assemble,
+html[data-atr-motion="off"] .atr-loader-beam,
+html[data-atr-motion="off"] .atr-loader-wash,
+html[data-atr-motion="off"] .atr-loader-rim,
+html[data-atr-motion="off"] .atr-loader-diamond-wrap,
+html[data-atr-motion="off"] .atr-loader-diamond,
+html[data-atr-motion="off"] .atr-onb-brand-petal,
+html[data-atr-motion="off"] .atr-onb-brand-diamond-in,
+html[data-atr-motion="off"] .atr-onb-brand-diamond,
+html[data-atr-motion="off"] .atr-onb-brand-step-glint,
+html[data-atr-motion="off"] .ob-greeting-sparkle {
+  animation: none !important;
+}
+
+html[data-atr-motion="off"] .onb-cascade-item,
+html[data-atr-motion="off"] .atr-loader-petal-assemble,
+html[data-atr-motion="off"] .atr-loader-diamond-wrap,
+html[data-atr-motion="off"] .atr-onb-brand-petal,
+html[data-atr-motion="off"] .atr-onb-brand-diamond-in {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+html[data-atr-motion="off"] .atr-loader-beam,
+html[data-atr-motion="off"] .atr-loader-wash,
+html[data-atr-motion="off"] .atr-onb-brand-step-glint {
+  opacity: 0 !important;
+}
+
+html[data-atr-motion="off"] .atr-loader-rim {
+  opacity: 0.42 !important;
+}
+
+/* Print/PDF Disablement: Strip decorative layers for clean printer output */
+@media print {
+  .onboarding-layer-thermal {
+    display: none !important;
+  }
+  .onboarding-backdrop {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+}
+
