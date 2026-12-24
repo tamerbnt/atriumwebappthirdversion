@@ -346,17 +346,17 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           type="button"
           disabled={isDisabled}
           onClick={handlePrimaryClick}
-          className={`min-h-[44px] ${
-            compact ? 'px-3 text-xs' : 'px-4 text-sm'
-          } rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 cursor-pointer`}
+          className={`${
+            compact ? 'min-h-[40px] px-3.5 text-[13px]' : 'min-h-[44px] px-4 text-sm'
+          } rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 cursor-pointer transition-colors`}
         >
           {mode === 'card_share' && canTryMobileFileShare ? (
-            <Share2 size={18} aria-hidden="true" className="shrink-0" />
+            <Share2 size={16} aria-hidden="true" className="shrink-0" />
           ) : (
-            <MessageCircle size={18} aria-hidden="true" className="shrink-0" />
+            <MessageCircle size={16} aria-hidden="true" className="shrink-0" />
           )}
           <span>{primaryLabel}</span>
-          <ExternalLink size={14} aria-hidden="true" className="shrink-0 opacity-85" />
+          <ExternalLink size={13} aria-hidden="true" className="shrink-0 opacity-80" />
         </button>
 
         {!phoneNorm.valid && (

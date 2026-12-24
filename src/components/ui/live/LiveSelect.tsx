@@ -9,6 +9,7 @@ export interface SelectOption {
   tooltip?: string;
   description?: React.ReactNode;
   icon?: React.ReactNode;
+  group?: string;
   disabled?: boolean;
 }
 
@@ -101,29 +102,40 @@ export function LiveSelect({
         focus="selected"
         onRequestClose={() => setOpen(false)}
       >
-        {options.map((opt) => {
+        {options.map((opt, idx) => {
           const isSelected = opt.value === currentValue;
           const desc = opt.description ?? opt.tooltip;
+          const prevGroup = idx > 0 ? options[idx - 1].group : undefined;
+          const showGroupHeader = Boolean(opt.group && opt.group !== prevGroup);
           return (
-            <button
-              key={opt.value}
-              type="button"
-              role="option"
-              aria-selected={isSelected}
-              data-atr-item=""
-              tabIndex={-1}
-              disabled={opt.disabled}
-              title={opt.tooltip || (typeof opt.description === 'string' ? opt.description : undefined)}
-              className={popoverClasses.item}
-              onClick={() => handleSelect(opt.value)}
-            >
-              {opt.icon}
-              <span className={popoverClasses.text}>
-                <b>{opt.label}</b>
-                {desc && <small>{desc}</small>}
-              </span>
-              {isSelected && <i className={popoverClasses.mark} aria-hidden="true" />}
-            </button>
+            <React.Fragment key={opt.value}>
+              {showGroupHeader && (
+                <>
+                  {idx > 0 && <div className={popoverClasses.hr} role="separator" />}
+                  <div className={popoverClasses.header} role="presentation">
+                    <small>{opt.group}</small>
+                  </div>
+                </>
+              )}
+              <button
+                type="button"
+                role="option"
+                aria-selected={isSelected}
+                data-atr-item=""
+                tabIndex={-1}
+                disabled={opt.disabled}
+                title={opt.tooltip || (typeof opt.description === 'string' ? opt.description : undefined)}
+                className={popoverClasses.item}
+                onClick={() => handleSelect(opt.value)}
+              >
+                {opt.icon}
+                <span className={popoverClasses.text}>
+                  <b>{opt.label}</b>
+                  {desc && <small>{desc}</small>}
+                </span>
+                {isSelected && <i className={popoverClasses.mark} aria-hidden="true" />}
+              </button>
+            </React.Fragment>
           );
         })}
       </LivePopoverPanel>

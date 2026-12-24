@@ -1,7 +1,5 @@
 import React, { useMemo } from 'react';
 import {
-  Maximize2,
-  Minimize2,
   MoreVertical,
   Printer,
   RotateCcw,
@@ -44,7 +42,6 @@ export const ListAdvancedMenuButton: React.FC<ListAdvancedMenuButtonProps> =
       const density: AppDensity = useAtriumSelector((s) => s.density || 'default');
       const isAr = language === 'ar';
       const isEn = language === 'en';
-      const isExpanded = Boolean(focusCtx?.isExpanded);
 
       const labels = useMemo(
         () => ({
@@ -53,26 +50,6 @@ export const ListAdvancedMenuButton: React.FC<ListAdvancedMenuButtonProps> =
             : isEn
             ? 'Advanced list options'
             : 'Options avancées de la liste',
-          expand: isAr
-            ? 'توسيع القائمة'
-            : isEn
-            ? 'Expand List'
-            : 'Agrandir la liste',
-          expandDesc: isAr
-            ? 'استغلال مساحة المؤشرات العلوية'
-            : isEn
-            ? 'Collapse upper KPI pods'
-            : 'Masquer les indicateurs du haut',
-          restore: isAr
-            ? 'استعادة العرض'
-            : isEn
-            ? 'Restore View'
-            : 'Restaurer la vue',
-          restoreDesc: isAr
-            ? 'إظهار بطاقات الملخص العلوية'
-            : isEn
-            ? 'Show KPI and summary pods'
-            : 'Afficher les indicateurs du haut',
           print: isAr
             ? 'طباعة القائمة'
             : isEn
@@ -112,22 +89,10 @@ export const ListAdvancedMenuButton: React.FC<ListAdvancedMenuButtonProps> =
       }
 
       const mac = isMacPlatform();
-      const expandHint = formatComboLabel({ key: 'x' }, mac);
       const printHint = formatComboLabel({ alt: true, key: 'p' }, mac);
       const resetHint = formatComboLabel({ alt: true, key: 'r' }, mac);
 
       const items: LiveMenuItem[] = [
-        {
-          id: 'toggle-expand-pod',
-          label: isExpanded ? labels.restore : labels.expand,
-          description: `${isExpanded ? labels.restoreDesc : labels.expandDesc} · ${expandHint}`,
-          icon: isExpanded ? (
-            <Minimize2 size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-          ) : (
-            <Maximize2 size={16} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-          ),
-          onClick: () => focusCtx.requestToggleExpand(podId),
-        },
         {
           id: 'print-current-pod',
           label: labels.print,
@@ -202,7 +167,7 @@ export const ListAdvancedMenuButton: React.FC<ListAdvancedMenuButtonProps> =
                   size={36}
                   shape="squircle"
                   tone="ghost"
-                  data-active={open || isExpanded ? 'true' : undefined}
+                  data-active={open ? 'true' : undefined}
                   aria-label={labels.menuAria}
                   aria-haspopup={triggerProps['aria-haspopup']}
                   aria-expanded={triggerProps['aria-expanded']}
@@ -213,14 +178,6 @@ export const ListAdvancedMenuButton: React.FC<ListAdvancedMenuButtonProps> =
             )}
           />
           {/* Accessible keyboard-dispatch targets scoped inside [data-category-scope] */}
-          <button
-            type="button"
-            tabIndex={-1}
-            data-action="toggle-expand-pod"
-            data-kb-proxy="true"
-            onClick={() => focusCtx.requestToggleExpand(podId)}
-            className="sr-only"
-          />
           <button
             type="button"
             tabIndex={-1}

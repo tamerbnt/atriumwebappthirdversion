@@ -10,9 +10,7 @@ import {
   MessageCircle,
   Plus,
   QrCode,
-  Sparkles,
   Tag,
-  Users,
 } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
@@ -574,53 +572,172 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
     });
   };
 
-  const rfmTone =
+  const rfmTextCls =
     rfm.tier === 'champion' || rfm.tier === 'loyal'
-      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+      ? 'text-[var(--ok-fg)]'
       : rfm.tier === 'at_risk' || rfm.tier === 'dormant'
-      ? 'bg-[var(--danger-bg,rgba(225,29,72,0.12))] text-[var(--danger-fg,var(--atr-danger))]'
-      : 'bg-[var(--info-bg)] text-[var(--info-fg)]';
+      ? 'text-[var(--danger-fg,var(--atr-danger))]'
+      : 'text-[var(--info-fg)]';
+
+  const sectionHeadingCls =
+    'm-0 mb-2.5 text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]';
 
   return (
-    <div data-testid="customer-360-panel" className="space-y-4 select-text">
-      {/* Header Identity, RFM Score, Lifecycle & Smart Pass */}
-      <div
-        data-sq="card"
-        data-sq-border="none"
-        className="card bg-[var(--panel)] text-[var(--ink)] p-4 space-y-3 border-0"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="px-2.5 py-0.5 rounded-full t-small font-semibold bg-[var(--card)] text-[var(--ink)] tabular-nums">
-              {phoneNorm.valid && phoneNorm.e164
-                ? `${phoneNorm.e164} · ${phoneNorm.operator}`
-                : activeParty.phoneRaw || L('No phone', 'Sans téléphone', 'بدون هاتف')}
+    <div data-testid="customer-360-panel" className="space-y-6 select-text">
+      {/* Duplicate Detection Banner */}
+      {duplicates.length > 0 && (
+        <div
+          data-testid="crm-duplicate-banner"
+          data-sq="card"
+          data-sq-border="none"
+          className="p-4 rounded-2xl bg-[var(--warn-bg)] border border-[var(--warn-bdr)] space-y-3"
+        >
+          <div className="flex items-start gap-2.5 text-[var(--warn-fg)] font-medium text-[13px] leading-[1.4]">
+            <AlertTriangle size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 mt-0.5" />
+            <span>
+              {duplicates[0].isSharedFamilyPhone
+                ? L(
+                    'Shared phone number detected across profiles (kept separate by family policy).',
+                    'Numéro partagé détecté sur d’autres fiches (séparé par défaut si famille).',
+                    'تم رصد رقم هاتف مشترك مع ملف آخر.'
+                  )
+                : L(
+                    'Potential duplicate CRM profile detected (same NIF, email, or phone).',
+                    'Doublon potentiel détecté (même NIF, e-mail ou téléphone).',
+                    'تم اكتشاف ملف مكرر محتمل (نفس NIF أو البريد أو الهاتف).'
+                  )}
             </span>
-            <WhatsAppReadyBadge
-              phone={activeParty.phoneRaw || activeParty.phoneE164 || phone}
-              language={isAr ? 'ar' : isEn ? 'en' : 'fr'}
-            />
-            <span className={`px-2.5 py-0.5 rounded-full t-cap font-semibold inline-flex items-center gap-1 ${rfmTone}`}>
-              <Sparkles size={20} strokeWidth={1.8} aria-hidden="true" />
-              RFM {rfm.score}/100 · {rfm.tier.toUpperCase()}
-            </span>
-            {activeParty.sharedPhoneGroup && (
-              <span className="px-2.5 py-0.5 rounded-full t-small font-medium bg-[var(--info-bg)] text-[var(--info-fg)] inline-flex items-center gap-1">
-                <Users size={20} strokeWidth={1.8} aria-hidden="true" />
-                {L('Shared line', 'Ligne partagée', 'رقم مشترك')}
-              </span>
-            )}
-            {summary.linkedVerticals.map((v) => (
-              <span
-                key={v}
-                className="px-2 py-0.5 rounded-full t-cap font-medium bg-[var(--atr-hl)] text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"
+          </div>
+          <div className="space-y-2">
+            {duplicates.slice(0, 3).map((dup) => (
+              <div
+                key={dup.party.id}
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--panel)] text-[var(--ink)] text-[13.5px]"
               >
-                {v.replace('_', ' ')}
-              </span>
+                <div className="min-w-0">
+                  <span className="font-medium block truncate">{dup.party.displayName}</span>
+                  <span className="text-[12px] text-[var(--muted)] tabular-nums">
+                    {dup.reasons.join(' · ')}
+                  </span>
+                </div>
+                <Button
+                  type="button"
+                  tone="soft"
+                  size={32}
+                  leading={<GitMerge size={14} strokeWidth={2} aria-hidden="true" />}
+                  onClick={() => setMergeTarget(dup.party)}
+                >
+                  {L('Merge', 'Fusionner', 'دمج')}
+                </Button>
+              </div>
             ))}
           </div>
+        </div>
+      )}
 
-          <div className="flex flex-wrap items-center gap-2">
+      {/* 360 KPI Summary — generous 2/3-column grid so figures never squeeze */}
+      <section>
+        <h3 className={sectionHeadingCls}>{L('Summary', 'Synthèse', 'ملخص')}</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Billed', 'Facturé', 'المفوتر')}</div>
+            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+              {summary.totalBilledDzd.toLocaleString('en-US')} DA
+            </div>
+          </div>
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Paid', 'Encaissé', 'المدفوع')}</div>
+            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] text-[var(--ok-fg)]">
+              {summary.totalPaidDzd.toLocaleString('en-US')} DA
+            </div>
+          </div>
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Balance', 'Solde dû', 'الرصيد')}</div>
+            <div
+              className={`mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] ${
+                summary.openBalanceDzd > 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--ink)]'
+              }`}
+            >
+              {summary.openBalanceDzd.toLocaleString('en-US')} DA
+            </div>
+          </div>
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">
+              {isRegulatedLocked
+                ? L('Prepaid Avoir', 'Avoir Prépayé', 'الرصيد المسبق')
+                : L('Wallet & Rewards', 'Avoir & Fidélité', 'المحفظة والمكافآت')}
+            </div>
+            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+              {avoirDzd.toLocaleString('en-US')} DA
+            </div>
+            {!isRegulatedLocked && isRewardsActive && (
+              <div className="mt-0.5 text-[11.5px] text-[var(--muted)] tabular-nums truncate">
+                +{promoCreditDzd.toLocaleString('en-US')} DA · {pointsAvail} pts
+                {activeTier ? ` · ${activeTier.name}` : ''}
+                {walletAvail.stampsCount > 0 || activeVouchersCount > 0
+                  ? ` · ${walletAvail.stampsCount}★/${activeVouchersCount}🎫`
+                  : ''}
+              </div>
+            )}
+          </div>
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Open tasks', 'Relances', 'المهام')}</div>
+            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+              {summary.openTasksCount}
+            </div>
+          </div>
+          <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
+            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Loyalty score', 'Score RFM', 'تقييم RFM')}</div>
+            <div className={`mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] inline-flex items-center gap-1.5 ${rfmTextCls}`}>
+              <span>{rfm.score}/100</span>
+            </div>
+            <div className="mt-0.5 text-[11.5px] text-[var(--muted)] capitalize">
+              {rfm.tier.replace('_', ' ')}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact & Channels */}
+      <section>
+        <h3 className={sectionHeadingCls}>{L('Contact & channels', 'Contact & canaux', 'التواصل والقنوات')}</h3>
+        <div
+          data-sq="card"
+          data-sq-border="none"
+          className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-4 space-y-4 border-0"
+        >
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[14px]">
+              <span className="font-medium text-[var(--ink)] tabular-nums">
+                {phoneNorm.valid && phoneNorm.e164
+                  ? `${phoneNorm.e164} · ${phoneNorm.operator}`
+                  : activeParty.phoneRaw || L('No phone', 'Sans téléphone', 'بدون هاتف')}
+              </span>
+              <span aria-hidden="true" className="text-[var(--muted)] opacity-45">·</span>
+              <WhatsAppReadyBadge
+                phone={activeParty.phoneRaw || activeParty.phoneE164 || phone}
+                language={isAr ? 'ar' : isEn ? 'en' : 'fr'}
+              />
+            </div>
+
+            {(activeParty.sharedPhoneGroup || summary.linkedVerticals.length > 0) && (
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-[var(--muted)]">
+                {activeParty.sharedPhoneGroup && (
+                  <span>{L('Shared family line', 'Ligne familiale partagée', 'رقم عائلي مشترك')}</span>
+                )}
+                {activeParty.sharedPhoneGroup && summary.linkedVerticals.length > 0 && (
+                  <span aria-hidden="true" className="opacity-45">·</span>
+                )}
+                {summary.linkedVerticals.length > 0 && (
+                  <span className="capitalize">
+                    {summary.linkedVerticals.map((v) => v.replace('_', ' ')).join(' · ')}
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--atr-divider)]">
             <ClientContactMenu
               compact
               party={activeParty}
@@ -634,9 +751,9 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             <button
               type="button"
               onClick={() => setIsEmailPanelOpen(true)}
-              className="min-h-[44px] px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[var(--card)] border-0 text-[13px] font-medium text-[var(--ink)] inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors"
             >
-              <Mail size={16} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
+              <Mail size={15} strokeWidth={1.8} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
               <span>{L('Send email', 'Envoyer e-mail', 'إرسال بريد')}</span>
             </button>
             <ClickToWhatsAppButton
@@ -650,58 +767,99 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
               <Button
                 type="button"
                 tone="soft"
-                size={44}
-                leading={<QrCode size={16} strokeWidth={2} aria-hidden="true" />}
+                size={40}
+                leading={<QrCode size={15} strokeWidth={1.85} aria-hidden="true" />}
                 onClick={() => setIsSmartPassOpen(true)}
               >
-                {L('Smart Pass / NFC', 'Carte QR / NFC', 'بطاقة QR / NFC')}
+                {L('Smart Pass', 'Carte QR / NFC', 'بطاقة QR / NFC')}
                 {entityCreds.length > 0 ? ` (${entityCreds.length})` : ''}
               </Button>
             )}
           </div>
         </div>
+      </section>
 
-        {/* Lifecycle Stage, Language & Shared Phone */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-[var(--line)]">
-          <LabelSelect
-            field="crmLifecycleStage"
-            label={L('Pipeline Stage', 'Cycle de vie', 'مرحلة العميل')}
-            value={activeParty.lifecycleStage || 'customer'}
-            onChange={(v) =>
-              upsertCrmParty({
-                id: activeParty.id,
-                displayName: activeParty.displayName,
-                lifecycleStage: v as CrmLifecycleStage,
-              })
-            }
-            options={[
-              { value: 'lead', label: L('Lead / Prospect', 'Prospect', 'عميل محتمل') },
-              { value: 'qualified', label: L('Qualified', 'Qualifié', 'مؤهل') },
-              { value: 'customer', label: L('Active Client', 'Client Actif', 'عميل نشط') },
-              { value: 'vip', label: 'VIP / Champion' },
-              { value: 'at_risk', label: L('At Risk', 'À risque', 'معرض للفقدان') },
-              { value: 'churned', label: L('Churned / Lost', 'Perdu / Inactif', 'مفقود / متوقف') },
-            ]}
-          />
-          <LabelSelect
-            field="crmPrefLanguage"
-            label={L('Preferred Lang', 'Langue préférée', 'اللغة المفضلة')}
-            value={activeParty.preferredLanguage}
-            onChange={(v) =>
-              upsertCrmParty({
-                id: activeParty.id,
-                displayName: activeParty.displayName,
-                preferredLanguage: v as 'fr' | 'ar' | 'en',
-              })
-            }
-            options={[
-              { value: 'fr', label: 'Français' },
-              { value: 'ar', label: 'العربية' },
-              { value: 'en', label: 'English' },
-            ]}
-          />
-          <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)]">
-            <span className="t-small font-medium">{L('Shared phone', 'Tél. partagé', 'هاتف مشترك')}</span>
+      {/* Profile, Pipeline & Tags */}
+      <section>
+        <h3 className={sectionHeadingCls}>{L('Profile & tags', 'Profil & étiquettes', 'الملف والوسوم')}</h3>
+        <div
+          data-sq="card"
+          data-sq-border="none"
+          className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-4 space-y-4 border-0"
+        >
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <LabelSelect
+              field="crmLifecycleStage"
+              label={L('Pipeline Stage', 'Cycle de vie', 'مرحلة العميل')}
+              value={activeParty.lifecycleStage || 'customer'}
+              onChange={(v) =>
+                upsertCrmParty({
+                  id: activeParty.id,
+                  displayName: activeParty.displayName,
+                  lifecycleStage: v as CrmLifecycleStage,
+                })
+              }
+              options={[
+                { value: 'lead', label: L('Lead / Prospect', 'Prospect', 'عميل محتمل') },
+                { value: 'qualified', label: L('Qualified', 'Qualifié', 'مؤهل') },
+                { value: 'customer', label: L('Active Client', 'Client Actif', 'عميل نشط') },
+                { value: 'vip', label: 'VIP / Champion' },
+                { value: 'at_risk', label: L('At Risk', 'À risque', 'معرض للفقدان') },
+                { value: 'churned', label: L('Churned / Lost', 'Perdu / Inactif', 'مفقود / متوقف') },
+              ]}
+            />
+            <LabelSelect
+              field="crmPrefLanguage"
+              label={L('Preferred Lang', 'Langue préférée', 'اللغة المفضلة')}
+              value={activeParty.preferredLanguage}
+              onChange={(v) =>
+                upsertCrmParty({
+                  id: activeParty.id,
+                  displayName: activeParty.displayName,
+                  preferredLanguage: v as 'fr' | 'ar' | 'en',
+                })
+              }
+              options={[
+                { value: 'fr', label: 'Français' },
+                { value: 'ar', label: 'العربية' },
+                { value: 'en', label: 'English' },
+              ]}
+            />
+          </div>
+
+          {activeParty.lifecycleStage === 'churned' && (
+            <div className="flex items-end gap-2 pt-3 border-t border-[var(--atr-divider)]">
+              <div className="flex-1">
+                <LabelInput
+                  field="crmLostReason"
+                  label={L('Loss Reason', 'Motif de perte', 'سبب التوقف')}
+                  value={lostReasonInput}
+                  onChange={setLostReasonInput}
+                  placeholder={L('Price, competitor, relocated…', 'Prix, concurrence…', 'السعر، المنافسة…')}
+                />
+              </div>
+              <Button
+                type="button"
+                tone="soft"
+                size={36}
+                onClick={() =>
+                  upsertCrmParty({
+                    id: activeParty.id,
+                    displayName: activeParty.displayName,
+                    lostReason: lostReasonInput,
+                  })
+                }
+              >
+                {L('Save', 'Enregistrer', 'حفظ')}
+              </Button>
+            </div>
+          )}
+
+          <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--atr-divider)]">
+            <div className="min-w-0">
+              <div className="text-[14px] text-[var(--ink)]">{L('Shared phone line', 'Téléphone partagé', 'رقم هاتف مشترك')}</div>
+              <div className="text-[12px] text-[var(--muted)]">{L('Keep family profiles separate', 'Séparer les fiches familiales', 'إبقاء ملفات العائلة منفصلة')}</div>
+            </div>
             <LiveSwitch
               checked={Boolean(activeParty.sharedPhoneGroup)}
               aria-label={L('Shared family phone', 'Téléphone familial partagé', 'رقم عائلي مشترك')}
@@ -714,35 +872,83 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
               }
             />
           </div>
+
+          {/* Tags Editor */}
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-[var(--atr-divider)]">
+            {(activeParty.tags || []).map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] text-[12.5px] font-medium"
+              >
+                <Tag size={12} strokeWidth={1.85} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
+                <span>{tag}</span>
+                <button
+                  type="button"
+                  onClick={() => handleRemoveTag(tag)}
+                  className="text-[var(--muted)] hover:text-[var(--atr-danger)] cursor-pointer leading-none ms-0.5"
+                  aria-label={`Remove tag ${tag}`}
+                >
+                  ×
+                </button>
+              </span>
+            ))}
+            <div className="inline-flex items-center gap-1.5">
+              <input
+                type="text"
+                value={newTagInput}
+                onChange={(e) => setNewTagInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddTag();
+                  }
+                }}
+                placeholder={L('+ Add tag', '+ Tag / Seg.', '+ وسم')}
+                className="w-32 px-3 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] text-[12.5px] outline-none border-0 placeholder:text-[var(--muted)]"
+              />
+              {newTagInput.trim() && (
+                <Button type="button" tone="soft" size={28} onClick={handleAddTag}>
+                  <Plus size={14} strokeWidth={2} aria-hidden="true" />
+                </Button>
+              )}
+            </div>
+          </div>
         </div>
+      </section>
 
-        {/* Compact Live Branded Client Card Preview inside CRM Drawer */}
-        {capabilities.supportsClientCardStudio && (() => {
-          const matchingCards = clientCards.filter(
-            (c) => c.clientId === entityId || (activeParty?.id && c.clientId === activeParty.id)
-          );
-          const issuedCard =
-            matchingCards.find((c) => c.status === 'active') || matchingCards[0] || null;
-          const previewTemplate = getCardTemplateByKey(
-            issuedCard?.templateKey || cardBranding.defaultTemplateKey
-          );
-          const previewNumber =
-            issuedCard?.cardNumber || normalizeCardNumber(undefined, `${entityId}:${activeParty.id}`);
-          const previewQr =
-            issuedCard?.qrShortUrl || activeParty.cardToken || '';
-          const lastCardEvent = issuedCard
-            ? clientCardEvents.find((ev) => ev.cardId === issuedCard.id)
-            : undefined;
-          const cardStatus = issuedCard?.status || 'draft';
-          const statusTone =
-            cardStatus === 'active'
-              ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-              : cardStatus === 'revoked' || cardStatus === 'lost' || cardStatus === 'expired'
-              ? 'bg-rose-500/12 text-[var(--atr-danger)]'
-              : 'bg-[var(--chip)] text-[var(--muted)]';
+      {/* Digital Card Studio Preview */}
+      {capabilities.supportsClientCardStudio && (() => {
+        const matchingCards = clientCards.filter(
+          (c) => c.clientId === entityId || (activeParty?.id && c.clientId === activeParty.id)
+        );
+        const issuedCard =
+          matchingCards.find((c) => c.status === 'active') || matchingCards[0] || null;
+        const previewTemplate = getCardTemplateByKey(
+          issuedCard?.templateKey || cardBranding.defaultTemplateKey
+        );
+        const previewNumber =
+          issuedCard?.cardNumber || normalizeCardNumber(undefined, `${entityId}:${activeParty.id}`);
+        const previewQr =
+          issuedCard?.qrShortUrl || activeParty.cardToken || '';
+        const lastCardEvent = issuedCard
+          ? clientCardEvents.find((ev) => ev.cardId === issuedCard.id)
+          : undefined;
+        const cardStatus = issuedCard?.status || 'draft';
+        const statusTextCls =
+          cardStatus === 'active'
+            ? 'text-[var(--ok-fg)]'
+            : cardStatus === 'revoked' || cardStatus === 'lost' || cardStatus === 'expired'
+            ? 'text-[var(--atr-danger)]'
+            : 'text-[var(--muted)]';
 
-          return (
-            <div className="pt-2 border-t border-[var(--line)] flex flex-col sm:flex-row items-center sm:items-start gap-3">
+        return (
+          <section>
+            <h3 className={sectionHeadingCls}>{L('Digital card', 'Carte digitale', 'البطاقة الرقمية')}</h3>
+            <div
+              data-sq="card"
+              data-sq-border="none"
+              className="card bg-[var(--panel)] text-[var(--ink)] p-4 sm:p-5 flex flex-col sm:flex-row items-center sm:items-start gap-5 border-0"
+            >
               <div className="shrink-0">
                 <CardCanvasPreview
                   templateKey={previewTemplate.key}
@@ -766,62 +972,59 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                   baseLogoStyle={issuedCard?.baseLogoStyle ?? cardBranding.baseLogoStyle}
                   baseTypography={issuedCard?.baseTypography ?? cardBranding.baseTypography}
                   baseUppercase={issuedCard?.baseUppercase ?? cardBranding.baseUppercase}
-                  widthPx={228}
+                  widthPx={220}
                   lazy={false}
                   instanceId={`crm_drawer_${entityId}`}
                 />
               </div>
 
-              <div className="flex-1 min-w-0 space-y-2 w-full">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="t-small font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><CreditCard size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                      <span className="truncate">
-                        {isAr ? previewTemplate.nameAr : isEn ? previewTemplate.name : previewTemplate.nameFr}
-                      </span>
-                    </div>
-                    <div className="text-[11px] font-mono text-[var(--muted)]">
-                      #{previewNumber}
-                      {issuedCard?.nfcUid ? ` · NFC ${issuedCard.nfcUid}` : ''}
-                    </div>
+              <div className="flex-1 min-w-0 space-y-3 w-full">
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[15px] font-semibold text-[var(--ink)] truncate">
+                      {isAr ? previewTemplate.nameAr : isEn ? previewTemplate.name : previewTemplate.nameFr}
+                    </span>
+                    <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium shrink-0 ${statusTextCls}`}>
+                      <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+                      {cardStatus === 'active'
+                        ? L('Active', 'Active', 'نشطة')
+                        : cardStatus === 'revoked'
+                        ? L('Revoked', 'Révoquée', 'ملغاة')
+                        : cardStatus === 'expired'
+                        ? L('Expired', 'Expirée', 'منتهية')
+                        : L('Draft', 'Brouillon', 'مسودة')}
+                    </span>
                   </div>
-                  <span className={`px-2 py-0.5 rounded t-cap font-semibold uppercase ${statusTone}`}>
-                    {cardStatus === 'active'
-                      ? L('Active', 'Active', 'نشطة')
-                      : cardStatus === 'revoked'
-                      ? L('Revoked', 'Révoquée', 'ملغاة')
-                      : cardStatus === 'expired'
-                      ? L('Expired', 'Expirée', 'منتهية')
-                      : L('Draft', 'Brouillon', 'مسودة')}
-                  </span>
+                  <div className="text-[12.5px] tabular-nums text-[var(--muted)]">
+                    #{previewNumber}
+                    {issuedCard?.nfcUid ? ` · NFC ${issuedCard.nfcUid}` : ''}
+                  </div>
+                  {lastCardEvent && (
+                    <div className="text-[12px] text-[var(--muted)] truncate pt-0.5">
+                      {L('Last event', 'Dernier événement', 'آخر حدث')}: {lastCardEvent.type} ·{' '}
+                      {new Date(lastCardEvent.at).toLocaleDateString(isAr ? 'ar-DZ' : isEn ? 'en-US' : 'fr-FR')}
+                    </div>
+                  )}
                 </div>
 
-                {lastCardEvent && (
-                  <div className="text-[11px] text-[var(--muted)] truncate">
-                    {L('Last event', 'Dernier événement', 'آخر حدث')}: {lastCardEvent.type} ·{' '}
-                    {new Date(lastCardEvent.at).toLocaleDateString(isAr ? 'ar-DZ' : isEn ? 'en-US' : 'fr-FR')}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-2 pt-1">
                   <Button
                     type="button"
                     tone="soft"
-                    size={30}
+                    size={32}
                     onClick={() => setDrawerCardSide((s) => (s === 'front' ? 'back' : 'front'))}
                   >
-                    <FlipHorizontal2 size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
+                    <FlipHorizontal2 size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
                     {drawerCardSide === 'front'
-                      ? L('Show Back', 'Voir Verso', 'عرض الخلف')
-                      : L('Show Front', 'Voir Recto', 'عرض الأمام')}
+                      ? L('Flip', 'Verso', 'عرض الخلف')
+                      : L('Front', 'Recto', 'عرض الأمام')}
                   </Button>
 
                   {issuedCard?.qrShortUrl && (
                     <Button
                       type="button"
                       tone="soft"
-                      size={30}
+                      size={32}
                       onClick={() => {
                         try {
                           void navigator.clipboard?.writeText(issuedCard.qrShortUrl || '');
@@ -838,9 +1041,9 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                       }}
                     >
                       {drawerCardCopied ? (
-                        <Check size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
+                        <Check size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
                       ) : (
-                        <Copy size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
+                        <Copy size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
                       )}
                       {L('Copy URL', 'Copier lien', 'نسخ الرابط')}
                     </Button>
@@ -850,7 +1053,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                     <Button
                       type="button"
                       tone="accent"
-                      size={30}
+                      size={32}
                       disabled={isIssuingDrawerCard}
                       onClick={() => {
                         setIsIssuingDrawerCard(true);
@@ -875,7 +1078,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                           .finally(() => setIsIssuingDrawerCard(false));
                       }}
                     >
-                      <QrCode size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
+                      <QrCode size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
                       {L('Issue Card', 'Émettre carte', 'إصدار بطاقة')}
                     </Button>
                   )}
@@ -883,246 +1086,93 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                   <Button
                     type="button"
                     tone={issuedCard ? 'accent' : 'soft'}
-                    size={30}
+                    size={32}
                     onClick={() => setIsSmartPassOpen(true)}
                   >
-                    <CreditCard size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
-                    {L('Card Studio & Export', 'Studio Carte & Export', 'استوديو البطاقة والتصدير')}
+                    <CreditCard size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                    {L('Card Studio', 'Studio Carte', 'استوديو البطاقة')}
                   </Button>
                 </div>
               </div>
             </div>
-          );
-        })()}
+          </section>
+        );
+      })()}
 
-        {activeParty.lifecycleStage === 'churned' && (
-          <div className="flex items-end gap-2">
-            <div className="flex-1">
-              <LabelInput
-                field="crmLostReason"
-                label={L('Loss Reason', 'Motif de perte', 'سبب التوقف')}
-                value={lostReasonInput}
-                onChange={setLostReasonInput}
-                placeholder={L('Price, competitor, relocated…', 'Prix, concurrence…', 'السعر، المنافسة…')}
-              />
-            </div>
-            <Button
-              type="button"
-              tone="soft"
-              size={36}
-              onClick={() =>
+      {/* Communication Consent — clean grouped list rows */}
+      <section>
+        <h3 className={sectionHeadingCls}>{L('Communication consent', 'Préférences de contact', 'موافقات التواصل')}</h3>
+        <div
+          data-sq="card"
+          data-sq-border="none"
+          className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-1 border-0"
+        >
+          <div className="py-1 border-b border-[var(--atr-divider)]">
+            <ContactConsentCheckbox
+              party={activeParty}
+              language={isAr ? 'ar' : isEn ? 'en' : 'fr'}
+            />
+          </div>
+          <div className="flex items-center justify-between gap-3 py-3 border-b border-[var(--atr-divider)]">
+            <span className="text-[14px] text-[var(--ink)]">WhatsApp</span>
+            <LiveSwitch
+              checked={activeParty.consentWhatsapp && !activeParty.optOutAll}
+              disabled={activeParty.optOutAll}
+              aria-label="WhatsApp consent"
+              onCheckedChange={(v) =>
                 upsertCrmParty({
                   id: activeParty.id,
                   displayName: activeParty.displayName,
-                  lostReason: lostReasonInput,
+                  consentWhatsapp: v,
                 })
               }
-            >
-              {L('Save', 'Enregistrer', 'حفظ')}
-            </Button>
-          </div>
-        )}
-
-        {/* Tags Editor */}
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          {(activeParty.tags || []).map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--card)] text-[var(--ink)] t-cap font-medium"
-            >
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><Tag size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-              {tag}
-              <button
-                type="button"
-                onClick={() => handleRemoveTag(tag)}
-                className="text-[var(--muted)] hover:text-[var(--atr-danger)] cursor-pointer"
-                aria-label={`Remove tag ${tag}`}
-              >
-                ×
-              </button>
-            </span>
-          ))}
-          <div className="inline-flex items-center gap-1">
-            <input
-              type="text"
-              value={newTagInput}
-              onChange={(e) => setNewTagInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  e.preventDefault();
-                  handleAddTag();
-                }
-              }}
-              placeholder={L('+ Add tag', '+ Tag / Seg.', '+ وسم')}
-              className="w-28 px-2.5 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] t-cap outline-none border border-[var(--line)]"
             />
-            {newTagInput.trim() && (
-              <Button type="button" tone="soft" size={28} onClick={handleAddTag}>
-                <Plus size={16} strokeWidth={2} aria-hidden="true" />
-              </Button>
-            )}
           </div>
-        </div>
-
-        {/* Consent & Opt-Out Matrix */}
-        <div className="space-y-2 pt-2 border-t border-[var(--line)]">
-          <ContactConsentCheckbox
-            party={activeParty}
-            language={isAr ? 'ar' : isEn ? 'en' : 'fr'}
-          />
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--card)]">
-              <span className="t-small font-medium">WhatsApp</span>
-              <LiveSwitch
-                checked={activeParty.consentWhatsapp && !activeParty.optOutAll}
-                disabled={activeParty.optOutAll}
-                aria-label="WhatsApp consent"
-                onCheckedChange={(v) =>
-                  upsertCrmParty({
-                    id: activeParty.id,
-                    displayName: activeParty.displayName,
-                    consentWhatsapp: v,
-                  })
-                }
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-[var(--card)]">
-              <span className="t-small font-medium">Email</span>
-              <LiveSwitch
-                checked={activeParty.consentEmail && !activeParty.optOutAll}
-                disabled={activeParty.optOutAll}
-                aria-label="Email consent"
-                onCheckedChange={(v) =>
-                  upsertCrmParty({
-                    id: activeParty.id,
-                    displayName: activeParty.displayName,
-                    consentEmail: v,
-                  })
-                }
-              />
-            </div>
-            <div className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-rose-500/12">
-              <span className="t-small font-semibold text-[var(--atr-danger)]">
-                {L('Opt-out', 'Opt-out', 'حظر الكل')}
-              </span>
-              <LiveSwitch
-                checked={activeParty.optOutAll}
-                aria-label={L('Opt-out all communications', 'Refuser toute communication', 'إيقاف جميع الرسائل')}
-                onCheckedChange={(v) =>
-                  upsertCrmParty({
-                    id: activeParty.id,
-                    displayName: activeParty.displayName,
-                    optOutAll: v,
-                  })
-                }
-              />
-            </div>
+          <div className="flex items-center justify-between gap-3 py-3 border-b border-[var(--atr-divider)]">
+            <span className="text-[14px] text-[var(--ink)]">Email</span>
+            <LiveSwitch
+              checked={activeParty.consentEmail && !activeParty.optOutAll}
+              disabled={activeParty.optOutAll}
+              aria-label="Email consent"
+              onCheckedChange={(v) =>
+                upsertCrmParty({
+                  id: activeParty.id,
+                  displayName: activeParty.displayName,
+                  consentEmail: v,
+                })
+              }
+            />
           </div>
-        </div>
-      </div>
-
-      {/* Duplicate Detection Banner */}
-      {duplicates.length > 0 && (
-        <div
-          data-testid="crm-duplicate-banner"
-          className="p-3.5 rounded-2xl bg-[var(--warn-bg)] border border-[var(--warn-bdr)] space-y-2"
-        >
-          <div className="flex items-center gap-2 text-[var(--warn-fg)] font-semibold t-small">
-            <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-            <span>
-              {duplicates[0].isSharedFamilyPhone
-                ? L(
-                    'Shared phone number detected across profiles (kept separate by family policy).',
-                    'Numéro partagé détecté sur d’autres fiches (séparé par défaut si famille).',
-                    'تم رصد رقم هاتف مشترك مع ملف آخر.'
-                  )
-                : L(
-                    'Potential duplicate CRM profile detected (same NIF, email, or phone).',
-                    'Doublon potentiel détecté (même NIF, e-mail ou téléphone).',
-                    'تم اكتشاف ملف مكرر محتمل (نفس NIF أو البريد أو الهاتف).'
-                  )}
+          <div className="flex items-center justify-between gap-3 py-3">
+            <span className="text-[14px] font-medium text-[var(--atr-danger)]">
+              {L('Opt-out all', 'Refuser tout contact', 'حظر جميع الرسائل')}
             </span>
-          </div>
-          <div className="space-y-1.5">
-            {duplicates.slice(0, 3).map((dup) => (
-              <div
-                key={dup.party.id}
-                className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] text-[var(--ink)] t-small"
-              >
-                <div className="min-w-0">
-                  <span className="font-semibold">{dup.party.displayName}</span>{' '}
-                  <span className="text-[var(--muted)] tabular-nums">
-                    ({dup.reasons.join(', ')})
-                  </span>
-                </div>
-                <Button
-                  type="button"
-                  tone="soft"
-                  size={32}
-                  leading={<GitMerge size={16} strokeWidth={2} aria-hidden="true" />}
-                  onClick={() => setMergeTarget(dup.party)}
-                >
-                  {L('Merge', 'Fusionner', 'دمج')}
-                </Button>
-              </div>
-            ))}
+            <LiveSwitch
+              checked={activeParty.optOutAll}
+              aria-label={L('Opt-out all communications', 'Refuser toute communication', 'إيقاف جميع الرسائل')}
+              onCheckedChange={(v) =>
+                upsertCrmParty({
+                  id: activeParty.id,
+                  displayName: activeParty.displayName,
+                  optOutAll: v,
+                })
+              }
+            />
           </div>
         </div>
-      )}
-
-      {/* 360 KPI Strip */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
-        <div className="p-3 rounded-2xl bg-[var(--panel)] text-[var(--ink)]">
-          <div className="t-cap text-[var(--muted)]">{L('Billed', 'Facturé', 'المفوتر')}</div>
-          <div className="t-kpi-s font-bold tabular-nums">{summary.totalBilledDzd.toLocaleString('en-US')} DA</div>
-        </div>
-        <div className="p-3 rounded-2xl bg-[var(--panel)] text-[var(--ink)]">
-          <div className="t-cap text-[var(--muted)]">{L('Paid', 'Encaissé', 'المدفوع')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--ok-fg)]">
-            {summary.totalPaidDzd.toLocaleString('en-US')} DA
-          </div>
-        </div>
-        <div className="p-3 rounded-2xl bg-[var(--panel)] text-[var(--ink)]">
-          <div className="t-cap text-[var(--muted)]">{L('Balance', 'Solde dû', 'الرصيد')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]">
-            {summary.openBalanceDzd.toLocaleString('en-US')} DA
-          </div>
-        </div>
-        <div className="p-3 rounded-2xl bg-[var(--panel)] text-[var(--ink)]">
-          <div className="t-cap text-[var(--muted)]">
-            {isRegulatedLocked
-              ? L('Prepaid Avoir', 'Avoir Prépayé', 'الرصيد المسبق')
-              : L('Wallet & Rewards', 'Avoir & Fidélité', 'المحفظة والمكافآت')}
-          </div>
-          <div className="t-kpi-s font-bold tabular-nums">
-            {avoirDzd.toLocaleString('en-US')} DA
-          </div>
-          {!isRegulatedLocked && isRewardsActive && (
-            <div className="t-cap text-[var(--muted)] tabular-nums truncate">
-              +{promoCreditDzd.toLocaleString('en-US')} DA · {pointsAvail} pts
-              {activeTier ? ` · ${activeTier.name}` : ''}
-              {walletAvail.stampsCount > 0 || activeVouchersCount > 0
-                ? ` · ${walletAvail.stampsCount}★/${activeVouchersCount}🎫`
-                : ''}
-            </div>
-          )}
-        </div>
-        <div className="p-3 rounded-2xl bg-[var(--panel)] text-[var(--ink)]">
-          <div className="t-cap text-[var(--muted)]">{L('Open tasks', 'Relances', 'المهام')}</div>
-          <div className="t-kpi-s font-bold tabular-nums">{summary.openTasksCount}</div>
-        </div>
-      </div>
+      </section>
 
       {/* Sub-navigation */}
-      <BeadTabs
-        variant="compact"
-        value={subView}
-        onValueChange={handleSubTabChange}
-        onTransitionSettle={tabTransition.notifySettled}
-        onTabHover={handleTabHover}
-        aria-label={L('Customer 360 views', 'Vues CRM 360', 'أقسام CRM 360')}
-        options={beadTabOptions}
-      />
+      <div className="pt-1 space-y-4">
+        <BeadTabs
+          variant="compact"
+          value={subView}
+          onValueChange={handleSubTabChange}
+          onTransitionSettle={tabTransition.notifySettled}
+          onTabHover={handleTabHover}
+          aria-label={L('Customer 360 views', 'Vues CRM 360', 'أقسام CRM 360')}
+          options={beadTabOptions}
+        />
 
       <TabTransitionPanel
         isSwitching={tabTransition.isSwitching}
@@ -1140,10 +1190,10 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
         <div
           data-sq="card"
           data-sq-border="none"
-          className="card bg-[var(--panel)] text-[var(--ink)] px-4 py-2 border-0"
+          className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-1 border-0"
         >
           {summary.timeline.length === 0 ? (
-            <p className="py-6 text-center t-small text-[var(--muted)] m-0">
+            <p className="py-8 text-center text-[13.5px] text-[var(--muted)] m-0">
               {L(
                 'No cross-vertical interactions recorded yet.',
                 'Aucune interaction inter-modules enregistrée pour ce tiers.',
@@ -1162,49 +1212,51 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="atr-cv-auto flex justify-between items-start gap-2 py-2.5 border-b last:border-b-0 border-[var(--line)] t-body"
+                  className="atr-cv-auto flex justify-between items-start gap-3 py-3.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35]"
                 >
-                  <div className="flex items-start gap-2 min-w-0">
+                  <div className="flex items-start gap-2.5 min-w-0">
                     {isEmailComm && (
                       <Mail
-                        size={16}
+                        size={15}
+                        strokeWidth={1.8}
                         aria-hidden="true"
-                        className="mt-0.5 shrink-0 text-[var(--pri)]"
+                        className="mt-0.5 shrink-0 text-[var(--muted)]"
                       />
                     )}
                     {isWaComm && (
                       <MessageCircle
-                        size={16}
+                        size={15}
+                        strokeWidth={1.8}
                         aria-hidden="true"
                         className="mt-0.5 shrink-0 text-[var(--ok-fg)]"
                       />
                     )}
-                    <div className="min-w-0">
-                      <div className="font-medium truncate">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-medium text-[var(--ink)] truncate">
                         {isWaComm && item.status === 'sent'
                           ? L('WhatsApp sent', 'WhatsApp envoyé', 'تم إرسال واتساب') +
                             ` · ${item.title.replace(/^WHATSAPP\s*·\s*/i, '')}`
                           : item.title}
                       </div>
                       {item.subtitle && (
-                        <div className="t-small text-[var(--muted)] truncate">{item.subtitle}</div>
+                        <div className="text-[13px] text-[var(--muted)] truncate">{item.subtitle}</div>
                       )}
-                      <small className="t-cap tabular-nums text-[var(--muted)]">
+                      <small className="block text-[12px] tabular-nums text-[var(--muted)] opacity-85">
                         {timeLabel}
-                        {item.vertical ? ` · ${item.vertical}` : ''}
+                        {item.vertical ? ` · ${item.vertical.replace('_', ' ')}` : ''}
                       </small>
                     </div>
                   </div>
-                  <div className="text-end shrink-0">
+                  <div className="text-end shrink-0 space-y-0.5">
                     {item.amountDzd !== undefined && (
-                      <div className="font-semibold tabular-nums t-small">
+                      <div className="font-medium tabular-nums text-[13.5px] text-[var(--ink)]">
                         {Math.round(item.amountDzd).toLocaleString('en-US')} DA
                       </div>
                     )}
                     {item.status && (
-                      <span className="px-2 py-0.5 rounded-full t-cap bg-[var(--chip)] text-[var(--ink)]">
+                      <div className="text-[12px] text-[var(--muted)] capitalize">
                         {item.status}
-                      </span>
+                      </div>
                     )}
                   </div>
                 </div>
@@ -1230,6 +1282,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
         />
       )}
       </TabTransitionPanel>
+      </div>
 
       <CrmPartyMergeModal
         isOpen={Boolean(mergeTarget)}

@@ -28,9 +28,9 @@ export interface BinderTabsProps {
   onChange?: (val: string) => void;
   /** Optional ref to the drawer panel content element that slides horizontally via the Binder P spring */
   panelRef?: React.RefObject<HTMLElement | null>;
-  /** Drawer panel body rendered directly inside the continuous #0A0A0A binder page container */
+  /** Drawer panel body rendered directly inside the continuous binder page container */
   children?: React.ReactNode;
-  /** Optional floating action anchored inside the bottom-end corner of the black binder page */
+  /** Optional floating action anchored inside the bottom-end corner of the binder page */
   floatingAction?: React.ReactNode;
   /** Called when the Binder cutout wave & P slide land on the selected tab */
   onTransitionSettle?: (val: string) => void;
@@ -119,8 +119,8 @@ export const BinderTabs = React.memo(
       const n = buttons.length;
       if (n === 0) return;
 
-      const defaultFs = 17;
-      const defaultPx = 15;
+      const defaultFs = 13.5;
+      const defaultPx = 14;
       const defaultGap = 4;
 
       const layoutSig = optionsRef.current
@@ -129,7 +129,7 @@ export const BinderTabs = React.memo(
       let cached = baseMeasureRef.current;
       if (forceRemeasure || !cached || cached.key !== layoutSig || cached.count !== n) {
         const isRtl = typeof getComputedStyle === 'function' && getComputedStyle(wrap).direction === 'rtl';
-        const defaultLs = isRtl ? 0 : 0.05;
+        const defaultLs = isRtl ? 0 : -0.01;
         wrap.style.setProperty('--binder-fs', `${defaultFs}px`);
         wrap.style.setProperty('--binder-px', `${defaultPx}px`);
         wrap.style.setProperty('--binder-gap', `${defaultGap}px`);
@@ -146,7 +146,7 @@ export const BinderTabs = React.memo(
       }
 
       const { isRtl, textOnlySum } = cached;
-      const defaultLs = isRtl ? 0 : 0.05;
+      const defaultLs = isRtl ? 0 : -0.01;
       const avail = W - 2 * BINDER_EDGE;
       if (avail <= 20) return;
 
@@ -422,12 +422,12 @@ export const BinderTabs = React.memo(
           ...style,
         }}
       >
-        {/* Black liquid binder silhouette covering active tab + entire body container */}
+        {/* Theme-adaptive liquid binder silhouette covering active tab + entire body container */}
         <svg ref={svgRef} className="atr-binder-svg" aria-hidden="true">
           <path ref={bodyRef} className="atr-binder-body" d="M0 0" />
         </svg>
 
-        {/* Layer A: Inactive labels clipped OUTSIDE the black binder path */}
+        {/* Layer A: Inactive labels clipped OUTSIDE the binder path */}
         <div ref={lyARef} className="atr-binder-ly atr-binder-lyA" aria-hidden="true">
           {options.map((opt, idx) => (
             <div
@@ -443,7 +443,7 @@ export const BinderTabs = React.memo(
           ))}
         </div>
 
-        {/* Layer B: Active cream labels clipped INSIDE the black binder path */}
+        {/* Layer B: Active labels clipped INSIDE the binder path */}
         <div ref={lyBRef} className="atr-binder-ly atr-binder-lyB" aria-hidden="true">
           {options.map((opt, idx) => (
             <div
@@ -508,13 +508,9 @@ export const BinderTabs = React.memo(
           })}
         </div>
 
-        {/* Connected Black Binder Page Surface wrapping all drawer content */}
+        {/* Connected Theme-Adaptive Binder Page Surface wrapping all drawer content */}
         {hasChildren && (
-          <div
-            data-theme="dark"
-            data-atrium-theme="dark"
-            className="atr-binder-surface dark"
-          >
+          <div className="atr-binder-surface">
             {children}
             {floatingAction && (
               <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-end p-3.5">

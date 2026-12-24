@@ -11,6 +11,7 @@ export interface KineticFilterTileOption {
   sublabel?: string;
   count?: number | string;
   tooltip?: string;
+  group?: string;
 }
 
 export interface KineticFilterSection {
@@ -20,7 +21,7 @@ export interface KineticFilterSection {
   onChange: (val: string) => void;
   resetValue?: string;
   resetLabel?: string;
-  kind: 'segmented' | 'tiles';
+  kind: 'segmented' | 'tiles' | 'select';
   columns?: 2 | 3;
   options: KineticFilterTileOption[];
 }
@@ -192,13 +193,14 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
       className="!p-0 max-w-[calc(100vw-24px)]"
       style={{
         overflow: 'visible',
+        maxHeight: 'none',
         borderRadius: '20px',
       }}
     >
       <div
         data-sq="panel"
         data-sq-border="solid"
-        className="relative w-full max-h-[min(580px,calc(100dvh-96px))] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-4 flex flex-col gap-4 text-[var(--ink)] overflow-hidden select-none"
+        className="relative w-full max-h-[min(620px,calc(100dvh-24px))] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-4 flex flex-col gap-4 text-[var(--ink)] overflow-hidden select-none"
         style={{
           boxShadow:
             '0 18px 42px -12px rgba(23, 19, 15, 0.16), 0 4px 12px -4px rgba(23, 19, 15, 0.08)',
@@ -221,7 +223,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
           )}
         </div>
 
-        <div className="flex flex-col gap-4 overflow-y-auto pe-0.5 max-h-[min(410px,56dvh)]">
+        <div className="min-h-0 flex-1 flex flex-col gap-4 overflow-y-auto overscroll-contain pe-0.5">
           {/* Saved Views list (shown only when at least one preset exists) */}
           {savedFilters && savedFilters.items.length > 0 && (
             <div className="flex flex-col gap-2">
@@ -287,7 +289,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
             const resetText =
               section.resetLabel ||
               (isAr ? 'الكل' : isFr ? 'Tous' : 'All');
-            const useSegmented = section.options.length <= 4;
+            const useSegmented = section.kind !== 'select' && section.options.length <= 4;
             return (
               <div key={section.id} className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between gap-2 px-0.5">
@@ -329,6 +331,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                       value: opt.value,
                       label: opt.label,
                       tooltip: opt.tooltip,
+                      group: opt.group,
                       description:
                         opt.count !== undefined
                           ? `${opt.sublabel ? `${opt.sublabel} · ` : ''}${opt.count}`
@@ -360,6 +363,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                 aria-label={namePlaceholder}
                 aria-invalid={Boolean(saveError)}
                 data-testid="filter-save-name-input"
+                data-atr-esc-local="true"
                 onChange={(e) => {
                   setDraftName(e.target.value);
                   if (saveError) setSaveError(null);

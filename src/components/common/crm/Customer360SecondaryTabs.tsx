@@ -109,10 +109,10 @@ const Customer360TasksTab: React.FC<{
   );
 
   return (
-    <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
-        <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><StickyNote size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+    <div className="space-y-6">
+      <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
+        <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+          <StickyNote size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
           {L('Add Note / Call Log', 'Ajouter une note / compte-rendu', 'إضافة ملاحظة / مكالمة')}
         </h4>
         <LabelSelect
@@ -154,9 +154,9 @@ const Customer360TasksTab: React.FC<{
         </Button>
       </div>
 
-      <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
-        <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+      <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
+        <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+          <Clock size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
           {L('Schedule Follow-Up Task', 'Planifier une relance', 'جدولة مهمة متابعة')}
         </h4>
         <LabelInput
@@ -165,7 +165,7 @@ const Customer360TasksTab: React.FC<{
           value={taskTitle}
           onChange={setTaskTitle}
         />
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <LabelSelect
             field="crmTaskChannel"
             label={L('Channel', 'Canal', 'القناة')}
@@ -206,17 +206,17 @@ const Customer360TasksTab: React.FC<{
         </Button>
 
         {partyTasks.length > 0 && (
-          <div className="pt-2 space-y-2 border-t border-[var(--line)]">
+          <div className="pt-2 border-t border-[var(--atr-divider)]">
             {partyTasks.map((task) => (
               <div
                 key={task.id}
-                className="atr-cv-auto flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] text-[var(--ink)] t-small"
+                className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px]"
               >
-                <div className="min-w-0">
-                  <div className={task.status === 'done' ? 'line-through opacity-60 font-medium' : 'font-medium'}>
+                <div className="min-w-0 space-y-0.5">
+                  <div className={task.status === 'done' ? 'line-through opacity-60 font-medium' : 'font-medium text-[var(--ink)]'}>
                     {task.title}
                   </div>
-                  <div className="t-cap text-[var(--muted)] tabular-nums">
+                  <div className="text-[12px] text-[var(--muted)] tabular-nums">
                     {task.channel} · {task.dueAt.slice(0, 10)} · {task.status}
                   </div>
                 </div>
@@ -224,8 +224,8 @@ const Customer360TasksTab: React.FC<{
                   <Button
                     type="button"
                     tone="soft"
-                    size={28}
-                    leading={<CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />}
+                    size={30}
+                    leading={<CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />}
                     onClick={() => completeCrmFollowUpTask(task.id, 'done')}
                   >
                     {L('Done', 'Fait', 'تم')}
@@ -237,13 +237,13 @@ const Customer360TasksTab: React.FC<{
         )}
 
         {partyNotes.length > 0 && (
-          <div className="pt-2 space-y-1.5 border-t border-[var(--line)]">
+          <div className="pt-2 border-t border-[var(--atr-divider)]">
             {partyNotes.slice(0, 6).map((n) => (
-              <div key={n.id} className="atr-cv-auto t-small px-3 py-2 rounded-xl bg-[var(--card)] text-[var(--ink)]">
-                <div className="t-cap font-semibold text-[var(--muted)]">
-                  {n.noteType.toUpperCase()} · {n.authorName} · {n.createdAt.slice(0, 10)}
+              <div key={n.id} className="atr-cv-auto py-3 border-b last:border-b-0 border-[var(--atr-divider)] space-y-1">
+                <div className="text-[12px] text-[var(--muted)]">
+                  <span className="capitalize font-medium">{n.noteType}</span> · {n.authorName} · {n.createdAt.slice(0, 10)}
                 </div>
-                <div>{n.body}</div>
+                <div className="text-[13.5px] text-[var(--ink)] leading-[1.45]">{n.body}</div>
               </div>
             ))}
           </div>
@@ -397,14 +397,14 @@ const Customer360CommsTab: React.FC<{
   };
 
   return (
-    <div className="space-y-4">
-      <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
+    <div className="space-y-6">
+      <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
         {activeParty.optOutAll && (
           <div
             data-testid="crm-optout-alert"
-            className="flex items-center gap-2 p-3 rounded-xl bg-rose-500/12 text-[var(--atr-danger)] t-small font-semibold"
+            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 text-[var(--atr-danger)] text-[13px] font-medium leading-[1.4]"
           >
-            <ShieldBan size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+            <ShieldBan size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 mt-0.5" />
             <span>
               {L(
                 'Contact opted out of all messages. Outbound dispatch is blocked.',
@@ -416,18 +416,18 @@ const Customer360CommsTab: React.FC<{
         )}
 
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="t-cap text-[var(--muted)]">
+          <span className="text-[12.5px] text-[var(--muted)]">
             {commChannel === 'email'
               ? gatewayStatus.email
                 ? L('Brevo email connected', 'E-mail Brevo connecté', 'بريد Brevo متصل')
-                : L('Brevo email not connected yet (Connect in Settings → Integrations)', 'E-mail Brevo non connecté (Paramètres → Intégrations)', 'بريد Brevo غير متصل بعد')
-              : L('Click-to-WhatsApp manual send (you tap Send in WhatsApp)', 'Envoi manuel Click-to-WhatsApp (vous confirmez dans WhatsApp)', 'إرسال يدوي عبر واتساب')}
+                : L('Brevo email not connected yet (Settings → Integrations)', 'E-mail Brevo non connecté (Paramètres → Intégrations)', 'بريد Brevo غير متصل بعد')
+              : L('Click-to-WhatsApp manual send', 'Envoi manuel Click-to-WhatsApp', 'إرسال يدوي عبر واتساب')}
           </span>
           <Button
             type="button"
             tone="soft"
-            size={28}
-            leading={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
+            size={30}
+            leading={<Plus size={14} strokeWidth={2} aria-hidden="true" />}
             onClick={() => setShowTplForm((v) => !v)}
           >
             {L('New Template', 'Nouveau modèle', 'قالب جديد')}
@@ -435,8 +435,8 @@ const Customer360CommsTab: React.FC<{
         </div>
 
         {showTplForm && (
-          <div className="p-3 rounded-xl bg-[var(--card)] space-y-2 border border-[var(--line)]">
-            <div className="grid grid-cols-2 gap-2">
+          <div className="p-3.5 rounded-xl bg-[var(--card)] space-y-3 border-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <LabelInput
                 field="newTplName"
                 label={L('Template Name', 'Nom du modèle', 'اسم القالب')}
@@ -469,7 +469,7 @@ const Customer360CommsTab: React.FC<{
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="sm:col-span-2">
             <LabelSelect
               field="crmTemplate"
@@ -503,7 +503,7 @@ const Customer360CommsTab: React.FC<{
           />
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <LabelInput
             field="crmVarDoc"
             label="doc_number"
@@ -525,17 +525,17 @@ const Customer360CommsTab: React.FC<{
           />
         </div>
 
-        <div className="p-3 rounded-xl bg-[var(--card)] text-[var(--ink)] space-y-1.5">
+        <div className="p-3.5 rounded-xl bg-[var(--card)] text-[var(--ink)] space-y-1.5">
           {previewRender.subject && (
-            <div className="t-small font-semibold">{previewRender.subject}</div>
+            <div className="text-[13.5px] font-semibold">{previewRender.subject}</div>
           )}
-          <div className="t-small whitespace-pre-wrap" dir={commLang === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="text-[13.5px] leading-[1.5] whitespace-pre-wrap" dir={commLang === 'ar' ? 'rtl' : 'ltr'}>
             {previewRender.body}
           </div>
           {previewRender.missingVariables.length > 0 && (
             <div
               data-testid="crm-missing-vars-warning"
-              className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[var(--warn-fg)] t-cap font-semibold"
+              className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[var(--warn-fg)] text-[12px] font-medium"
             >
               <span>
                 {L('Missing variables:', 'Variables manquantes :', 'متغيرات مفقودة:')}{' '}
@@ -553,20 +553,20 @@ const Customer360CommsTab: React.FC<{
           )}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-1.5">
             {(['whatsapp', 'email'] as CrmChannel[]).map((ch) => (
               <button
                 key={ch}
                 type="button"
                 onClick={() => setCommChannel(ch)}
-                className={`px-3 py-1.5 rounded-full t-small font-semibold cursor-pointer ${
+                className={`px-3.5 py-2 rounded-full text-[13px] font-medium cursor-pointer transition-colors ${
                   commChannel === ch
-                    ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+                    ? 'bg-[var(--ink)] text-[var(--panel)]'
                     : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
                 }`}
               >
-                {ch.toUpperCase()}
+                {ch === 'whatsapp' ? 'WhatsApp' : 'Email'}
               </button>
             ))}
           </div>
@@ -574,6 +574,7 @@ const Customer360CommsTab: React.FC<{
           <div className="flex flex-wrap items-center gap-2">
             {commChannel === 'whatsapp' ? (
               <ClickToWhatsAppButton
+                compact
                 party={activeParty}
                 phone={phoneNorm.e164 || activeParty.phoneRaw}
                 recipientName={activeParty.displayName}
@@ -587,9 +588,9 @@ const Customer360CommsTab: React.FC<{
               <Button
                 type="button"
                 tone="accent"
-                size={44}
+                size={40}
                 data-testid="crm-send-comm-btn"
-                leading={<Send size={16} strokeWidth={2} aria-hidden="true" />}
+                leading={<Send size={15} strokeWidth={2} aria-hidden="true" />}
                 onClick={handleOpenSendPanel}
               >
                 {L('Send email', 'Envoyer e-mail', 'إرسال بريد')}
@@ -617,105 +618,100 @@ const Customer360CommsTab: React.FC<{
       {hydrated && (
         <div
           data-testid="crm-delivery-log"
-          className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-2"
+          data-sq="card"
+          data-sq-border="none"
+          className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-2 border-0"
         >
-          <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><Phone size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+          <h4 className="m-0 mb-1 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+            <Phone size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             {L('Delivery Log', 'Journal d’envoi', 'سجل الإرسال')}
           </h4>
           {partyComms.length === 0 ? (
-            <p className="t-small text-[var(--muted)] m-0 py-2">
+            <p className="text-[13.5px] text-[var(--muted)] m-0 py-3">
               {L('No outbound messages logged yet.', 'Aucun envoi journalisé.', 'لا توجد رسائل مسجلة بعد.')}
             </p>
           ) : (
-            partyComms.map((log) => {
-              const actorName =
-                (log.sentByStaffId && staffNameById.get(log.sentByStaffId)) ||
-                currentUser?.fullName ||
-                account?.fullName ||
-                L('Team', 'Équipe', 'الفريق');
-              const statusLabel =
-                log.status === 'sent'
-                  ? L('Sent', 'Envoyé', 'مُرسَل')
-                  : log.status === 'opened'
-                  ? L('Opened', 'Ouvert', 'تم الفتح')
-                  : log.status === 'blocked_opt_out'
-                  ? L('Blocked', 'Bloqué', 'محظور')
-                  : log.status === 'queued'
-                  ? L('Queued', 'En file', 'في الانتظار')
-                  : L('Failed', 'Échec', 'فشل');
-              const statusCls =
-                log.status === 'sent'
-                  ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                  : log.status === 'opened' || log.status === 'blocked_opt_out' || log.status === 'queued'
-                  ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-                  : 'bg-[var(--danger-bg,rgba(225,29,72,0.12))] text-[var(--danger-fg,var(--atr-danger))]';
+            <div>
+              {partyComms.map((log) => {
+                const actorName =
+                  (log.sentByStaffId && staffNameById.get(log.sentByStaffId)) ||
+                  currentUser?.fullName ||
+                  account?.fullName ||
+                  L('Team', 'Équipe', 'الفريق');
+                const statusLabel =
+                  log.status === 'sent'
+                    ? L('Sent', 'Envoyé', 'مُرسَل')
+                    : log.status === 'opened'
+                    ? L('Opened', 'Ouvert', 'تم الفتح')
+                    : log.status === 'blocked_opt_out'
+                    ? L('Blocked', 'Bloqué', 'محظور')
+                    : log.status === 'queued'
+                    ? L('Queued', 'En file', 'في الانتظار')
+                    : L('Failed', 'Échec', 'فشل');
+                const statusTextCls =
+                  log.status === 'sent'
+                    ? 'text-[var(--ok-fg)]'
+                    : log.status === 'opened' || log.status === 'blocked_opt_out' || log.status === 'queued'
+                    ? 'text-[var(--warn-fg)]'
+                    : 'text-[var(--danger-fg,var(--atr-danger))]';
 
-              return (
-              <div
-                key={log.id}
-                className="atr-cv-auto flex items-start justify-between gap-2 p-3 rounded-xl bg-[var(--card)] text-[var(--ink)] t-small"
-              >
-                <div className="min-w-0">
-                  <div className="font-semibold flex items-center gap-1.5 flex-wrap">
-                    {log.channel === 'email' ? (
-                      <Mail size={15} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
-                    ) : (
-                      <MessageSquare size={15} aria-hidden="true" className="text-[var(--ok-fg)] shrink-0" />
-                    )}
-                    <span>
-                      {log.channel === 'whatsapp'
-                        ? log.status === 'opened'
-                          ? L('WhatsApp opened', 'WhatsApp ouvert', 'تم فتح واتساب')
-                          : log.status === 'sent'
-                          ? L('WhatsApp sent', 'WhatsApp envoyé', 'تم إرسال واتساب')
-                          : 'WhatsApp'
-                        : L('Email', 'E-mail', 'البريد')}
-                    </span>
-                    <span className="tabular-nums text-[var(--muted)]">
-                      → {log.recipientAddress || '—'}
-                    </span>
-                    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-cap font-semibold ${statusCls}`}>
-                      {log.status === 'sent' ? (
-                        <CheckCircle2 size={12} aria-hidden="true" />
-                      ) : log.status === 'opened' || log.status === 'queued' ? (
-                        <Clock size={12} aria-hidden="true" />
-                      ) : (
-                        <AlertTriangle size={12} aria-hidden="true" />
-                      )}
-                      <span>{statusLabel}</span>
-                    </span>
-                    <span className="t-cap text-[var(--muted)]">
-                      · {actorName}
-                    </span>
-                    <span className="t-cap text-[var(--muted)] tabular-nums">
-                      {log.createdAt ? `${log.createdAt.slice(0, 10)} ${log.createdAt.slice(11, 16)}` : `#${log.attempts}`}
-                    </span>
-                  </div>
-                  {log.errorMessage && (
-                    <div className="t-cap text-[var(--atr-danger)] mt-0.5">
-                      {log.errorCode ? `[${log.errorCode}] ` : ''}
-                      {log.errorMessage}
-                    </div>
-                  )}
-                  <div className="t-cap text-[var(--muted)] truncate mt-0.5">
-                    {log.renderedBody}
-                  </div>
-                </div>
-                {log.status === 'failed' && (
-                  <Button
-                    type="button"
-                    tone="soft"
-                    size={28}
-                    leading={<RefreshCw size={16} strokeWidth={2} aria-hidden="true" />}
-                    onClick={() => retryCrmCommunication(log.id)}
+                return (
+                  <div
+                    key={log.id}
+                    className="atr-cv-auto flex items-start justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[13.5px]"
                   >
-                    {L('Retry', 'Relancer', 'إعادة')}
-                  </Button>
-                )}
-              </div>
-              );
-            })
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="font-medium flex items-center gap-1.5 flex-wrap">
+                        {log.channel === 'email' ? (
+                          <Mail size={14} strokeWidth={1.85} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
+                        ) : (
+                          <MessageSquare size={14} strokeWidth={1.85} aria-hidden="true" className="text-[var(--ok-fg)] shrink-0" />
+                        )}
+                        <span>
+                          {log.channel === 'whatsapp'
+                            ? log.status === 'opened'
+                              ? L('WhatsApp opened', 'WhatsApp ouvert', 'تم فتح واتساب')
+                              : log.status === 'sent'
+                              ? L('WhatsApp sent', 'WhatsApp envoyé', 'تم إرسال واتساب')
+                              : 'WhatsApp'
+                            : L('Email', 'E-mail', 'البريد')}
+                        </span>
+                        <span className="tabular-nums text-[var(--muted)] font-normal">
+                          · {log.recipientAddress || '—'}
+                        </span>
+                        <span className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${statusTextCls}`}>
+                          <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+                          <span>{statusLabel}</span>
+                        </span>
+                      </div>
+                      <div className="text-[12px] text-[var(--muted)] tabular-nums">
+                        {actorName} · {log.createdAt ? `${log.createdAt.slice(0, 10)} ${log.createdAt.slice(11, 16)}` : `#${log.attempts}`}
+                      </div>
+                      {log.errorMessage && (
+                        <div className="text-[12px] text-[var(--atr-danger)] mt-0.5">
+                          {log.errorCode ? `[${log.errorCode}] ` : ''}
+                          {log.errorMessage}
+                        </div>
+                      )}
+                      <div className="text-[12.5px] text-[var(--muted)] truncate mt-0.5">
+                        {log.renderedBody}
+                      </div>
+                    </div>
+                    {log.status === 'failed' && (
+                      <Button
+                        type="button"
+                        tone="soft"
+                        size={28}
+                        leading={<RefreshCw size={14} strokeWidth={2} aria-hidden="true" />}
+                        onClick={() => retryCrmCommunication(log.id)}
+                      >
+                        {L('Retry', 'Relancer', 'إعادة')}
+                      </Button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
           )}
         </div>
       )}
@@ -1012,50 +1008,50 @@ const Customer360VaultTab: React.FC<{
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       {/* Redesigned Wallet & Rewards Panel */}
-      <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
+      <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><Wallet size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+            <Wallet size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             {isRegulatedLocked
               ? L('Prepaid Cash Avoir (Deposit Account)', 'Compte Avoir Cash Prépayé', 'حساب الرصيد النقدي المسبق')
               : L('Unified Wallet & Rewards', 'Portefeuille Unifié & Fidélité', 'المحفظة الموحدة والمكافآت')}
           </h4>
           {isRegulatedLocked ? (
-            <span className="t-cap text-[var(--warn-fg)] flex items-center gap-1 font-medium">
-              <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
+            <span className="text-[12px] text-[var(--warn-fg)] flex items-center gap-1.5 font-medium">
+              <Lock size={13} strokeWidth={1.85} aria-hidden="true" />
               {L('Promotional rewards locked', 'Fidélité promo verrouillée', 'المكافآت مقفلة مهنياً')}
             </span>
           ) : activeTier ? (
-            <span className="t-cap font-semibold text-[var(--brand-text)] flex items-center gap-1">
-              <Award size={20} strokeWidth={1.8} aria-hidden="true" />
+            <span className="text-[12px] font-medium text-[var(--ink)] flex items-center gap-1.5">
+              <Award size={13} strokeWidth={1.85} aria-hidden="true" className="text-[var(--muted)]" />
               {activeTier.name} ({activeTier.pointsMultiplier}x)
             </span>
           ) : null}
         </div>
 
-        {/* 4 Separated Balances */}
-        <div className={`grid grid-cols-1 ${isRegulatedLocked ? '' : 'sm:grid-cols-2 lg:grid-cols-4'} gap-2`}>
-          <div className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)]">
-            <div className="t-cap text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash (Dépôt)', 'الرصيد النقدي المسبق')}</div>
-            <div className="t-kpi-s font-bold tabular-nums">{avoirDzd.toLocaleString('en-US')} DA</div>
+        {/* 4 Separated Balances — comfortable 2-col grid in drawer */}
+        <div className={`grid grid-cols-1 ${isRegulatedLocked ? '' : 'sm:grid-cols-2'} gap-2.5`}>
+          <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
+            <div className="text-[12px] text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash (Dépôt)', 'الرصيد النقدي المسبق')}</div>
+            <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{avoirDzd.toLocaleString('en-US')} DA</div>
           </div>
           {!isRegulatedLocked && (
             <>
-              <div className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)]">
-                <div className="t-cap text-[var(--muted)]">{L('Reward Credit', 'Crédit Récompense', 'رصيد المكافآت')}</div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--brand-text)]">
+              <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
+                <div className="text-[12px] text-[var(--muted)]">{L('Reward Credit', 'Crédit Récompense', 'رصيد المكافآت')}</div>
+                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
                   {creditDzd.toLocaleString('en-US')} DA
                 </div>
               </div>
-              <div className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)]">
-                <div className="t-cap text-[var(--muted)]">{L('Points Balance', 'Points Fidélité', 'رصيد النقاط')}</div>
-                <div className="t-kpi-s font-bold tabular-nums">{pointsAvail.toLocaleString('en-US')} pts</div>
+              <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
+                <div className="text-[12px] text-[var(--muted)]">{L('Points Balance', 'Points Fidélité', 'رصيد النقاط')}</div>
+                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{pointsAvail.toLocaleString('en-US')} pts</div>
               </div>
-              <div className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)]">
-                <div className="t-cap text-[var(--muted)]">{L('Stamps & Vouchers', 'Tampons & Bons', 'الأختام والقسائم')}</div>
-                <div className="t-kpi-s font-bold tabular-nums">
+              <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
+                <div className="text-[12px] text-[var(--muted)]">{L('Stamps & Vouchers', 'Tampons & Bons', 'الأختام والقسائم')}</div>
+                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
                   {walletAvail.stampsCount} ★ · {partyVouchers.length} 🎫
                 </div>
               </div>
@@ -1065,16 +1061,16 @@ const Customer360VaultTab: React.FC<{
 
         {/* Expiring Soon Breakdown */}
         {!isRegulatedLocked && expiringSoonLots.length > 0 && (
-          <div className="p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 t-cap text-[var(--warn-fg)] flex items-center justify-between gap-2">
-            <span className="flex items-center gap-1.5 font-medium">
-              <Clock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <div className="px-3.5 py-2.5 rounded-xl bg-amber-500/10 text-[12.5px] text-[var(--warn-fg)] flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2 font-medium">
+              <Clock size={14} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
               {L(
                 `${expiringSoonLots.length} reward lot(s) expiring within ${rewardsPolicy.expiryNoticeDays} days`,
                 `${expiringSoonLots.length} lot(s) expirent sous ${rewardsPolicy.expiryNoticeDays} jours`,
                 `${expiringSoonLots.length} رصيد ينتهي خلال ${rewardsPolicy.expiryNoticeDays} يوماً`
               )}
             </span>
-            <span className="tabular-nums font-semibold">
+            <span className="tabular-nums font-medium shrink-0">
               {expiringSoonLots[0]?.expiresAt?.slice(0, 10)}
             </span>
           </div>
@@ -1082,16 +1078,16 @@ const Customer360VaultTab: React.FC<{
 
         {/* Active Vouchers List */}
         {!isRegulatedLocked && rewardsActive && (
-          <div className="space-y-1.5">
+          <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="t-cap font-semibold text-[var(--muted)] flex items-center gap-1">
-                <Ticket size={20} strokeWidth={1.8} aria-hidden="true" />
+              <span className="text-[12.5px] font-medium text-[var(--muted)] flex items-center gap-1.5">
+                <Ticket size={14} strokeWidth={1.85} aria-hidden="true" />
                 {L('Personal Vouchers', 'Bons Personnels', 'القسائم الشخصية')}
               </span>
               <Button
                 type="button"
                 tone="soft"
-                size={32}
+                size={30}
                 onClick={() =>
                   issueRewardVoucher({
                     partyId: activeParty.id,
@@ -1109,7 +1105,7 @@ const Customer360VaultTab: React.FC<{
                 {partyVouchers.map((v) => (
                   <span
                     key={v.id}
-                    className="px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--line)] t-cap font-mono tabular-nums"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--card)] text-[12px] font-medium tabular-nums"
                   >
                     {v.codeDisplay} ·{' '}
                     {v.rewardKind === 'discount_percent'
@@ -1123,13 +1119,13 @@ const Customer360VaultTab: React.FC<{
         )}
 
         {/* Guarded Manual Grant / Deposit Form */}
-        <form onSubmit={handleManualGrantSubmit} className="space-y-2 pt-2 border-t border-[var(--line)]">
-          <div className="t-cap font-semibold text-[var(--muted)]">
+        <form onSubmit={handleManualGrantSubmit} className="space-y-3 pt-3 border-t border-[var(--atr-divider)]">
+          <div className="text-[12.5px] font-medium text-[var(--muted)]">
             {isRegulatedLocked
               ? L('Record Prepaid Cash Avoir Deposit', 'Enregistrer Dépôt Avoir Cash', 'تسجيل إيداع نقدي مسبق')
               : L('Guarded Manual Grant / Deposit (PIN & Audit Logged)', 'Attribution Manuelle Sécurisée (PIN & Audit)', 'منح يدوي مؤمّن (رمز سري وسجل تدقيق)')}
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {!isRegulatedLocked && (
               <LabelSelect
                 field="grantKind"
@@ -1180,9 +1176,6 @@ const Customer360VaultTab: React.FC<{
                 { value: 'correction', label: L('Ledger Correction', 'Régularisation', 'تصحيح رصيد') },
               ]}
             />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
             {grantKind === 'stamps' && !isRegulatedLocked && rewardPrograms.length > 0 && (
               <LabelSelect
                 field="grantProg"
@@ -1207,14 +1200,16 @@ const Customer360VaultTab: React.FC<{
                 onChange={setPinInput}
               />
             )}
-            <Button type="submit" tone="accent" size={32}>
+          </div>
+          <div>
+            <Button type="submit" tone="accent" size={34}>
               {L('Post Entry', 'Valider Écriture', 'تأكيد العملية')}
             </Button>
           </div>
         </form>
 
         {/* Atomic Overdraft-Protected Debit / Redemption */}
-        <div className="flex flex-wrap items-end gap-2 pt-2 border-t border-[var(--line)]">
+        <div className="flex flex-wrap items-end gap-2.5 pt-3 border-t border-[var(--atr-divider)]">
           <div className="w-40">
             <LabelInput
               field="debitAvoirAmt"
@@ -1228,7 +1223,7 @@ const Customer360VaultTab: React.FC<{
           <Button
             type="button"
             tone="soft"
-            size={32}
+            size={34}
             onClick={() => handleRedeemBalanceQuick('prepaid_avoir')}
           >
             {L('- Debit Avoir', '- Débiter Avoir', '- خصم من الرصيد المسبق')}
@@ -1237,7 +1232,7 @@ const Customer360VaultTab: React.FC<{
             <Button
               type="button"
               tone="soft"
-              size={32}
+              size={34}
               onClick={() => handleRedeemBalanceQuick('reward_credit')}
             >
               {L('- Redeem Reward Credit', '- Utiliser Crédit Fidélité', '- استبدال رصيد المكافآت')}
@@ -1247,7 +1242,7 @@ const Customer360VaultTab: React.FC<{
 
         {grantFeedback && (
           <div
-            className={`p-2.5 rounded-xl t-cap flex items-center gap-2 ${
+            className={`px-3.5 py-2.5 rounded-xl text-[12.5px] font-medium flex items-center gap-2 ${
               grantFeedback.tone === 'error'
                 ? 'bg-rose-500/10 text-[var(--err-fg)]'
                 : grantFeedback.tone === 'info'
@@ -1256,9 +1251,9 @@ const Customer360VaultTab: React.FC<{
             }`}
           >
             {grantFeedback.tone === 'error' ? (
-              <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+              <AlertTriangle size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
             ) : (
-              <CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+              <CheckCircle2 size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
             )}
             <span>{grantFeedback.text}</span>
           </div>
@@ -1266,18 +1261,18 @@ const Customer360VaultTab: React.FC<{
 
         {/* Append-Only Wallet & Rewards Ledger */}
         {(partyLedger.length > 0 || partyWallets.length > 0) && (
-          <div className="space-y-1.5 pt-2 border-t border-[var(--line)] max-h-48 overflow-y-auto">
+          <div className="pt-2 border-t border-[var(--atr-divider)] max-h-52 overflow-y-auto">
             {partyLedger.slice(0, 8).map((l) => (
               <div
                 key={l.id}
-                className="atr-cv-auto flex items-center justify-between px-3 py-1.5 rounded-xl bg-[var(--card)] text-[var(--ink)] t-cap tabular-nums"
+                className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[12.5px] text-[var(--ink)] tabular-nums"
               >
-                <span className="truncate">
+                <span className="truncate text-[var(--muted)]">
                   {l.entryType} · {l.currencyKind}
                   {l.reasonCode ? ` · ${l.reasonCode}` : ''}
                   {l.note ? ` (${l.note})` : ''}
                 </span>
-                <span className="font-semibold shrink-0 ms-2">
+                <span className="font-medium shrink-0 ms-2">
                   {l.centimesDelta !== 0
                     ? `${l.centimesDelta > 0 ? '+' : ''}${centimesToDzd(l.centimesDelta)} DA`
                     : ''}
@@ -1289,10 +1284,10 @@ const Customer360VaultTab: React.FC<{
               partyWallets.slice(0, 5).map((w) => (
                 <div
                   key={w.id}
-                  className="atr-cv-auto flex items-center justify-between px-3 py-1.5 rounded-xl bg-[var(--card)] text-[var(--ink)] t-cap"
+                  className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[12.5px] text-[var(--ink)]"
                 >
-                  <span>{w.note || w.entryType}</span>
-                  <span className="font-semibold tabular-nums">
+                  <span className="text-[var(--muted)] truncate">{w.note || w.entryType}</span>
+                  <span className="font-medium tabular-nums shrink-0">
                     {w.amountCentimes !== 0 ? `${Math.round(w.amountCentimes / 100)} DA` : ''}{' '}
                     {w.pointsDelta !== 0 ? `${w.pointsDelta > 0 ? '+' : ''}${w.pointsDelta} pts` : ''}
                   </span>
@@ -1304,12 +1299,12 @@ const Customer360VaultTab: React.FC<{
 
       {/* Relationships (Company <-> Contact / Family / Fleet) */}
       {hydrated && (
-        <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
-          <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+        <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
+          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+            <Building2 size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             {L('Company, Family & Fleet Graph', 'Contacts Liés / Famille / Flotte', 'العلاقات والشركات المرتبطة')}
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <LabelSelect
               field="relTarget"
               label={L('Related Party', 'Tiers associé', 'الطرف المرتبط')}
@@ -1338,47 +1333,51 @@ const Customer360VaultTab: React.FC<{
                 { value: 'partner', label: L('Partner', 'Partenaire', 'شريك') },
               ]}
             />
-            <LabelInput
-              field="relRole"
-              label={L('Role / Title', 'Fonction', 'الصفة')}
-              value={relRoleTitle}
-              onChange={setRelRoleTitle}
-              placeholder={L('CFO, Parent, Driver…', 'DAF, Parent, Gérant…', 'مدير، ولي…')}
-            />
+            <div className="sm:col-span-2">
+              <LabelInput
+                field="relRole"
+                label={L('Role / Title', 'Fonction', 'الصفة')}
+                value={relRoleTitle}
+                onChange={setRelRoleTitle}
+                placeholder={L('CFO, Parent, Driver…', 'DAF, Parent, Gérant…', 'مدير، ولي…')}
+              />
+            </div>
           </div>
-          <Button
-            type="button"
-            tone="soft"
-            size={32}
-            disabled={!relTargetPartyId}
-            onClick={() => {
-              if (!relTargetPartyId) return;
-              upsertCrmRelationship({
-                parentPartyId: activeParty.id,
-                childPartyId: relTargetPartyId,
-                relationshipKind: relKind,
-                roleTitle: relRoleTitle,
-              });
-              setRelTargetPartyId('');
-              setRelRoleTitle('');
-            }}
-          >
-            {L('Link Contact', 'Ajouter le lien', 'ربط الملف')}
-          </Button>
+          <div>
+            <Button
+              type="button"
+              tone="soft"
+              size={34}
+              disabled={!relTargetPartyId}
+              onClick={() => {
+                if (!relTargetPartyId) return;
+                upsertCrmRelationship({
+                  parentPartyId: activeParty.id,
+                  childPartyId: relTargetPartyId,
+                  relationshipKind: relKind,
+                  roleTitle: relRoleTitle,
+                });
+                setRelTargetPartyId('');
+                setRelRoleTitle('');
+              }}
+            >
+              {L('Link Contact', 'Ajouter le lien', 'ربط الملف')}
+            </Button>
+          </div>
 
           {partyRels.length > 0 && (
-            <div className="space-y-1.5 pt-2 border-t border-[var(--line)]">
+            <div className="pt-2 border-t border-[var(--atr-divider)]">
               {partyRels.map((rel) => {
                 const otherId = rel.parentPartyId === activeParty.id ? rel.childPartyId : rel.parentPartyId;
                 const other = parties.find((p) => p.id === otherId);
                 return (
                   <div
                     key={rel.id}
-                    className="atr-cv-auto flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--card)] text-[var(--ink)] t-small"
+                    className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[13.5px] text-[var(--ink)]"
                   >
                     <div className="min-w-0">
-                      <span className="font-semibold">{other?.displayName || otherId}</span>{' '}
-                      <span className="t-cap text-[var(--muted)]">
+                      <span className="font-medium">{other?.displayName || otherId}</span>{' '}
+                      <span className="text-[12px] text-[var(--muted)]">
                         · {rel.relationshipKind.replace('_', ' ')}
                         {rel.roleTitle ? ` (${rel.roleTitle})` : ''}
                       </span>
@@ -1386,10 +1385,10 @@ const Customer360VaultTab: React.FC<{
                     <button
                       type="button"
                       onClick={() => removeCrmRelationship(rel.id)}
-                      className="text-[var(--atr-danger)] hover:opacity-80 cursor-pointer"
+                      className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--atr-danger)] hover:bg-[var(--hover)] cursor-pointer transition-colors"
                       aria-label="Remove relation"
                     >
-                      <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
+                      <Trash2 size={15} strokeWidth={1.85} aria-hidden="true" />
                     </button>
                   </div>
                 );
@@ -1401,12 +1400,12 @@ const Customer360VaultTab: React.FC<{
 
       {/* Client Document Vault & Custom Fields */}
       {hydrated && (
-        <div className="p-4 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-3">
-          <h4 className="m-0 font-semibold t-label flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><FilePlus2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+        <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
+          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
+            <FilePlus2 size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             {L('KYC & Client Document Vault', 'Coffre Documentaire KYC / Contrats', 'خزينة الوثائق والمرفقات')}
           </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <LabelInput
               field="vaultDocType"
               label={L('Doc Category', 'Catégorie', 'نوع الوثيقة')}
@@ -1420,22 +1419,22 @@ const Customer360VaultTab: React.FC<{
               onChange={setVaultFileName}
               placeholder="RC_2026.pdf"
             />
-            <div className="flex items-end gap-2">
-              <Button type="button" tone="soft" size={36} onClick={handleRegisterVaultEntry}>
-                {L('Register', 'Indexer', 'تسجيل')}
-              </Button>
-              <label className="px-3 py-2 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold cursor-pointer">
-                {L('Upload', 'Fichier', 'رفع')}
-                <input type="file" className="hidden" onChange={handleVaultFilePick} />
-              </label>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="button" tone="soft" size={34} onClick={handleRegisterVaultEntry}>
+              {L('Register', 'Indexer', 'تسجيل')}
+            </Button>
+            <label className="inline-flex items-center justify-center min-h-[34px] px-3.5 rounded-xl bg-[var(--ink)] text-[var(--panel)] text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
+              {L('Upload', 'Fichier', 'رفع')}
+              <input type="file" className="hidden" onChange={handleVaultFilePick} />
+            </label>
           </div>
           {partyAttachments.length > 0 && (
-            <div className="space-y-1.5 pt-2 border-t border-[var(--line)]">
+            <div className="pt-2 border-t border-[var(--atr-divider)]">
               {partyAttachments.map((att) => (
-                <div key={att.id} className="atr-cv-auto flex items-center justify-between px-3 py-1.5 rounded-xl bg-[var(--card)] text-[var(--ink)] t-cap">
+                <div key={att.id} className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[13px] text-[var(--ink)]">
                   <span className="font-medium truncate">{att.fileName}</span>
-                  <span className="text-[var(--muted)] tabular-nums">
+                  <span className="text-[12px] text-[var(--muted)] tabular-nums shrink-0">
                     {Math.max(1, Math.round(att.sizeBytes / 1024))} KB · {att.createdAt.slice(0, 10)}
                   </span>
                 </div>
@@ -1444,9 +1443,9 @@ const Customer360VaultTab: React.FC<{
           )}
 
           {/* Custom Fields Section */}
-          <div className="pt-3 border-t border-[var(--line)] space-y-2">
-            <div className="t-small font-semibold flex items-center gap-1.5">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><CreditCard size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+          <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+            <div className="text-[13px] font-semibold text-[var(--muted)] flex items-center gap-2">
+              <CreditCard size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
               {L('Custom CRM Fields', 'Champs personnalisés CRM', 'حقول CRM مخصصة')}
             </div>
             <div className="flex items-end gap-2">
@@ -1481,7 +1480,7 @@ const Customer360VaultTab: React.FC<{
               </Button>
             </div>
             {clientCustomFields.length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {clientCustomFields.map((cf) => (
                   <LabelInput
                     key={cf.id}

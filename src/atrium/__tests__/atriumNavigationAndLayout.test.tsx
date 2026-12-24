@@ -74,10 +74,10 @@ describe('Sidebar 1B Layout, Contextual Groups, Live Badges & Bottom Switcher', 
     expect(html).toContain('lucide-chevron-right');
 
     // Exact 4 groups in 1B order
-    const idxPrincipal = html.indexOf('PRINCIPAL');
-    const idxClub = html.indexOf('>CLUB<');
-    const idxGestion = html.indexOf('GESTION');
-    const idxSysteme = html.indexOf('SYSTÈME');
+    const idxPrincipal = html.indexOf('Principal');
+    const idxClub = html.indexOf('>Club<');
+    const idxGestion = html.indexOf('Gestion');
+    const idxSysteme = html.indexOf('Système');
     expect(idxPrincipal).toBeGreaterThan(-1);
     expect(idxClub).toBeGreaterThan(idxPrincipal);
     expect(idxGestion).toBeGreaterThan(idxClub);
@@ -126,9 +126,9 @@ describe('Sidebar 1B Layout, Contextual Groups, Live Badges & Bottom Switcher', 
     actions.setActiveMembershipRole('staff');
 
     const html = renderToStaticMarkup(<Sidebar open onOpenChange={() => {}} />);
-    expect(html).toContain('PRINCIPAL');
-    expect(html).toContain('>CLUB<');
-    expect(html).not.toContain('SYSTÈME');
+    expect(html).toContain('Principal');
+    expect(html).toContain('>Club<');
+    expect(html).not.toContain('Système');
   });
 
   it('keeps desktop Arabic RTL sidebar on-screen without unscoped rtl:translate-x-full overriding lg:translate-x-0', () => {

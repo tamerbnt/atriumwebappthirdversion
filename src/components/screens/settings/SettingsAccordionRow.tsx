@@ -16,8 +16,8 @@ export interface SettingsAccordionRowProps {
   isHighlighted?: boolean;
   /** Keep children mounted inside a collapsed 0fr grid for smooth animation & SSR accessibility. */
   keepMounted?: boolean;
-  /** Optional accent/danger styling on the outer card. */
-  tone?: 'default' | 'danger' | 'accent';
+  /** Optional accent/danger/neutral styling on the outer card. */
+  tone?: 'default' | 'danger' | 'accent' | 'neutral';
   /** Optional id/data-testid applied directly to the detail/card container for tests. */
   testId?: string;
   bodyClassName?: string;
@@ -84,8 +84,10 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
             onToggle(id);
           }
         }}
-        className={`w-full min-h-[60px] px-[var(--s4,16px)] py-[var(--s3,10px)] flex items-center justify-between gap-[var(--s3,12px)] text-start cursor-pointer select-none transition-colors duration-150 ${
-          isExpanded
+        className={`w-full min-h-[60px] px-4 sm:px-5 py-4 flex items-center justify-between gap-[var(--s3,12px)] text-start cursor-pointer select-none transition-colors duration-150 ${
+          tone === 'neutral'
+            ? 'hover:bg-[var(--hover)]'
+            : isExpanded
             ? 'bg-[var(--atr-hl)]/55 hover:bg-[var(--atr-hl)]/75'
             : 'hover:bg-[var(--hover)]'
         }`}
@@ -94,27 +96,45 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
         <div className="flex items-center gap-[var(--s3,12px)] min-w-0 flex-1">
           {icon && (
             <div
-              data-sq="tile"
-              data-sq-border="none"
+              data-sq={tone === 'neutral' ? undefined : 'tile'}
+              data-sq-border={tone === 'neutral' ? undefined : 'none'}
               style={
-                tone === 'danger'
+                tone === 'danger' || tone === 'neutral'
                   ? undefined
                   : { backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }
               }
-              className={`w-9 h-9 flex items-center justify-center shrink-0 ${
-                tone === 'danger'
-                  ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                  : ''
+              className={`flex items-center justify-center shrink-0 ${
+                tone === 'neutral'
+                  ? 'w-5 h-5 text-[var(--muted)]'
+                  : tone === 'danger'
+                  ? 'w-9 h-9 bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                  : 'w-9 h-9'
               }`}
             >
               {icon}
             </div>
           )}
 
-          <div className="flex flex-col gap-[2px] min-w-0 flex-1">
-            <div className="t-label font-bold text-[var(--ink)] truncate">{title}</div>
+          <div className="flex flex-col gap-0.5 min-w-0 flex-1">
+            <div
+              className={
+                tone === 'neutral'
+                  ? "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate"
+                  : 't-label font-bold text-[var(--ink)] truncate'
+              }
+            >
+              {title}
+            </div>
             {summary && (
-              <div className="t-cap text-[var(--muted)] truncate">{summary}</div>
+              <div
+                className={
+                  tone === 'neutral'
+                    ? "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-normal leading-[1.45] text-[var(--muted)] truncate"
+                    : 't-cap text-[var(--muted)] truncate'
+                }
+              >
+                {summary}
+              </div>
             )}
           </div>
         </div>
@@ -122,7 +142,13 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
         {/* Right: Meta + Optional Inline Control + Chevron Button */}
         <div className="flex items-center gap-[var(--s3,10px)] shrink-0">
           {meta && (
-            <div className="hidden sm:flex items-center t-cap font-semibold text-[var(--muted)] tabular-nums">
+            <div
+              className={
+                tone === 'neutral'
+                  ? 'hidden sm:flex items-center text-[13px] font-medium text-[var(--muted)] tabular-nums'
+                  : 'hidden sm:flex items-center t-cap font-semibold text-[var(--muted)] tabular-nums'
+              }
+            >
               {meta}
             </div>
           )}
@@ -140,7 +166,11 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
           <span
             aria-hidden="true"
             className={`w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-150 ${
-              isExpanded
+              tone === 'neutral'
+                ? isExpanded
+                  ? 'bg-[var(--hover)] text-[var(--ink)]'
+                  : 'bg-transparent text-[var(--muted)]'
+                : isExpanded
                 ? 'bg-[var(--pri)] text-[var(--on-pri)]'
                 : 'bg-[var(--chip)] text-[var(--ink)]'
             }`}
@@ -160,7 +190,9 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
         >
           <div className="settings-acc-inner">
             <div
-              className={`settings-acc-sheet border-t border-[var(--atr-divider)] bg-[var(--panel)]/65 p-[var(--card-pad,18px)] ${bodyClassName}`}
+              className={`settings-acc-sheet border-t border-[var(--line)] ${
+                tone === 'neutral' ? 'bg-[var(--card)] p-4 sm:p-5' : 'bg-[var(--panel)]/65 p-[var(--card-pad,18px)]'
+              } ${bodyClassName}`}
             >
               {children}
             </div>

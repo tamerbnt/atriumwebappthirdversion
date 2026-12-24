@@ -88,6 +88,20 @@ import {
 } from '../../config/featureFlags';
 import { guideController, useGuideSnapshot } from '../../guide/guideStore';
 import { SHARED_TOUR_STEPS } from '../../guide/tour/sharedTour';
+import { getLocalStorageItem, setLocalStorageItem } from '../../config/localStorageRegistry';
+
+const SIDEBAR_COLLAPSED_GROUPS_KEY = 'atrium_sidebar_collapsed_groups_v1';
+
+function readCollapsedGroups(): string[] {
+  const raw = getLocalStorageItem(SIDEBAR_COLLAPSED_GROUPS_KEY);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 interface SidebarProps {
   onOpenVoucherModal?: () => void;
@@ -105,6 +119,17 @@ const SidebarInner: React.FC<SidebarProps> = ({
   onOpenChange: onOpenChangeProp,
 }) => {
   const { t } = useTranslation();
+  const [collapsedGroups, setCollapsedGroups] = useState<string[]>(readCollapsedGroups);
+  const handleToggleGroup = useCallback((groupId: string) => {
+    setCollapsedGroups((prev) => {
+      const next = prev.includes(groupId)
+        ? prev.filter((id) => id !== groupId)
+        : [...prev, groupId];
+      setLocalStorageItem(SIDEBAR_COLLAPSED_GROUPS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+  const prevActiveNavIdRef = useRef<string | undefined>(undefined);
   const guideSnap = useGuideSnapshot();
   const activeGuideStep =
     guideSnap.mode === 'tour' ? SHARED_TOUR_STEPS[guideSnap.stepIndex] : undefined;
@@ -471,37 +496,37 @@ const SidebarInner: React.FC<SidebarProps> = ({
     };
 
     const OPS_GROUP_LABELS: Record<string, { fr: string; en: string; ar: string }> = {
-      membership_session: { fr: 'CLUB', en: 'CLUB', ar: 'النادي' },
-      membership_club: { fr: 'CLUB', en: 'CLUB', ar: 'النادي' },
-      pos_inventory: { fr: 'BOUTIQUE & CAISSE', en: 'RETAIL & POS', ar: 'المتجر والصندوق' },
-      appointment_service: { fr: 'SALON & RDV', en: 'BOOKINGS', ar: 'المواعيد' },
-      rental_booking: { fr: 'LOCATIONS', en: 'RENTALS', ar: 'الإيجار' },
-      education_cohort: { fr: 'ACADÉMIE', en: 'ACADEMY', ar: 'الأكاديمية' },
-      trading_commercial: { fr: 'NÉGOCE', en: 'TRADING', ar: 'التجارة' },
-      medical_clinic: { fr: 'CLINIQUE', en: 'CLINIC', ar: 'العيادة' },
-      auto_garage: { fr: 'ATELIER', en: 'GARAGE', ar: 'الورشة' },
-      real_estate: { fr: 'IMMOBILIER', en: 'REAL ESTATE', ar: 'العقارات' },
-      manufacturing_production: { fr: 'PRODUCTION', en: 'PRODUCTION', ar: 'الإنتاج' },
-      legal_accounting: { fr: 'CABINET', en: 'PRACTICE', ar: 'المكتب' },
-      logistics_delivery: { fr: 'LOGISTIQUE', en: 'LOGISTICS', ar: 'اللوجستيك' },
-      construction_contractor: { fr: 'CHANTIERS', en: 'PROJECTS', ar: 'المشاريع' },
-      contractor_project: { fr: 'CHANTIERS', en: 'PROJECTS', ar: 'المشاريع' },
-      agriculture_farming: { fr: 'EXPLOITATION', en: 'FARM', ar: 'المزرعة' },
-      agri_farm: { fr: 'EXPLOITATION', en: 'FARM', ar: 'المزرعة' },
-      freelance_solo: { fr: 'ACTIVITÉ', en: 'STUDIO', ar: 'النشاط' },
+      membership_session: { fr: 'Club', en: 'Club', ar: 'النادي' },
+      membership_club: { fr: 'Club', en: 'Club', ar: 'النادي' },
+      pos_inventory: { fr: 'Boutique & Caisse', en: 'Retail & POS', ar: 'المتجر والصندوق' },
+      appointment_service: { fr: 'Salon & RDV', en: 'Bookings', ar: 'المواعيد' },
+      rental_booking: { fr: 'Locations', en: 'Rentals', ar: 'الإيجار' },
+      education_cohort: { fr: 'Académie', en: 'Academy', ar: 'الأكاديمية' },
+      trading_commercial: { fr: 'Négoce', en: 'Trading', ar: 'التجارة' },
+      medical_clinic: { fr: 'Clinique', en: 'Clinic', ar: 'العيادة' },
+      auto_garage: { fr: 'Atelier', en: 'Garage', ar: 'الورشة' },
+      real_estate: { fr: 'Immobilier', en: 'Real estate', ar: 'العقارات' },
+      manufacturing_production: { fr: 'Production', en: 'Production', ar: 'الإنتاج' },
+      legal_accounting: { fr: 'Cabinet', en: 'Practice', ar: 'المكتب' },
+      logistics_delivery: { fr: 'Logistique', en: 'Logistics', ar: 'اللوجستيك' },
+      construction_contractor: { fr: 'Chantiers', en: 'Projects', ar: 'المشاريع' },
+      contractor_project: { fr: 'Chantiers', en: 'Projects', ar: 'المشاريع' },
+      agriculture_farming: { fr: 'Exploitation', en: 'Farm', ar: 'المزرعة' },
+      agri_farm: { fr: 'Exploitation', en: 'Farm', ar: 'المزرعة' },
+      freelance_solo: { fr: 'Activité', en: 'Studio', ar: 'النشاط' },
       project_milestone: isNonPrintProjectTrade
-        ? { fr: 'AGENCE & PROJETS', en: 'AGENCY OPS', ar: 'الوكالة' }
-        : { fr: 'STUDIO & PROJETS', en: 'PROJECTS', ar: 'المشاريع' },
+        ? { fr: 'Agence & Projets', en: 'Agency ops', ar: 'الوكالة' }
+        : { fr: 'Studio & Projets', en: 'Projects', ar: 'المشاريع' },
     };
 
     const groupLabels: Record<GroupKey, string> = {
       principal:
-        lang === 'ar' ? 'الرئيسية' : lang === 'en' ? 'PRIMARY' : 'PRINCIPAL',
+        lang === 'ar' ? 'الرئيسية' : lang === 'en' ? 'Primary' : 'Principal',
       operations: (OPS_GROUP_LABELS[category] || OPS_GROUP_LABELS.membership_session)[lang],
       gestion:
-        lang === 'ar' ? 'الإدارة' : lang === 'en' ? 'MANAGEMENT' : 'GESTION',
+        lang === 'ar' ? 'الإدارة' : lang === 'en' ? 'Management' : 'Gestion',
       systeme:
-        lang === 'ar' ? 'النظام' : lang === 'en' ? 'SYSTEM' : 'SYSTÈME',
+        lang === 'ar' ? 'النظام' : lang === 'en' ? 'System' : 'Système',
     };
 
     const rawBucketed = visibleItems.map((it, idx) => {
@@ -869,16 +894,15 @@ const SidebarInner: React.FC<SidebarProps> = ({
             />
           </span>
           <span
-            className="flex-1 min-w-0 flex flex-col"
+            className="flex-1 min-w-0 flex flex-col [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]"
             style={{
               opacity: 'clamp(0, (var(--open, 1) - 0.36) * 2.5, 1)',
-              fontFamily: "var(--font-sidebar, 'Allo', sans-serif)",
             }}
           >
-            <span className="text-[13.5px] font-semibold leading-[17px] text-[var(--rail-ict)] truncate">
+            <span className="text-[13.5px] font-semibold leading-[17px] tracking-[-0.015em] rtl:tracking-normal text-[var(--rail-ict)] truncate">
               {clientBrandName}
             </span>
-            <span className="text-[10.5px] font-normal leading-[13px] uppercase tracking-[0.14em] text-[var(--rail-ic)] truncate">
+            <span className="text-[12px] font-normal leading-[16px] tracking-normal normal-case text-[var(--rail-ic)] truncate">
               {clientBranchLabel}
             </span>
           </span>
@@ -955,6 +979,20 @@ const SidebarInner: React.FC<SidebarProps> = ({
     }
   }
 
+  // Auto-expand a collapsed group when navigation switches to a screen inside it
+  useEffect(() => {
+    if (prevActiveNavIdRef.current === activeId) return;
+    prevActiveNavIdRef.current = activeId;
+    const activeGroup = sidebarItems.find((it) => it.id === activeId)?.groupId;
+    if (!activeGroup) return;
+    setCollapsedGroups((prev) => {
+      if (!prev.includes(activeGroup)) return prev;
+      const next = prev.filter((id) => id !== activeGroup);
+      setLocalStorageItem(SIDEBAR_COLLAPSED_GROUPS_KEY, JSON.stringify(next));
+      return next;
+    });
+  }, [activeId, sidebarItems]);
+
   return (
     <>
       {/* Mobile backdrop */}
@@ -983,6 +1021,8 @@ const SidebarInner: React.FC<SidebarProps> = ({
           onItemHover={handleItemHover}
           open={openProp}
           onOpenChange={onOpenChangeProp}
+          collapsedGroups={collapsedGroups}
+          onToggleGroup={handleToggleGroup}
           expandOn="hover"
           holdOpen={clientMenuOpen || guideWantsSidebarOpen || (isOpenMobile && !isFocusMode)}
           brand={brandConfig}
@@ -1005,7 +1045,7 @@ const SidebarInner: React.FC<SidebarProps> = ({
             : 'Your businesses & branches'
         }
       >
-        <div className="px-3 pt-1.5 pb-1 text-[11px] font-semibold tracking-wider uppercase text-[var(--text-3)] dark:text-[var(--text-dark-2)]">
+        <div className="px-3 pt-1.5 pb-1 text-[12px] font-medium leading-[16px] tracking-[-0.01em] rtl:tracking-normal normal-case [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[var(--text-3)] dark:text-[var(--text-dark-2)]">
           {language === 'ar' ? 'منشآتك وفروعك' : language === 'fr' ? 'Vos commerces' : 'Your businesses'}
         </div>
 

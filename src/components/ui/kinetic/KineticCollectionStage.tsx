@@ -1,5 +1,5 @@
-import React, { useRef, useCallback, useLayoutEffect } from 'react';
-import { Check } from 'lucide-react';
+import React, { useRef, useCallback, useLayoutEffect, useState, useEffect } from 'react';
+import { Check, ChevronUp, Minus } from 'lucide-react';
 import {
   EmptyState,
   EMPTY_STATE_ICONS,
@@ -30,6 +30,7 @@ export interface KineticCollectionStageProps<T> {
   expandedIds: ReadonlySet<string>;
   selectedIds: ReadonlySet<string>;
   pinnedIds?: ReadonlySet<string>;
+  favoriteIds?: ReadonlySet<string>;
   openItemId?: string | null;
   sortBy: string;
   sortDir: 'asc' | 'desc';
@@ -64,6 +65,7 @@ function KineticCollectionStageInner<T>({
   expandedIds,
   selectedIds,
   pinnedIds,
+  favoriteIds,
   openItemId,
   sortBy,
   sortDir,
@@ -132,6 +134,36 @@ function KineticCollectionStageInner<T>({
     stage.style.setProperty('--th-id-fallback', offset);
   }, [renderedRows.length]);
 
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Track subtle scrolled state for frosted header hairline & sync scrollbar width so header/rows stay locked
+  useEffect(() => {
+    const scr = scrollContainerRef.current;
+    const stage = stageRef.current;
+    if (!scr) return;
+
+    const syncScrollAndGutter = () => {
+      const nextScrolled = scr.scrollTop > 4;
+      setIsScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
+      if (stage) {
+        const sbWidth = Math.max(0, scr.offsetWidth - scr.clientWidth);
+        stage.style.setProperty('--th-sb-w', `${sbWidth}px`);
+      }
+    };
+
+    syncScrollAndGutter();
+    scr.addEventListener('scroll', syncScrollAndGutter, { passive: true });
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(syncScrollAndGutter);
+      ro.observe(scr);
+    }
+    return () => {
+      scr.removeEventListener('scroll', syncScrollAndGutter);
+      ro?.disconnect();
+    };
+  }, [scrollContainerRef, renderedRows.length, viewMode]);
+
   const selectedCount = selectedIds.size;
   const totalCount = items.length;
   const isEmpty = totalCount === 0;
@@ -143,11 +175,14 @@ function KineticCollectionStageInner<T>({
       ? 'Aucun élément ne correspond. Modifiez la recherche ou les filtres.'
       : 'No matching records. Adjust search or filters.');
 
+  const isAllSelected = selectedCount === totalCount && totalCount > 0;
+  const isPartiallySelected = selectedCount > 0 && selectedCount < totalCount;
+  const hasSelection = selectedCount > 0;
+
   const headerBar = (
     <div
-      data-sq="row"
-      data-sq-border="solid"
-      className="th th-adherents relative shrink-0 bg-[var(--card)] text-[var(--ink)] box-border select-none"
+      data-scrolled={isScrolled && viewMode === 'list' ? 'true' : undefined}
+      className="th th-adherents group/th relative z-[4] shrink-0 box-border select-none"
       data-v={viewMode === 'grid' ? 'g' : 'l'}
       aria-hidden={viewMode === 'grid'}
     >
@@ -160,9 +195,9 @@ function KineticCollectionStageInner<T>({
         data-sq-stroke-w="1.5"
         tabIndex={viewMode === 'grid' ? -1 : 0}
         aria-checked={
-          selectedCount === 0
+          !hasSelection
             ? 'false'
-            : selectedCount === totalCount && totalCount > 0
+            : isAllSelected
             ? 'true'
             : 'mixed'
         }
@@ -174,14 +209,30 @@ function KineticCollectionStageInner<T>({
             : 'Select all'
         }
         onClick={onToggleSelectAll}
-        className={`cb relative w-[var(--check,20px)] h-[var(--check,20px)] grid place-items-center p-0 cursor-pointer ${
-          selectedCount === totalCount && totalCount > 0
-            ? 'bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
-            : 'bg-[var(--card)] [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
+        className={`cb relative w-[var(--check,20px)] h-[var(--check,20px)] grid place-items-center p-0 cursor-pointer transition-opacity duration-150 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)] ${
+          hasSelection
+            ? 'opacity-100 bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
+            : 'opacity-55 hover:opacity-100 group-hover/th:opacity-90 bg-[var(--card)]/70 [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
         }`}
       >
         <span className="inline-flex items-center justify-center shrink-0 text-[var(--on-pri)]">
-          <Check size={16} strokeWidth={2.4} data-icon-role="checklist-check" aria-hidden="true" className={`transition-opacity duration-120 ${selectedCount > 0 ? 'opacity-100' : 'opacity-0'}`} />
+          {isPartiallySelected ? (
+            <Minus
+              size={14}
+              strokeWidth={2.6}
+              data-icon-role="checklist-check"
+              aria-hidden="true"
+              className="opacity-100"
+            />
+          ) : (
+            <Check
+              size={14}
+              strokeWidth={2.6}
+              data-icon-role="checklist-check"
+              aria-hidden="true"
+              className={`transition-opacity duration-120 ${isAllSelected ? 'opacity-100' : 'opacity-0'}`}
+            />
+          )}
         </span>
       </button>
 
@@ -189,32 +240,54 @@ function KineticCollectionStageInner<T>({
         const isOn = sortBy === col.key;
         const isSortable = col.sortable !== false;
         const colSlot = idx === 0 ? 'identity' : idx === 1 ? 'status' : 'metric';
+        const sortActionLabel =
+          language === 'ar'
+            ? `ترتيب حسب ${col.label}`
+            : language === 'en'
+            ? `Sort by ${col.label}`
+            : `Trier par ${col.label}`;
+
         return (
-          <button
+          <div
             key={col.key}
-            type="button"
-            data-no-liquid="true"
-            data-k={col.key}
             data-col-slot={colSlot}
-            data-on={isOn ? 'true' : undefined}
-            tabIndex={viewMode === 'grid' ? -1 : 0}
-            disabled={!isSortable}
-            aria-sort={isOn ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-            onClick={() => isSortable && onToggleSort(col.key)}
-            className="text-start text-[13px] font-medium leading-[1.3] text-[var(--muted)] flex items-center gap-1.5 cursor-pointer hover:text-[var(--ink)] bg-transparent border-0 p-0 whitespace-nowrap truncate min-w-0 disabled:cursor-default disabled:hover:text-[var(--muted)] transition-colors"
+            className="min-w-0 h-full flex items-center"
           >
-            <span className="truncate">{col.label}</span>
-            {isSortable && (
-              <span
-                aria-hidden="true"
-                className={`text-[13px] leading-none shrink-0 ${
-                  isOn ? 'text-[var(--ink)] font-semibold' : 'text-[var(--muted)] opacity-55'
-                }`}
-              >
-                {isOn ? (sortDir === 'asc' ? '↑' : '↓') : '↕'}
-              </span>
-            )}
-          </button>
+            <button
+              type="button"
+              data-no-liquid="true"
+              data-k={col.key}
+              data-on={isOn ? 'true' : undefined}
+              tabIndex={viewMode === 'grid' ? -1 : 0}
+              disabled={!isSortable}
+              aria-label={isSortable ? sortActionLabel : col.label}
+              aria-sort={isOn ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+              onClick={() => isSortable && onToggleSort(col.key)}
+              className={`group/col h-[28px] -mx-2 px-2 rounded-[8px] max-w-[calc(100%+16px)] text-start [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[12px] leading-none tracking-[0.01em] flex items-center gap-1 bg-transparent border-0 whitespace-nowrap min-w-0 transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--pri)] disabled:cursor-default ${
+                isSortable
+                  ? 'cursor-pointer hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink)]'
+                  : ''
+              } ${
+                isOn
+                  ? 'text-[var(--ink)] font-semibold'
+                  : 'text-[var(--muted)] font-medium'
+              }`}
+            >
+              <span className="truncate">{col.label}</span>
+              {isSortable && (
+                <ChevronUp
+                  size={13}
+                  strokeWidth={2.1}
+                  aria-hidden="true"
+                  className={`shrink-0 transition-[opacity,transform] duration-180 ease-out ${
+                    isOn
+                      ? `opacity-100 text-[var(--ink)] ${sortDir === 'desc' ? 'rotate-180' : 'rotate-0'}`
+                      : 'opacity-0 text-[var(--muted)] group-hover/col:opacity-65 group-focus-visible/col:opacity-80 rotate-180'
+                  }`}
+                />
+              )}
+            </button>
+          </div>
         );
       })}
     </div>
@@ -269,6 +342,8 @@ function KineticCollectionStageInner<T>({
                     isOpen={openItemId === rowId}
                     isExpanded={expandedIds.has(rowId)}
                     isPinned={pinnedIds?.has(rowId) ?? rowData.isPinned}
+                    isFavorite={favoriteIds?.has(rowId) ?? rowData.isFavorite}
+                    language={language}
                     registerRowRefs={registerRowRefs}
                     onSelect={onSelectRow}
                     onToggleExpand={onToggleExpand}

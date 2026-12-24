@@ -146,6 +146,19 @@ export function LivePopoverPanel({
     updatePosition();
   }, [open, children, updatePosition]);
 
+  // Keep height & clamped placement accurate if panel resizes asynchronously (e.g. inline save form, validation alert)
+  useEffect(() => {
+    if (!open || typeof ResizeObserver === 'undefined') return;
+    const panel = panelRef.current;
+    if (!panel) return;
+    const ro = new ResizeObserver(() => {
+      controllerRef.current?.measure();
+      updatePosition();
+    });
+    ro.observe(panel);
+    return () => ro.disconnect();
+  }, [open, updatePosition]);
+
   // Handle open state transition
   useEffect(() => {
     const ctrl = controllerRef.current;
@@ -218,16 +231,24 @@ export function LivePopoverPanel({
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const panel = panelRef.current;
+      if (!panel) return;
+
       if (e.key === 'Escape') {
+        const openPopovers = document.querySelectorAll('[data-atr-popover-open="true"]');
+        if (openPopovers.length > 0 && openPopovers[openPopovers.length - 1] !== panel) {
+          return;
+        }
+        const activeEl = document.activeElement as HTMLElement | null;
+        if (activeEl?.dataset?.atrEscLocal === 'true' && panel.contains(activeEl)) {
+          return;
+        }
         e.preventDefault();
         e.stopPropagation();
         closeRef.current?.('escape');
         anchor.focus?.();
         return;
       }
-
-      const panel = panelRef.current;
-      if (!panel) return;
 
       const active = document.activeElement as HTMLElement | null;
       const inInput = active?.tagName === 'INPUT' || active?.tagName === 'TEXTAREA';
@@ -260,7 +281,13 @@ export function LivePopoverPanel({
       }
     };
 
-    const onReposition = () => updatePosition();
+    const onReposition = (e?: Event) => {
+      const panel = panelRef.current;
+      if (panel && e?.target instanceof Node && panel.contains(e.target)) {
+        return;
+      }
+      updatePosition();
+    };
 
     document.addEventListener('pointerdown', onPointerDown, true);
     document.addEventListener('keydown', onKeyDown, true);

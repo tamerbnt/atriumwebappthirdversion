@@ -1,7 +1,5 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
-  AlertTriangle,
-  CheckCircle2,
   ChevronDown,
   Mail,
   MessageCircle,
@@ -23,8 +21,8 @@ export const WhatsAppReadyBadge: React.FC<{
 
   if (!phone || !phone.trim()) {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--panel)] border border-[var(--line)] text-xs text-[var(--muted)]">
-        <AlertTriangle size={14} aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--muted)]">
+        <i className="w-1.5 h-1.5 rounded-full bg-current opacity-60" aria-hidden="true" />
         <span>{L('No phone', 'Sans téléphone', 'بدون هاتف')}</span>
       </span>
     );
@@ -32,16 +30,16 @@ export const WhatsAppReadyBadge: React.FC<{
 
   if (!norm.whatsappReady) {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--warn-bg)] text-[var(--warn-fg)] text-xs font-medium">
-        <AlertTriangle size={14} aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--warn-fg)]">
+        <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
         <span>{L('Check format', 'Vérifier format', 'تحقق من الصيغة')}</span>
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--ok-bg)] text-[var(--ok-fg)] text-xs font-semibold">
-      <CheckCircle2 size={14} aria-hidden="true" />
+    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--ok-fg)]">
+      <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
       <span>{L('WhatsApp-ready', 'Prêt WhatsApp', 'جاهز لواتساب')}</span>
     </span>
   );
@@ -59,7 +57,7 @@ export const ContactConsentCheckbox: React.FC<{
   const bothChecked = Boolean(party.consentWhatsapp && party.consentEmail && !party.optOutAll);
 
   return (
-    <label className="flex items-center gap-2.5 min-h-[44px] px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--line)] cursor-pointer text-xs font-medium text-[var(--ink)]">
+    <label className="flex items-center gap-2.5 min-h-[44px] py-2 cursor-pointer text-[13.5px] font-medium text-[var(--ink)]">
       <input
         type="checkbox"
         checked={bothChecked}
@@ -144,11 +142,11 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
           e.stopPropagation();
           setOpen((v) => !v);
         }}
-        className={`min-h-[44px] ${
-          compact ? 'px-3 text-xs' : 'px-4 text-sm'
-        } rounded-xl bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] font-semibold inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer`}
+        className={`${
+          compact ? 'min-h-[40px] px-3.5 text-[13px]' : 'min-h-[44px] px-4 text-sm'
+        } rounded-xl bg-[var(--card)] border-0 text-[var(--ink)] font-medium inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors`}
       >
-        <Phone size={16} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
+        <Phone size={15} strokeWidth={1.8} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
         <span>{L('Contact', 'Contacter', 'تواصل')}</span>
         <ChevronDown
           size={15}

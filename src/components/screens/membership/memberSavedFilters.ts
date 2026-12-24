@@ -2,6 +2,7 @@ import { getLocalStorageItem, setLocalStorageItem } from '../../../config/localS
 import type { Member } from '../../../types';
 
 export const MEMBER_SAVED_FILTERS_STORAGE_KEY = 'atrium_member_saved_filters_v1';
+export const MEMBER_ROW_PREFS_STORAGE_KEY = 'atrium_member_row_prefs_v1';
 export const SAVED_FILTER_VALUE_PREFIX = 'saved:';
 export const MAX_SAVED_MEMBER_FILTERS = 4;
 export const MAX_SAVED_FILTER_NAME_LENGTH = 24;
@@ -99,10 +100,15 @@ function readAllSavedFiltersMap(): Record<string, SavedMemberFilter[]> {
   }
 }
 
-export function buildSavedFiltersScopeKey(businessId?: string | null, userId?: string | null): string {
+export function buildSavedFiltersScopeKey(
+  businessId?: string | null,
+  userId?: string | null,
+  category?: string | null
+): string {
   const b = (businessId || 'default').trim() || 'default';
   const u = (userId || 'anon').trim() || 'anon';
-  return `${b}::${u}`;
+  const c = category ? category.trim() : '';
+  return c ? `${c}::${b}::${u}` : `${b}::${u}`;
 }
 
 export function loadSavedMemberFilters(scopeKey: string): SavedMemberFilter[] {
@@ -179,6 +185,7 @@ export function createSavedMemberFilter(
 
 export function matchesAgeBucket(age: number | null, bucket: string): boolean {
   if (bucket === 'All') return true;
+  if (bucket === 'unspecified') return age === null;
   if (age === null) return false;
   if (bucket === 'under18') return age < 18;
   if (bucket === '18-25') return age >= 18 && age <= 25;
@@ -198,7 +205,12 @@ export function matchesMemberFilterCriteria(
     if (criteria.statusFilter === 'Active' && member.status !== 'Active') return false;
     if (criteria.statusFilter === 'Frozen' && member.status !== 'Frozen') return false;
     if (criteria.statusFilter === 'Expired' && member.status !== 'Expired') return false;
-    if (criteria.statusFilter === 'Expiring' && item.daysRemaining > expiryWarningDays) return false;
+    if (
+      criteria.statusFilter === 'Expiring' &&
+      (item.daysRemaining > expiryWarningDays || item.daysRemaining <= 0)
+    ) {
+      return false;
+    }
     if (
       criteria.statusFilter === 'Archived' &&
       member.status !== 'Banned' &&
@@ -279,4 +291,57 @@ export function summarizeFilterCriteria(
     parts.push(criteria.branchFilter);
   }
   return parts.join(' · ');
+}
+
+export interface MemberRowPrefs {
+  pinnedIds: string[];
+  favoriteIds: string[];
+}
+
+function readAllMemberRowPrefsMap(): Record<string, MemberRowPrefs> {
+  const raw = getLocalStorageItem(MEMBER_ROW_PREFS_STORAGE_KEY);
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+    return parsed as Record<string, MemberRowPrefs>;
+  } catch {
+    return {};
+  }
+}
+
+export function loadMemberRowPrefs(scopeKey: string): {
+  pinnedIds: Set<string>;
+  favoriteIds: Set<string>;
+} {
+  const map = readAllMemberRowPrefsMap();
+  const entry = map[scopeKey];
+  const pinnedIds = new Set<string>(
+    Array.isArray(entry?.pinnedIds)
+      ? entry.pinnedIds.filter((id): id is string => typeof id === 'string' && id.length > 0)
+      : []
+  );
+  const favoriteIds = new Set<string>(
+    Array.isArray(entry?.favoriteIds)
+      ? entry.favoriteIds.filter((id): id is string => typeof id === 'string' && id.length > 0)
+      : []
+  );
+  return { pinnedIds, favoriteIds };
+}
+
+export function persistMemberRowPrefs(
+  scopeKey: string,
+  pinnedIds: ReadonlySet<string>,
+  favoriteIds: ReadonlySet<string>
+): void {
+  const map = readAllMemberRowPrefsMap();
+  if (pinnedIds.size === 0 && favoriteIds.size === 0) {
+    delete map[scopeKey];
+  } else {
+    map[scopeKey] = {
+      pinnedIds: Array.from(pinnedIds),
+      favoriteIds: Array.from(favoriteIds),
+    };
+  }
+  setLocalStorageItem(MEMBER_ROW_PREFS_STORAGE_KEY, JSON.stringify(map));
 }

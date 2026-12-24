@@ -99,25 +99,20 @@ export const SidebarMembershipCard: React.FC<SidebarMembershipCardProps> = React
 
           {/* Bottom foreground copy resting on the hero dissolve */}
           <span className="relative z-10 w-full flex items-end justify-between gap-2">
-            <span className="min-w-0 flex-1 flex flex-col gap-[2px]">
+            <span className="min-w-0 flex-1 flex flex-col gap-[2px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]">
               <span
-                className="text-[9.5px] font-semibold leading-[12px] tracking-[0.14em] uppercase truncate"
+                className="text-[11px] font-medium leading-[14px] tracking-normal normal-case truncate"
                 style={{ color: ctx.accentHex }}
               >
                 {ctx.sidebarKicker}
               </span>
               <span
-                style={{
-                  fontFamily: isRtl
-                    ? "'Cairo', 'Barlow Condensed', sans-serif"
-                    : "'Barlow Condensed', 'Allo', sans-serif",
-                }}
-                className="text-[19px] font-bold leading-[20px] tracking-[0.03em] uppercase truncate text-[var(--hero-t)]"
+                className="text-[16px] font-semibold leading-[20px] tracking-[-0.02em] rtl:tracking-normal normal-case truncate text-[var(--hero-t)]"
               >
                 <span>{ctx.headlinePrefix} </span>
                 <span style={{ color: ctx.accentHex }}>{ctx.headlineAccentWord}</span>
               </span>
-              <span className="text-[11px] font-normal leading-[14px] text-[var(--hero-m)] tabular-nums truncate">
+              <span className="text-[12px] font-normal leading-[16px] text-[var(--hero-m)] tabular-nums truncate">
                 {ctx.sidebarSubtitle}
               </span>
             </span>

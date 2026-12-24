@@ -15,6 +15,9 @@ import {
   RefreshCw,
   X,
   QrCode,
+  Pin,
+  PinOff,
+  Star,
 } from 'lucide-react';
 import { compactFilterLabel } from '../../../utils/filterLexicon';
 import {
@@ -38,18 +41,21 @@ import {
   checkInMemberAction,
   retryCloudSyncAction,
   openFastSwitchAction,
+  requestFacilitySwitchAction,
   seedMockMembersForBranchAction,
   isSupabaseConfigured,
   showToast as showToastAction,
 } from '../../../services/store';
 import { pickLocalizedText, runUndoBatch } from '../../../services/undoEngine';
 import { resolveEmptyState } from '../../../atrium/components/EmptyState';
-import { Member } from '../../../types/index';
+import { BusinessCategory, Member } from '../../../types/index';
 import { calculateDaysRemaining, formatMoney, localizeStatus } from '../../../utils/rules';
 import { centimesToDzd } from '../../../utils/money';
 import { collectAutoRenewalCandidates } from '../../../utils/membershipDepth';
 import { selectCurrentBusinessConfigFromState } from '../../../services/store';
 import { resolveCategoryCapabilities } from '../../../utils/categoryCapabilities';
+import { normalizeBusinessCategory } from '../../../utils/staffRules';
+import { getActiveBranches, getActiveBusinesses } from '../../../utils/workspaceEngine';
 import { useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
 import { MemberSlideOverInspector } from './MemberSlideOverInspector';
 import { MemberFreezeModal } from './MemberLifecycleModals';
@@ -114,9 +120,11 @@ import {
   createSavedMemberFilter,
   isDefaultFilterCriteria,
   isSavedFilterValue,
+  loadMemberRowPrefs,
   loadSavedMemberFilters,
   matchesMemberFilterCriteria,
   normalizeSavedFilterName,
+  persistMemberRowPrefs,
   persistSavedMemberFilters,
   summarizeFilterCriteria,
 } from './memberSavedFilters';
@@ -179,10 +187,29 @@ interface PreparedMemberEntry {
 }
 
 export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, onEditMember }) => {
-  const { members, plans, branches, currentBranch, currentBusiness, currentBusinessConfig, crmCredentials, memberCheckIns, memberFreezeLogs, terminology, activeMembershipRole } = useAtriumSelector(
+  const {
+    members: currentBranchMembers,
+    allMembers,
+    plans,
+    businesses,
+    branches,
+    currentBranch,
+    currentBusiness,
+    currentBusinessConfig,
+    crmCredentials,
+    memberCheckIns,
+    memberFreezeLogs,
+    terminology,
+    activeMembershipRole,
+    authAccessScope,
+    actingStaffSession,
+    regionalBranchAssignments,
+  } = useAtriumSelector(
     (s) => ({
       members: selectCurrentMembersFromState(s),
+      allMembers: s.members,
       plans: selectCurrentPlansFromState(s),
+      businesses: s.businesses,
       branches: s.branches,
       currentBranch: selectCurrentBranchFromState(s),
       currentBusiness: selectCurrentBusinessFromState(s),
@@ -192,18 +219,28 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       memberFreezeLogs: selectCurrentMemberFreezeLogsFromState(s),
       terminology: selectTerminologyFromState(s),
       activeMembershipRole: s.activeMembershipRole,
+      authAccessScope: s.authAccessScope,
+      actingStaffSession: s.actingStaffSession,
+      regionalBranchAssignments: s.regionalBranchAssignments,
     }),
     shallowEqualObjects
+  );
+  const activeCategory = useMemo(
+    () =>
+      normalizeBusinessCategory(
+        currentBusiness?.category || 'membership_session'
+      ) as BusinessCategory,
+    [currentBusiness?.category]
   );
   const isReadOnlyAuditor = useIsReadOnlyAuditor();
   const capabilities = useMemo(
     () =>
       resolveCategoryCapabilities(
-        'membership_session',
+        activeCategory,
         activeMembershipRole || 'owner',
         currentBusinessConfig
       ),
-    [activeMembershipRole, currentBusinessConfig]
+    [activeCategory, activeMembershipRole, currentBusinessConfig]
   );
   const canIssueSmartPass = Boolean(
     capabilities.channels.clientCardCr80 || capabilities.channels.cameraQr
@@ -259,10 +296,86 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   const openFastSwitch = openFastSwitchAction;
   const showToast = showToastAction;
 
+  const currentBusinessId = currentBusiness?.id || currentBranch?.businessId || '';
+  const currentBranchId = currentBranch?.id || '';
+
+  const isExecutiveOwner = useMemo(() => {
+    if (actingStaffSession) return false;
+    if (authAccessScope) {
+      return authAccessScope.state === 'owner';
+    }
+    const roleLower = String(currentUser?.role || '').trim().toLowerCase();
+    return roleLower === 'owner' || roleLower === 'proprietaire';
+  }, [actingStaffSession, authAccessScope, currentUser?.role]);
+
+  const allowedSwitcherScope = useMemo(() => {
+    if (isExecutiveOwner) return null;
+    const bizIds = new Set<string>();
+    const branchIds = new Set<string>();
+    if (authAccessScope && authAccessScope.state === 'staff') {
+      for (const id of authAccessScope.allowedBusinessIds || []) {
+        if (id) bizIds.add(id);
+      }
+      for (const id of authAccessScope.allowedBranchIds || []) {
+        if (id) branchIds.add(id);
+      }
+      for (const sp of authAccessScope.availableSpaces || []) {
+        if (sp.businessId) bizIds.add(sp.businessId);
+        if (sp.branchId) branchIds.add(sp.branchId);
+      }
+    } else {
+      const staffId = (currentUser as any)?.id;
+      for (const a of regionalBranchAssignments || []) {
+        if (!a.deletedAt && staffId && a.staffId === staffId) {
+          if (a.businessId) bizIds.add(a.businessId);
+          if (a.branchId) branchIds.add(a.branchId);
+        }
+      }
+    }
+    if (currentBusinessId) bizIds.add(currentBusinessId);
+    if (currentBranchId) branchIds.add(currentBranchId);
+    return { bizIds, branchIds };
+  }, [
+    isExecutiveOwner,
+    authAccessScope,
+    regionalBranchAssignments,
+    currentUser,
+    currentBusinessId,
+    currentBranchId,
+  ]);
+
+  const accessibleCurrentBizBranches = useMemo(() => {
+    const active = getActiveBranches(branches || [], currentBusinessId);
+    if (!allowedSwitcherScope) return active;
+    return active.filter((br) => allowedSwitcherScope.branchIds.has(br.id));
+  }, [branches, currentBusinessId, allowedSwitcherScope]);
+
+  const accessibleOtherBusinesses = useMemo(() => {
+    const allActive = getActiveBusinesses(businesses || []);
+    return allActive.filter((biz) => {
+      if (biz.id === currentBusinessId) return false;
+      if (!allowedSwitcherScope) return true;
+      if (allowedSwitcherScope.bizIds.has(biz.id)) return true;
+      return getActiveBranches(branches || [], biz.id).some((br) =>
+        allowedSwitcherScope.branchIds.has(br.id)
+      );
+    });
+  }, [businesses, branches, currentBusinessId, allowedSwitcherScope]);
+
+  const members = useMemo(() => {
+    if (accessibleCurrentBizBranches.length <= 1) return currentBranchMembers;
+    const allowedIds = new Set(accessibleCurrentBizBranches.map((br) => br.id));
+    if (currentBranchId) allowedIds.add(currentBranchId);
+    const scoped = (allMembers || []).filter(
+      (m) => !m.deletedAt && (allowedIds.has(m.facilityId) || (m.branchId && allowedIds.has(m.branchId)))
+    );
+    return scoped.length > 0 ? scoped : currentBranchMembers;
+  }, [accessibleCurrentBizBranches, allMembers, currentBranchId, currentBranchMembers]);
+
   useEffect(() => {
     const branchId = currentBranch?.id;
     if (!branchId || isSupabaseConfigured()) return;
-    if (members.length > 0 || SEEDED_MOCK_MEMBER_BRANCHES.has(branchId)) return;
+    if (currentBranchMembers.length > 0 || SEEDED_MOCK_MEMBER_BRANCHES.has(branchId)) return;
     SEEDED_MOCK_MEMBER_BRANCHES.add(branchId);
     const tenantId = currentBranch.businessId || currentBusiness?.id || branchId;
     const mockMembers = buildMockMembershipMembers({
@@ -272,7 +385,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       plans,
     });
     seedMockMembersForBranchAction(branchId, mockMembers);
-  }, [currentBranch?.id, currentBranch?.businessId, currentBusiness?.id, members.length, plans]);
+  }, [currentBranch?.id, currentBranch?.businessId, currentBusiness?.id, currentBranchMembers.length, plans]);
 
   const [statusFilter, setStatusFilter] = useState('All');
   const [genderFilter, setGenderFilter] = useState('All');
@@ -285,21 +398,33 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   const savedFiltersScopeKey = useMemo(
     () =>
       buildSavedFiltersScopeKey(
-        currentBusiness?.id || currentBranch?.businessId,
-        (currentUser as any)?.id || (currentUser as any)?.email
+        currentBusinessId,
+        (currentUser as any)?.id || (currentUser as any)?.email,
+        activeCategory
       ),
-    [currentBusiness?.id, currentBranch?.businessId, currentUser]
+    [currentBusinessId, currentUser, activeCategory]
   );
   const [savedFilters, setSavedFilters] = useState<SavedMemberFilter[]>(() =>
     loadSavedMemberFilters(savedFiltersScopeKey)
   );
   const [activeSavedFilterId, setActiveSavedFilterId] = useState<string | null>(null);
+  const [pinnedMemberIds, setPinnedMemberIds] = useState<Set<string>>(
+    () => loadMemberRowPrefs(savedFiltersScopeKey).pinnedIds
+  );
+  const [favoriteMemberIds, setFavoriteMemberIds] = useState<Set<string>>(
+    () => loadMemberRowPrefs(savedFiltersScopeKey).favoriteIds
+  );
   const loadedScopeRef = useRef(savedFiltersScopeKey);
   useEffect(() => {
     if (loadedScopeRef.current === savedFiltersScopeKey) return;
     loadedScopeRef.current = savedFiltersScopeKey;
     setSavedFilters(loadSavedMemberFilters(savedFiltersScopeKey));
+    const prefs = loadMemberRowPrefs(savedFiltersScopeKey);
+    setPinnedMemberIds(prefs.pinnedIds);
+    setFavoriteMemberIds(prefs.favoriteIds);
     setActiveSavedFilterId(null);
+    setPlanFilter('All');
+    setBranchFilter('All');
   }, [savedFiltersScopeKey]);
   const viewTransition = useTabTransition(viewMode, { kind: 'segmented', preserveLayoutBetween: COLLECTION_MORPH_MODES });
   const displayViewMode = viewTransition.settledTab;
@@ -312,7 +437,6 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   const deferredBranchFilter = branchFilter;
 
   const [selectedMemberIds, setSelectedMemberIds] = useState<Set<string>>(() => new Set());
-  const [pinnedMemberIds, setPinnedMemberIds] = useState<Set<string>>(() => new Set());
   const [expandedMemberIds, setExpandedMemberIds] = useState<Set<string>>(() => new Set());
   const [memberSortBy, setMemberSortBy] = useState('member');
   const [memberSortDir, setMemberSortDir] = useState<'asc' | 'desc'>('asc');
@@ -443,7 +567,9 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     setGenderFilter('All');
     setAgeGroupFilter('All');
     setBranchFilter('All');
-    setStatusFilter((prev) => (prev === 'Expired' || prev === 'Archived' ? 'All' : prev));
+    setStatusFilter((prev) =>
+      prev === 'Expired' || prev === 'Frozen' || prev === 'Archived' ? 'All' : prev
+    );
     setSearchQuery('');
     setActiveSavedFilterId(null);
     setIsFilterPopoverOpen(false);
@@ -560,7 +686,8 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         title: member.fullName || 'Adhérent',
         subline: phone || member.email || '—',
         avatarColor: getMemberInitialsColor(member.fullName),
-        vipBadge: pinnedMemberIds.has(member.id) ? 'VIP' : undefined,
+        isPinned: pinnedMemberIds.has(member.id),
+        isFavorite: favoriteMemberIds.has(member.id),
         categoryLabel: member.membershipPlanName || 'Full Access Monthly',
         statusLabel,
         statusVariant: isBlocked ? 'blocked' : isFrozen ? 'info' : isExpired ? 'expired' : 'active',
@@ -578,9 +705,14 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         notes: member.notes,
         detailCol1: {
           heading: language === 'ar' ? 'التواصل والفرع' : language === 'fr' ? 'Contact & Branche' : 'Contact & Branch',
-          primaryText: phone || 'Non renseigné',
-          secondaryText: member.email || 'E-mail non renseigné',
+          primaryText:
+            phone || (language === 'ar' ? 'غير مسجل' : language === 'fr' ? 'Non renseigné' : 'Not provided'),
+          secondaryText:
+            member.email ||
+            (language === 'ar' ? 'البريد غير مسجل' : language === 'fr' ? 'E-mail non renseigné' : 'No email provided'),
           tertiaryText: branchInfo.name,
+          copyValuePrimary: phone || undefined,
+          copyValueSecondary: member.email || undefined,
         },
         detailCol2: {
           heading: language === 'ar' ? 'الحصص والرصيد' : language === 'fr' ? 'Séances & Solde' : 'Sessions & Balance',
@@ -602,6 +734,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
             language === 'ar' ? 'حصص متبقية' : language === 'fr' ? 'séances restantes' : 'sessions left'
           }`,
           tertiaryText: member.membershipPlanName || 'Standard',
+          tertiaryTone: 'muted',
         },
       };
 
@@ -620,7 +753,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         rowData,
       };
     });
-  }, [members, daysRemainingByDate, branchesById, currentBranch, language, pinnedMemberIds, currency]);
+  }, [members, daysRemainingByDate, branchesById, currentBranch, language, pinnedMemberIds, favoriteMemberIds, currency]);
 
   const {
     activeMembersCount,
@@ -1159,9 +1292,19 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     (id: string) => {
       const m = membersByIdRef.current.get(String(id));
       if (!m) return;
+      const key = String(m.id);
+      if (pinnedMemberIds.has(key) || favoriteMemberIds.has(key)) {
+        const nextPinned = new Set(pinnedMemberIds);
+        const nextFavorites = new Set(favoriteMemberIds);
+        nextPinned.delete(key);
+        nextFavorites.delete(key);
+        setPinnedMemberIds(nextPinned);
+        setFavoriteMemberIds(nextFavorites);
+        persistMemberRowPrefs(savedFiltersScopeKey, nextPinned, nextFavorites);
+      }
       deleteMember(m.id);
     },
-    [deleteMember]
+    [deleteMember, pinnedMemberIds, favoriteMemberIds, savedFiltersScopeKey]
   );
 
   const handleRenewRow = useCallback(
@@ -1197,22 +1340,81 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       const m = membersByIdRef.current.get(key);
       setPinnedMemberIds((prev) => {
         const next = new Set(prev);
-        if (next.has(key)) {
-          next.delete(key);
-          if (m) showToast({ type: 'info', title: 'Détaché', message: `${m.fullName} détaché` });
-        } else {
-          next.add(key);
-          if (m)
-            showToast({
-              type: 'success',
-              title: 'Épinglé',
-              message: `${m.fullName} épinglé en tête`,
-            });
+        const willPin = !next.has(key);
+        if (willPin) next.add(key);
+        else next.delete(key);
+        persistMemberRowPrefs(savedFiltersScopeKey, next, favoriteMemberIds);
+        if (m) {
+          showToast({
+            type: willPin ? 'success' : 'info',
+            title: willPin
+              ? language === 'ar' ? 'تم التثبيت' : language === 'en' ? 'Pinned' : 'Épinglé'
+              : language === 'ar' ? 'تم إلغاء التثبيت' : language === 'en' ? 'Unpinned' : 'Détaché',
+            message: m.fullName,
+          });
         }
         return next;
       });
     },
-    [showToast]
+    [showToast, savedFiltersScopeKey, favoriteMemberIds, language]
+  );
+
+  const handleToggleFavoriteRow = useCallback(
+    (id: string) => {
+      const key = String(id);
+      const m = membersByIdRef.current.get(key);
+      setFavoriteMemberIds((prev) => {
+        const next = new Set(prev);
+        const willFav = !next.has(key);
+        if (willFav) next.add(key);
+        else next.delete(key);
+        persistMemberRowPrefs(savedFiltersScopeKey, pinnedMemberIds, next);
+        if (m) {
+          showToast({
+            type: willFav ? 'success' : 'info',
+            title: willFav
+              ? language === 'ar' ? 'أُضيف للمفضلة' : language === 'en' ? 'Added to favorites' : 'Ajouté aux favoris'
+              : language === 'ar' ? 'أُزيل من المفضلة' : language === 'en' ? 'Removed from favorites' : 'Retiré des favoris',
+            message: m.fullName,
+          });
+        }
+        return next;
+      });
+    },
+    [showToast, savedFiltersScopeKey, pinnedMemberIds, language]
+  );
+
+  const handleBranchDropdownChange = useCallback(
+    (val: string) => {
+      if (val.startsWith('biz::')) {
+        const businessId = val.slice(5);
+        const bizBranches = getActiveBranches(branches || [], businessId);
+        const allowedBizBranches = allowedSwitcherScope
+          ? bizBranches.filter((br) => allowedSwitcherScope.branchIds.has(br.id))
+          : bizBranches;
+        const targetBranch =
+          allowedBizBranches.find((br) => br.isMainBranch) ||
+          allowedBizBranches[0] ||
+          bizBranches.find((br) => br.isMainBranch) ||
+          bizBranches[0];
+        if (targetBranch) {
+          requestFacilitySwitchAction({
+            businessId,
+            branchId: targetBranch.id,
+            source: 'workspace',
+          });
+        } else {
+          requestFacilitySwitchAction({
+            businessId,
+            source: 'workspace',
+          });
+        }
+        setIsFilterPopoverOpen(false);
+        return;
+      }
+      setBranchFilter(val);
+    },
+    [branches, allowedSwitcherScope]
   );
 
   useEffect(() => {
@@ -1235,7 +1437,11 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       if (!hit) return;
       setSearchQuery('');
       setStatusFilter('All');
+      setPlanFilter('All');
+      setGenderFilter('All');
+      setAgeGroupFilter('All');
       setBranchFilter('All');
+      setActiveSavedFilterId(null);
       selectMember(hit.id);
     };
     window.addEventListener('atrium-member-created', handleCreated);
@@ -1257,10 +1463,20 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   );
   const handleInspectorDelete = useCallback(
     (m: Member) => {
+      const key = String(m.id);
+      if (pinnedMemberIds.has(key) || favoriteMemberIds.has(key)) {
+        const nextPinned = new Set(pinnedMemberIds);
+        const nextFavorites = new Set(favoriteMemberIds);
+        nextPinned.delete(key);
+        nextFavorites.delete(key);
+        setPinnedMemberIds(nextPinned);
+        setFavoriteMemberIds(nextFavorites);
+        persistMemberRowPrefs(savedFiltersScopeKey, nextPinned, nextFavorites);
+      }
       deleteMember(m.id);
       closeDetail();
     },
-    [deleteMember, closeDetail]
+    [deleteMember, closeDetail, pinnedMemberIds, favoriteMemberIds, savedFiltersScopeKey]
   );
   const handleInspectorCheckIn = useCallback(
     (m: Member) => {
@@ -1365,8 +1581,22 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         ids.forEach((id) => deleteMember(id));
       }
     );
+    if (ids.size > 0) {
+      let changed = false;
+      const nextPinned = new Set(pinnedMemberIds);
+      const nextFavorites = new Set(favoriteMemberIds);
+      ids.forEach((id) => {
+        if (nextPinned.delete(id)) changed = true;
+        if (nextFavorites.delete(id)) changed = true;
+      });
+      if (changed) {
+        setPinnedMemberIds(nextPinned);
+        setFavoriteMemberIds(nextFavorites);
+        persistMemberRowPrefs(savedFiltersScopeKey, nextPinned, nextFavorites);
+      }
+    }
     setSelectedMemberIds(new Set());
-  }, [isReadOnlyAuditor, deleteMember, language]);
+  }, [isReadOnlyAuditor, deleteMember, language, pinnedMemberIds, favoriteMemberIds, savedFiltersScopeKey]);
 
   const handleExportCSV = useCallback(() => {
     const list = displayMembersRef.current;
@@ -1550,23 +1780,64 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
 
   const getDetailActions = useCallback(
     (m: Member): KineticDetailAction[] => {
+      const isPinned = pinnedMemberIds.has(m.id);
+      const isFavorite = favoriteMemberIds.has(m.id);
+      const pinAction: KineticDetailAction = {
+        id: 'pin',
+        label: isPinned
+          ? language === 'ar' ? 'إلغاء التثبيت' : language === 'en' ? 'Unpin' : 'Détacher'
+          : language === 'ar' ? 'تثبيت' : language === 'en' ? 'Pin' : 'Épingler',
+        tooltip: isPinned
+          ? language === 'ar' ? 'إلغاء تثبيت العضو من الأعلى' : language === 'en' ? 'Unpin from top' : 'Détacher du haut de la liste'
+          : language === 'ar' ? 'تثبيت العضو في الأعلى' : language === 'en' ? 'Pin to top of list' : 'Épingler en haut de la liste',
+        icon: isPinned ? (
+          <PinOff size={15} strokeWidth={1.9} aria-hidden="true" />
+        ) : (
+          <Pin size={15} strokeWidth={1.9} aria-hidden="true" />
+        ),
+        isActive: isPinned,
+        activeTone: 'accent',
+        onClick: () => handleTogglePinRow(m.id),
+      };
+      const favoriteAction: KineticDetailAction = {
+        id: 'favorite',
+        label: isFavorite
+          ? language === 'ar' ? 'مفضل' : language === 'en' ? 'Favorited' : 'Favori'
+          : language === 'ar' ? 'مفضلة' : language === 'en' ? 'Favorite' : 'Favori',
+        tooltip: isFavorite
+          ? language === 'ar' ? 'إزالة من المفضلة' : language === 'en' ? 'Remove from favorites' : 'Retirer des favoris'
+          : language === 'ar' ? 'إضافة إلى المفضلة' : language === 'en' ? 'Add to favorites' : 'Ajouter aux favoris',
+        icon: (
+          <Star
+            size={15}
+            strokeWidth={1.9}
+            aria-hidden="true"
+            className={isFavorite ? 'fill-current' : ''}
+          />
+        ),
+        isActive: isFavorite,
+        activeTone: 'warn',
+        onClick: () => handleToggleFavoriteRow(m.id),
+      };
+
       if (isReadOnlyAuditor) {
         const readOnlyActions: KineticDetailAction[] = [
           {
             id: 'details',
-            label: language === 'ar' ? 'فتح الملف' : language === 'en' ? 'Open Profile' : 'Ouvrir fiche',
-            icon: <Eye size={20} strokeWidth={1.8} aria-hidden="true" />,
+            label: language === 'ar' ? 'الملف' : language === 'en' ? 'Profile' : 'Fiche',
+            icon: <Eye size={15} strokeWidth={1.9} aria-hidden="true" />,
             onClick: () => handleOpenRowDetails(m.id),
           },
         ];
         if (canIssueSmartPass) {
           readOnlyActions.push({
             id: 'smart_pass',
-            label: 'Smart Pass QR/NFC',
-            icon: <QrCode size={20} strokeWidth={1.8} aria-hidden="true" />,
+            label: 'Smart Pass',
+            icon: <QrCode size={15} strokeWidth={1.9} aria-hidden="true" />,
             onClick: () => setSmartPassMember(m),
           });
         }
+        readOnlyActions.push(pinAction, favoriteAction);
         return readOnlyActions;
       }
       const isBlocked =
@@ -1575,30 +1846,30 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       const detailActions: KineticDetailAction[] = [
         {
           id: 'details',
-          label: 'Ouvrir fiche',
-          icon: <Eye size={20} strokeWidth={1.8} aria-hidden="true" />,
+          label: language === 'ar' ? 'الملف' : language === 'en' ? 'Profile' : 'Fiche',
+          icon: <Eye size={15} strokeWidth={1.9} aria-hidden="true" />,
           onClick: () => handleOpenRowDetails(m.id),
         },
       ];
       if (canIssueSmartPass) {
         detailActions.push({
           id: 'smart_pass',
-          label: 'Smart Pass QR/NFC',
-          icon: <QrCode size={20} strokeWidth={1.8} aria-hidden="true" />,
+          label: 'Smart Pass',
+          icon: <QrCode size={15} strokeWidth={1.9} aria-hidden="true" />,
           onClick: () => setSmartPassMember(m),
         });
       }
       detailActions.push(
         {
           id: 'edit',
-          label: 'Modifier',
-          icon: <Edit size={20} strokeWidth={1.8} aria-hidden="true" />,
+          label: language === 'ar' ? 'تعديل' : language === 'en' ? 'Edit' : 'Modifier',
+          icon: <Edit size={15} strokeWidth={1.9} aria-hidden="true" />,
           onClick: () => handleEditRow(m.id),
         },
         {
           id: 'pay',
-          label: 'Facturation',
-          icon: <CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />,
+          label: language === 'ar' ? 'الفوترة' : language === 'en' ? 'Billing' : 'Facturation',
+          icon: <CreditCard size={15} strokeWidth={1.9} aria-hidden="true" />,
           onClick: () => {
             setPanelInitialTab('billing');
             selectMember(m.id);
@@ -1606,24 +1877,30 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         },
         {
           id: 'renew',
-          label: 'Renouveler',
-          icon: <RotateCcw size={20} strokeWidth={1.8} aria-hidden="true" />,
+          label: language === 'ar' ? 'تجديد' : language === 'en' ? 'Renew' : 'Renouveler',
+          icon: <RotateCcw size={15} strokeWidth={1.9} aria-hidden="true" />,
           onClick: () => handleRenewRow(m.id),
         },
         {
           id: 'status',
-          label: isBlocked ? 'Débloquer' : isFrozen ? 'Reprendre' : 'Geler',
+          label: isBlocked
+            ? language === 'ar' ? 'فك الحظر' : language === 'en' ? 'Unblock' : 'Débloquer'
+            : isFrozen
+            ? language === 'ar' ? 'استئناف' : language === 'en' ? 'Resume' : 'Reprendre'
+            : language === 'ar' ? 'تجميد' : language === 'en' ? 'Freeze' : 'Geler',
           icon: isBlocked || isFrozen ? (
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Unlock size={16} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Unlock size={15} strokeWidth={1.9} aria-hidden="true" /></span>
           ) : (
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><Lock size={16} strokeWidth={2} aria-hidden="true" /></span>
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><Lock size={15} strokeWidth={1.9} aria-hidden="true" /></span>
           ),
           onClick: () => handleToggleStatusRow(m.id),
         },
+        pinAction,
+        favoriteAction,
         {
           id: 'delete',
-          label: 'Supprimer',
-          icon: <span className="inline-flex items-center justify-center shrink-0 text-[var(--atr-danger)]"><Trash2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>,
+          label: language === 'ar' ? 'حذف' : language === 'en' ? 'Delete' : 'Supprimer',
+          icon: <span className="inline-flex items-center justify-center shrink-0 text-[var(--atr-danger)]"><Trash2 size={15} strokeWidth={1.9} aria-hidden="true" /></span>,
           onClick: () => handleDeleteRow(m.id),
         }
       );
@@ -1633,6 +1910,10 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       isReadOnlyAuditor,
       canIssueSmartPass,
       language,
+      pinnedMemberIds,
+      favoriteMemberIds,
+      handleTogglePinRow,
+      handleToggleFavoriteRow,
       handleOpenRowDetails,
       handleEditRow,
       selectMember,
@@ -1642,23 +1923,99 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     ]
   );
 
+  const branchDropdownOptions = useMemo(() => {
+    const countsByBranchName = new Map<string, number>();
+    for (const opt of branchOptionsWithCounts) {
+      countsByBranchName.set(opt.value, opt.count);
+    }
+    const branchGroupLabel =
+      accessibleOtherBusinesses.length > 0
+        ? language === 'ar' ? 'فروع هذه المنشأة' : language === 'fr' ? 'Branches de cet espace' : 'Branches'
+        : undefined;
+    const businessGroupLabel =
+      language === 'ar' ? 'منشآت أخرى' : language === 'fr' ? 'Autres établissements' : 'Other businesses';
+
+    const opts: Array<{
+      value: string;
+      label: string;
+      sublabel?: string;
+      count?: number;
+      tooltip?: string;
+      group?: string;
+    }> = [
+      {
+        value: 'All',
+        label: language === 'ar' ? 'كل الفروع' : language === 'fr' ? 'Toutes les branches' : 'All Branches',
+        count: members.length,
+        group: branchGroupLabel,
+      },
+    ];
+
+    const seenNames = new Set<string>();
+    for (const br of accessibleCurrentBizBranches) {
+      const name = br.name || br.id;
+      seenNames.add(name);
+      opts.push({
+        value: name,
+        label: name,
+        count: countsByBranchName.get(name) ?? 0,
+        tooltip: name,
+        group: branchGroupLabel,
+      });
+    }
+    for (const extra of branchOptionsWithCounts) {
+      if (!seenNames.has(extra.value)) {
+        opts.push({
+          value: extra.value,
+          label: extra.label,
+          count: extra.count,
+          tooltip: extra.label,
+          group: branchGroupLabel,
+        });
+      }
+    }
+
+    for (const biz of accessibleOtherBusinesses) {
+      const bizBranches = getActiveBranches(branches || [], biz.id);
+      const countLabel =
+        bizBranches.length > 0
+          ? language === 'ar'
+            ? `${bizBranches.length} فروع`
+            : language === 'fr'
+            ? `${bizBranches.length} branche${bizBranches.length > 1 ? 's' : ''}`
+            : `${bizBranches.length} branch${bizBranches.length > 1 ? 'es' : ''}`
+          : undefined;
+      opts.push({
+        value: `biz::${biz.id}`,
+        label: biz.name || biz.id,
+        sublabel: countLabel,
+        tooltip: biz.name || biz.id,
+        group: businessGroupLabel,
+      });
+    }
+
+    return opts;
+  }, [
+    accessibleCurrentBizBranches,
+    accessibleOtherBusinesses,
+    branchOptionsWithCounts,
+    branches,
+    language,
+    members.length,
+  ]);
+
   const filterSections = useMemo<KineticFilterSection[]>(
     () => [
       {
         id: 'branch',
-        label: language === 'ar' ? 'الفرع' : language === 'fr' ? 'Branche' : 'Branch',
+        label:
+          accessibleOtherBusinesses.length > 0
+            ? language === 'ar' ? 'الفرع / المنشأة' : language === 'fr' ? 'Branche / Établissement' : 'Branch / Business'
+            : language === 'ar' ? 'الفرع' : language === 'fr' ? 'Branche' : 'Branch',
         value: branchFilter,
-        onChange: setBranchFilter,
-        kind: 'tiles',
-        columns: 2,
-        options: [
-          {
-            value: 'All',
-            label: language === 'ar' ? 'كل الفروع' : language === 'fr' ? 'Toutes les branches' : 'All Branches',
-            count: members.length,
-          },
-          ...branchOptionsWithCounts,
-        ],
+        onChange: handleBranchDropdownChange,
+        kind: 'select',
+        options: branchDropdownOptions,
       },
       {
         id: 'gender',
@@ -1721,9 +2078,10 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     ],
     [
       language,
+      accessibleOtherBusinesses.length,
       branchFilter,
-      members.length,
-      branchOptionsWithCounts,
+      handleBranchDropdownChange,
+      branchDropdownOptions,
       genderFilter,
       genderFilterOptions,
       ageGroupFilter,
@@ -1777,7 +2135,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         onRemove: () => setPlanFilter('All'),
       });
     }
-    if (statusFilter === 'Expired' || statusFilter === 'Archived') {
+    if (statusFilter === 'Expired' || statusFilter === 'Frozen' || statusFilter === 'Archived') {
       chips.push({
         key: 'status',
         label: localizeStatus(statusFilter, language),
@@ -2057,7 +2415,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         onChange={handleImportCsv}
       />
       <ScreenHeaderBar
-        title={resolveScreenTitle('membership_session', 'members', language)}
+        title={resolveScreenTitle(activeCategory, 'members', language)}
         secondaryActions={
           <MemberKpisDropdown
             language={language}
@@ -2173,6 +2531,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
             expandedIds={expandedMemberIds}
             selectedIds={selectedMemberIds}
             pinnedIds={pinnedMemberIds}
+            favoriteIds={favoriteMemberIds}
             openItemId={isDetailOpen ? selectedMember?.id ?? null : null}
             sortBy={memberSortBy}
             sortDir={memberSortDir}
@@ -2218,7 +2577,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         isOpen={isFilterPopoverOpen}
         onClose={closeFilterPopover}
         triggerRef={filterButtonRef}
-        placement={language === 'ar' ? 'bottom-end' : 'bottom-start'}
+        placement="bottom-start"
         language={language}
         displayCount={displayMembers.length}
         entityPluralLabel={membersLower}
@@ -2575,7 +2934,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       {(smartPassMember || (batchBadgeMembers && batchBadgeMembers.length > 0)) && (() => {
         const toSubject = (m: Member): ClientSmartPassSubject => ({
           id: m.id,
-          vertical: 'membership_session',
+          vertical: activeCategory,
           businessId: m.businessId || currentBusiness?.id,
           branchName: resolveRecordBranch(m, branchesById, currentBranch, language).name,
           fullName: m.fullName,
@@ -2603,7 +2962,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
             credentials={crmCredentials.filter((c) => c.entityId === primary.id && c.status === 'active')}
             onBindCredential={async ({ type, value, label }) => {
               upsertCrmCredential({
-                sourceVertical: 'membership_session',
+                sourceVertical: activeCategory,
                 entityId: primary.id,
                 credentialType: type,
                 credentialValue: value,

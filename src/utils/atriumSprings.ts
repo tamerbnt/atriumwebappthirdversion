@@ -952,8 +952,14 @@ export function calculatePopoverPlacement(
   let left = alignRight ? targetRect.right - panelWidth : targetRect.left;
   left = Math.min(Math.max(padding, left), Math.max(padding, viewport.width - panelWidth - padding));
 
+  const maxTop = Math.max(padding, viewport.height - padding - panelHeight);
+  const rawTop = flipToTop
+    ? targetRect.top - offset - panelHeight
+    : targetRect.bottom + offset;
+  const top = Math.min(Math.max(padding, rawTop), maxTop);
+
   return {
-    top: flipToTop ? Math.max(padding, targetRect.top - offset - panelHeight) : targetRect.bottom + offset,
+    top,
     left,
     side: flipToTop ? 'up' : 'down',
   };

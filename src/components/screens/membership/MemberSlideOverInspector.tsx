@@ -15,7 +15,6 @@ import {
   Check,
   Trash2,
   Plus,
-  ShieldCheck,
   Printer,
   PauseCircle,
   PlayCircle,
@@ -745,13 +744,13 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
     : isExpired
     ? L('Expired', 'Expiré', 'منتهي')
     : L('Active', 'Actif', 'نشط');
-  const statusPillCls = isBlocked
-    ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+  const statusTextCls = isBlocked
+    ? 'text-[var(--danger-fg)]'
     : isFrozenStatus
-    ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+    ? 'text-[var(--info-fg)]'
     : isExpired
-    ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-    : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]';
+    ? 'text-[var(--warn-fg)]'
+    : 'text-[var(--ok-fg)]';
 
   const balanceAmount = Math.round((activeMember as any)?.balance || 0);
 
@@ -794,117 +793,137 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
         aria-labelledby="member-drawer-title"
         data-sq="panel"
         data-sq-border="solid"
-        className="pnl pnl-inspector fixed end-[14px] top-[14px] bottom-[14px] w-[clamp(420px,42vw,680px)] max-w-[calc(100vw-28px)] z-[51] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)] flex flex-col overflow-hidden font-sans select-none"
+        className="pnl pnl-inspector fixed end-[14px] top-[14px] bottom-[14px] w-[clamp(420px,42vw,680px)] max-w-[calc(100vw-28px)] z-[51] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)] flex flex-col overflow-hidden [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] select-none"
       >
         {activeMember && (
           <>
-            {/* COMPACT HEADER (.ph) */}
-            <div className="ph flex gap-3 items-start px-5 pt-3.5 pb-2">
-              <span
-                data-sq="tile-lg"
-                data-sq-border="none"
-                className="pav w-12 h-12 bg-[var(--pri)] text-[var(--on-pri)] font-semibold t-label grid place-items-center shrink-0"
-                aria-hidden="true"
-              >
-                {initials}
-              </span>
-
-              <div className="pt flex-1 min-w-0">
-                <h2
-                  id="member-drawer-title"
-                  className="m-0 mb-1 font-semibold t-dialog leading-tight text-[var(--ink)] truncate"
-                >
-                  {memberName}
-                </h2>
-                <div className="pills flex gap-1.5 flex-wrap">
-                  <span className="pill inline-flex items-center px-2 py-[2px] rounded-full t-small font-medium bg-[var(--atr-hl)] text-[var(--atr-acc-text)] truncate max-w-full">
-                    {planName}
-                  </span>
-                  {memberBranch && (
-                    <span className="pill inline-flex items-center px-2 py-[2px] rounded-full t-small font-medium bg-[var(--chip)] text-[var(--ink)] truncate max-w-full">
-                      {memberBranch.name}
-                    </span>
-                  )}
-                  <span className={`pill inline-flex items-center gap-1.5 px-2 py-[2px] rounded-full t-small font-medium ${statusPillCls}`}>
-                    <i className="w-1.5 h-1.5 rounded-full bg-current" />
-                    {statusLabel}
-                  </span>
-                  {!isBlocked && (
-                    <span className="pill inline-flex items-center gap-1 px-2 py-[2px] rounded-full t-small font-medium bg-[var(--ok-bg)] text-[var(--ok-fg)]">
-                      <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-                      {L('Verified', 'Vérifié', 'موثق')}
-                    </span>
-                  )}
-                </div>
-                <small className="block mt-1 tabular-nums t-cap text-[var(--muted)]">
-                  ID: NFC-{activeMember.id.slice(0, 8).toUpperCase()}
-                </small>
-              </div>
-
-              <div className="pnav flex gap-2 shrink-0">
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  disabled={!hasPrev}
-                  onClick={() => handleStep(-1)}
-                  aria-label={L('Previous member', 'Adhérent précédent', 'العضو السابق')}
-                  title={L('Previous member', 'Adhérent précédent', 'العضو السابق')}
-                  className="w-[34px] h-[34px] rounded-full bg-[var(--chip)] grid place-items-center p-0 text-[var(--ink)] hover:not-disabled:bg-[var(--atr-hl)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                >
-                  <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  disabled={!hasNext}
-                  onClick={() => handleStep(1)}
-                  aria-label={L('Next member', 'Adhérent suivant', 'العضو التالي')}
-                  title={L('Next member', 'Adhérent suivant', 'العضو التالي')}
-                  className="w-[34px] h-[34px] rounded-full bg-[var(--chip)] grid place-items-center p-0 text-[var(--ink)] hover:not-disabled:bg-[var(--atr-hl)] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
-                >
-                  <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
-                {canExpand && (
+            {/* Calm two-tier header: utility bar above, full-width identity below */}
+            <div className="ph px-5 sm:px-6 pt-3.5 pb-4">
+              <div className="pnav flex items-center justify-between gap-2 pb-2.5">
+                <div className="flex items-center gap-1">
                   <button
                     type="button"
                     data-no-liquid="true"
-                    onClick={() => setIsExpanded((prev) => !prev)}
-                    aria-expanded={isExpanded}
-                    aria-label={
-                      isExpanded
-                        ? L('Collapse drawer', 'Réduire le panneau', 'تصغير اللوحة')
-                        : L('Expand drawer', 'Agrandir le panneau', 'توسيع اللوحة')
-                    }
-                    title={
-                      isExpanded
-                        ? L('Collapse', 'Réduire', 'تصغير')
-                        : L('Expand', 'Agrandir', 'توسيع')
-                    }
-                    className="w-[34px] h-[34px] rounded-full bg-[var(--chip)] grid place-items-center p-0 text-[var(--ink)] hover:bg-[var(--atr-hl)] cursor-pointer transition-colors"
+                    disabled={!hasPrev}
+                    onClick={() => handleStep(-1)}
+                    aria-label={L('Previous member', 'Adhérent précédent', 'العضو السابق')}
+                    title={L('Previous member', 'Adhérent précédent', 'العضو السابق')}
+                    className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:not-disabled:bg-[var(--hover)] hover:not-disabled:text-[var(--ink)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
                   >
-                    {isExpanded ? (
-                      <Minimize2 size={16} strokeWidth={2} aria-hidden="true" />
-                    ) : (
-                      <Maximize2 size={16} strokeWidth={2} aria-hidden="true" />
-                    )}
+                    <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
                   </button>
-                )}
-                <button
-                  ref={closeBtnRef}
-                  type="button"
-                  data-no-liquid="true"
-                  onClick={onClose}
-                  aria-label={L('Close drawer', 'Fermer la fiche', 'إغلاق اللوحة')}
-                  title={L('Close', 'Fermer', 'إغلاق')}
-                  className="w-[34px] h-[34px] rounded-full bg-[var(--chip)] grid place-items-center p-0 text-[var(--ink)] hover:bg-[var(--atr-hl)] cursor-pointer transition-colors"
+                  <button
+                    type="button"
+                    data-no-liquid="true"
+                    disabled={!hasNext}
+                    onClick={() => handleStep(1)}
+                    aria-label={L('Next member', 'Adhérent suivant', 'العضو التالي')}
+                    title={L('Next member', 'Adhérent suivant', 'العضو التالي')}
+                    className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:not-disabled:bg-[var(--hover)] hover:not-disabled:text-[var(--ink)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                  >
+                    <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                  {currentIndex >= 0 && allMembers.length > 0 && (
+                    <span className="ms-1 text-[12px] tabular-nums text-[var(--muted)] font-medium">
+                      {currentIndex + 1} / {allMembers.length}
+                    </span>
+                  )}
+                </div>
+
+                <div className="flex items-center gap-1">
+                  {canExpand && (
+                    <button
+                      type="button"
+                      data-no-liquid="true"
+                      onClick={() => setIsExpanded((prev) => !prev)}
+                      aria-expanded={isExpanded}
+                      aria-label={
+                        isExpanded
+                          ? L('Collapse drawer', 'Réduire le panneau', 'تصغير اللوحة')
+                          : L('Expand drawer', 'Agrandir le panneau', 'توسيع اللوحة')
+                      }
+                      title={
+                        isExpanded
+                          ? L('Collapse', 'Réduire', 'تصغير')
+                          : L('Expand', 'Agrandir', 'توسيع')
+                      }
+                      className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+                    >
+                      {isExpanded ? (
+                        <Minimize2 size={15} strokeWidth={1.9} aria-hidden="true" />
+                      ) : (
+                        <Maximize2 size={15} strokeWidth={1.9} aria-hidden="true" />
+                      )}
+                    </button>
+                  )}
+                  <button
+                    ref={closeBtnRef}
+                    type="button"
+                    data-no-liquid="true"
+                    onClick={onClose}
+                    aria-label={L('Close drawer', 'Fermer la fiche', 'إغلاق اللوحة')}
+                    title={L('Close', 'Fermer', 'إغلاق')}
+                    className="w-8 h-8 rounded-full bg-[var(--chip)]/75 grid place-items-center p-0 text-[var(--ink)] hover:bg-[var(--chip)] cursor-pointer transition-colors"
+                  >
+                    <X size={16} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4">
+                <span
+                  data-sq="tile-lg"
+                  data-sq-border="none"
+                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold text-[18px] tracking-[-0.02em] grid place-items-center shrink-0"
+                  aria-hidden="true"
                 >
-                  <X size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
+                  {initials}
+                </span>
+
+                <div className="pt flex-1 min-w-0 flex flex-col gap-1">
+                  <h2
+                    id="member-drawer-title"
+                    className="m-0 text-[22px] font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
+                  >
+                    {memberName}
+                  </h2>
+
+                  <div className="flex items-center gap-1.5 flex-wrap text-[13.5px] font-normal leading-[1.35] text-[var(--muted)]">
+                    <span className="truncate max-w-full">{planName}</span>
+                    {memberBranch && (
+                      <>
+                        <span aria-hidden="true" className="opacity-45">·</span>
+                        <span className="truncate max-w-full">{memberBranch.name}</span>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[12.5px] leading-[1.3]">
+                    <span className={`inline-flex items-center gap-1.5 font-medium ${statusTextCls}`}>
+                      <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+                      {statusLabel}
+                    </span>
+                    <span aria-hidden="true" className="text-[var(--muted)] opacity-45">·</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(`NFC-${activeMember.id.slice(0, 8).toUpperCase()}`, 'nfcId')}
+                      className="inline-flex items-center gap-1 tabular-nums text-[var(--muted)] hover:text-[var(--ink)] bg-transparent border-0 p-0 cursor-pointer transition-colors"
+                      title={L('Copy ID', 'Copier l’identifiant', 'نسخ المعرّف')}
+                    >
+                      <span>NFC-{activeMember.id.slice(0, 8).toUpperCase()}</span>
+                      {copiedField === 'nfcId' ? (
+                        <Check size={12} strokeWidth={2.2} aria-hidden="true" className="text-[var(--ink)]" />
+                      ) : (
+                        <Copy size={11.5} strokeWidth={1.85} aria-hidden="true" className="opacity-65" />
+                      )}
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* 14 · Binder Liquid Tabs + Expanded Full Black Binder Body */}
-            <div className="px-2.5 pb-2.5 flex-1 min-h-0 flex flex-col">
+            {/* 14 · Binder Liquid Tabs + Theme-Adaptive Sheet Body */}
+            <div className="px-3.5 pb-3.5 flex-1 min-h-0 flex flex-col">
               <BinderTabs
                 value={activeTab}
                 onValueChange={(val) => setActiveTab(val as 'overview' | 'access' | 'billing' | 'crm360')}
@@ -981,11 +1000,11 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   data-binder-panel="true"
                   data-binder-motion={binderMotion}
                   role="tabpanel"
-                  className="pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 pt-3.5 pb-16 select-text"
+                  className="pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 sm:px-6 pt-5 pb-20 select-text"
                 >
                   <div
                     ref={binderPanelRef}
-                    className={`flex flex-col gap-[var(--drawer-section-gap,24px)] w-full ${
+                    className={`flex flex-col gap-7 w-full ${
                       isExpanded ? 'max-w-[980px] mx-auto' : ''
                     }`}
                   >
@@ -994,75 +1013,12 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                     isSwitching={tabTransition.isSwitching}
                     revealKey={`${activeMember.id}-${tabTransition.settledTab}`}
                     skeleton={<BinderTabSkeleton kind={tabTransition.activeTab} />}
-                    className="flex flex-col gap-[var(--drawer-section-gap,24px)]"
+                    className="flex flex-col gap-7"
                   >
                   {tabTransition.settledTab === 'overview' && (
                 <>
                   <section style={{ '--k': 0 } as React.CSSProperties}>
                     <h3>{L('Quick actions', 'Actions rapides', 'إجراءات سريعة')}</h3>
-                    {!isReadOnlyAuditor && (
-                      <div className="qa grid grid-cols-2 sm:grid-cols-4 gap-2 mb-2">
-                        <button
-                          type="button"
-                          data-no-liquid="true"
-                          data-sq="card"
-                          data-sq-border="none"
-                          onClick={() => onCheckIn(activeMember)}
-                          className="flex flex-col items-center gap-2 pt-4 px-2 pb-3 border-0 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] t-small font-medium leading-tight text-center cursor-pointer"
-                        >
-                          <span data-sq="tile" data-sq-border="none" className="ic w-[38px] h-[38px] bg-[var(--card)] grid place-items-center">
-                            <UserCheck size={16} strokeWidth={2} aria-hidden="true" />
-                          </span>
-                          <span>{L('Check in', 'Enregistrer présence', 'تسجيل الحضور')}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          data-no-liquid="true"
-                          data-sq="card"
-                          data-sq-border="none"
-                          onClick={(e) => onEdit(activeMember, e.currentTarget)}
-                          className="flex flex-col items-center gap-2 pt-4 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
-                        >
-                          <span data-sq="tile" data-sq-border="none" className="ic w-[38px] h-[38px] bg-[var(--card)] grid place-items-center">
-                            <Pencil size={16} strokeWidth={2} aria-hidden="true" />
-                          </span>
-                          <span>{L('Edit', 'Modifier', 'تعديل')}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          data-no-liquid="true"
-                          data-sq="card"
-                          data-sq-border="none"
-                          onClick={() => onToggleBlock(activeMember)}
-                          className="flex flex-col items-center gap-2 pt-4 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
-                        >
-                          <span data-sq="tile" data-sq-border="none" className="ic w-[38px] h-[38px] bg-[var(--card)] grid place-items-center">
-                            {isBlocked ? (
-                              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Unlock size={16} strokeWidth={2} aria-hidden="true" /></span>
-                            ) : (
-                              <span className="inline-flex items-center justify-center shrink-0 text-[var(--atr-warn)]"><Lock size={16} strokeWidth={2} aria-hidden="true" /></span>
-                            )}
-                          </span>
-                          <span>{isBlocked ? L('Unblock card', 'Débloquer badge', 'إلغاء الحظر') : L('Block card', 'Bloquer badge', 'حظر البطاقة')}</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          data-no-liquid="true"
-                          data-sq="card"
-                          data-sq-border="none"
-                          onClick={() => onRenew(activeMember)}
-                          className="flex flex-col items-center gap-2 pt-4 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
-                        >
-                          <span data-sq="tile" data-sq-border="none" className="ic w-[38px] h-[38px] bg-[var(--card)] grid place-items-center">
-                            <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-                          </span>
-                          <span>{L('Renew plan', 'Renouveler', 'تجديد الاشتراك')}</span>
-                        </button>
-                      </div>
-                    )}
                     <div className="qa grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {!isReadOnlyAuditor && (
                         <>
@@ -1071,17 +1027,67 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-no-liquid="true"
                             data-sq="card"
                             data-sq-border="none"
+                            onClick={() => onCheckIn(activeMember)}
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--ink)] hover:opacity-90 text-[var(--panel)] text-[12.5px] font-medium leading-tight text-center transition-opacity cursor-pointer"
+                          >
+                            <UserCheck size={17} strokeWidth={1.85} aria-hidden="true" />
+                            <span>{L('Check in', 'Présence', 'حضور')}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            data-no-liquid="true"
+                            data-sq="card"
+                            data-sq-border="none"
+                            onClick={(e) => onEdit(activeMember, e.currentTarget)}
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                          >
+                            <Pencil size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            <span>{L('Edit', 'Modifier', 'تعديل')}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            data-no-liquid="true"
+                            data-sq="card"
+                            data-sq-border="none"
+                            onClick={() => onToggleBlock(activeMember)}
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                          >
+                            {isBlocked ? (
+                              <Unlock size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            ) : (
+                              <Lock size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            )}
+                            <span>{isBlocked ? L('Unblock', 'Débloquer', 'إلغاء الحظر') : L('Block', 'Bloquer', 'حظر')}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            data-no-liquid="true"
+                            data-sq="card"
+                            data-sq-border="none"
+                            onClick={() => onRenew(activeMember)}
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                          >
+                            <RotateCcw size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            <span>{L('Renew', 'Renouveler', 'تجديد')}</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            data-no-liquid="true"
+                            data-sq="card"
+                            data-sq-border="none"
                             data-testid="member-freeze-trigger"
                             onClick={() => setFreezeModalOpen(true)}
-                            className="flex flex-col items-center gap-2 pt-3 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
-                            <span data-sq="tile" data-sq-border="none" className="ic w-[34px] h-[34px] bg-[var(--card)] grid place-items-center">
-                              {isFrozenStatus ? (
-                                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><PlayCircle size={16} strokeWidth={2} aria-hidden="true" /></span>
-                              ) : (
-                                <span className="inline-flex items-center justify-center shrink-0 text-[var(--info-fg)]"><PauseCircle size={16} strokeWidth={2} aria-hidden="true" /></span>
-                              )}
-                            </span>
+                            {isFrozenStatus ? (
+                              <PlayCircle size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            ) : (
+                              <PauseCircle size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            )}
                             <span>
                               {isFrozenStatus
                                 ? L('Resume', 'Reprendre', 'استئناف')
@@ -1096,11 +1102,9 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq-border="none"
                             data-testid="member-switch-plan-trigger"
                             onClick={() => setSwitchPlanModalOpen(true)}
-                            className="flex flex-col items-center gap-2 pt-3 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
-                            <span data-sq="tile" data-sq-border="none" className="ic w-[34px] h-[34px] bg-[var(--card)] grid place-items-center">
-                              <ArrowRightLeft size={16} strokeWidth={2} aria-hidden="true" />
-                            </span>
+                            <ArrowRightLeft size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                             <span>{L('Switch plan', 'Changer pack', 'تبديل الباقة')}</span>
                           </button>
 
@@ -1111,12 +1115,10 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq-border="none"
                             data-testid="member-refund-sessions-trigger"
                             onClick={() => setRefundModalOpen(true)}
-                            className="flex flex-col items-center gap-2 pt-3 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
-                            <span data-sq="tile" data-sq-border="none" className="ic w-[34px] h-[34px] bg-[var(--card)] grid place-items-center">
-                              <span className="inline-flex items-center justify-center shrink-0 text-[var(--atr-warn)]"><RotateCcw size={16} strokeWidth={2} aria-hidden="true" /></span>
-                            </span>
-                            <span>{L('Refund', 'Rembourser', 'استرداد حصص')}</span>
+                            <RotateCcw size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
+                            <span>{L('Refund', 'Rembourser', 'استرداد')}</span>
                           </button>
                         </>
                       )}
@@ -1129,11 +1131,9 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           data-sq-border="none"
                           data-testid="member-qr-pass-trigger"
                           onClick={() => setQrPassModalOpen(true)}
-                          className="flex flex-col items-center gap-2 pt-3 px-2 pb-3 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-small font-medium leading-tight text-center transition-colors cursor-pointer"
+                          className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
                         >
-                          <span data-sq="tile" data-sq-border="none" className="ic w-[34px] h-[34px] bg-[var(--card)] grid place-items-center">
-                            <QrCode size={16} strokeWidth={2} aria-hidden="true" />
-                          </span>
+                          <QrCode size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                           <span>{L('QR Pass', 'Badge QR', 'بطاقة QR')}</span>
                         </button>
                       )}
@@ -1141,53 +1141,54 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   </section>
 
                   <section style={{ '--k': 1 } as React.CSSProperties}>
-                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
+                    <h3>{L('Subscription', 'Abonnement', 'الاشتراك')}</h3>
+                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Membership plan', 'Formule d’abonnement', 'باقة الاشتراك')}</span>
-                        <b className="tabular-nums t-body text-end">{planName}</b>
+                        <span className="font-medium text-[var(--ink)] tabular-nums text-end">{planName}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Expiration date', 'Date d’échéance', 'تاريخ الانتهاء')}</span>
-                        <b className="tabular-nums t-body text-end">{memberExp || L('Not specified', 'Non spécifiée', 'غير محدد')}</b>
+                        <span className="font-medium text-[var(--ink)] tabular-nums text-end">{memberExp || L('Not specified', 'Non spécifiée', 'غير محدد')}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Days remaining', 'Jours restants', 'الأيام المتبقية')}</span>
-                        <b
-                          className="tabular-nums t-body text-end"
+                        <span
+                          className="font-medium tabular-nums text-end"
                           style={{
                             color:
                               daysRemaining < 0
                                 ? 'var(--atr-danger)'
                                 : daysRemaining < passExpiryWarningDays
-                                ? 'var(--brand-text)'
-                                : 'var(--ok-fg)',
+                                ? 'var(--warn-fg)'
+                                : 'var(--ink)',
                           }}
                         >
                           {daysRemaining < 0
                             ? L(`Expired (${-daysRemaining}d)`, `Expiré (${-daysRemaining}j)`, `منتهي (${-daysRemaining} ي)`)
                             : L(`${daysRemaining} days`, `${daysRemaining} jours`, `${daysRemaining} يوم`)}
-                        </b>
+                        </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] t-body">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Remaining sessions', 'Séances restantes', 'الحصص المتبقية')}</span>
                         {remainingSessions != null && totalPlanSessions != null ? (
-                          <b className="tabular-nums t-body text-end text-[var(--ok-fg)]">
+                          <span className="font-medium tabular-nums text-end text-[var(--ink)]">
                             {remainingSessions} / {totalPlanSessions} {L('sessions', 'séances', 'حصص')}
-                          </b>
+                          </span>
                         ) : remainingSessions != null ? (
-                          <b className="tabular-nums t-body text-end text-[var(--warn-fg)]">
+                          <span className="font-medium tabular-nums text-end text-[var(--muted)]">
                             {remainingSessions} · {L('Configure plan quota', 'Quota formule à définir', 'يرجى ضبط حصص الباقة')}
-                          </b>
+                          </span>
                         ) : (
-                          <b className="t-small font-medium text-[var(--warn-fg)] text-end">
+                          <span className="text-[13px] font-medium text-[var(--muted)] text-end">
                             {L('Configure plan sessions in Settings', 'Définir séances dans Paramètres', 'يرجى ضبط الحصص في الإعدادات')}
-                          </b>
+                          </span>
                         )}
                       </div>
-                      <div className="bar2 h-[8px] rounded-full bg-[var(--atr-divider)] overflow-hidden mt-0.5 mb-3">
+                      <div className="bar2 h-[5px] rounded-full bg-[var(--atr-divider)] overflow-hidden mt-0.5 mb-3.5">
                         <i
                           ref={barFillRef}
-                          className="block w-full h-full rounded-full bg-[var(--ok-fg)] origin-left rtl:origin-right"
+                          className="block w-full h-full rounded-full bg-[var(--ink)] opacity-80 origin-left rtl:origin-right"
                           style={{ transform: 'scaleX(0)' }}
                         />
                       </div>
@@ -1196,45 +1197,45 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
 
                   <section style={{ '--k': 2 } as React.CSSProperties}>
                     <h3>{L('Contact & access', 'Contact & accès', 'الاتصال والدخول')}</h3>
-                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
-                        <span className="text-[var(--muted)] flex items-center gap-2">
-                          <Phone size={20} strokeWidth={1.8} aria-hidden="true" />
+                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                        <span className="text-[var(--muted)] flex items-center gap-2.5">
+                          <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
                           {L('Phone', 'Téléphone', 'الهاتف')}
                         </span>
-                        <span className="flex items-center gap-2">
-                          <b className="tabular-nums t-body">{memberPhone || L('Not provided', 'Non renseigné', 'غير مسجل')}</b>
+                        <span className="flex items-center gap-1.5">
+                          <span className="font-medium text-[var(--ink)] tabular-nums">{memberPhone || L('Not provided', 'Non renseigné', 'غير مسجل')}</span>
                           {memberPhone && (
                             <button
                               type="button"
                               data-sq="ctl-sm"
                               data-sq-border="none"
                               onClick={() => handleCopy(memberPhone, 'phone')}
-                              className="w-7 h-7 border-0 bg-transparent hover:bg-[var(--atr-hl)] grid place-items-center text-[var(--muted)] hover:text-[var(--brand-text)] cursor-pointer"
+                              className="w-7 h-7 rounded-lg border-0 bg-transparent hover:bg-[var(--hover)] grid place-items-center text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                               aria-label={L('Copy phone', 'Copier le téléphone', 'نسخ الهاتف')}
                             >
-                              {copiedField === 'phone' ? <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Check size={16} strokeWidth={2} aria-hidden="true" /></span> : <Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                              {copiedField === 'phone' ? <Check size={14} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)]" /> : <Copy size={14} strokeWidth={1.85} aria-hidden="true" />}
                             </button>
                           )}
                         </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] t-body">
-                        <span className="text-[var(--muted)] flex items-center gap-2">
-                          <Mail size={20} strokeWidth={1.8} aria-hidden="true" />
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                        <span className="text-[var(--muted)] flex items-center gap-2.5">
+                          <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
                           {L('Email', 'E-mail', 'البريد الإلكتروني')}
                         </span>
-                        <span className="flex items-center gap-2 min-w-0">
-                          <b className="tabular-nums t-body truncate">{memberEmail || '—'}</b>
+                        <span className="flex items-center gap-1.5 min-w-0">
+                          <span className="font-medium text-[var(--ink)] truncate">{memberEmail || '—'}</span>
                           {memberEmail && (
                             <button
                               type="button"
                               data-sq="ctl-sm"
                               data-sq-border="none"
                               onClick={() => handleCopy(memberEmail, 'email')}
-                              className="w-7 h-7 border-0 bg-transparent hover:bg-[var(--atr-hl)] grid place-items-center text-[var(--muted)] hover:text-[var(--brand-text)] cursor-pointer"
+                              className="w-7 h-7 rounded-lg border-0 bg-transparent hover:bg-[var(--hover)] grid place-items-center text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer transition-colors"
                               aria-label={L('Copy email', "Copier l'e-mail", 'نسخ البريد')}
                             >
-                              {copiedField === 'email' ? <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Check size={16} strokeWidth={2} aria-hidden="true" /></span> : <Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                              {copiedField === 'email' ? <Check size={14} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)]" /> : <Copy size={14} strokeWidth={1.85} aria-hidden="true" />}
                             </button>
                           )}
                         </span>
@@ -1244,10 +1245,10 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
 
                   <section style={{ '--k': 2 } as React.CSSProperties}>
                     <h3>{L('Auto-renew & Family pack', 'Renouvellement & Famille', 'التجديد التلقائي والعائلة')}</h3>
-                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-3 border-0 space-y-3">
+                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-3.5 border-0 space-y-3.5">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="flex items-center gap-2 t-body">
-                          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><RefreshCw size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                        <span className="flex items-center gap-2.5 text-[14px] font-normal text-[var(--ink)]">
+                          <RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                           <span>{L('Auto-renew subscription', 'Renouvellement auto', 'تجديد تلقائي')}</span>
                         </span>
                         <Toggle
@@ -1268,9 +1269,9 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                         />
                       </div>
 
-                      <div className="pt-2 border-t border-[var(--atr-divider)] space-y-2">
-                        <div className="flex items-center gap-2 t-cap text-[var(--muted)]">
-                          <Users size={20} strokeWidth={1.8} aria-hidden="true" />
+                      <div className="pt-3 border-t border-[var(--atr-divider)] space-y-2.5">
+                        <div className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--muted)]">
+                          <Users size={15} strokeWidth={1.75} aria-hidden="true" />
                           <span>{L('Family / Couple Pack ID', 'Groupe Famille / Couple', 'كود باقة العائلة')}</span>
                         </div>
                         <div className="flex items-center gap-2">
@@ -1348,21 +1349,21 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                 <>
                   <section style={{ '--k': 0 } as React.CSSProperties}>
                     <h3>{L('Badge & turnstile', 'Badge & portique', 'البطاقة والبوابة')}</h3>
-                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
+                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Badge', 'Badge', 'البطاقة')}</span>
-                        <b className="tabular-nums t-body">NFC-{activeMember.id.slice(0, 8).toUpperCase()}</b>
+                        <span className="font-medium text-[var(--ink)] tabular-nums">NFC-{activeMember.id.slice(0, 8).toUpperCase()}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] border-b border-[var(--atr-divider)] t-body">
+                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Status', 'Statut', 'الحالة')}</span>
-                        <span className={`pill inline-flex items-center gap-2 px-2.5 py-[3px] rounded-full t-small font-medium ${statusPillCls}`}>
-                          <i className="w-1.5 h-1.5 rounded-full bg-current" />
+                        <span className={`inline-flex items-center gap-1.5 text-[13.5px] font-medium ${statusTextCls}`}>
+                          <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                           {statusLabel}
                         </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-[11px] t-body">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Remaining sessions', 'Séances restantes', 'الحصص المتبقية')}</span>
-                        <b className="tabular-nums t-body">{remainingSessions}</b>
+                        <span className="font-medium text-[var(--ink)] tabular-nums">{remainingSessions}</span>
                       </div>
                     </div>
                     <div className="h-2.5" />
@@ -1396,7 +1397,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 1 } as React.CSSProperties}>
                     <h3>{L('Recent check-ins', 'Passages récents', 'سجل الدخول الأخير')}</h3>
                     {memberCheckInHistory.length > 0 ? (
-                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0">
+                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
                         {memberCheckInHistory.slice(0, 8).map((log) => {
                           const ok =
                             log.accessStatus === 'Granted' ||
@@ -1414,27 +1415,26 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={log.id}
-                              className="li flex justify-between items-center py-[11px] border-b last:border-b-0 border-[var(--atr-divider)] t-body"
+                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35]"
                             >
                               <span>
-                                <span className="font-medium block">
+                                <span className="font-medium text-[var(--ink)] block">
                                   {log.checkInMethod === 'nfc_card'
                                     ? L('NFC Turnstile', 'Portique NFC', 'بوابة NFC')
                                     : log.checkInMethod === 'barcode_scanner'
                                     ? L('Front Desk Scanner', 'Scanner Accueil', 'ماسح الاستقبال')
                                     : L('Desk Check-in', 'Validation Accueil', 'تأكيد الاستقبال')}
                                 </span>
-                                <small className="tabular-nums t-cap text-[var(--muted)]">
+                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
                                   {tsLabel}
                                 </small>
                               </span>
                               <span
-                                className={`pill px-2.5 py-[3px] rounded-full t-small font-medium ${
-                                  ok
-                                    ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                                    : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+                                className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${
+                                  ok ? 'text-[var(--ok-fg)]' : 'text-[var(--danger-fg)]'
                                 }`}
                               >
+                                <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                 {ok ? L('Granted', 'Accepté', 'مقبول') : L('Denied', 'Refusé', 'مرفوض')}
                               </span>
                             </div>
@@ -1474,11 +1474,11 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                 <>
                   <section style={{ '--k': 0 } as React.CSSProperties}>
                     <h3>{L('Balance due', 'Solde à régler', 'الرصيد المستحق')}</h3>
-                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-4 border-0">
+                    <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-4 border-0">
                       <div
-                        className="big tabular-nums t-kpi-m uppercase my-1"
+                        className="big tabular-nums text-[28px] font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case my-0.5"
                         style={{
-                          color: balanceAmount > 0 ? 'var(--brand-text)' : 'var(--ok-fg)',
+                          color: balanceAmount > 0 ? 'var(--atr-danger)' : 'var(--ink)',
                         }}
                       >
                         {balanceAmount > 0 ? formatMoney(balanceAmount, currency) : L('Settled', 'Soldé', 'مسدد')}
@@ -1489,7 +1489,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           data-testid="member-3-1-collect-btn"
                           tone="accent"
                           size={40}
-                          className="mt-2 w-full"
+                          className="mt-3 w-full"
                           disabled={!isPhase2_5Enabled()}
                           title={!isPhase2_5Enabled() ? t('feature_not_available_phase2', esLocale) : undefined}
                           onClick={() => {
@@ -1506,7 +1506,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   </section>
 
                   <section style={{ '--k': 1 } as React.CSSProperties}>
-                    <div className="flex justify-between items-center mb-2">
+                    <div className="flex justify-between items-center mb-2.5">
                       <h3 className="!m-0">{L('Invoices', 'Factures', 'الفواتير')}</h3>
                       {!isReadOnlyAuditor && (
                         <Button
@@ -1529,7 +1529,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                       )}
                     </div>
                     {memberUnifiedDocs.length > 0 && (
-                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0 mb-2">
+                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0 mb-2">
                         {memberUnifiedDocs.slice(0, 8).map((doc) => {
                           const totalDzd = centimesToDzd(doc.totalTtcCentimes);
                           const dueDzd = centimesToDzd(doc.balanceDueCentimes);
@@ -1537,36 +1537,35 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={doc.id}
-                              className="li flex justify-between items-center py-[11px] border-b last:border-b-0 border-[var(--atr-divider)] t-body gap-2"
+                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35] gap-2"
                             >
                               <span className="min-w-0">
-                                <span className="font-medium block truncate">
+                                <span className="font-medium text-[var(--ink)] block truncate">
                                   {doc.docNumber || doc.draftNumber} · {doc.docType.toUpperCase()}
                                 </span>
-                                <small className="tabular-nums t-cap text-[var(--muted)]">
+                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
                                   {doc.docDate}
                                 </small>
                               </span>
-                              <span className="flex items-center gap-2 shrink-0">
-                                <b className="tabular-nums t-cap">
+                              <span className="flex items-center gap-2.5 shrink-0">
+                                <span className="font-medium text-[var(--ink)] tabular-nums text-[13.5px]">
                                   {formatMoney(Math.round(totalDzd), currency)}
-                                </b>
+                                </span>
                                 <span
-                                  className={`px-2 py-[2px] rounded-full t-small font-medium ${
-                                    paid
-                                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                                      : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                                  className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium ${
+                                    paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
                                   }`}
                                 >
+                                  <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                   {paid ? L('Paid', 'Payée', 'مدفوعة') : L('Due', 'À régler', 'مستحقة')}
                                 </span>
                                 <button
                                   type="button"
                                   onClick={() => setPrintUnifiedDoc(doc)}
-                                  className="p-1.5 rounded-lg text-[var(--muted)] hover:bg-[var(--hover)] cursor-pointer"
+                                  className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer transition-colors"
                                   aria-label={L('Print', 'Imprimer', 'طباعة')}
                                 >
-                                  <Printer size={16} strokeWidth={2} aria-hidden="true" />
+                                  <Printer size={15} strokeWidth={1.85} aria-hidden="true" />
                                 </button>
                               </span>
                             </div>
@@ -1575,7 +1574,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                       </div>
                     )}
                     {memberInvoiceHistory.length > 0 ? (
-                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-[18px] py-2 border-0">
+                      <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
                         {memberInvoiceHistory.slice(0, 8).map((inv) => {
                           const paid = inv.status !== 'Voided' && inv.paymentMethod !== 'Credit';
                           const label =
@@ -1585,25 +1584,24 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={inv.id}
-                              className="li flex justify-between items-center py-[11px] border-b last:border-b-0 border-[var(--atr-divider)] t-body gap-2"
+                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35] gap-2"
                             >
                               <span>
-                                <span className="font-medium block">{label}</span>
-                                <small className="tabular-nums t-cap text-[var(--muted)]">
+                                <span className="font-medium text-[var(--ink)] block">{label}</span>
+                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
                                   {dateStr}
                                 </small>
                               </span>
-                              <span className="flex items-center gap-2 shrink-0">
-                                <b className="tabular-nums t-cap">
+                              <span className="flex items-center gap-2.5 shrink-0">
+                                <span className="font-medium text-[var(--ink)] tabular-nums text-[13.5px]">
                                   {formatMoney(Math.round(inv.totalAmount), currency)}
-                                </b>
+                                </span>
                                 <span
-                                  className={`pill px-2 py-[2px] rounded-full t-small font-medium ${
-                                    paid
-                                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                                      : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                                  className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium ${
+                                    paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
                                   }`}
                                 >
+                                  <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                   {paid ? L('Paid', 'Payée', 'مدفوعة') : L('Due', 'À régler', 'مستحقة')}
                                 </span>
                               </span>

@@ -1,18 +1,5 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  BookOpen,
-  CheckCircle2,
-  Compass,
-  Keyboard,
-  Play,
-  RotateCcw,
-  Search,
-  ShieldCheck,
-  Sparkles,
-  WifiOff,
-  Wrench,
-  X,
-} from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Play, RotateCcw, Search, X } from 'lucide-react';
 import { Toggle } from '@/atrium/core';
 import {
   selectCurrentBusinessFromState,
@@ -28,21 +15,15 @@ import {
 } from '../../../utils/routePermissions';
 import { resolveCategoryCapabilities } from '../../../utils/categoryCapabilities';
 import { getEffectiveUserRole, normalizeBusinessCategory } from '../../../utils/staffRules';
-import { AtriumButton } from '../../ui/AtriumButton';
 import {
   filterMissionsForRole,
   getVisibleTourSteps,
   guideController,
   useGuideSnapshot,
 } from '../../../guide/guideStore';
-import {
-  ALL_16_GUIDE_CATEGORIES,
-  loadCategoryGuidePack,
-} from '../../../guide/categories';
+import { loadCategoryGuidePack } from '../../../guide/categories';
 import type { CategoryGuidePack } from '../../../guide/guideTypes';
-import { getGuideUiStrings, SHARED_TOUR_STEPS } from '../../../guide/tour/sharedTour';
-import { V7NativeEmblem } from '../../../guide/emblems/V7NativeEmblem';
-import { GuideAtriumMark, type GuideAtriumMarkHandle } from '../../../guide/components/GuideAtriumMark';
+import { SHARED_TOUR_STEPS } from '../../../guide/tour/sharedTour';
 import {
   SettingsAccordionRow,
   useSettingsExpandGroup,
@@ -60,103 +41,91 @@ const DOC_CARDS = {
   fr: [
     {
       id: 'quickstart',
-      icon: Compass,
       title: 'Démarrage rapide',
       summary:
-        'Configurez votre entité fiscale, votre devise et vos premiers rôles avant d’ouvrir votre guichet quotidien.',
+        'Configurez votre entité fiscale, votre devise et vos rôles avant d’ouvrir votre activité quotidienne.',
       detail: 'Paramètres → Entreprise & Fiscalité, puis Sites & Terminaux.',
     },
     {
       id: 'shortcuts',
-      icon: Keyboard,
       title: 'Raccourcis clavier',
       summary:
-        'Consultez la section interactive Raccourcis & Clavier ci-dessus pour filtrer les touches autorisées selon votre rôle.',
-      detail: 'Filtré automatiquement par catégorie métier et permissions actives.',
+        'Recherchez et filtrez les combinaisons de touches autorisées pour votre espace et votre rôle.',
+      detail: 'Disponible dans la section Raccourcis & Clavier ci-dessus.',
     },
     {
       id: 'offline',
-      icon: WifiOff,
-      title: 'Mode hors-ligne & synchro',
+      title: 'Mode hors-ligne et synchronisation',
       summary:
-        'Vos saisies restent enregistrées localement en cas de coupure puis se synchronisent dès le retour du réseau.',
-      detail: 'Indicateur de synchronisation temps réel dans la barre supérieure.',
+        'Enregistre vos saisies localement en cas de coupure réseau et les synchronise dès le retour de la connexion.',
+      detail: 'Accessible depuis l’indicateur de synchronisation dans la barre supérieure.',
     },
     {
       id: 'governance',
-      icon: ShieldCheck,
-      title: 'Rôles & conformité',
+      title: 'Rôles et accès',
       summary:
-        'Chaque poste ne voit que ses écrans autorisés grâce aux règles d’accès par rôle Atrium.',
-      detail: 'Consultez Paramètres → Rôles & Accès pour ajuster les accès.',
+        'Définit les écrans visibles et les actions autorisées pour chaque membre de l’équipe.',
+      detail: 'Paramètres → Rôles & Accès.',
     },
   ],
   en: [
     {
       id: 'quickstart',
-      icon: Compass,
-      title: 'Quick start workflow',
+      title: 'Quick start',
       summary:
-        'Configure your tax entity, currency, and team roles before opening your daily operations counter.',
+        'Set up your tax entity, currency, and team roles before starting daily operations.',
       detail: 'Settings → Business & Fiscal, then Branches & Terminals.',
     },
     {
       id: 'shortcuts',
-      icon: Keyboard,
       title: 'Keyboard shortcuts',
       summary:
-        'Use the interactive Shortcuts & Keyboard accordion above to search keys allowed for your active category and role.',
-      detail: 'Automatically scoped to your current business category and permissions.',
+        'Search and filter the key combinations available for your workspace and role.',
+      detail: 'Available in the Shortcuts & Keyboard section above.',
     },
     {
       id: 'offline',
-      icon: WifiOff,
-      title: 'Offline mode & sync',
+      title: 'Offline mode and sync',
       summary:
-        'Local storage protects every entry during network drops and reconciles automatically once online.',
-      detail: 'Live sync status stays monitored cleanly from the top header.',
+        'Saves entries locally during network drops and syncs them automatically once back online.',
+      detail: 'Shown in the sync indicator in the top header.',
     },
     {
       id: 'governance',
-      icon: ShieldCheck,
-      title: 'Roles & compliance',
+      title: 'Roles and access',
       summary:
-        'Each operator only sees screens allowed by your workspace screen-access policy.',
-      detail: 'Open Settings → Roles & Access to configure screen access.',
+        'Controls which screens and actions each team member can open.',
+      detail: 'Settings → Roles & Access.',
     },
   ],
   ar: [
     {
       id: 'quickstart',
-      icon: Compass,
-      title: 'البدء السريع والإعداد',
+      title: 'البدء السريع',
       summary:
-        'اضبطوا بيانات المنشأة الضريبية، العملة، وأدوار الفريق قبل بدء العمل اليومي.',
+        'اضبطوا بيانات المنشأة الضريبية والعملة والأدوار قبل بدء العمل اليومي.',
       detail: 'الإعدادات ← المنشأة والضرائب، ثم الفروع والأجهزة.',
     },
     {
       id: 'shortcuts',
-      icon: Keyboard,
       title: 'اختصارات لوحة المفاتيح',
       summary:
-        'استخدموا قسم اختصارات لوحة المفاتيح التفاعلي أعلاه للبحث عن الاختصارات المسموح بها لفئتك ودورك.',
-      detail: 'يتكيف تلقائياً مع فئة النشاط وصلاحيات الدور الحالية.',
+        'ابحثوا عن اختصارات لوحة المفاتيح المتاحة لمساحة عملكم ودوركم.',
+      detail: 'متوفرة في قسم الاختصارات ولوحة المفاتيح أعلاه.',
     },
     {
       id: 'offline',
-      icon: WifiOff,
       title: 'العمل دون إنترنت والمزامنة',
       summary:
-        'تُحفظ جميع عملياتكم محلياً عند انقطاع الشبكة وتُزامن تلقائياً فور عودة الاتصال.',
-      detail: 'حالة المزامنة الحية متوفرة في الشريط العلوي.',
+        'يحفظ العمليات محلياً عند انقطاع الشبكة ويزامنها تلقائياً عند عودة الاتصال.',
+      detail: 'متاح عبر مؤشر المزامنة في الشريط العلوي.',
     },
     {
       id: 'governance',
-      icon: ShieldCheck,
-      title: 'الصلاحيات والامتثال',
+      title: 'الأدوار والصلاحيات',
       summary:
-        'يعرض النظام لكل موظف الشاشات المسموح بها فقط حسب إعدادات الأدوار والصلاحيات.',
-      detail: 'راجعوا الإعدادات ← الأدوار والصلاحيات لضبط الوصول.',
+        'يحدد الشاشات والإجراءات المسموح بها لكل فرد في الفريق.',
+      detail: 'الإعدادات ← الأدوار والصلاحيات.',
     },
   ],
 } as const;
@@ -173,7 +142,6 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
   const snap = useGuideSnapshot();
   const { isCurrentSessionOwner } = useAtriumActions();
   const isOwnerSession = isCurrentSessionOwner();
-  const markRef = useRef<GuideAtriumMarkHandle | null>(null);
 
   const { highlightedId, isExpanded, toggle } = useSettingsExpandGroup({
     defaultExpandedId: null,
@@ -329,11 +297,6 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
     return tourWeight + missionWeight;
   }, [snap.hasCompletedTour, doneCount, roleMissions.length]);
 
-  useEffect(() => {
-    markRef.current?.updateProgress(overallRatio);
-  }, [overallRatio]);
-
-  const ui = getGuideUiStrings(language);
   const docs = DOC_CARDS[language] || DOC_CARDS.fr;
 
   // ── Permission-filtered & category-isolated Shortcuts & Keyboard state ──
@@ -371,11 +334,10 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
   }, [permittedShortcuts, shortcutScope, shortcutQuery, language, isMac]);
 
   const shortcutCopy = useMemo(() => {
-    const osLabel = isMac ? 'macOS' : 'Windows / Linux';
     if (language === 'ar') {
       return {
         title: 'الاختصارات ولوحة المفاتيح',
-        sub: `${permittedShortcuts.length} اختصار متاح لدورك · ${osLabel}`,
+        sub: 'يعرض اختصارات لوحة المفاتيح المتاحة لمساحة عملك الحالية.',
         placeholder: 'ابحث عن إجراء أو مفتاح...',
         clear: 'مسح البحث',
         empty: 'لا توجد اختصارات مطابقة لبحثك.',
@@ -398,7 +360,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
     if (language === 'en') {
       return {
         title: 'Shortcuts & Keyboard',
-        sub: `${permittedShortcuts.length} permitted shortcuts · ${osLabel}`,
+        sub: 'Lists keyboard combinations available for your current workspace.',
         placeholder: 'Search action or key...',
         clear: 'Clear search',
         empty: 'No matching shortcuts for this query.',
@@ -420,7 +382,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
     }
     return {
       title: 'Raccourcis & Clavier',
-      sub: `${permittedShortcuts.length} raccourcis autorisés · ${osLabel}`,
+      sub: 'Affiche les combinaisons de touches disponibles pour votre espace actuel.',
       placeholder: 'Rechercher une action ou touche...',
       clear: 'Effacer',
       empty: 'Aucun raccourci ne correspond à votre recherche.',
@@ -445,102 +407,101 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
     language === 'ar'
       ? {
           title: 'الدليل والوثائق',
-          subtitle: 'جولة الواجهة، المهام التفاعلية لوحداتك، والوثائق العملية',
-          replay: 'إعادة الجولة التفاعلية',
-          resume: 'متابعة من الخطوة الحالية',
-          dotsLabel: 'نقاط المهام البرتقالية على القائمة',
-          dotsDesc: 'اعرضوا مؤشراً على الأقسام التي لم تُستكمل مهمتها بعد',
-          missionsTitle: 'مهام التهيئة النشطة',
-          missionsSub: `${doneCount} من ${roleMissions.length} مكتملة · الدور: ${effectiveRole}`,
-          startMission: 'بدء المهمة',
+          subtitle: 'يشرح خطوات استخدام الواجهة والوحدات واختصارات لوحة المفاتيح.',
+          replay: 'إعادة الجولة',
+          resume: 'بدء الجولة',
+          dotsLabel: 'مؤشرات الأقسام غير المكتملة',
+          dotsDesc: 'يعرض نقطة بجانب الأقسام التي ما زالت تحتوي على خطوة إرشادية.',
+          missionsTitle: 'خطوات البدء',
+          missionsSub: 'خطوات تفاعلية لتجربة كل وحدة في مساحة عملك.',
+          startMission: 'ابدأ',
           completedBadge: 'مكتمل',
           pendingBadge: 'جاهز',
-          docsTitle: 'الوثائق والأدلة المرجعية',
-          docsSub: 'بطاقات مرجعية سريعة لمساحة عملك',
-          tourStepsTitle: `مسار الجولة المتاح (${visibleTourSteps.length} خطوات)`,
+          docsTitle: 'الوثائق المرجعية',
+          docsSub: 'يجمع الأدلة القصيرة للعمليات اليومية ومسار الجولة.',
+          tourStepsTitle: 'خطوات الجولة التفاعلية',
         }
       : language === 'en'
       ? {
           title: 'Guide & Documentation',
-          subtitle: 'Shell tour, interactive category missions, and workspace reference',
-          replay: 'Replay guided tour',
-          resume: 'Start tour at step 1',
-          dotsLabel: 'Orange mission dots on sidebar',
-          dotsDesc: 'Show a subtle indicator on modules with an available first action',
-          missionsTitle: 'Active category missions',
-          missionsSub: `${doneCount} of ${roleMissions.length} completed · Role: ${effectiveRole}`,
-          startMission: 'Start mission',
+          subtitle: 'Explains how to navigate your workspace, complete key tasks, and use shortcuts.',
+          replay: 'Replay tour',
+          resume: 'Start tour',
+          dotsLabel: 'Pending step dots',
+          dotsDesc: 'Shows a dot beside sidebar items that still have a guided step.',
+          missionsTitle: 'Getting started steps',
+          missionsSub: 'Interactive walkthroughs to learn each module in your workspace.',
+          startMission: 'Start',
           completedBadge: 'Done',
           pendingBadge: 'Ready',
-          docsTitle: 'Workspace documentation',
-          docsSub: 'Operational reference guides for daily teams',
-          tourStepsTitle: `Guided tour (${visibleTourSteps.length} steps)`,
+          docsTitle: 'Reference documentation',
+          docsSub: 'Short guides covering daily operations and every tour step.',
+          tourStepsTitle: 'Guided tour steps',
         }
       : {
           title: 'Guide & Documentation',
-          subtitle: 'Visite guidée de l’interface, missions métier et documentation pratique',
-          replay: 'Rejouer la visite complète',
-          resume: 'Lancer la visite guidée',
-          dotsLabel: 'Points orange sur la barre latérale',
-          dotsDesc: 'Signale chaque module disposant encore d’une première action guidée',
-          missionsTitle: 'Missions de prise en main',
-          missionsSub: `${doneCount} sur ${roleMissions.length} terminées · Rôle : ${effectiveRole}`,
-          startMission: 'Lancer la mission',
-          completedBadge: 'Validé',
+          subtitle: 'Explique comment utiliser l’interface, les modules et les raccourcis clavier.',
+          replay: 'Rejouer la visite',
+          resume: 'Lancer la visite',
+          dotsLabel: 'Points sur les sections à découvrir',
+          dotsDesc: 'Affiche un point près des sections disposant encore d’une étape guidée.',
+          missionsTitle: 'Étapes de prise en main',
+          missionsSub: 'Parcours interactifs pour apprendre chaque module de votre espace.',
+          startMission: 'Commencer',
+          completedBadge: 'Terminé',
           pendingBadge: 'À faire',
-          docsTitle: 'Documentation & repères',
-          docsSub: 'Guides synthétiques pour vos équipes au quotidien',
-          tourStepsTitle: `Parcours guidé (${visibleTourSteps.length} étapes)`,
+          docsTitle: 'Documentation de référence',
+          docsSub: 'Regroupe les guides courts pour les opérations quotidiennes et les étapes de visite.',
+          tourStepsTitle: 'Étapes de la visite guidée',
         };
 
   return (
-    <div data-guide-target="settings-guide-docs" className="flex flex-col gap-[var(--card-gap,12px)]">
-      {/* Compact Guide Header + Progress + Replay CTA + Mission Dots Switch */}
-      <div
-        data-sq="panel"
-        className="bg-[var(--panel)] p-[var(--pod-pad,14px)] flex flex-col gap-[var(--s3,12px)]"
-      >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s3,12px)]">
-          <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
-            <div className="w-12 h-12 rounded-[12px] bg-[var(--hero)] text-[var(--hero-t)] p-1.5 flex items-center justify-center shrink-0">
-              <V7NativeEmblem
-                emblemKey={pack?.emblemKey || `cat_${canonicalCategory}`}
-                category={canonicalCategory}
-              />
-            </div>
-            <h2 className="t-pod text-[var(--ink)] truncate">
+    <div
+      data-guide-target="settings-guide-docs"
+      className="flex flex-col gap-[var(--pod-gap,24px)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]"
+    >
+      {/* Header — Home screen typography, spacing, and monochrome surface rules */}
+      <div className="flex flex-col gap-[var(--card-gap,12px)]">
+        <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s4,16px)] min-w-0">
+          <div className="flex flex-col gap-1 min-w-0 text-start">
+            <h2 className="text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)] truncate">
               {pack?.overviewTitle[language] || headingCopy.title}
             </h2>
+            <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[60ch]">
+              {headingCopy.subtitle}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-[var(--s2,8px)] shrink-0">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-[10px] bg-[var(--card)]">
-              <GuideAtriumMark markRef={markRef} size={28} />
-              <span className="t-small font-semibold tabular-nums text-[var(--ink)]">
-                {Math.round(overallRatio * 100)}%
-              </span>
-            </div>
+          <div className="flex items-center gap-[10px] sm:gap-[12px] shrink-0">
+            <span className="text-[13px] font-medium tabular-nums text-[var(--muted)] px-2">
+              {Math.round(overallRatio * 100)}%
+            </span>
 
-            <AtriumButton
-              variant="primary"
-              size="sm"
-              icon={<RotateCcw size={16} strokeWidth={2} aria-hidden="true" />}
+            <button
+              type="button"
+              data-no-liquid="true"
               onClick={() => guideController.replayTourFull()}
+              className="whitespace-nowrap shrink-0 min-h-[40px] h-[40px] rounded-[12px] px-[18px] bg-[var(--ink)] text-[var(--card)] inline-flex items-center justify-center gap-2 text-[14px] font-semibold tracking-[-0.005em] cursor-pointer transition-opacity duration-150 hover:opacity-88 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
             >
-              {snap.hasCompletedTour ? headingCopy.replay : headingCopy.resume}
-            </AtriumButton>
+              <RotateCcw size={15} strokeWidth={2} aria-hidden="true" />
+              <span>{snap.hasCompletedTour ? headingCopy.replay : headingCopy.resume}</span>
+            </button>
           </div>
-        </div>
+        </header>
 
         <div
           data-sq="card"
-          className="bg-[var(--card)] px-[var(--s4,14px)] py-[var(--s2,10px)] flex items-center justify-between gap-[var(--s3,12px)]"
+          data-sq-border="none"
+          data-sq-mask="css"
+          className="rounded-[var(--r-panel,24px)] bg-[var(--card)] border border-[var(--line)] px-4 sm:px-5 py-4 flex items-center justify-between gap-[var(--s3,12px)]"
         >
-          <div className="min-w-0">
-            <div className="t-small font-semibold text-[var(--ink)] truncate">
+          <div className="flex flex-col gap-0.5 min-w-0 text-start">
+            <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
               {headingCopy.dotsLabel}
             </div>
-            <div className="t-cap text-[var(--muted)] truncate">{headingCopy.dotsDesc}</div>
+            <div className="text-[14px] font-normal leading-[1.45] text-[var(--muted)] truncate">
+              {headingCopy.dotsDesc}
+            </div>
           </div>
           <Toggle
             checked={snap.missionDotsEnabled}
@@ -550,10 +511,10 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
         </div>
       </div>
 
-      {/* Row 1: Role-Permitted Category Missions */}
+      {/* Row 1: Role-Permitted Category Walkthroughs */}
       <SettingsAccordionRow
         id="guide_missions"
-        icon={<Compass size={20} strokeWidth={1.8} aria-hidden="true" />}
+        tone="neutral"
         title={headingCopy.missionsTitle}
         summary={headingCopy.missionsSub}
         meta={`${doneCount}/${roleMissions.length}`}
@@ -562,52 +523,45 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
         isHighlighted={highlightedId === 'guide_missions'}
         keepMounted
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-[var(--card-gap,12px)]">
+        <div className="divide-y divide-[var(--line)] -my-2">
           {roleMissions.map((mission) => {
             const isDone = Boolean(snap.completedModules[mission.moduleId]);
             return (
               <div
                 key={mission.moduleId}
-                data-sq="card"
-                className="bg-[var(--card)] p-[var(--card-pad,18px)] flex flex-col justify-between gap-[var(--s3,12px)]"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="flex flex-col gap-[var(--s2,8px)]">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="t-small font-semibold text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] uppercase tracking-wide">
+                <div className="flex flex-col gap-1 min-w-0 text-start">
+                  <div className="flex items-baseline gap-2.5 min-w-0">
+                    <span className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
+                      {mission.title[language] || mission.title.fr}
+                    </span>
+                    <span className="text-[12px] font-medium text-[var(--muted)] shrink-0">
                       {mission.moduleLabel[language] || mission.moduleLabel.fr}
                     </span>
-                    <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-small font-semibold ${
-                        isDone
-                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                          : 'bg-[var(--atr-hl)] text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]'
-                      }`}
-                    >
-                      {isDone ? <CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" /> : <span className="w-1.5 h-1.5 rounded-full bg-current" />}
-                      <span>{isDone ? headingCopy.completedBadge : headingCopy.pendingBadge}</span>
-                    </span>
                   </div>
-
-                  <div className="t-card text-[var(--ink)]">
-                    {mission.title[language] || mission.title.fr}
-                  </div>
-                  <p className="t-cap text-[var(--muted)]">
+                  <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[65ch]">
                     {mission.body[language] || mission.body.fr}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--atr-divider)]">
-                  <span className="t-cap text-[var(--muted)]">
-                    {mission.effortLabel[language] || mission.effortLabel.fr}
-                  </span>
-                  <AtriumButton
-                    variant={isDone ? 'outline' : 'secondary'}
-                    size="sm"
-                    icon={<Play size={16} strokeWidth={2} aria-hidden="true" />}
-                    onClick={() => guideController.startMission(mission.moduleId)}
+                <div className="flex items-center gap-3 shrink-0">
+                  <span
+                    className={`text-[13px] font-medium ${
+                      isDone ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
+                    }`}
                   >
-                    {headingCopy.startMission}
-                  </AtriumButton>
+                    {isDone ? headingCopy.completedBadge : headingCopy.pendingBadge}
+                  </span>
+                  <button
+                    type="button"
+                    data-no-liquid="true"
+                    onClick={() => guideController.startMission(mission.moduleId)}
+                    className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                  >
+                    <Play size={13} strokeWidth={2} aria-hidden="true" />
+                    <span>{headingCopy.startMission}</span>
+                  </button>
                 </div>
               </div>
             );
@@ -618,7 +572,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
       {/* Row 2: Permission-filtered & Category-isolated Shortcuts & Keyboard */}
       <SettingsAccordionRow
         id="guide_shortcuts"
-        icon={<Keyboard size={20} strokeWidth={1.8} aria-hidden="true" />}
+        tone="neutral"
         title={shortcutCopy.title}
         summary={shortcutCopy.sub}
         meta={`${visibleShortcuts.length}`}
@@ -628,11 +582,11 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
         keepMounted
       >
         <div className="flex flex-col gap-[var(--s3,12px)]">
-          {/* Search + Scope Segmented Filter */}
+          {/* Search + Monochrome Scope Segmented Filter */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-[var(--s2,8px)]">
             <div className="relative flex items-center flex-1 max-w-md">
               <Search
-                size={16}
+                size={15}
                 strokeWidth={2}
                 aria-hidden="true"
                 className="pointer-events-none absolute start-3 text-[var(--muted)]"
@@ -643,8 +597,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                 onChange={(e) => setShortcutQuery(e.target.value)}
                 placeholder={shortcutCopy.placeholder}
                 aria-label={shortcutCopy.placeholder}
-                data-sq="ctl-sm"
-                className="w-full h-[36px] ps-9 pe-8 rounded-[10px] bg-[var(--card)] border border-[var(--atr-divider)] text-[var(--ink)] placeholder:text-[var(--muted)] t-small focus:outline-none focus:border-[var(--pri)] transition-colors"
+                className="w-full h-[36px] ps-9 pe-8 rounded-[10px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] placeholder:text-[var(--muted)] text-[13.5px] focus:outline-none focus:border-[var(--ink)] transition-colors"
               />
               {shortcutQuery && (
                 <button
@@ -661,7 +614,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
             <div
               role="tablist"
               aria-label={shortcutCopy.title}
-              className="flex flex-wrap items-center gap-1 p-1 rounded-[10px] bg-[var(--card)] border border-[var(--atr-divider)]"
+              className="flex flex-wrap items-center gap-1 p-1 rounded-[10px] bg-[var(--chip)] border border-[var(--line)]"
             >
               {shortcutCopy.scopes.map((sc) => {
                 const active = shortcutScope === sc.id;
@@ -672,10 +625,10 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setShortcutScope(sc.id)}
-                    className={`px-2.5 h-[28px] rounded-[8px] t-small whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    className={`px-2.5 h-[28px] rounded-[8px] text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
+                        ? 'bg-[var(--ink)] text-[var(--card)]'
+                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {sc.label}
@@ -685,40 +638,40 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
             </div>
           </div>
 
-          {/* Hairline-separated shortcut rows (single elevation, no nested cards) */}
+          {/* Hairline-separated shortcut rows */}
           {visibleShortcuts.length === 0 ? (
-            <div className="py-8 px-4 flex flex-col items-center justify-center gap-2 text-center border-t border-[var(--atr-divider)]">
-              <p className="t-small text-[var(--muted)]">{shortcutCopy.empty}</p>
+            <div className="py-8 px-4 flex flex-col items-center justify-center gap-2 text-center border-t border-[var(--line)]">
+              <p className="text-[14px] text-[var(--muted)]">{shortcutCopy.empty}</p>
               {shortcutQuery && (
-                <AtriumButton
-                  variant="outline"
-                  size="sm"
+                <button
+                  type="button"
                   onClick={() => {
                     setShortcutQuery('');
                     setShortcutScope('all');
                   }}
+                  className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] cursor-pointer"
                 >
                   {shortcutCopy.clear}
-                </AtriumButton>
+                </button>
               )}
             </div>
           ) : (
-            <div className="divide-y divide-[var(--atr-divider)] border-t border-[var(--atr-divider)]">
+            <div className="divide-y divide-[var(--line)] border-t border-[var(--line)]">
               {visibleShortcuts.map((shortcut) => (
                 <div
                   key={shortcut.id}
                   className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
-                  <div className="min-w-0 flex flex-col gap-0.5">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="t-small font-semibold text-[var(--ink)] truncate">
+                  <div className="min-w-0 flex flex-col gap-0.5 text-start">
+                    <div className="flex items-baseline gap-2 min-w-0">
+                      <span className="text-[14.5px] font-medium leading-[1.35] text-[var(--ink)] truncate">
                         {getShortcutLocalizedText(shortcut.label, language)}
                       </span>
-                      <span className="t-cap text-[var(--muted)] shrink-0">
-                        · {shortcutCopy.scopeBadge[shortcut.scope]}
+                      <span className="text-[12px] text-[var(--muted)] shrink-0">
+                        {shortcutCopy.scopeBadge[shortcut.scope]}
                       </span>
                     </div>
-                    <span className="t-cap text-[var(--muted)]">
+                    <span className="text-[13.5px] leading-[1.45] text-[var(--muted)]">
                       {getShortcutLocalizedText(shortcut.description, language)}
                     </span>
                   </div>
@@ -726,7 +679,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     {shortcut.combos.map((combo, idx) => (
                       <React.Fragment key={`${shortcut.id}-${idx}`}>
                         {idx > 0 && (
-                          <span className="t-cap text-[var(--muted)] px-0.5">/</span>
+                          <span className="text-[12px] text-[var(--muted)] px-0.5">/</span>
                         )}
                         <ShortcutKbd combo={combo} variant="surface" mac={isMac} />
                       </React.Fragment>
@@ -739,53 +692,40 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
         </div>
       </SettingsAccordionRow>
 
-      {/* Row 3: Workspace Documentation & Tour Steps Reference (collapsed by default) */}
+      {/* Row 3: Workspace Documentation & Tour Steps Reference */}
       <SettingsAccordionRow
         id="guide_docs"
-        icon={<BookOpen size={20} strokeWidth={1.8} aria-hidden="true" />}
+        tone="neutral"
         title={headingCopy.docsTitle}
         summary={headingCopy.docsSub}
-        meta={`${docs.length} · ${visibleTourSteps.length}`}
+        meta={`${docs.length}`}
         isExpanded={isExpanded('guide_docs')}
         onToggle={toggle}
         isHighlighted={highlightedId === 'guide_docs'}
         keepMounted
       >
-        <div className="flex flex-col gap-[var(--card-gap,12px)]">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-[var(--card-gap,12px)]">
-            {docs.map((doc) => {
-              const Icon = doc.icon;
-              return (
-                <div
-                  key={doc.id}
-                  data-sq="card"
-                  className="bg-[var(--card)] p-[var(--card-pad,18px)] flex items-start gap-[var(--s3,12px)]"
-                >
-                  <div
-                    data-sq="tile"
-                    data-sq-border="none"
-                    style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-                    className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-                  >
-                    <Icon size={20} strokeWidth={1.8} aria-hidden="true" />
-                  </div>
-                  <div className="flex flex-col gap-1 min-w-0">
-                    <div className="t-card text-[var(--ink)]">{doc.title}</div>
-                    <p className="t-cap text-[var(--muted)]">{doc.summary}</p>
-                    <p className="t-small text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] pt-1">
-                      {doc.detail}
-                    </p>
-                  </div>
+        <div className="flex flex-col gap-[var(--s4,16px)]">
+          <div className="divide-y divide-[var(--line)] -mt-2">
+            {docs.map((doc) => (
+              <div
+                key={doc.id}
+                className="py-4 flex flex-col gap-1 min-w-0 text-start"
+              >
+                <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
+                  {doc.title}
                 </div>
-              );
-            })}
+                <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[65ch]">
+                  {doc.summary}
+                </p>
+                <p className="text-[13px] font-normal leading-[1.4] text-[var(--muted)] pt-0.5">
+                  {doc.detail}
+                </p>
+              </div>
+            ))}
           </div>
 
-          <div
-            data-sq="card"
-            className="bg-[var(--card)] p-[var(--card-pad,18px)] flex flex-col gap-[var(--s2,8px)]"
-          >
-            <div className="t-small font-semibold text-[var(--ink)]">
+          <div className="pt-4 border-t border-[var(--line)] flex flex-col gap-2.5 text-start">
+            <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
               {headingCopy.tourStepsTitle}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -795,9 +735,9 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                   <button
                     key={st.id}
                     type="button"
-                    data-sq="ctl-sm"
+                    data-no-liquid="true"
                     onClick={() => guideController.startTour(rawIdx >= 0 ? rawIdx : 0)}
-                    className="px-3 py-1.5 rounded-[8px] bg-[var(--chip)] hover:bg-[var(--hover)] t-small text-[var(--ink)] cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] tabular-nums cursor-pointer transition-colors"
                   >
                     {idx + 1}. {st.title[language] || st.title.fr}
                   </button>

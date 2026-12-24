@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef, useState, useEffect } from 'react';
-import { Check, ChevronDown } from 'lucide-react';
+import { Check, ChevronDown, Pin, Star } from 'lucide-react';
 import { KineticRowFan, KineticRowFanAction } from './KineticRowFan';
 import {
   KineticDetailIsland,
@@ -31,6 +31,7 @@ export interface KineticRowData {
   branchName: string;
   branchCode?: string;
   isPinned?: boolean;
+  isFavorite?: boolean;
   notes?: string;
   detailCol1?: KineticDetailColumn;
   detailCol2?: KineticDetailColumn;
@@ -54,6 +55,8 @@ export interface KineticRowProps {
   isOpen?: boolean;
   isExpanded?: boolean;
   isPinned?: boolean;
+  isFavorite?: boolean;
+  language?: string;
   registerRowRefs?: (id: string, refs: KineticRowDomRefs | null) => void;
   onSelect?: (id: string, e: React.MouseEvent) => void;
   onToggleExpand?: (id: string) => void;
@@ -185,6 +188,8 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
   isOpen = false,
   isExpanded = false,
   isPinned = false,
+  isFavorite = false,
+  language = 'fr',
   registerRowRefs,
   onSelect,
   onToggleExpand,
@@ -262,7 +267,8 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
       data-expanded={isExpanded ? 'true' : undefined}
       className={`row select-none ${className}`}
       onClick={(e) => {
-        if ((e.target as HTMLElement).closest('button')) return;
+        const target = e.target as HTMLElement;
+        if (target.closest('button, .dc, .det')) return;
         onOpenDetails?.(rowIdStr, rowRef.current);
       }}
     >
@@ -286,6 +292,7 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
         detRef={detRef}
         dcRef={dcRef}
         rowHeight={rowHeight}
+        language={language}
         renderContent={shouldRenderDetail}
         column1={row.detailCol1}
         column2={row.detailCol2}
@@ -349,9 +356,27 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
                 >
                   {row.title}
                 </button>
-                {(isPinned || row.isPinned || row.vipBadge) && (
+                {(isPinned || row.isPinned) && (
+                  <Pin
+                    size={12.5}
+                    strokeWidth={1.9}
+                    aria-label="Pinned"
+                    data-row-pin-icon="true"
+                    className="shrink-0 text-[var(--muted)] fill-[var(--muted)]/20 opacity-80"
+                  />
+                )}
+                {(isFavorite || row.isFavorite) && (
+                  <Star
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-label="Favorite"
+                    data-row-favorite-icon="true"
+                    className="shrink-0 text-[var(--warn-fg)] fill-current"
+                  />
+                )}
+                {row.vipBadge && (
                   <span className="inline-flex items-center h-[22px] text-[13px] font-medium text-[var(--warn-fg)] bg-[var(--warn-bg)] px-2 rounded-full shrink-0">
-                    {row.vipBadge || 'VIP'}
+                    {row.vipBadge}
                   </span>
                 )}
               </span>
@@ -434,6 +459,8 @@ export function areRowPropsEqual(prev: KineticRowProps, next: KineticRowProps): 
   if (prev.isOpen !== next.isOpen) return false;
   if (prev.isExpanded !== next.isExpanded) return false;
   if (prev.isPinned !== next.isPinned) return false;
+  if (prev.isFavorite !== next.isFavorite) return false;
+  if (prev.language !== next.language) return false;
   if (prev.className !== next.className) return false;
   if (prev.secondaryLabel !== next.secondaryLabel) return false;
   if (prev.secondaryIcon !== next.secondaryIcon) return false;
@@ -460,6 +487,7 @@ export function areRowPropsEqual(prev: KineticRowProps, next: KineticRowProps): 
       pr.branchName !== nr.branchName ||
       pr.branchCode !== nr.branchCode ||
       pr.isPinned !== nr.isPinned ||
+      pr.isFavorite !== nr.isFavorite ||
       pr.vipBadge !== nr.vipBadge ||
       pr.avatarText !== nr.avatarText ||
       pr.avatarColor !== nr.avatarColor ||

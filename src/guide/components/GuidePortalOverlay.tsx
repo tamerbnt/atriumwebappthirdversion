@@ -55,8 +55,6 @@ import {
   useGuideSnapshot,
 } from '../guideStore';
 import type { CategoryGuidePack, GuideCardSide, RectBox } from '../guideTypes';
-import { V7NativeEmblem } from '../emblems/V7NativeEmblem';
-import { GuideAtriumMark, type GuideAtriumMarkHandle } from './GuideAtriumMark';
 
 export interface GuidePortalOverlayProps {
   /** Guard preventing first-run auto-boot while login, intro, onboarding, or blocking modal is active */
@@ -330,7 +328,6 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
   const cardRef = useRef<HTMLDivElement | null>(null);
   const toastRef = useRef<HTMLDivElement | null>(null);
   const ctaRef = useRef<HTMLButtonElement | null>(null);
-  const markRef = useRef<GuideAtriumMarkHandle | null>(null);
   const targetElRef = useRef<HTMLElement | null>(null);
   const activeSideRef = useRef<GuideCardSide>(null);
   const prevFocusableRef = useRef<HTMLElement | null>(null);
@@ -402,10 +399,6 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
       const to = clampNum(bank.ty.x, 0, 1);
       toastRef.current.style.opacity = String(to);
       toastRef.current.style.transform = `translate3d(-50%, ${snapDpr((1 - to) * 22, dpr)}px, 0)`;
-    }
-
-    if (markRef.current) {
-      markRef.current.updateProgress(clampNum(bank.pg.x, 0, 1));
     }
   }, []);
 
@@ -500,7 +493,6 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
   const modalContent = useMemo(() => {
     if (snap.mode === 'end') {
       return {
-        emblemKey: 'end',
         label: uiStrings.endLabel,
         title: uiStrings.endTitle,
         body: uiStrings.endBody,
@@ -526,7 +518,6 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
           : `Cliquez sur « ${liveButtonLabel} »`
         : baseHint;
       return {
-        emblemKey: currentMission.emblemKey,
         label: `${uiStrings.missionLabelPrefix} · ${modName}`,
         title: currentMission.title[language] || currentMission.title.fr,
         body: currentMission.body[language] || currentMission.body.fr,
@@ -544,12 +535,11 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
       const shownNum = Math.min(totalVisible, visibleTourIndex + 1);
       const stepLabel =
         language === 'ar'
-          ? `الخطوة ${shownNum} / ${totalVisible}`
+          ? `الخطوة ${shownNum} من ${totalVisible}`
           : language === 'en'
-          ? `Step ${shownNum} / ${totalVisible}`
-          : `Étape ${shownNum} / ${totalVisible}`;
+          ? `Step ${shownNum} of ${totalVisible}`
+          : `Étape ${shownNum} sur ${totalVisible}`;
       return {
-        emblemKey: currentTourStep.emblemKey,
         label: stepLabel,
         title: currentTourStep.title[language] || currentTourStep.title.fr,
         body: currentTourStep.body[language] || currentTourStep.body.fr,
@@ -1077,101 +1067,86 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
         className={`atrium-guide-card ${isModalVisible ? 'is-live' : ''}`}
       >
         {modalContent ? (
-          <>
-            <div className="atrium-guide-content" dir={isRtl ? 'rtl' : 'ltr'}>
-              {/* Row 1: Small-caps label + 44x44 Atrium progressive mark */}
-              <div className="atrium-guide-headrow">
-                <span className="atrium-guide-label">{modalContent.label}</span>
-                <GuideAtriumMark
-                  markRef={markRef}
-                  size={44}
-                  className="ms-auto"
-                />
+          <div className="atrium-guide-content" dir={isRtl ? 'rtl' : 'ltr'}>
+            {/* Header label */}
+            <div className="atrium-guide-headrow">
+              <span className="atrium-guide-label">{modalContent.label}</span>
+            </div>
+
+            {/* Title — Home screen typography */}
+            <h3 id="gd-title" className="atrium-guide-title">
+              {modalContent.title}
+            </h3>
+
+            {/* Clear description of what it does */}
+            <p className="atrium-guide-body">{modalContent.body}</p>
+
+            {/* Calm inline loading / fallback feedback on low connection */}
+            {snap.targetWaiting ? (
+              <div className="atrium-guide-notice" role="status">
+                <span>{uiStrings.waitingTargetLabel}</span>
               </div>
+            ) : snap.targetNotFoundFallback ? (
+              <div className="atrium-guide-notice" role="status">
+                <span>{uiStrings.targetFallbackNotice}</span>
+              </div>
+            ) : null}
 
-              {/* Row 2: Condensed uppercase display title */}
-              <h3 id="gd-title" className="atrium-guide-title">
-                {modalContent.title}
-              </h3>
+            {/* Action Hint (only on clickable steps) */}
+            {modalContent.hint ? (
+              <div className="atrium-guide-hint">
+                <Pointer size={16} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+                <span>{modalContent.hint}</span>
+              </div>
+            ) : null}
 
-              {/* Row 3: Concise concrete body copy */}
-              <p className="atrium-guide-body">{modalContent.body}</p>
-
-              {/* Calm inline loading / fallback feedback on low connection */}
-              {snap.targetWaiting ? (
-                <div className="atrium-guide-notice" role="status">
-                  <span>{uiStrings.waitingTargetLabel}</span>
-                </div>
-              ) : snap.targetNotFoundFallback ? (
-                <div className="atrium-guide-notice" role="status">
-                  <span>{uiStrings.targetFallbackNotice}</span>
-                </div>
+            {/* Action Controls Row */}
+            <div className="atrium-guide-actions">
+              {modalContent.cta ? (
+                <button
+                  ref={ctaRef}
+                  type="button"
+                  data-sq="ctl"
+                  className="atrium-guide-cta"
+                  onClick={handlePrimaryCta}
+                >
+                  {modalContent.cta}
+                </button>
               ) : null}
 
-              {/* Row 4: Action Hint (only on clickable steps) */}
-              {modalContent.hint ? (
-                <div className="atrium-guide-hint">
-                  <Pointer size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-                  <span>{modalContent.hint}</span>
-                </div>
+              {modalContent.hasSecondarySkip ? (
+                <button
+                  type="button"
+                  className="atrium-guide-lnk atrium-guide-alt"
+                  onClick={handleSecondaryNext}
+                >
+                  {uiStrings.secondarySkipAction}
+                </button>
               ) : null}
 
-              {/* Row 5: Action Controls Row */}
-              <div className="atrium-guide-actions">
-                {modalContent.cta ? (
-                  <button
-                    ref={ctaRef}
-                    type="button"
-                    data-sq="ctl"
-                    className="atrium-guide-cta"
-                    onClick={handlePrimaryCta}
-                  >
-                    {modalContent.cta}
-                  </button>
-                ) : null}
-
-                {modalContent.hasSecondarySkip ? (
-                  <button
-                    type="button"
-                    className="atrium-guide-lnk atrium-guide-alt"
-                    onClick={handleSecondaryNext}
-                  >
-                    {uiStrings.secondarySkipAction}
-                  </button>
-                ) : null}
-
-                {modalContent.skipText ? (
-                  <button
-                    type="button"
-                    className="atrium-guide-lnk ms-auto"
-                    onClick={handleSkip}
-                  >
-                    {modalContent.skipText}
-                  </button>
-                ) : null}
-              </div>
-
-              {/* Row 6: Full-width segmented Tour Progress Bars */}
-              {modalContent.pipIndex !== null ? (
-                <div className="atrium-guide-pips" aria-hidden="true">
-                  {visibleTourSteps.map((st, idx) => (
-                    <b
-                      key={st.id}
-                      className={idx <= (modalContent.pipIndex ?? -1) ? 'is-on' : ''}
-                    />
-                  ))}
-                </div>
+              {modalContent.skipText ? (
+                <button
+                  type="button"
+                  className="atrium-guide-lnk ms-auto"
+                  onClick={handleSkip}
+                >
+                  {modalContent.skipText}
+                </button>
               ) : null}
             </div>
 
-            {/* Column 2 Full-Bleed Static v7 Native Emblem */}
-            <div className="atrium-guide-art" aria-hidden="true">
-              <V7NativeEmblem
-                emblemKey={modalContent.emblemKey}
-                category={canonicalCategory}
-              />
-            </div>
-          </>
+            {/* Monochrome Tour Progress Bars */}
+            {modalContent.pipIndex !== null ? (
+              <div className="atrium-guide-pips" aria-hidden="true">
+                {visibleTourSteps.map((st, idx) => (
+                  <b
+                    key={st.id}
+                    className={idx <= (modalContent.pipIndex ?? -1) ? 'is-on' : ''}
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
         ) : null}
       </div>
 
@@ -1183,7 +1158,7 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
         role="status"
         aria-hidden={!snap.toastMessage}
       >
-        <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-on-dark,#FF8F63)]"><Check size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" className="shrink-0" /></span>
+        <span className="inline-flex items-center justify-center shrink-0 text-current"><Check size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" className="shrink-0" /></span>
         <span>{snap.toastMessage || ''}</span>
       </div>
     </div>,
