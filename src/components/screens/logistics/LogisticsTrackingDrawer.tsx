@@ -182,151 +182,188 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[var(--card)] text-[var(--ink)] border-s border-[var(--atr-divider)] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Share2 size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
-            <div className="min-w-0">
-              <h2 className="t-card font-semibold text-[var(--ink)] truncate">
-                {shipment.trackingCode} · {shareCode}
-              </h2>
-              <p className="t-cap text-[var(--muted)] truncate">
-                {shipment.recipientName} ({shipment.recipientPhone}) · {shipment.destinationWilaya}
-              </p>
+      <div className="bg-[var(--pod)] text-[var(--ink)] border-s border-[var(--atr-divider)] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden font-[family-name:var(--font-ui)]">
+        {/* Calm two-tier header */}
+        <div className="px-5 sm:px-6 pt-4 pb-5 border-b border-[var(--atr-divider)] bg-[var(--card)] shrink-0">
+          <div className="flex items-center justify-between gap-3 mb-4">
+            <span className="text-[12px] font-medium text-[var(--muted)] tabular-nums">
+              {shareCode}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--atr-hl)] transition-colors cursor-pointer shrink-0"
+            >
+              <X size={15} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+          <div className="min-w-0 space-y-1.5">
+            <h2 className="text-[22px] leading-[1.2] tracking-[-0.02em] font-semibold text-[var(--ink)] break-words">
+              {shipment.recipientName}
+            </h2>
+            <p className="text-[13px] text-[var(--muted)] truncate">
+              {shipment.destinationWilaya} · {shipment.deliveryMode} · {shipment.recipientPhone}
+            </p>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[12px] text-[var(--muted)]">
+              <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)]">
+                <span className="w-[6px] h-[6px] rounded-full bg-[var(--ink)]/60 shrink-0" aria-hidden="true" />
+                {shipment.status}
+              </span>
+              <span aria-hidden="true" className="opacity-40">·</span>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                title={isAr ? 'نسخ رابط التتبع' : isEn ? 'Copy tracking link' : 'Copier le lien de suivi'}
+              >
+                <span>{shipment.trackingCode}</span>
+                {copied ? (
+                  <CheckCircle2 size={12} strokeWidth={2} className="text-[var(--ok-fg)]" aria-hidden="true" />
+                ) : (
+                  <Copy size={12} strokeWidth={1.8} aria-hidden="true" />
+                )}
+              </button>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer shrink-0"
-          >
-            <X size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-5 space-y-5">
-          <div
-            data-sq="card"
-            className="p-4 bg-[var(--pod)] border border-[var(--atr-divider)] rounded-[var(--rad-card)] space-y-3"
-          >
+        <div className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-6 py-6 space-y-7">
+          {/* Tracking Link & AWB Pass */}
+          <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="t-cap font-semibold text-[var(--atr-ink-2)]">
-                {isAr ? 'رابط التتبع وبطاقة AWB' : isEn ? 'Tracking Link & Auto-ID' : 'Lien Tracking & Passe AWB'}
-              </span>
+              <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+                {isAr ? 'رابط التتبع وبطاقة AWB' : isEn ? 'Tracking link & AWB pass' : 'Lien tracking & passe AWB'}
+              </h3>
               <div className="flex flex-wrap items-center gap-1.5">
                 <AtriumButton variant="secondary" size="xs" onClick={handleCopyShareLink}>
-                  {copied ? <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" /> : <Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                  {copied ? <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" /> : <Copy size={14} strokeWidth={1.8} aria-hidden="true" />}
                   <span>{copied ? (isAr ? 'تم النسخ' : 'Copié') : isAr ? 'نسخ' : isEn ? 'Copy' : 'Copier'}</span>
                 </AtriumButton>
-                <AtriumButton variant="secondary" size="xs" onClick={() => void handleDownloadPng()} icon={<Download size={16} strokeWidth={2} aria-hidden="true" />}>
+                <AtriumButton variant="secondary" size="xs" onClick={() => void handleDownloadPng()} icon={<Download size={14} strokeWidth={1.8} aria-hidden="true" />}>
                   PNG
                 </AtriumButton>
-                <AtriumButton variant="secondary" size="xs" onClick={handleDownloadSvg} icon={<FileCode2 size={16} strokeWidth={2} aria-hidden="true" />}>
+                <AtriumButton variant="secondary" size="xs" onClick={handleDownloadSvg} icon={<FileCode2 size={14} strokeWidth={1.8} aria-hidden="true" />}>
                   SVG
                 </AtriumButton>
-                <AtriumButton variant="primary" size="xs" onClick={() => setShareOpen(true)} icon={<Share2 size={16} strokeWidth={2} aria-hidden="true" />}>
+                <AtriumButton variant="primary" size="xs" onClick={() => setShareOpen(true)} icon={<Share2 size={14} strokeWidth={1.8} aria-hidden="true" />}>
                   {isAr ? 'مشاركة' : isEn ? 'Share' : 'Partager'}
                 </AtriumButton>
               </div>
             </div>
-            <div className="flex items-center gap-3 bg-[var(--card)] p-3 rounded-[var(--rad-ctl)] border border-black/10">
-              <div className="p-1 rounded bg-white border border-black/10 shrink-0">
+            <div
+              data-sq="card"
+              className="flex items-center gap-4 bg-[var(--card)] p-4 rounded-[14px]"
+            >
+              <div className="p-1.5 rounded-[10px] bg-white border border-black/8 shrink-0">
                 <IsoQrSvg value={verifyUrl} sizePx={78} className="w-[78px] h-[78px]" />
               </div>
-              <div className="flex-1 min-w-0 space-y-1.5">
+              <div className="flex-1 min-w-0 space-y-2">
                 <StandardBarcodeSvg value={shipment.trackingCode} format="code128" height={30} className="w-full h-8" />
-                <div className="text-[11px] font-mono break-all text-[var(--atr-ink-2)]/70">
+                <div className="text-[11px] font-mono break-all text-[var(--muted)]">
                   {shareUrl}
                 </div>
               </div>
             </div>
-          </div>
+          </section>
 
-          <div className="space-y-2">
-            <h3 className="t-label font-semibold text-[var(--ink)]">
-              {isAr ? 'مسار الشحنة الزمني' : isEn ? 'Parcel Journey Milestones' : 'Chronologie d’Acheminement'}
+          {/* Journey Milestones */}
+          <section className="space-y-3">
+            <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+              {isAr ? 'مسار الشحنة الزمني' : isEn ? 'Parcel journey' : 'Chronologie d’acheminement'}
             </h3>
-            <div className="space-y-2">
+            <div className="bg-[var(--card)] rounded-[14px] divide-y divide-[var(--atr-divider)] overflow-hidden">
               {steps.map((step, i) => (
                 <div
                   key={`${step.code}_${i}`}
-                  className={`p-3 rounded-[var(--rad-ctl)] border flex items-start justify-between gap-3 ${
-                    step.isCurrent
-                      ? 'border-[var(--pri)] bg-[var(--atr-hl)]'
-                      : step.completed
-                      ? 'border-[var(--ok-fg)]/30 bg-[var(--ok-bg)]'
-                      : 'border-[var(--atr-divider)] opacity-60'
+                  className={`px-4 py-3.5 flex items-start justify-between gap-3 ${
+                    !step.completed && !step.isCurrent ? 'opacity-55' : ''
                   }`}
                 >
-                  <div className="space-y-0.5">
-                    <div className="t-small font-semibold text-[var(--ink)]">
-                      {isAr ? step.titleAr : isEn ? step.titleEn : step.titleFr}
-                    </div>
-                    <div className="t-cap text-[var(--muted)] flex items-center gap-1.5">
-                      <MapPin size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-                      <span>{step.location}</span>
-                    </div>
-                    {step.notes && (
-                      <div className="t-cap text-[var(--brand-text)]">
-                        {step.notes}
+                  <div className="flex items-start gap-3 min-w-0">
+                    <span
+                      aria-hidden="true"
+                      className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
+                        step.isCurrent
+                          ? 'bg-[var(--ink)] ring-4 ring-[var(--ink)]/10'
+                          : step.completed
+                          ? 'bg-[var(--ok-fg)]'
+                          : 'bg-[var(--muted)]/40'
+                      }`}
+                    />
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="text-[14px] font-medium text-[var(--ink)]">
+                        {isAr ? step.titleAr : isEn ? step.titleEn : step.titleFr}
                       </div>
-                    )}
+                      <div className="text-[12px] text-[var(--muted)] flex items-center gap-1.5">
+                        <MapPin size={13} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+                        <span className="truncate">{step.location}</span>
+                      </div>
+                      {step.notes && (
+                        <div className="text-[12px] text-[var(--atr-ink-2)] pt-0.5">
+                          {step.notes}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                  <div className="text-[11px] font-mono text-[var(--muted)] flex items-center gap-1 shrink-0">
-                    <Clock size={20} strokeWidth={1.8} aria-hidden="true" />
+                  <div className="text-[11px] font-mono tabular-nums text-[var(--muted)] flex items-center gap-1 shrink-0 pt-0.5">
+                    <Clock size={12} strokeWidth={1.8} aria-hidden="true" />
                     <span>{step.timestamp ? step.timestamp.slice(0, 16).replace('T', ' ') : '—'}</span>
                   </div>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
 
-          <form onSubmit={handleSendNotice} className="space-y-3 border-t border-[var(--atr-divider)] pt-4">
-            <h3 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><MessageSquare size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+          {/* Recipient Notification */}
+          <form onSubmit={handleSendNotice} className="space-y-3.5 pt-2">
+            <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2">
+              <MessageSquare size={15} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
               <span>
-                {isAr ? 'إرسال إشعار للمستلم (WhatsApp / Email)' : isEn ? 'Send Recipient Notification' : 'Notifier le Destinataire (WhatsApp / Email)'}
+                {isAr ? 'إرسال إشعار للمستلم' : isEn ? 'Send recipient notification' : 'Notifier le destinataire'}
               </span>
             </h3>
-            <div className="grid grid-cols-2 gap-2">
-              <label className="block">
-                <span className="t-cap text-[var(--atr-ink-2)]/70">
-                  {isAr ? 'القناة' : isEn ? 'Channel' : 'Canal'}
-                </span>
-                <select
-                  value={channel}
-                  onChange={(e) => setChannel(e.target.value as 'whatsapp' | 'email')}
-                  className="mt-1 w-full rounded-[var(--rad-ctl)] border border-[var(--atr-divider)] bg-[var(--panel)] text-[var(--ink)] px-3 py-2 t-small"
-                >
-                  <option value="whatsapp">WhatsApp ({shipment.recipientPhone})</option>
-                  <option value="email">Email ({shipment.recipientName})</option>
-                </select>
-              </label>
-              <div className="flex flex-col justify-end">
-                <span className="t-cap text-[var(--muted)]">
-                  {isAr ? 'العميل:' : isEn ? 'Merchant:' : 'Marchand :'} {shipment.merchantName}
-                </span>
+            <div className="bg-[var(--card)] rounded-[14px] p-4 space-y-3.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label className="block">
+                  <span className="text-[12px] font-medium text-[var(--muted)]">
+                    {isAr ? 'القناة' : isEn ? 'Channel' : 'Canal'}
+                  </span>
+                  <select
+                    value={channel}
+                    onChange={(e) => setChannel(e.target.value as 'whatsapp' | 'email')}
+                    className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 text-[13px]"
+                  >
+                    <option value="whatsapp">WhatsApp ({shipment.recipientPhone})</option>
+                    <option value="email">Email ({shipment.recipientName})</option>
+                  </select>
+                </label>
+                <div className="flex flex-col justify-end pb-2">
+                  <span className="text-[12px] text-[var(--muted)] truncate">
+                    {isAr ? 'العميل:' : isEn ? 'Merchant:' : 'Marchand :'}{' '}
+                    <span className="text-[var(--ink)] font-medium">{shipment.merchantName}</span>
+                  </span>
+                </div>
               </div>
+              <label className="block">
+                <span className="text-[12px] font-medium text-[var(--muted)]">
+                  {isAr ? 'نص الرسالة' : isEn ? 'Message text' : 'Texte du message'}
+                </span>
+                <textarea
+                  rows={2}
+                  value={customMessage}
+                  onChange={(e) => setCustomMessage(e.target.value)}
+                  placeholder={defaultMsg}
+                  className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 text-[13px]"
+                />
+              </label>
+              <AtriumButton type="submit" variant="primary" size="md" morph="stay" className="w-full justify-center">
+                <MessageSquare size={15} strokeWidth={1.8} aria-hidden="true" />
+                <span>
+                  {isAr ? 'إرسال وتسجيل الإشعار' : isEn ? 'Send & log notification' : 'Envoyer & journaliser l’avis'}
+                </span>
+              </AtriumButton>
             </div>
-            <label className="block">
-              <span className="t-cap text-[var(--atr-ink-2)]/70">
-                {isAr ? 'نص الرسالة' : isEn ? 'Message Text' : 'Texte du message'}
-              </span>
-              <textarea
-                rows={2}
-                value={customMessage}
-                onChange={(e) => setCustomMessage(e.target.value)}
-                placeholder={defaultMsg}
-                className="mt-1 w-full rounded-[var(--rad-ctl)] border border-[var(--atr-divider)] bg-[var(--panel)] text-[var(--ink)] px-3 py-2 t-small"
-              />
-            </label>
-            <AtriumButton type="submit" variant="primary" size="md" morph="stay" className="w-full justify-center">
-              <MessageSquare size={16} strokeWidth={2} aria-hidden="true" />
-              <span>
-                {isAr ? 'إرسال وتسجيل الإشعار' : isEn ? 'Send & Log Notification' : 'Envoyer & Journaliser l’Avis'}
-              </span>
-            </AtriumButton>
           </form>
         </div>
       </div>

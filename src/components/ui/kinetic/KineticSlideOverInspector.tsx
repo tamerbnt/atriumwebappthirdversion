@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useLayoutEffect, useRef, useCallback, useMemo } from 'react';
 import { createPortal } from 'react-dom';
-import { X, ChevronUp, ChevronDown, Trash2, Maximize2, Minimize2 } from 'lucide-react';
+import { X, ChevronUp, ChevronDown, Trash2, Maximize2, Minimize2, Copy, Check } from 'lucide-react';
 import { Sp, TUNES, subscribeFrame, wake, checkInstantMotion, checkReducedMotion } from './kineticMotion';
 import {
   clamp,
@@ -14,6 +14,7 @@ import { BinderTabs } from '../live/BinderTabs';
 import { useTabTransition } from '../../../hooks/useTabTransition';
 import { TabTransitionPanel } from '../skeleton/TabTransitionPanel';
 import { BinderTabSkeleton } from '../skeleton/TabSkeletons';
+import { InspectorChromeContext, type InspectorChromeVariant } from './KineticInspectorBlocks';
 
 export interface KineticInspectorTab {
   id: string;
@@ -45,6 +46,7 @@ export interface KineticSlideOverInspectorProps<T = any> {
   holdToDelete?: boolean;
   deleteLabel?: string;
   closeLabel?: string;
+  chromeVariant?: InspectorChromeVariant;
   renderTabSkeleton?: (tabId: string) => React.ReactNode;
   renderBody: (item: T, activeTab: string, entranceEpoch: number) => React.ReactNode;
 }
@@ -74,9 +76,12 @@ function KineticSlideOverInspectorInner<T>({
   holdToDelete = true,
   deleteLabel,
   closeLabel,
+  chromeVariant = 'default',
   renderTabSkeleton,
   renderBody,
 }: KineticSlideOverInspectorProps<T>) {
+  const isCalm = chromeVariant === 'calm';
+  const [copiedSubtitle, setCopiedSubtitle] = useState(false);
   const [internalTab, setInternalTab] = useState<string>(tabs[0]?.id || 'overview');
   const activeTab = controlledTab ?? internalTab;
   const setActiveTab = useCallback(
@@ -513,9 +518,185 @@ function KineticSlideOverInspectorInner<T>({
         <div
           data-sq="panel"
           data-sq-border="solid"
-          className="relative w-full h-full bg-[var(--panel)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col overflow-hidden"
+          className={`relative w-full h-full ${
+            isCalm
+              ? 'bg-[var(--atr-pop)] text-[var(--ink)] [font-family:var(--font-ui)] rtl:[font-family:\'Cairo\',var(--font-ui)]'
+              : 'bg-[var(--panel)]'
+          } [--sq-stroke:var(--sq-stroke-pop)] flex flex-col overflow-hidden`}
         >
-        {/* Compact Header (.ph) */}
+        {isCalm ? (
+          <div className="ph px-5 sm:px-6 pt-3.5 pb-4">
+            <div className="pnav flex items-center justify-between gap-2 pb-2.5">
+              <div className="flex items-center gap-1">
+                {onSelectItem && (
+                  <>
+                    <button
+                      type="button"
+                      data-no-liquid="true"
+                      disabled={!hasPrev}
+                      onClick={() => handleStep(-1)}
+                      aria-label="Previous"
+                      className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:not-disabled:bg-[var(--hover)] hover:not-disabled:text-[var(--ink)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    >
+                      <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      data-no-liquid="true"
+                      disabled={!hasNext}
+                      onClick={() => handleStep(1)}
+                      aria-label="Next"
+                      className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:not-disabled:bg-[var(--hover)] hover:not-disabled:text-[var(--ink)] disabled:opacity-35 disabled:cursor-not-allowed cursor-pointer transition-colors"
+                    >
+                      <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+                    </button>
+                    {currentIdx >= 0 && allItems.length > 0 && (
+                      <span className="ms-1 text-[12px] tabular-nums text-[var(--muted)] font-medium">
+                        {currentIdx + 1} / {allItems.length}
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
+
+              <div className="flex items-center gap-1">
+                {canExpand && (
+                  <button
+                    type="button"
+                    data-no-liquid="true"
+                    onClick={() => setIsExpanded((prev) => !prev)}
+                    aria-expanded={isExpanded}
+                    aria-label={
+                      isExpanded
+                        ? language === 'ar'
+                          ? 'تصغير اللوحة'
+                          : language === 'fr'
+                          ? 'Réduire le panneau'
+                          : 'Collapse drawer'
+                        : language === 'ar'
+                        ? 'توسيع اللوحة'
+                        : language === 'fr'
+                        ? 'Agrandir le panneau'
+                        : 'Expand drawer'
+                    }
+                    title={
+                      isExpanded
+                        ? language === 'ar'
+                          ? 'تصغير'
+                          : language === 'fr'
+                          ? 'Réduire'
+                          : 'Collapse'
+                        : language === 'ar'
+                        ? 'توسيع'
+                        : language === 'fr'
+                        ? 'Agrandir'
+                        : 'Expand'
+                    }
+                    className="w-8 h-8 rounded-full bg-transparent grid place-items-center p-0 text-[var(--muted)] hover:bg-[var(--hover)] hover:text-[var(--ink)] cursor-pointer transition-colors"
+                  >
+                    {isExpanded ? (
+                      <Minimize2 size={15} strokeWidth={1.9} aria-hidden="true" />
+                    ) : (
+                      <Maximize2 size={15} strokeWidth={1.9} aria-hidden="true" />
+                    )}
+                  </button>
+                )}
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  data-no-liquid="true"
+                  onClick={onClose}
+                  aria-label={resolvedCloseLabel}
+                  className="w-8 h-8 rounded-full bg-[var(--chip)]/75 grid place-items-center p-0 text-[var(--ink)] hover:bg-[var(--chip)] cursor-pointer transition-colors"
+                >
+                  <X size={16} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-4">
+              {avatarText && (
+                <span
+                  data-sq="tile-lg"
+                  data-sq-border="none"
+                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold text-[18px] tracking-[-0.02em] grid place-items-center shrink-0 select-none"
+                  aria-hidden="true"
+                >
+                  {avatarText}
+                </span>
+              )}
+
+              <div className="pmeta flex-1 min-w-0 flex flex-col gap-1">
+                <h2
+                  id="kinetic-pnl-title"
+                  className="m-0 text-[22px] font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
+                >
+                  {title}
+                </h2>
+
+                {(categoryLabel || branchName) && (
+                  <div className="flex items-center gap-1.5 flex-wrap text-[13.5px] font-normal leading-[1.35] text-[var(--muted)]">
+                    {categoryLabel && <span className="truncate max-w-full">{categoryLabel}</span>}
+                    {categoryLabel && branchName && (
+                      <span aria-hidden="true" className="opacity-45">·</span>
+                    )}
+                    {branchName && <span className="truncate max-w-full">{branchName}</span>}
+                  </div>
+                )}
+
+                {(statusLabel || subtitle || headerPills) && (
+                  <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[12.5px] leading-[1.3]">
+                    {statusLabel && (
+                      <span
+                        className={`inline-flex items-center gap-1.5 font-medium ${
+                          statusClassName
+                            ? statusClassName
+                                .replace(/\bbg-[^\s]+/g, '')
+                                .replace(/\brounded[^\s]*/g, '')
+                                .replace(/\bpx-[^\s]+/g, '')
+                                .replace(/\bh-[^\s]+/g, '')
+                                .trim()
+                            : 'text-[var(--ok-fg)]'
+                        }`}
+                      >
+                        <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+                        {statusLabel}
+                      </span>
+                    )}
+                    {statusLabel && subtitle && (
+                      <span aria-hidden="true" className="text-[var(--muted)] opacity-45">·</span>
+                    )}
+                    {subtitle && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          try {
+                            navigator.clipboard?.writeText(subtitle);
+                            setCopiedSubtitle(true);
+                            setTimeout(() => setCopiedSubtitle(false), 1600);
+                          } catch {
+                            // ignore clipboard errors
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 tabular-nums text-[var(--muted)] hover:text-[var(--ink)] bg-transparent border-0 p-0 cursor-pointer transition-colors max-w-full truncate"
+                        title={language === 'ar' ? 'نسخ' : language === 'fr' ? 'Copier' : 'Copy'}
+                      >
+                        <span className="truncate">{subtitle}</span>
+                        {copiedSubtitle ? (
+                          <Check size={12} strokeWidth={2.2} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
+                        ) : (
+                          <Copy size={11.5} strokeWidth={1.85} aria-hidden="true" className="opacity-65 shrink-0" />
+                        )}
+                      </button>
+                    )}
+                    {headerPills}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        ) : (
+        /* Compact Header (.ph) */
         <div className="ph flex gap-3 items-start px-5 pt-3.5 pb-2">
           {avatarText && (
             <div className="sq-elev-card shrink-0">
@@ -648,6 +829,7 @@ function KineticSlideOverInspectorInner<T>({
             </button>
           </div>
         </div>
+        )}
 
         {/* 14 · Binder Liquid Tabs + Expanded Full Black Binder Body */}
         {(() => {
@@ -728,7 +910,8 @@ function KineticSlideOverInspectorInner<T>({
 
           if (tabs.length > 0) {
             return (
-              <div className="px-2.5 pb-2.5 flex-1 min-h-0 flex flex-col">
+              <InspectorChromeContext.Provider value={chromeVariant}>
+              <div className={`${isCalm ? 'px-3.5 pb-3.5' : 'px-2.5 pb-2.5'} flex-1 min-h-0 flex flex-col`}>
                 <BinderTabs
                   options={tabs}
                   value={activeTab}
@@ -743,13 +926,13 @@ function KineticSlideOverInspectorInner<T>({
                     data-anim={itemEpoch & 1}
                     data-binder-panel="true"
                     data-binder-motion={binderMotion}
-                    className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-4 pt-3.5 ${
-                      onDelete ? 'pb-16' : 'pb-5'
-                    } select-text`}
+                    className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${
+                      isCalm ? 'px-5 sm:px-6 pt-5' : 'px-4 pt-3.5'
+                    } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
                   >
                     <div
                       ref={binderPanelRef}
-                      className={`flex flex-col gap-[var(--drawer-section-gap,24px)] w-full ${
+                      className={`flex flex-col ${isCalm ? 'gap-7' : 'gap-[var(--drawer-section-gap,24px)]'} w-full ${
                         isExpanded ? 'max-w-[980px] mx-auto' : ''
                       }`}
                     >
@@ -762,7 +945,7 @@ function KineticSlideOverInspectorInner<T>({
                             ? renderTabSkeleton(tabTransition.activeTab)
                             : <BinderTabSkeleton kind={tabTransition.activeTab} />
                         }
-                        className="flex flex-col gap-[var(--drawer-section-gap,24px)]"
+                        className={`flex flex-col ${isCalm ? 'gap-7' : 'gap-[var(--drawer-section-gap,24px)]'}`}
                       >
                         {renderBody(activeItem, tabTransition.settledTab, entranceEpoch)}
                       </TabTransitionPanel>
@@ -770,20 +953,22 @@ function KineticSlideOverInspectorInner<T>({
                   </div>
                 </BinderTabs>
               </div>
+              </InspectorChromeContext.Provider>
             );
           }
 
           return (
+            <InspectorChromeContext.Provider value={chromeVariant}>
             <div className="relative flex-1 min-h-0 flex flex-col">
               <div
                 role="tabpanel"
                 data-anim={itemEpoch & 1}
-                className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden px-5 pt-2 ${
-                  onDelete ? 'pb-16' : 'pb-5'
-                } select-text`}
+                className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${
+                  isCalm ? 'px-5 sm:px-6 pt-3' : 'px-5 pt-2'
+                } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
               >
                 <div
-                  className={`flex flex-col gap-[var(--drawer-section-gap,24px)] w-full ${
+                  className={`flex flex-col ${isCalm ? 'gap-7' : 'gap-[var(--drawer-section-gap,24px)]'} w-full ${
                     isExpanded ? 'max-w-[980px] mx-auto' : ''
                   }`}
                 >
@@ -796,6 +981,7 @@ function KineticSlideOverInspectorInner<T>({
                 </div>
               )}
             </div>
+            </InspectorChromeContext.Provider>
           );
         })()}
         </div>

@@ -1287,6 +1287,7 @@ export const EducationStudentsView: React.FC<EducationStudentsViewProps> = ({ in
       />
 
       <KineticSlideOverInspector<EduStudent>
+        chromeVariant="calm"
         isOpen={Boolean(activeStudent)}
         item={activeStudent}
         allItems={sortedStudents}

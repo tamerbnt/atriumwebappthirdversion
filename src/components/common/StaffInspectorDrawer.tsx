@@ -8,7 +8,6 @@ import {
   Mail,
   Phone,
   MapPin,
-  ShieldCheck,
   Clock,
   BadgeCheck,
   Briefcase,
@@ -249,6 +248,7 @@ export const StaffInspectorDrawer: React.FC<StaffInspectorDrawerProps> = React.m
   return (
     <>
       <KineticSlideOverInspector<StaffMember>
+        chromeVariant="calm"
         isOpen={isOpen}
         item={staff}
         allItems={allStaff}
@@ -259,29 +259,27 @@ export const StaffInspectorDrawer: React.FC<StaffInspectorDrawerProps> = React.m
         subtitle={staff?.id ? `ID: ${staff.id.slice(0, 8).toUpperCase()}` : 'ID: —'}
         avatarText={staff ? extractInitials(staff.fullName) : 'ST'}
         avatarColor={staff ? computeInitialsColor(staff.fullName) : 'var(--pri)'}
-        branchName={staffBranch?.name}
-        statusLabel={getStatusLabel(staff?.status)}
-        statusClassName={getStatusClass(staff?.status)}
-        headerPills={
-          staff ? (
-            <>
-              <span className="pill inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small bg-[var(--atr-hl)] text-[var(--brand-text)] truncate max-w-full">
-                {(() => {
-                  const langKey: 'fr' | 'en' | 'ar' = isAr ? 'ar' : isEn ? 'en' : 'fr';
-                  const def = staff.role ? getRoleDefinition(currentCategory, staff.role) : undefined;
-                  const roleLabel = def ? def.label[langKey] : staff.role || 'Staff';
-                  return staff.customJobTitle ? `${roleLabel} · ${staff.customJobTitle}` : roleLabel;
-                })()}
-              </span>
-              {staff.status === 'active' && (
-                <span className="pill inline-flex items-center gap-[var(--pill-gap,6px)] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small bg-[var(--ok-bg)] text-[var(--ok-fg)]">
-                  <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-                  {isAr ? 'في الخدمة' : isEn ? 'In Service' : 'En Poste'}
-                </span>
-              )}
-            </>
-          ) : null
+        categoryLabel={
+          staff
+            ? (() => {
+                const langKey: 'fr' | 'en' | 'ar' = isAr ? 'ar' : isEn ? 'en' : 'fr';
+                const def = staff.role ? getRoleDefinition(currentCategory, staff.role) : undefined;
+                const roleLabel = def ? def.label[langKey] : staff.role || 'Staff';
+                return staff.customJobTitle ? `${roleLabel} · ${staff.customJobTitle}` : roleLabel;
+              })()
+            : undefined
         }
+        branchName={staffBranch?.name}
+        statusLabel={
+          staff?.status === 'active'
+            ? isAr
+              ? 'في الخدمة'
+              : isEn
+              ? 'In Service'
+              : 'En poste'
+            : getStatusLabel(staff?.status)
+        }
+        statusClassName={getStatusClass(staff?.status)}
         tabs={tabs}
         onClose={onClose}
         onSelectItem={onSelectStaff}

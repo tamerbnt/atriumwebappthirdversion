@@ -1201,6 +1201,7 @@ export const FreelanceClientsView: React.FC = () => {
       />
 
       <KineticSlideOverInspector<FreelanceClient>
+        chromeVariant="calm"
         isOpen={Boolean(activeClient)}
         item={activeClient}
         allItems={sortedClients}

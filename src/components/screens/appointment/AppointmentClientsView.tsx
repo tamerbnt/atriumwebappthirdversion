@@ -1021,6 +1021,7 @@ export const AppointmentClientsView: React.FC<AppointmentClientsViewProps> = Rea
         />
 
         <KineticSlideOverInspector<Member>
+          chromeVariant="calm"
           isOpen={inspectingClient !== null}
           item={inspectingClient}
           allItems={sortedClients}
@@ -1036,7 +1037,7 @@ export const AppointmentClientsView: React.FC<AppointmentClientsViewProps> = Rea
               ? resolveRecordBranch(inspectingClient, branchesById, currentBranch, language).name
               : undefined
           }
-          statusLabel={inspectingClient?.segmentData?.isVip ? 'VIP LOUNGE' : 'Standard'}
+          statusLabel={inspectingClient?.segmentData?.isVip ? 'VIP Lounge' : 'Standard'}
           statusClassName={
             inspectingClient?.segmentData?.isVip
               ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'

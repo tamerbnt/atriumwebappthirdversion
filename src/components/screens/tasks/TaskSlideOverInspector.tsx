@@ -170,6 +170,7 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
 
   return (
     <KineticSlideOverInspector<AtriumTask>
+      chromeVariant="calm"
       isOpen={isOpen}
       item={task}
       allItems={allTasks}
@@ -209,17 +210,17 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
 
         if (currentTab === 'checklist') {
           return (
-            <div className="flex flex-col gap-[var(--s4,16px)]">
+            <div className="flex flex-col gap-6">
               <InspectorSection
                 index={0}
-                title={L('Checklist Progress', 'Progression des étapes', 'تقدم الخطوات')}
+                title={L('Checklist progress', 'Progression des étapes', 'تقدم الخطوات')}
                 action={
-                  <span className="t-small font-semibold tabular-nums text-[var(--brand-text)]">
+                  <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
                     {doneCount}/{totalSteps} ({pct}%)
                   </span>
                 }
               >
-                <InspectorCard className="!py-3 space-y-2">
+                <InspectorCard className="!py-4 space-y-2">
                   <InspectorProgressBar
                     percent={pct}
                     tone={pct === 100 ? 'ok' : isOverdue ? 'danger' : 'accent'}

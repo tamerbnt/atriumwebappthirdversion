@@ -941,6 +941,7 @@ export const VenueRentersView: React.FC = () => {
       />
 
       <KineticSlideOverInspector<RentalRenter>
+        chromeVariant="calm"
         isOpen={Boolean(activeRenter)}
         item={activeRenter}
         allItems={sortedRenters}

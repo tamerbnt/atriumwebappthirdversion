@@ -1272,6 +1272,7 @@ export const TradingDirectoryView: React.FC = () => {
       />
 
       <KineticSlideOverInspector<B2bClient | B2bSupplier>
+        chromeVariant="calm"
         isOpen={!!selectedEntity}
         item={selectedEntity}
         allItems={mode === 'clients' ? filteredClients : filteredSuppliers}

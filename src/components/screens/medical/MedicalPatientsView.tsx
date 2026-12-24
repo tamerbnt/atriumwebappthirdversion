@@ -889,6 +889,7 @@ export const MedicalPatientsView: React.FC<any> = () => {
       />
 
       <KineticSlideOverInspector
+        chromeVariant="calm"
         isOpen={!!activePatient}
         item={activePatient}
         allItems={sortedPatients}
@@ -903,7 +904,7 @@ export const MedicalPatientsView: React.FC<any> = () => {
         }
         avatarText={activePatient ? getInitials2(activePatient.fullName) : 'PT'}
         avatarColor="var(--pri)"
-        categoryLabel={isAr ? 'ملف مريض EHR' : isFr ? 'DOSSIER PATIENT EHR' : 'PATIENT EHR'}
+        categoryLabel={isAr ? 'ملف مريض EHR' : isFr ? 'Dossier patient EHR' : 'Patient EHR'}
         branchName={
           activePatient
             ? resolveRecordBranch(activePatient, branchesById, currentBranch, language).name

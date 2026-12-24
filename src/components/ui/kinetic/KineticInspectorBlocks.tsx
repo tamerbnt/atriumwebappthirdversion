@@ -1,6 +1,14 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { clamp } from './kineticMath';
+
+export type InspectorChromeVariant = 'default' | 'calm';
+
+export const InspectorChromeContext = createContext<InspectorChromeVariant>('default');
+
+export function useInspectorChrome(): InspectorChromeVariant {
+  return useContext(InspectorChromeContext);
+}
 
 export interface InspectorSectionProps {
   index?: number;
@@ -16,23 +24,35 @@ export const InspectorSection: React.FC<InspectorSectionProps> = ({
   action,
   children,
   className = '',
-}) => (
-  <section style={{ '--k': index } as React.CSSProperties} className={`flex flex-col gap-[var(--s3,12px)] ${className}`}>
-    {(title || action) && (
-      <div className="flex justify-between items-center gap-[var(--s2,8px)]">
-        {title ? (
-          <h3 className="!m-0 t-pod text-[var(--text-1)]">
-            {title}
-          </h3>
-        ) : (
-          <span />
-        )}
-        {action}
-      </div>
-    )}
-    {children}
-  </section>
-);
+}) => {
+  const isCalm = useInspectorChrome() === 'calm';
+  return (
+    <section
+      style={{ '--k': index } as React.CSSProperties}
+      className={`flex flex-col ${isCalm ? 'gap-2.5' : 'gap-[var(--s3,12px)]'} ${className}`}
+    >
+      {(title || action) && (
+        <div className="flex justify-between items-center gap-[var(--s2,8px)]">
+          {title ? (
+            <h3
+              className={
+                isCalm
+                  ? '!m-0 text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]'
+                  : '!m-0 t-pod text-[var(--text-1)]'
+              }
+            >
+              {title}
+            </h3>
+          ) : (
+            <span />
+          )}
+          {action}
+        </div>
+      )}
+      {children}
+    </section>
+  );
+};
 
 export interface InspectorQuickActionItem {
   id: string;
@@ -48,6 +68,7 @@ export const InspectorQuickActions: React.FC<{
   actions: InspectorQuickActionItem[];
   className?: string;
 }> = ({ actions, className = '' }) => {
+  const isCalm = useInspectorChrome() === 'calm';
   if (!actions || actions.length === 0) return null;
   const colsClass =
     actions.length === 2
@@ -55,6 +76,35 @@ export const InspectorQuickActions: React.FC<{
       : actions.length === 3
       ? 'grid-cols-3'
       : 'grid-cols-2 sm:grid-cols-4';
+
+  if (isCalm) {
+    return (
+      <div className={`qa grid ${colsClass} gap-2 ${className}`}>
+        {actions.slice(0, 8).map((act) => (
+          <button
+            key={act.id}
+            type="button"
+            data-no-liquid="true"
+            data-sq="card"
+            data-sq-border="none"
+            disabled={act.disabled}
+            title={act.tooltip || act.label}
+            onClick={act.onClick}
+            className={`flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 text-[12.5px] font-medium leading-tight text-center transition-opacity transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+              act.primary
+                ? 'bg-[var(--ink)] hover:opacity-90 text-[var(--panel)]'
+                : 'bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)]'
+            }`}
+          >
+            <span className={`inline-flex items-center justify-center shrink-0 ${act.primary ? '' : 'text-[var(--muted)]'}`}>
+              {act.icon}
+            </span>
+            <span className="line-clamp-2">{act.label}</span>
+          </button>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <div className={`qa grid ${colsClass} gap-[var(--s3,12px)] ${className}`}>
@@ -95,15 +145,22 @@ export const InspectorQuickActions: React.FC<{
 export const InspectorCard: React.FC<{
   children: React.ReactNode;
   className?: string;
-}> = ({ children, className = '' }) => (
-  <div
-    data-sq="card"
-    data-sq-border="solid"
-    className={`card rounded-[var(--r-card,16px)] bg-[var(--pod)] px-[var(--s4,16px)] py-[var(--s2,8px)] ${className}`}
-  >
-    {children}
-  </div>
-);
+}> = ({ children, className = '' }) => {
+  const isCalm = useInspectorChrome() === 'calm';
+  return (
+    <div
+      data-sq="card"
+      data-sq-border={isCalm ? 'none' : 'solid'}
+      className={
+        isCalm
+          ? `card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0 ${className}`
+          : `card rounded-[var(--r-card,16px)] bg-[var(--pod)] px-[var(--s4,16px)] py-[var(--s2,8px)] ${className}`
+      }
+    >
+      {children}
+    </div>
+  );
+};
 
 export type InspectorValueTone = 'default' | 'accent' | 'ok' | 'danger' | 'warn';
 
@@ -136,6 +193,7 @@ export const InspectorKeyValue: React.FC<InspectorKeyValueProps> = ({
   onCopied,
   isLast = false,
 }) => {
+  const isCalm = useInspectorChrome() === 'calm';
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -152,34 +210,54 @@ export const InspectorKeyValue: React.FC<InspectorKeyValueProps> = ({
 
   return (
     <div
-      className={`kv flex justify-between items-center gap-[var(--s3,12px)] py-[var(--s3,12px)] t-body ${
-        isLast ? '' : 'border-b border-[var(--atr-divider)]'
-      }`}
+      className={`kv flex justify-between items-center gap-[var(--s3,12px)] py-3 ${
+        isCalm ? 'text-[14px] leading-[1.35]' : 't-body'
+      } ${isLast ? '' : 'border-b border-[var(--atr-divider)]'}`}
     >
-      <span className="text-[var(--text-2)] flex items-center gap-[var(--s2,8px)] shrink-0">
+      <span
+        className={`${
+          isCalm ? 'text-[var(--muted)]' : 'text-[var(--text-2)]'
+        } flex items-center gap-2.5 shrink-0`}
+      >
         {icon}
         <span>{label}</span>
       </span>
-      <span className="flex items-center gap-[var(--s2,8px)] min-w-0 justify-end">
-        <b
-          className={`${mono ? 'tabular-nums' : ''} t-label text-right truncate ${
-            TONE_COLOR_CLASS[tone]
-          }`}
-        >
-          {value}
-        </b>
+      <span className="flex items-center gap-1.5 min-w-0 justify-end">
+        {isCalm ? (
+          <span
+            className={`${mono ? 'tabular-nums' : ''} font-medium text-end truncate ${
+              TONE_COLOR_CLASS[tone]
+            }`}
+          >
+            {value}
+          </span>
+        ) : (
+          <b
+            className={`${mono ? 'tabular-nums' : ''} t-label text-right truncate ${
+              TONE_COLOR_CLASS[tone]
+            }`}
+          >
+            {value}
+          </b>
+        )}
         {copyText && (
           <button
             type="button"
             data-no-liquid="true"
             onClick={handleCopy}
-            className="w-[var(--btn-sm-h,32px)] h-[var(--btn-sm-h,32px)] rounded-full border-0 bg-transparent hover:bg-[var(--atr-hl,rgba(212,82,47,0.12))] grid place-items-center text-[var(--text-2)] hover:text-[var(--brand-text)] dark:hover:text-[var(--brand-on-dark)] cursor-pointer shrink-0"
+            className={
+              isCalm
+                ? 'w-7 h-7 rounded-lg border-0 bg-transparent hover:bg-[var(--hover)] grid place-items-center text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer shrink-0 transition-colors'
+                : 'w-[var(--btn-sm-h,32px)] h-[var(--btn-sm-h,32px)] rounded-full border-0 bg-transparent hover:bg-[var(--atr-hl,rgba(212,82,47,0.12))] grid place-items-center text-[var(--text-2)] hover:text-[var(--brand-text)] dark:hover:text-[var(--brand-on-dark)] cursor-pointer shrink-0'
+            }
             aria-label={typeof label === 'string' ? `Copy ${label}` : 'Copy'}
           >
             {copied ? (
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Check size={16} strokeWidth={2} aria-hidden="true" /></span>
+              <span className={`inline-flex items-center justify-center shrink-0 ${isCalm ? 'text-[var(--ink)]' : 'text-[var(--ok-fg)]'}`}>
+                <Check size={isCalm ? 14 : 16} strokeWidth={2} aria-hidden="true" />
+              </span>
             ) : (
-              <Copy size={16} strokeWidth={2} aria-hidden="true" />
+              <Copy size={isCalm ? 14 : 16} strokeWidth={isCalm ? 1.85 : 2} aria-hidden="true" />
             )}
           </button>
         )}
@@ -193,6 +271,7 @@ export const InspectorProgressBar: React.FC<{
   tone?: 'ok' | 'accent' | 'danger' | 'warn';
   animateKey?: string | number;
 }> = ({ percent, tone = 'ok', animateKey }) => {
+  const isCalm = useInspectorChrome() === 'calm';
   const fillRef = useRef<HTMLElement | null>(null);
   const clamped = clamp(percent, 0, 100);
 
@@ -214,17 +293,26 @@ export const InspectorProgressBar: React.FC<{
     };
   }, [clamped, animateKey]);
 
-  const barTone =
-    tone === 'danger'
+  const barTone = isCalm
+    ? tone === 'danger'
       ? 'bg-[var(--atr-danger)]'
       : tone === 'warn'
-      ? 'bg-[var(--atr-warn)]'
-      : tone === 'accent'
-      ? 'bg-[var(--pri)]'
-      : 'bg-[var(--ok-fg)]';
+      ? 'bg-[var(--warn-fg)]'
+      : 'bg-[var(--ink)] opacity-80'
+    : tone === 'danger'
+    ? 'bg-[var(--atr-danger)]'
+    : tone === 'warn'
+    ? 'bg-[var(--atr-warn)]'
+    : tone === 'accent'
+    ? 'bg-[var(--pri)]'
+    : 'bg-[var(--ok-fg)]';
 
   return (
-    <div className="bar2 h-2 rounded-full bg-[var(--line)] overflow-hidden">
+    <div
+      className={`bar2 rounded-full overflow-hidden ${
+        isCalm ? 'h-[5px] bg-[var(--atr-divider)] mt-0.5 mb-2.5' : 'h-2 bg-[var(--line)]'
+      }`}
+    >
       <i
         ref={fillRef}
         className={`block w-full h-full rounded-full ${barTone} origin-left rtl:origin-right`}
@@ -244,26 +332,37 @@ export const InspectorBigStat: React.FC<{
     tone?: 'accent' | 'dark';
   };
 }> = ({ value, tone = 'accent', caption, action }) => {
+  const isCalm = useInspectorChrome() === 'calm';
   const colorClass =
     tone === 'ok'
       ? 'text-[var(--ok-fg)]'
       : tone === 'danger'
       ? 'text-[var(--atr-danger)]'
-      : tone === 'default'
+      : tone === 'default' || isCalm
       ? 'text-[var(--ink)]'
       : 'text-[var(--brand-text)]';
 
   return (
     <div
       data-sq="card"
-      data-sq-border="solid"
-      className="card rounded-[var(--r-card,16px)] bg-[var(--pod)] p-[var(--card-pad,20px)] card-opt flex flex-col gap-[var(--s3,12px)]"
+      data-sq-border={isCalm ? 'none' : 'solid'}
+      className={
+        isCalm
+          ? 'card bg-[var(--panel)] px-4 sm:px-5 py-4 border-0 card-opt flex flex-col gap-3'
+          : 'card rounded-[var(--r-card,16px)] bg-[var(--pod)] p-[var(--card-pad,20px)] card-opt flex flex-col gap-[var(--s3,12px)]'
+      }
     >
-      <div className={`big t-kpi-m rtl:font-sans rtl:text-2xl ${colorClass}`}>
+      <div
+        className={
+          isCalm
+            ? `big tabular-nums text-[28px] font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case ${colorClass}`
+            : `big t-kpi-m rtl:font-sans rtl:text-2xl ${colorClass}`
+        }
+      >
         {value}
       </div>
       {caption && (
-        <p className="t-cap text-[var(--text-2)] m-0">
+        <p className={`${isCalm ? 'text-[13px] text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} m-0`}>
           {caption}
         </p>
       )}
@@ -274,11 +373,19 @@ export const InspectorBigStat: React.FC<{
           data-sq="ctl"
           data-sq-border="none"
           onClick={action.onClick}
-          className={`wide w-full h-[var(--btn-h,40px)] border-0 rounded-[var(--r-ctl,12px)] t-btn font-semibold cursor-pointer transition-opacity hover:opacity-92 ${
-            action.tone === 'dark'
-              ? 'bg-[var(--hero)] text-[var(--hero-t)]'
-              : 'bg-[var(--pri)] text-[var(--on-pri)]'
-          }`}
+          className={
+            isCalm
+              ? `wide w-full h-[40px] border-0 rounded-xl text-[13.5px] font-medium cursor-pointer transition-opacity hover:opacity-90 ${
+                  action.tone === 'dark'
+                    ? 'bg-[var(--ink)] text-[var(--panel)]'
+                    : 'bg-[var(--ink)] text-[var(--panel)]'
+                }`
+              : `wide w-full h-[var(--btn-h,40px)] border-0 rounded-[var(--r-ctl,12px)] t-btn font-semibold cursor-pointer transition-opacity hover:opacity-92 ${
+                  action.tone === 'dark'
+                    ? 'bg-[var(--hero)] text-[var(--hero-t)]'
+                    : 'bg-[var(--pri)] text-[var(--on-pri)]'
+                }`
+          }
         >
           {action.label}
         </button>
@@ -307,6 +414,14 @@ const BADGE_CLASSES: Record<'ok' | 'danger' | 'warn' | 'accent' | 'neutral', str
   neutral: 'bg-[var(--card)] text-[var(--ink)]',
 };
 
+const DOT_TEXT_CLASSES: Record<'ok' | 'danger' | 'warn' | 'accent' | 'neutral', string> = {
+  ok: 'text-[var(--ok-fg)]',
+  danger: 'text-[var(--danger-fg)]',
+  warn: 'text-[var(--warn-fg)]',
+  accent: 'text-[var(--ink)]',
+  neutral: 'text-[var(--muted)]',
+};
+
 export const InspectorListItem: React.FC<InspectorListItemProps> = ({
   title,
   subtitle,
@@ -314,41 +429,59 @@ export const InspectorListItem: React.FC<InspectorListItemProps> = ({
   badge,
   onClick,
   isLast = false,
-}) => (
-  <div
-    onClick={onClick}
-    className={`li flex justify-between items-center py-[var(--s3,12px)] t-body gap-[var(--s3,12px)] ${
-      isLast ? '' : 'border-b border-[var(--atr-divider)]'
-    } ${onClick ? 'cursor-pointer hover:opacity-85 transition-opacity' : ''}`}
-  >
-    <span className="min-w-0 flex flex-col gap-[var(--name-sub-gap,2px)]">
-      <span className="t-label block truncate text-[var(--text-1)]">
-        {title}
-      </span>
-      {subtitle && (
-        <small className="t-cap tabular-nums text-[var(--text-2)] block truncate">
-          {subtitle}
-        </small>
-      )}
-    </span>
-    <span className="flex items-center gap-[var(--s2,8px)] shrink-0">
-      {metaRight && (
-        <b className="t-small tabular-nums text-[var(--text-1)]">
-          {metaRight}
-        </b>
-      )}
-      {badge && (
-        <span
-          className={`pill px-[var(--badge-px,6px)] h-[var(--badge-h,22px)] inline-flex items-center rounded-full t-small whitespace-nowrap ${
-            BADGE_CLASSES[badge.tone || 'neutral']
-          }`}
-        >
-          {badge.label}
+}) => {
+  const isCalm = useInspectorChrome() === 'calm';
+  return (
+    <div
+      onClick={onClick}
+      className={`li flex justify-between items-center py-3 ${
+        isCalm ? 'text-[14px] leading-[1.35]' : 't-body'
+      } gap-[var(--s3,12px)] ${
+        isLast ? '' : 'border-b border-[var(--atr-divider)]'
+      } ${onClick ? 'cursor-pointer hover:opacity-85 transition-opacity' : ''}`}
+    >
+      <span className="min-w-0 flex flex-col gap-0.5">
+        <span className={`${isCalm ? 'font-medium text-[var(--ink)]' : 't-label text-[var(--text-1)]'} block truncate`}>
+          {title}
         </span>
-      )}
-    </span>
-  </div>
-);
+        {subtitle && (
+          <small className={`${isCalm ? 'text-[12px] text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} tabular-nums block truncate`}>
+            {subtitle}
+          </small>
+        )}
+      </span>
+      <span className="flex items-center gap-2.5 shrink-0">
+        {metaRight && (
+          isCalm ? (
+            <span className="text-[13.5px] font-medium tabular-nums text-[var(--ink)]">
+              {metaRight}
+            </span>
+          ) : (
+            <b className="t-small tabular-nums text-[var(--text-1)]">
+              {metaRight}
+            </b>
+          )
+        )}
+        {badge && (
+          isCalm ? (
+            <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap ${DOT_TEXT_CLASSES[badge.tone || 'neutral']}`}>
+              <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+              {badge.label}
+            </span>
+          ) : (
+            <span
+              className={`pill px-[var(--badge-px,6px)] h-[var(--badge-h,22px)] inline-flex items-center rounded-full t-small whitespace-nowrap ${
+                BADGE_CLASSES[badge.tone || 'neutral']
+              }`}
+            >
+              {badge.label}
+            </span>
+          )
+        )}
+      </span>
+    </div>
+  );
+};
 
 export const InspectorNotesField: React.FC<{
   value: string;
@@ -356,6 +489,7 @@ export const InspectorNotesField: React.FC<{
   placeholder?: string;
   ariaLabel?: string;
 }> = ({ value, onSave, placeholder = 'Ajouter une note…', ariaLabel = 'Notes' }) => {
+  const isCalm = useInspectorChrome() === 'calm';
   const [draft, setDraft] = useState(value);
   const lastSavedRef = useRef(value);
 
@@ -369,8 +503,12 @@ export const InspectorNotesField: React.FC<{
   return (
     <div
       data-sq="card"
-      data-sq-border="solid"
-      className="relative rounded-[var(--r-card,16px)] bg-[var(--chip)] [--sq-stroke:var(--line)] focus-within:bg-[var(--card)] focus-within:[--sq-stroke:var(--pri)] transition-colors"
+      data-sq-border={isCalm ? 'none' : 'solid'}
+      className={
+        isCalm
+          ? 'relative bg-[var(--panel)] focus-within:ring-1 focus-within:ring-[var(--atr-divider)] transition-shadow'
+          : 'relative rounded-[var(--r-card,16px)] bg-[var(--chip)] [--sq-stroke:var(--line)] focus-within:bg-[var(--card)] focus-within:[--sq-stroke:var(--pri)] transition-colors'
+      }
     >
       <textarea
         aria-label={ariaLabel}
@@ -388,7 +526,9 @@ export const InspectorNotesField: React.FC<{
           }
         }}
         placeholder={placeholder}
-        className="w-full box-border min-h-[84px] rounded-[var(--r-card,16px)] border-0 bg-transparent px-[var(--s4,16px)] py-[var(--s3,12px)] t-body text-[var(--text-1)] placeholder:text-[var(--text-3)] resize-y focus:outline-none"
+        className={`w-full box-border min-h-[84px] rounded-[var(--r-card,16px)] border-0 bg-transparent px-4 py-3 ${
+          isCalm ? 'text-[14px] leading-[1.45] text-[var(--ink)] placeholder:text-[var(--muted)]' : 't-body text-[var(--text-1)] placeholder:text-[var(--text-3)]'
+        } resize-y focus:outline-none`}
       />
     </div>
   );
@@ -401,24 +541,35 @@ export const InspectorWideButton: React.FC<{
   disabled?: boolean;
   tooltip?: string;
   onClick: () => void;
-}> = ({ label, icon, tone = 'accent', disabled = false, tooltip, onClick }) => (
-  <button
-    type="button"
-    data-no-liquid="true"
-    data-sq="ctl"
-    data-sq-border="none"
-    disabled={disabled}
-    title={tooltip}
-    onClick={onClick}
-    className={`wide w-full h-[var(--btn-h,40px)] rounded-[var(--r-ctl,12px)] t-btn font-semibold flex items-center justify-center gap-[var(--btn-icon-gap,8px)] cursor-pointer transition-colors hover:opacity-92 disabled:opacity-40 disabled:cursor-not-allowed ${
-      tone === 'dark'
-        ? 'border-0 bg-[var(--hero)] text-[var(--hero-t)]'
-        : tone === 'neutral'
-        ? 'border-0 bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)]'
-        : 'border-0 bg-[var(--pri)] text-[var(--on-pri)]'
-    }`}
-  >
-    {icon}
-    <span>{label}</span>
-  </button>
-);
+}> = ({ label, icon, tone = 'accent', disabled = false, tooltip, onClick }) => {
+  const isCalm = useInspectorChrome() === 'calm';
+  return (
+    <button
+      type="button"
+      data-no-liquid="true"
+      data-sq="ctl"
+      data-sq-border="none"
+      disabled={disabled}
+      title={tooltip}
+      onClick={onClick}
+      className={
+        isCalm
+          ? `wide w-full h-[40px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-2 cursor-pointer transition-opacity transition-colors hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed ${
+              tone === 'neutral'
+                ? 'border-0 bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--hover)]'
+                : 'border-0 bg-[var(--ink)] text-[var(--panel)]'
+            }`
+          : `wide w-full h-[var(--btn-h,40px)] rounded-[var(--r-ctl,12px)] t-btn font-semibold flex items-center justify-center gap-[var(--btn-icon-gap,8px)] cursor-pointer transition-colors hover:opacity-92 disabled:opacity-40 disabled:cursor-not-allowed ${
+              tone === 'dark'
+                ? 'border-0 bg-[var(--hero)] text-[var(--hero-t)]'
+                : tone === 'neutral'
+                ? 'border-0 bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)]'
+                : 'border-0 bg-[var(--pri)] text-[var(--on-pri)]'
+            }`
+      }
+    >
+      {icon}
+      <span>{label}</span>
+    </button>
+  );
+};

@@ -2031,6 +2031,7 @@ export const VerticalClientsWorkspace: React.FC<VerticalClientsWorkspaceProps> =
 
       {/* Slide-Over 360° CRM Inspector matching MembershipMembersView */}
       <KineticSlideOverInspector<VerticalClientRecord>
+        chromeVariant="calm"
         isOpen={Boolean(activeInspectedClient)}
         item={activeInspectedClient}
         allItems={filteredClients}
