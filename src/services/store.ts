@@ -12346,6 +12346,18 @@ export function checkInMemberAction(
   return atriumActions.checkInMember(id, options);
 }
 
+export function seedMockMembersForBranchAction(branchId: string, mockMembers: Member[]): boolean {
+  if (!branchId || mockMembers.length === 0 || isSupabaseConfigured()) return false;
+  const alreadyHasMembers = globalState.members.some((m) => m.facilityId === branchId);
+  if (alreadyHasMembers) return false;
+  globalState = {
+    ...globalState,
+    members: [...mockMembers, ...globalState.members],
+  };
+  notify(true);
+  return true;
+}
+
 const EMPTY_PLANS: MembershipPlan[] = [];
 
 // Module-level singletons to prevent race conditions across multiple hook consumers

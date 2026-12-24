@@ -22,12 +22,24 @@
 
 .floating {
   position: absolute;
-  top: calc(var(--s1, 4px) * -1);
-  right: calc(var(--s1, 4px) * -1);
+  top: -5px;
+  inset-inline-end: -5px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  box-shadow: 0 0 0 1.5px var(--atr-card, var(--card));
 }
 .ghostFloating {
-  top: 2px;
-  right: 2px;
+  top: -5px;
+  inset-inline-end: -5px;
 }
 .inline {
   display: inline-block;

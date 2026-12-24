@@ -22,7 +22,7 @@ export interface ActiveFilterChip {
 }
 
 export interface ScreenCollectionToolbarProps {
-  title: string;
+  title?: string;
   liveRegionText?: string;
   language?: string;
   searchQuery: string;
@@ -224,169 +224,203 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
     searchPlaceholder ||
     (language === 'ar' ? 'بحث...' : language === 'fr' ? 'Rechercher...' : 'Search...');
 
-  return (
-    <div data-guide-target="toolbar-root" className="flex flex-col gap-[var(--s3,12px)]">
-      <div className="flex flex-wrap items-center justify-between gap-x-[var(--s4,16px)] gap-y-[var(--s2,8px)] w-full px-1 pb-1">
-        {/* Left: Home-matched 16px semibold sentence-case heading + Polite aria-live count */}
-        <div className="flex items-center gap-[var(--s2,8px)] min-w-[160px] flex-1">
-          <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
-            {title}
-          </h2>
-          {liveRegionText && (
-            <div aria-live="polite" className="sr-only">
-              {liveRegionText}
-            </div>
-          )}
+  const searchControl = (
+    <div data-guide-target="toolbar-search" className="shrink-0 max-w-full">
+      <ActionTooltip label={defaultSearchPlaceholder} shortcutId="toolbar.local_search" side="bottom">
+        <div className="inline-flex shrink-0 max-w-full">
+          <Seek
+            value={searchQuery}
+            onChange={onSearchChange}
+            placeholder={defaultSearchPlaceholder}
+            shutSize={36}
+            openWidth={220}
+            shape="squircle"
+            variant="ghost"
+            className="shrink-0 max-w-full"
+          />
         </div>
+      </ActionTooltip>
+    </div>
+  );
 
-        {/* Right: Exact Control Order & 40px Height */}
-        <div className="flex flex-wrap md:flex-nowrap items-center justify-end gap-[var(--s2,8px)] min-w-0 max-w-full ms-auto">
-          {/* 1. Seek Expanding Search */}
-          <div data-guide-target="toolbar-search" className="shrink-0 max-w-full">
-            <ActionTooltip label={defaultSearchPlaceholder} shortcutId="toolbar.local_search" side="bottom">
-              <div className="inline-flex shrink-0 max-w-full">
-                <Seek
-                  value={searchQuery}
-                  onChange={onSearchChange}
-                  placeholder={defaultSearchPlaceholder}
-                  shutSize={36}
-                  openWidth={220}
-                  shape="squircle"
-                  variant="ghost"
-                  className="shrink-0 max-w-full"
-                />
-              </div>
-            </ActionTooltip>
-          </div>
+  const statusControl =
+    statusOptions && statusOptions.length > 0 && onStatusChange ? (
+      <div data-guide-target="toolbar-status" className="max-w-full overflow-x-auto shrink min-w-0">
+        <LiveSegmentedControl
+          size="md"
+          variant="neutral"
+          options={statusOptions}
+          value={statusValue ?? String(statusOptions[0]?.value ?? '')}
+          onValueChange={onStatusChange}
+          aria-label={statusAriaLabel || title}
+        />
+      </div>
+    ) : null;
 
-          {/* 2. Quick Status Segmented Control */}
-          {statusOptions && statusOptions.length > 0 && onStatusChange && (
-            <div data-guide-target="toolbar-status" className="shrink-0">
-              <LiveSegmentedControl
-                size="md"
-                variant="neutral"
-                options={statusOptions}
-                value={statusValue ?? String(statusOptions[0]?.value ?? '')}
-                onValueChange={onStatusChange}
-                aria-label={statusAriaLabel || title}
-              />
-            </div>
-          )}
-
-          {/* 3. Advanced Filters Trigger Button (icon-only, matching TopBar hover) */}
-          {onToggleFilterModal && (
-            <div data-guide-target="toolbar-filters" className="relative shrink-0">
-              <ActionTooltip
-                label={
+  const filterControl = onToggleFilterModal ? (
+    <div data-guide-target="toolbar-filters" className="relative shrink-0">
+      <ActionTooltip
+        label={
+          language === 'ar'
+            ? 'مرشحات متقدمة'
+            : language === 'fr'
+            ? 'Filtres avancés'
+            : 'Advanced Filters'
+        }
+        shortcutId="toolbar.advanced_filters"
+        side="bottom"
+      >
+        <LiveIconButton
+          ref={filterButtonRef}
+          type="button"
+          data-filter-trigger="true"
+          data-active={hasActiveAdvancedFilters || isFilterModalOpen ? 'true' : undefined}
+          size={36}
+          shape="squircle"
+          tone="ghost"
+          onClick={onToggleFilterModal}
+          badge={activeFiltersCount > 0 ? activeFiltersCount : null}
+          aria-label={
+            activeFiltersCount > 0
+              ? `${
                   language === 'ar'
                     ? 'مرشحات متقدمة'
                     : language === 'fr'
                     ? 'Filtres avancés'
                     : 'Advanced Filters'
-                }
-                shortcutId="toolbar.advanced_filters"
-                side="bottom"
-              >
-                <LiveIconButton
-                  ref={filterButtonRef}
-                  type="button"
-                  data-filter-trigger="true"
-                  data-active={hasActiveAdvancedFilters || isFilterModalOpen ? 'true' : undefined}
-                  size={36}
-                  shape="squircle"
-                  tone="ghost"
-                  onClick={onToggleFilterModal}
-                  badge={activeFiltersCount > 0 ? activeFiltersCount : null}
-                  aria-label={
-                    activeFiltersCount > 0
-                      ? `${
-                          language === 'ar'
-                            ? 'مرشحات متقدمة'
-                            : language === 'fr'
-                            ? 'Filtres avancés'
-                            : 'Advanced Filters'
-                        } (${activeFiltersCount})`
-                      : language === 'ar'
-                      ? 'مرشحات متقدمة'
-                      : language === 'fr'
-                      ? 'Filtres avancés'
-                      : 'Advanced Filters'
+                } (${activeFiltersCount})`
+              : language === 'ar'
+              ? 'مرشحات متقدمة'
+              : language === 'fr'
+              ? 'Filtres avancés'
+              : 'Advanced Filters'
+          }
+          aria-expanded={isFilterModalOpen}
+          aria-haspopup="dialog"
+          icon={<SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" />}
+        />
+      </ActionTooltip>
+    </div>
+  ) : null;
+
+  const trailingTools = (
+    <div data-toolbar-tools="true" className="flex items-center gap-2 shrink-0">
+      {showViewToggle && (
+        <div data-guide-target="toolbar-views" className="shrink-0">
+          <ActionTooltip
+            label={
+              language === 'ar'
+                ? 'تبديل طريقة العرض'
+                : language === 'fr'
+                ? 'Changer de vue'
+                : 'Switch view'
+            }
+            shortcutId="toolbar.cycle_view"
+            side="bottom"
+          >
+            <div className="inline-flex shrink-0">
+              <LiveSegmentedControl
+                size="md"
+                variant="neutral"
+                options={customViewOptions || viewSwitcherOptions}
+                value={customViewOptions ? customViewValue ?? '' : viewMode}
+                onValueChange={(val) => {
+                  if (customViewOptions && onCustomViewChange) {
+                    onCustomViewChange(val);
+                  } else {
+                    onViewModeChange(val as 'list' | 'grid' | 'calendar');
                   }
-                  aria-expanded={isFilterModalOpen}
-                  aria-haspopup="dialog"
-                  icon={<SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" />}
-                />
-              </ActionTooltip>
+                }}
+                onTransitionSettle={onViewTransitionSettle}
+                aria-label="View Switcher"
+              />
+            </div>
+          </ActionTooltip>
+        </div>
+      )}
+      {extraTrailingControls}
+      {handleExportPress && (
+        <div data-guide-target="toolbar-export" className="shrink-0">
+          <ActionTooltip
+            label={exportTooltip || exportLabels.idle}
+            shortcutId="toolbar.export"
+            side="bottom"
+          >
+            <ExportIconButton
+              size={36}
+              language={language}
+              onPress={handleExportPress}
+              aria-label={exportTooltip || exportLabels.idle}
+            />
+          </ActionTooltip>
+        </div>
+      )}
+      <ListAdvancedMenuButton
+        language={language}
+        podId={podBridge?.podId ?? null}
+        canResetFilters={canResetFilters}
+        onResetAllFilters={handleResetAllFilters}
+        onPrint={onPrint}
+        showRowDensity={showRowSizeToggle}
+      />
+    </div>
+  );
+
+  const isSplitLayout = !title;
+
+  return (
+    <div data-guide-target="toolbar-root" className="flex flex-col gap-[var(--s3,12px)]">
+      {isSplitLayout ? (
+        <div className="flex flex-wrap items-center justify-between gap-x-[var(--s4,16px)] gap-y-[var(--s2,8px)] w-full">
+          {liveRegionText && (
+            <div aria-live="polite" className="sr-only">
+              {liveRegionText}
             </div>
           )}
 
-          {/* 4 & 5. View Switcher + Export Icon Button + Three-Dots Advanced Menu */}
-          <div data-toolbar-tools="true" className="flex items-center gap-2 shrink-0">
-            {showViewToggle && (
-              <div data-guide-target="toolbar-views" className="shrink-0">
-                <ActionTooltip
-                  label={
-                    language === 'ar'
-                      ? 'تبديل طريقة العرض'
-                      : language === 'fr'
-                      ? 'Changer de vue'
-                      : 'Switch view'
-                  }
-                  shortcutId="toolbar.cycle_view"
-                  side="bottom"
-                >
-                  <div className="inline-flex shrink-0">
-                    <LiveSegmentedControl
-                      size="md"
-                      variant="neutral"
-                      options={customViewOptions || viewSwitcherOptions}
-                      value={customViewOptions ? customViewValue ?? '' : viewMode}
-                      onValueChange={(val) => {
-                        if (customViewOptions && onCustomViewChange) {
-                          onCustomViewChange(val);
-                        } else {
-                          onViewModeChange(val as 'list' | 'grid' | 'calendar');
-                        }
-                      }}
-                      onTransitionSettle={onViewTransitionSettle}
-                      aria-label="View Switcher"
-                    />
-                  </div>
-                </ActionTooltip>
-              </div>
-            )}
-            {extraTrailingControls}
-            {handleExportPress && (
-              <div data-guide-target="toolbar-export" className="shrink-0">
-                <ActionTooltip
-                  label={exportTooltip || exportLabels.idle}
-                  shortcutId="toolbar.export"
-                  side="bottom"
-                >
-                  <ExportIconButton
-                    size={36}
-                    language={language}
-                    onPress={handleExportPress}
-                    aria-label={exportTooltip || exportLabels.idle}
-                  />
-                </ActionTooltip>
-              </div>
-            )}
-            <ListAdvancedMenuButton
-              language={language}
-              podId={podBridge?.podId ?? null}
-              canResetFilters={canResetFilters}
-              onResetAllFilters={handleResetAllFilters}
-              onPrint={onPrint}
-              showRowDensity={showRowSizeToggle}
-            />
+          {/* Start: Primary filter & find controls anchored flush left under the header; Seek expands rightward into open space */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-start gap-[var(--s2,8px)] min-w-0 max-w-full">
+            {statusControl}
+            {filterControl}
+            {searchControl}
+          </div>
+
+          {/* End: Secondary view & utility controls anchored flush right */}
+          <div className="flex items-center justify-end gap-2 shrink-0 ms-auto">
+            {trailingTools}
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-x-[var(--s4,16px)] gap-y-[var(--s2,8px)] w-full px-1 pb-1">
+          {/* Left: Home-matched 16px semibold sentence-case heading + Polite aria-live count */}
+          <div className="flex items-center gap-[var(--s2,8px)] min-w-[160px] flex-1">
+            <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+              {title}
+            </h2>
+            {liveRegionText && (
+              <div aria-live="polite" className="sr-only">
+                {liveRegionText}
+              </div>
+            )}
+          </div>
+
+          {/* Right: Exact Control Order & 40px Height */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-end gap-[var(--s2,8px)] min-w-0 max-w-full ms-auto">
+            {searchControl}
+            {statusControl}
+            {filterControl}
+            {trailingTools}
+          </div>
+        </div>
+      )}
 
       {/* Removable Active Filter Chips Row */}
       {activeChips.length > 0 && (
-        <div className="flex items-center gap-[var(--s2,8px)] flex-wrap px-1 text-[13px] leading-[1.35]">
+        <div
+          className={`flex items-center gap-[var(--s2,8px)] flex-wrap ${
+            isSplitLayout ? '' : 'px-1'
+          } text-[13px] leading-[1.35]`}
+        >
           <span className="text-[var(--muted)] text-[13px]">
             {language === 'ar'
               ? 'المرشحات النشطة:'

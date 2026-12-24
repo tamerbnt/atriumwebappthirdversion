@@ -38,6 +38,8 @@ import {
   checkInMemberAction,
   retryCloudSyncAction,
   openFastSwitchAction,
+  seedMockMembersForBranchAction,
+  isSupabaseConfigured,
   showToast as showToastAction,
 } from '../../../services/store';
 import { pickLocalizedText, runUndoBatch } from '../../../services/undoEngine';
@@ -51,6 +53,8 @@ import { resolveCategoryCapabilities } from '../../../utils/categoryCapabilities
 import { useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
 import { MemberSlideOverInspector } from './MemberSlideOverInspector';
 import { MemberFreezeModal } from './MemberLifecycleModals';
+import { MemberKpisDropdown, type MemberKpiFilterStatus } from './MemberKpisDropdown';
+import { buildMockMembershipMembers } from './mockMembers';
 import {
   ClientSmartPassModal,
   type ClientSmartPassSubject,
@@ -77,10 +81,11 @@ import {
   executePrintHtml,
 } from '../../../utils/printEngine';
 import { Button } from '@/atrium/core';
+import { LiveIconButton } from '../../ui/live/LiveIconButton';
+import { ActionTooltip } from '../../ui/shortcuts';
 import {
   ScreenHeaderBar,
   ScreenPod,
-  ScreenKpiBanner,
   ScreenCollectionToolbar,
   ActiveFilterChip,
   KineticCollectionStage,
@@ -98,9 +103,27 @@ import {
   downloadCsvSafe,
   useSpringCountRef,
 } from '../../ui/kinetic';
+import {
+  MAX_SAVED_FILTER_NAME_LENGTH,
+  MAX_SAVED_MEMBER_FILTERS,
+  MemberFilterCriteria,
+  SavedMemberFilter,
+  areFilterCriteriaEqual,
+  buildSavedFiltersScopeKey,
+  countMembersMatchingCriteria,
+  createSavedMemberFilter,
+  isDefaultFilterCriteria,
+  isSavedFilterValue,
+  loadSavedMemberFilters,
+  matchesMemberFilterCriteria,
+  normalizeSavedFilterName,
+  persistSavedMemberFilters,
+  summarizeFilterCriteria,
+} from './memberSavedFilters';
 
 const MEMBER_COLLATOR = new Intl.Collator(undefined, { sensitivity: 'base' });
 const EMPTY_MEMBERS: Member[] = [];
+const SEEDED_MOCK_MEMBER_BRANCHES = new Set<string>();
 const extractMemberId = (m: Member) => m.id;
 
 const computeMemberAge = (
@@ -236,6 +259,21 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   const openFastSwitch = openFastSwitchAction;
   const showToast = showToastAction;
 
+  useEffect(() => {
+    const branchId = currentBranch?.id;
+    if (!branchId || isSupabaseConfigured()) return;
+    if (members.length > 0 || SEEDED_MOCK_MEMBER_BRANCHES.has(branchId)) return;
+    SEEDED_MOCK_MEMBER_BRANCHES.add(branchId);
+    const tenantId = currentBranch.businessId || currentBusiness?.id || branchId;
+    const mockMembers = buildMockMembershipMembers({
+      tenantId,
+      facilityId: branchId,
+      businessId: currentBusiness?.id,
+      plans,
+    });
+    seedMockMembersForBranchAction(branchId, mockMembers);
+  }, [currentBranch?.id, currentBranch?.businessId, currentBusiness?.id, members.length, plans]);
+
   const [statusFilter, setStatusFilter] = useState('All');
   const [genderFilter, setGenderFilter] = useState('All');
   const [ageGroupFilter, setAgeGroupFilter] = useState('All');
@@ -243,6 +281,26 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   const [branchFilter, setBranchFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+
+  const savedFiltersScopeKey = useMemo(
+    () =>
+      buildSavedFiltersScopeKey(
+        currentBusiness?.id || currentBranch?.businessId,
+        (currentUser as any)?.id || (currentUser as any)?.email
+      ),
+    [currentBusiness?.id, currentBranch?.businessId, currentUser]
+  );
+  const [savedFilters, setSavedFilters] = useState<SavedMemberFilter[]>(() =>
+    loadSavedMemberFilters(savedFiltersScopeKey)
+  );
+  const [activeSavedFilterId, setActiveSavedFilterId] = useState<string | null>(null);
+  const loadedScopeRef = useRef(savedFiltersScopeKey);
+  useEffect(() => {
+    if (loadedScopeRef.current === savedFiltersScopeKey) return;
+    loadedScopeRef.current = savedFiltersScopeKey;
+    setSavedFilters(loadSavedMemberFilters(savedFiltersScopeKey));
+    setActiveSavedFilterId(null);
+  }, [savedFiltersScopeKey]);
   const viewTransition = useTabTransition(viewMode, { kind: 'segmented', preserveLayoutBetween: COLLECTION_MORPH_MODES });
   const displayViewMode = viewTransition.settledTab;
 
@@ -359,6 +417,27 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     [members, plans]
   );
 
+  const currentFilterCriteria = useMemo<MemberFilterCriteria>(
+    () => ({
+      statusFilter,
+      genderFilter,
+      ageGroupFilter,
+      planFilter,
+      branchFilter,
+    }),
+    [statusFilter, genderFilter, ageGroupFilter, planFilter, branchFilter]
+  );
+
+  const matchingSavedFilter = useMemo(() => {
+    if (activeSavedFilterId) {
+      const explicit = savedFilters.find((f) => f.id === activeSavedFilterId);
+      if (explicit && areFilterCriteriaEqual(explicit.criteria, currentFilterCriteria)) {
+        return explicit;
+      }
+    }
+    return savedFilters.find((f) => areFilterCriteriaEqual(f.criteria, currentFilterCriteria)) || null;
+  }, [activeSavedFilterId, savedFilters, currentFilterCriteria]);
+
   const handleResetFilters = useCallback(() => {
     setPlanFilter('All');
     setGenderFilter('All');
@@ -366,6 +445,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     setBranchFilter('All');
     setStatusFilter((prev) => (prev === 'Expired' || prev === 'Archived' ? 'All' : prev));
     setSearchQuery('');
+    setActiveSavedFilterId(null);
     setIsFilterPopoverOpen(false);
   }, []);
 
@@ -467,6 +547,14 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         ? 'Actif'
         : 'Active';
 
+      const statusTextClass = isBlocked
+        ? 'text-[var(--danger-fg)]'
+        : isFrozen
+        ? 'text-[var(--info-fg)]'
+        : isExpired
+        ? 'text-[var(--danger-fg)]'
+        : 'text-[var(--ok-fg)]';
+
       const rowData: KineticRowData = {
         id: member.id,
         title: member.fullName || 'Adhérent',
@@ -475,7 +563,14 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         vipBadge: pinnedMemberIds.has(member.id) ? 'VIP' : undefined,
         categoryLabel: member.membershipPlanName || 'Full Access Monthly',
         statusLabel,
-        statusVariant: isBlocked ? 'blocked' : isFrozen ? 'warning' : isExpired ? 'expired' : 'active',
+        statusVariant: isBlocked ? 'blocked' : isFrozen ? 'info' : isExpired ? 'expired' : 'active',
+        statusNode: (
+          <span
+            className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] whitespace-nowrap ${statusTextClass}`}
+          >
+            {statusLabel}
+          </span>
+        ),
         metricPrimary: member.expirationDate || 'Non spécifié',
         metricSecondary: remainingText,
         branchName: branchInfo.name,
@@ -645,49 +740,26 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
 
   const sortedMembers = useMemo(() => {
     const q = deferredSearchQuery.trim().toLowerCase();
-    const hasStatus = deferredStatusFilter !== 'All';
-    const hasPlan = deferredPlanFilter !== 'All';
-    const hasGender = deferredGenderFilter !== 'All';
-    const hasAge = deferredAgeGroupFilter !== 'All';
-    const hasBranch = deferredBranchFilter !== 'All';
+    const criteria: MemberFilterCriteria = {
+      statusFilter: deferredStatusFilter,
+      genderFilter: deferredGenderFilter,
+      ageGroupFilter: deferredAgeGroupFilter,
+      planFilter: deferredPlanFilter,
+      branchFilter: deferredBranchFilter,
+    };
+    const hasCriteria = !isDefaultFilterCriteria(criteria);
     const hasQuery = q.length > 0;
-    if (!hasStatus && !hasPlan && !hasGender && !hasAge && !hasBranch && !hasQuery) {
+    if (!hasCriteria && !hasQuery) {
       return sortedPreparedMembers.map((item) => item.member);
     }
     const result: Member[] = [];
     for (let i = 0; i < sortedPreparedMembers.length; i++) {
       const item = sortedPreparedMembers[i];
-      const member = item.member;
-      if (hasStatus) {
-        if (deferredStatusFilter === 'Active' && member.status !== 'Active') continue;
-        if (deferredStatusFilter === 'Frozen' && member.status !== 'Frozen') continue;
-        if (deferredStatusFilter === 'Expired' && member.status !== 'Expired') continue;
-        if (deferredStatusFilter === 'Expiring' && item.daysRemaining > expiryWarningDays) continue;
-        if (
-          deferredStatusFilter === 'Archived' &&
-          member.status !== 'Banned' &&
-          member.status !== 'Suspended'
-        ) {
-          continue;
-        }
+      if (hasCriteria && !matchesMemberFilterCriteria(item, criteria, expiryWarningDays)) {
+        continue;
       }
-      if (hasPlan) {
-        if (
-          member.membershipPlanId !== deferredPlanFilter &&
-          member.membershipPlanName !== deferredPlanFilter
-        ) {
-          continue;
-        }
-      }
-      if (hasBranch && item.branchName !== deferredBranchFilter) continue;
-      if (hasGender) {
-        if (deferredGenderFilter === 'Other') {
-          if (member.gender === 'Male' || member.gender === 'Female') continue;
-        } else if (member.gender !== deferredGenderFilter) continue;
-      }
-      if (hasAge && !matchesAgeValue(item.age, deferredAgeGroupFilter)) continue;
       if (hasQuery && !item.searchHaystack.includes(q)) continue;
-      result.push(member);
+      result.push(item.member);
     }
     return result;
   }, [
@@ -718,6 +790,179 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   }, [currentBranch, currentUser]);
 
   const hideCountsForIssue = isErrorState || isBranchForbidden;
+
+  const savedFiltersWithMeta = useMemo(() => {
+    return savedFilters.map((preset) => {
+      const planMatch =
+        preset.criteria.planFilter !== 'All'
+          ? dynamicAvailablePlans.find(
+              (p) =>
+                p.id === preset.criteria.planFilter || p.name === preset.criteria.planFilter
+            )
+          : undefined;
+      return {
+        preset,
+        count: hideCountsForIssue
+          ? ('–' as const)
+          : countMembersMatchingCriteria(preparedMembers, preset.criteria, expiryWarningDays),
+        tooltip: summarizeFilterCriteria(
+          preset.criteria,
+          language,
+          planMatch ? compactFilterLabel(planMatch.name).label : undefined
+        ),
+        isActive: matchingSavedFilter?.id === preset.id,
+      };
+    });
+  }, [
+    savedFilters,
+    dynamicAvailablePlans,
+    hideCountsForIssue,
+    preparedMembers,
+    expiryWarningDays,
+    language,
+    matchingSavedFilter?.id,
+  ]);
+
+  const handleApplySavedFilter = useCallback(
+    (id: string) => {
+      const found = savedFilters.find((f) => f.id === id);
+      if (!found) return;
+      setStatusFilter(found.criteria.statusFilter);
+      setGenderFilter(found.criteria.genderFilter);
+      setAgeGroupFilter(found.criteria.ageGroupFilter);
+      setPlanFilter(found.criteria.planFilter);
+      setBranchFilter(found.criteria.branchFilter);
+      setActiveSavedFilterId(found.id);
+      if (scrollContainerRef.current) scrollContainerRef.current.scrollTop = 0;
+    },
+    [savedFilters]
+  );
+
+  const handleSaveCurrentFilter = useCallback(
+    (rawName: string): { ok: boolean; error?: string } => {
+      if (isDefaultFilterCriteria(currentFilterCriteria)) {
+        return {
+          ok: false,
+          error:
+            language === 'ar'
+              ? 'اختر فلترًا واحدًا على الأقل.'
+              : language === 'fr'
+              ? 'Appliquez au moins un filtre.'
+              : 'Apply at least one filter.',
+        };
+      }
+      if (savedFilters.length >= MAX_SAVED_MEMBER_FILTERS) {
+        return {
+          ok: false,
+          error:
+            language === 'ar'
+              ? `الحد الأقصى ${MAX_SAVED_MEMBER_FILTERS} فلاتر محفوظة.`
+              : language === 'fr'
+              ? `Limite atteinte (${MAX_SAVED_MEMBER_FILTERS} vues max).`
+              : `Limit reached (${MAX_SAVED_MEMBER_FILTERS} views max).`,
+        };
+      }
+      const cleanName = normalizeSavedFilterName(rawName);
+      if (!cleanName) {
+        return {
+          ok: false,
+          error:
+            language === 'ar'
+              ? 'أدخل اسمًا للفلتر.'
+              : language === 'fr'
+              ? 'Entrez un nom pour la vue.'
+              : 'Enter a name for the view.',
+        };
+      }
+      const lower = cleanName.toLowerCase();
+      if (savedFilters.some((f) => f.name.toLowerCase() === lower)) {
+        return {
+          ok: false,
+          error:
+            language === 'ar'
+              ? 'يوجد فلتر بهذا الاسم بالفعل.'
+              : language === 'fr'
+              ? 'Ce nom existe déjà.'
+              : 'A view with this name already exists.',
+        };
+      }
+      if (savedFilters.some((f) => areFilterCriteriaEqual(f.criteria, currentFilterCriteria))) {
+        return {
+          ok: false,
+          error:
+            language === 'ar'
+              ? 'هذا الفلتر محفوظ بالفعل.'
+              : language === 'fr'
+              ? 'Ce filtre est déjà enregistré.'
+              : 'This filter is already saved.',
+        };
+      }
+
+      const created = createSavedMemberFilter(cleanName, currentFilterCriteria);
+      const next = [...savedFilters, created];
+      setSavedFilters(next);
+      persistSavedMemberFilters(savedFiltersScopeKey, next);
+      setActiveSavedFilterId(created.id);
+      showToast({
+        type: 'success',
+        title: language === 'ar' ? 'تم حفظ الفلتر' : language === 'fr' ? 'Vue enregistrée' : 'View saved',
+        message: created.name,
+      });
+      return { ok: true };
+    },
+    [currentFilterCriteria, savedFilters, savedFiltersScopeKey, language, showToast]
+  );
+
+  const handleDeleteSavedFilter = useCallback(
+    (id: string) => {
+      const next = savedFilters.filter((f) => f.id !== id);
+      if (next.length === savedFilters.length) return;
+      setSavedFilters(next);
+      persistSavedMemberFilters(savedFiltersScopeKey, next);
+      setActiveSavedFilterId((prev) => (prev === id ? null : prev));
+    },
+    [savedFilters, savedFiltersScopeKey]
+  );
+
+  const handleSwitcherChange = useCallback(
+    (val: string) => {
+      if (isSavedFilterValue(val)) {
+        handleApplySavedFilter(val);
+        return;
+      }
+      // Clear any saved/advanced criteria when explicitly switching back to a built-in tab
+      if (
+        activeSavedFilterId ||
+        matchingSavedFilter ||
+        genderFilter !== 'All' ||
+        ageGroupFilter !== 'All' ||
+        planFilter !== 'All' ||
+        branchFilter !== 'All'
+      ) {
+        setGenderFilter('All');
+        setAgeGroupFilter('All');
+        setPlanFilter('All');
+        setBranchFilter('All');
+      }
+      setActiveSavedFilterId(null);
+      setStatusFilter(val);
+    },
+    [
+      handleApplySavedFilter,
+      activeSavedFilterId,
+      matchingSavedFilter,
+      genderFilter,
+      ageGroupFilter,
+      planFilter,
+      branchFilter,
+    ]
+  );
+
+  const activeSwitcherValue = matchingSavedFilter
+    ? matchingSavedFilter.id
+    : statusFilter === 'Expired' || statusFilter === 'Frozen' || statusFilter === 'Archived'
+    ? 'All'
+    : statusFilter;
 
   const quickStatusOptions = useMemo(
     () => [
@@ -754,8 +999,22 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
             : `Expiring within ${expiryWarningDays} days`,
         count: hideCountsForIssue ? '–' : expiringCount,
       },
+      ...savedFiltersWithMeta.map(({ preset, count, tooltip }) => ({
+        value: preset.id,
+        label: preset.name,
+        tooltip: tooltip || preset.name,
+        count,
+      })),
     ],
-    [language, hideCountsForIssue, members.length, activeMembersCount, expiringCount, expiryWarningDays]
+    [
+      language,
+      hideCountsForIssue,
+      members.length,
+      activeMembersCount,
+      expiringCount,
+      expiryWarningDays,
+      savedFiltersWithMeta,
+    ]
   );
 
   const extendedStatusOptions = useMemo(
@@ -965,6 +1224,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       setGenderFilter('All');
       setAgeGroupFilter('All');
       setBranchFilter('All');
+      setActiveSavedFilterId(null);
       if (scrollContainerRef.current) scrollContainerRef.current.scrollTop = 0;
     };
     const handleFocusMember = (e: Event) => {
@@ -1191,8 +1451,13 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
     }
   }, [language, branchesById, currentBranch, currentBusiness?.name]);
 
-  const handleToggleKpiStatusFilter = useCallback((targetStatus: 'Active' | 'Expiring') => {
+  const handleToggleKpiStatusFilter = useCallback((targetStatus: MemberKpiFilterStatus) => {
+    setActiveSavedFilterId(null);
     setStatusFilter((prev) => (prev === targetStatus ? 'All' : targetStatus));
+  }, []);
+  const handleClearKpiStatusFilter = useCallback(() => {
+    setActiveSavedFilterId(null);
+    setStatusFilter('All');
   }, []);
 
   const stageColumns = useMemo<KineticColumnHeader[]>(
@@ -1206,12 +1471,26 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
 
   const getRowData = useCallback(
     (m: Member): KineticRowData => {
+      const fallbackStatusLabel = localizeStatus(m.status, language);
+      const fallbackStatusColor =
+        m.status === 'Suspended' || m.status === 'Banned' || m.status === 'Expired'
+          ? 'text-[var(--danger-fg)]'
+          : m.status === 'Frozen'
+          ? 'text-[var(--info-fg)]'
+          : 'text-[var(--ok-fg)]';
       return (
         memberRowDataMap.get(m.id) || {
           id: m.id,
           title: m.fullName || 'Adhérent',
           categoryLabel: m.membershipPlanName || 'Standard',
-          statusLabel: localizeStatus(m.status, language),
+          statusLabel: fallbackStatusLabel,
+          statusNode: (
+            <span
+              className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] whitespace-nowrap ${fallbackStatusColor}`}
+            >
+              {fallbackStatusLabel}
+            </span>
+          ),
           metricPrimary: m.expirationDate || '—',
           branchName: resolveRecordBranch(m, branchesById, currentBranch, language).name,
         }
@@ -1769,7 +2048,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
   }
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200 relative">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <input
         ref={csvInputRef}
         type="file"
@@ -1779,6 +2058,22 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
       />
       <ScreenHeaderBar
         title={resolveScreenTitle('membership_session', 'members', language)}
+        secondaryActions={
+          <MemberKpisDropdown
+            language={language}
+            membersLabel={terminology.members}
+            totalCount={members.length}
+            activeCount={activeMembersCount}
+            expiringCount={expiringCount}
+            frozenCount={frozenCount}
+            expiredCount={expiredCount}
+            monthlyInflowCount={displayMembers.length}
+            expiryWarningDays={expiryWarningDays}
+            statusFilter={statusFilter}
+            onToggleFilter={handleToggleKpiStatusFilter}
+            onClearFilter={handleClearKpiStatusFilter}
+          />
+        }
         primaryAction={
           isReadOnlyAuditor
             ? undefined
@@ -1791,88 +2086,8 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         }
       />
 
-      <ScreenKpiBanner
-        heading={`${terminology.members} & ${
-          language === 'ar'
-            ? 'مؤشرات التجديد'
-            : language === 'fr'
-            ? 'Rétention & Renouvellements'
-            : 'Retention Health'
-        }`}
-        language={language}
-        primaryCard={{
-          label:
-            language === 'ar'
-              ? `قاعدة ${terminology.members} النشطة`
-              : language === 'fr'
-              ? `Base active ${membersLower}`
-              : `Active ${terminology.members} Base`,
-          badgeText: `100% ${
-            language === 'ar' ? 'نشط' : language === 'fr' ? 'Actifs' : 'Active'
-          }`,
-          count: activeMembersCount,
-          isActive: statusFilter === 'Active',
-          onToggle: () => handleToggleKpiStatusFilter('Active'),
-          title:
-            language === 'ar'
-              ? 'تصفية حسب المشتركين النشطين'
-              : language === 'fr'
-              ? 'Filtrer les adhérents actifs'
-              : 'Filter active members',
-        }}
-        secondaryCard={{
-          label:
-            language === 'ar'
-              ? 'تنبيهات انتهاء الاشتراك'
-              : language === 'fr'
-              ? 'Alertes de renouvellement'
-              : 'Renewal & Retention Alert',
-          badgeText:
-            language === 'ar'
-              ? `تنتهي قريباً (<${expiryWarningDays} يوم)`
-              : language === 'fr'
-              ? `expirent sous ${expiryWarningDays}j`
-              : `expiring (<${expiryWarningDays}d)`,
-          count: expiringCount,
-          isActive: statusFilter === 'Expiring',
-          onToggle: () => handleToggleKpiStatusFilter('Expiring'),
-          title:
-            language === 'ar'
-              ? 'تصفية حسب الاشتراكات التي تنتهي قريباً'
-              : language === 'fr'
-              ? 'Filtrer les renouvellements imminents'
-              : 'Filter expiring memberships',
-        }}
-        darkCard={{
-          label:
-            language === 'ar'
-              ? 'الوافدون الجدد شهرياً'
-              : language === 'fr'
-              ? 'Adhésions du mois'
-              : 'Monthly Inflow',
-          badgeCount: displayMembers.length,
-          badgePrefix: '+',
-          badgeSuffix: membersLower,
-          valueCount: displayMembers.length,
-          valuePrefix: '+',
-          caption:
-            language === 'ar'
-              ? 'باقات وحسابات جديدة هذا الشهر'
-              : language === 'fr'
-              ? 'Nouveaux forfaits et profils ce mois-ci'
-              : 'New packages & client profiles this month',
-        }}
-      />
-
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
-            language === 'ar'
-              ? 'قائمة المشتركين'
-              : language === 'fr'
-              ? 'Liste des adhérents'
-              : 'Members Directory'
-          }
           liveRegionText={
             displayMembers.length === 0
               ? 'Aucun adhérent ne correspond'
@@ -1891,8 +2106,8 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
               : 'Search...'
           }
           statusOptions={quickStatusOptions}
-          statusValue={statusFilter === 'Expired' || statusFilter === 'Archived' ? 'All' : statusFilter}
-          onStatusChange={setStatusFilter}
+          statusValue={activeSwitcherValue}
+          onStatusChange={handleSwitcherChange}
           statusAriaLabel={language === 'ar' ? 'تصفية المشتركين' : 'Filtre des adhérents'}
           hasActiveAdvancedFilters={hasActiveAdvancedFilters}
           activeFiltersCount={activeFiltersCount}
@@ -1916,27 +2131,19 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
                   : 'Auto-renewals & alerts';
               return (
                 <div className="relative shrink-0">
-                  <button
-                    type="button"
-                    data-no-liquid="true"
-                    data-sq="ctl"
-                    data-sq-border="none"
-                    data-testid="members-autorenew-alerts-btn"
-                    onClick={() => setIsAutoRenewModalOpen(true)}
-                    className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[rgba(118,118,128,0.11)] dark:bg-[rgba(118,118,128,0.24)] hover:bg-[rgba(118,118,128,0.17)] dark:hover:bg-[rgba(118,118,128,0.34)] text-[var(--muted)] hover:text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                    title={renewLabel}
-                    aria-label={renewCount > 0 ? `${renewLabel} (${renewCount})` : renewLabel}
-                  >
-                    <RefreshCw size={16} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                  {renewCount > 0 && (
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-1 -end-1 min-w-[20px] h-[20px] px-1 rounded-full text-[12px] font-semibold leading-[20px] text-center flex items-center justify-center bg-[var(--badge-bg)] text-[var(--badge-fg)] tabular-nums"
-                    >
-                      {renewCount}
-                    </span>
-                  )}
+                  <ActionTooltip label={renewLabel} side="bottom">
+                    <LiveIconButton
+                      type="button"
+                      data-testid="members-autorenew-alerts-btn"
+                      size={36}
+                      shape="squircle"
+                      tone="ghost"
+                      onClick={() => setIsAutoRenewModalOpen(true)}
+                      badge={renewCount > 0 ? renewCount : null}
+                      aria-label={renewCount > 0 ? `${renewLabel} (${renewCount})` : renewLabel}
+                      icon={<RefreshCw size={16} strokeWidth={2} aria-hidden="true" />}
+                    />
+                  </ActionTooltip>
                 </div>
               );
             })()
@@ -2011,12 +2218,48 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         isOpen={isFilterPopoverOpen}
         onClose={closeFilterPopover}
         triggerRef={filterButtonRef}
+        placement={language === 'ar' ? 'bottom-end' : 'bottom-start'}
         language={language}
         displayCount={displayMembers.length}
         entityPluralLabel={membersLower}
         hasActiveFilters={hasActiveAdvancedFilters}
         onResetFilters={handleResetFilters}
         sections={filterSections}
+        savedFilters={{
+          items: savedFiltersWithMeta.map(({ preset, count, tooltip, isActive }) => ({
+            id: preset.id,
+            name: preset.name,
+            count,
+            tooltip,
+            isActive,
+          })),
+          maxItems: MAX_SAVED_MEMBER_FILTERS,
+          maxNameLength: MAX_SAVED_FILTER_NAME_LENGTH,
+          isCurrentAlreadySaved: Boolean(matchingSavedFilter),
+          isLimitReached: savedFilters.length >= MAX_SAVED_MEMBER_FILTERS,
+          canSave:
+            !isDefaultFilterCriteria(currentFilterCriteria) &&
+            !matchingSavedFilter &&
+            savedFilters.length < MAX_SAVED_MEMBER_FILTERS,
+          suggestedName: (() => {
+            const planMatch =
+              currentFilterCriteria.planFilter !== 'All'
+                ? dynamicAvailablePlans.find(
+                    (p) =>
+                      p.id === currentFilterCriteria.planFilter ||
+                      p.name === currentFilterCriteria.planFilter
+                  )
+                : undefined;
+            return summarizeFilterCriteria(
+              currentFilterCriteria,
+              language,
+              planMatch ? compactFilterLabel(planMatch.name).label : undefined
+            );
+          })(),
+          onSave: handleSaveCurrentFilter,
+          onApply: handleApplySavedFilter,
+          onDelete: handleDeleteSavedFilter,
+        }}
       />
 
       <MemberSlideOverInspector

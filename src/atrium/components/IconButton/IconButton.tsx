@@ -75,15 +75,13 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
     }
   };
 
-  if (badge === undefined) {
-    return <Button ref={ref} iconOnly tone={tone} size={size} style={style} onClick={handle} leading={icon} {...rest} />;
-  }
-  // with a badge the size lives on the wrapper so button and badge scale together
   const sp = sizeProps(size, style);
   return (
     <span className={s.wrap} {...sp}>
       <Button ref={ref} iconOnly tone={tone} onClick={handle} leading={icon} {...rest} />
-      <Badge value={badge} className={tone === 'ghost' ? s.ghostFloating : undefined} />
+      {badge !== undefined && badge !== null && badge !== '' && badge !== 0 ? (
+        <Badge value={badge} className={tone === 'ghost' ? s.ghostFloating : undefined} />
+      ) : null}
     </span>
   );
 });

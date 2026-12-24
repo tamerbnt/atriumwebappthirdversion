@@ -364,6 +364,7 @@ export const LOCAL_STORAGE_REGISTRY: readonly LocalStorageKeyEntry[] = [
   { key: 'atrium_vertical_crm_smart_views_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Saved Smart View filter presets per vertical client CRM directory' },
   { key: 'atrium_tasks_cache_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Cached tasks, checklists, comments, and automation safety rules' },
   { key: 'atrium_task_filters_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Saved team task filters per business workspace' },
+  { key: 'atrium_member_saved_filters_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Saved membership filter presets scoped per business and staff user' },
   { key: 'atrium_notifications_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Unified notification inbox cache (in-app + delivery logs)' },
   { key: 'atrium_notification_prefs_v1', scope: 'ui_preference', preserveOnCacheReset: true, notes: 'Per-staff notification kind and channel preferences' },
   { key: 'atrium_websites_cache_v1', scope: 'offline_sync', preserveOnCacheReset: false, notes: 'Cached business website studio draft, published snapshot, and catalog items' },

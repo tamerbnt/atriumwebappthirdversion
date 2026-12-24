@@ -1,0 +1,5 @@
+{
+  "name": "Atrium Management App",
+  "description": "Multi-tenant, multi-category business management platform with lifetime licensing and multi-facility support.",
+  "requestFramePermissions": ["camera"]
+}

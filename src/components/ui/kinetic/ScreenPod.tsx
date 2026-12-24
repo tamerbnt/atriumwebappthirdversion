@@ -96,10 +96,11 @@ export interface ScreenPodProps {
   className?: string;
   podRole?: 'list' | 'auxiliary';
   collapsibleWhenExpanded?: boolean;
+  variant?: 'pod' | 'plain';
 }
 
 export const ScreenPod: React.FC<ScreenPodProps> = React.memo(
-  ({ children, className = '', podRole, collapsibleWhenExpanded }) => {
+  ({ children, className = '', podRole, collapsibleWhenExpanded, variant = 'pod' }) => {
     const podId = useId();
     const focusCtx = useScreenFocus();
     const outerRef = useRef<HTMLDivElement>(null);
@@ -113,6 +114,7 @@ export const ScreenPod: React.FC<ScreenPodProps> = React.memo(
     const isExpanded = Boolean(focusCtx?.isExpanded);
     const isCollapsed = Boolean(isExpanded && focusCtx?.collapsedPodIds.has(podId));
     const isExpandedActive = Boolean(isExpanded && !isCollapsed);
+    const isPlain = variant === 'plain';
 
     const registerPod = focusCtx?.registerPod;
     const unregisterPod = focusCtx?.unregisterPod;
@@ -147,9 +149,14 @@ export const ScreenPod: React.FC<ScreenPodProps> = React.memo(
           className={isExpandedActive ? 'flex-1 min-h-0 flex flex-col' : undefined}
         >
           <div
-            data-sq="panel"
-            data-sq-border="solid"
-            className={`relative bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 flex flex-col gap-[var(--s4,16px)] ${
+            data-screen-pod-body=""
+            data-sq={isPlain ? undefined : 'panel'}
+            data-sq-border={isPlain ? undefined : 'solid'}
+            className={`relative ${
+              isPlain
+                ? 'bg-transparent gap-3 sm:gap-4'
+                : 'bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 gap-[var(--s4,16px)]'
+            } flex flex-col ${
               isExpandedActive ? 'flex-1 min-h-0' : ''
             } ${className}`}
           >
