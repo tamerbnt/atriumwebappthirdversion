@@ -39,6 +39,14 @@ import {
   useUndoToolbarController,
 } from '../../ui/EmbeddedUndoHistoryPanel';
 import { BeadTabs } from '../../ui/live/BeadTabs';
+import { ArchivedTasksHistoryPanel, useArchivedTasksCount } from '../../common/history/ArchivedTasksHistoryPanel';
+import { useHistoryTabRequest, useNotificationHistoryCount } from '../../common/history/historyNavigation';
+
+const NotificationHistoryTab = React.lazy(() =>
+  import('../settings/NotificationHistoryTab').then((m) => ({
+    default: m.NotificationHistoryTab,
+  }))
+);
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
@@ -70,7 +78,9 @@ type SalonHistorySourceTab =
   | 'chairs_hammam'
   | 'boutique'
   | 'packages_cards'
-  | 'undo';
+  | 'undo'
+  | 'archived_tasks'
+  | 'notifications';
 type SalonHistoryKind = 'appointment' | 'sale' | 'package' | 'gift_card';
 type SalonHistoryChannel = 'appointment' | 'chair' | 'hammam' | 'package' | 'gift_card' | 'boutique';
 
@@ -167,7 +177,16 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
   >('All');
   const [branchFilter, setBranchFilter] = useState('All');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  const archivedTasksCount = useArchivedTasksCount(currentBusinessId, currentBranchId);
+  const notificationsCount = useNotificationHistoryCount(currentBusinessId, currentBranchId);
+  const handleRequestedHistoryTab = useCallback(
+    (tab: 'archived_tasks' | 'notifications') => setSourceTab(tab),
+    []
+  );
+  useHistoryTabRequest(handleRequestedHistoryTab);
   const isUndoTab = sourceTab === 'undo';
+  const isArchivedTasksTab = sourceTab === 'archived_tasks';
+  const isNotificationsTab = sourceTab === 'notifications';
   const viewTransition = useTabTransition(viewMode, {
     kind: 'segmented',
     enabled: !isUndoTab,
@@ -526,8 +545,10 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
       { value: 'boutique' as const, label: L('Boutique POS', 'Boutique POS', 'المتجر'), count: historyStats.boutiqueCount },
       { value: 'packages_cards' as const, label: L('Packages & Gift Cards', 'Forfaits & Cartes', 'الباقات والبطاقات'), count: historyStats.packagesCardsCount },
       { value: 'undo' as const, label: L('Undo Log', 'Annulations', 'سجل التراجع'), count: appointmentUndoCount },
+      { value: 'archived_tasks' as const, label: L('Task Archive', 'Archive tâches', 'أرشيف المهام'), count: archivedTasksCount },
+      { value: 'notifications' as const, label: L('Notifications', 'Notifications', 'الإشعارات'), count: notificationsCount },
     ],
-    [L, historyStats, appointmentUndoCount]
+    [L, historyStats, appointmentUndoCount, archivedTasksCount, notificationsCount]
   );
 
   const filterSections = useMemo<KineticFilterSection[]>(
@@ -889,6 +910,20 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
       />
 
       <ScreenPod variant="plain">
+        {isArchivedTasksTab ? (
+          <ArchivedTasksHistoryPanel
+            businessId={currentBusinessId}
+            branchId={currentBranchId}
+            language={language}
+          />
+        ) : isNotificationsTab ? (
+          <React.Suspense
+            fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
+          >
+            <NotificationHistoryTab />
+          </React.Suspense>
+        ) : (
+        <>
         <ScreenCollectionToolbar
           ariaLabel={
             isUndoTab
@@ -1034,6 +1069,8 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
               hasActiveFilters={hasActiveAdvancedFilters || statusFilter !== 'All' || searchQuery.trim().length > 0}
             />
           </TabTransitionPanel>
+        )}
+        </>
         )}
       </ScreenPod>
 

@@ -2075,7 +2075,6 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
       'src/components/common/accounting/ScfAccountingWorkspace.tsx',
       'src/components/common/wms/WmsWorkspace.tsx',
       'src/components/common/crm/Customer360Panel.tsx',
-      'src/components/screens/tasks/TasksWorkspace.tsx',
       'src/components/screens/SettingsScreen.tsx',
     ]) {
       const src = readSrc(workspacePath);
@@ -2099,9 +2098,6 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
       'preserveLayoutBetween: COLLECTION_MORPH_MODES'
     );
     expect(readSrc('src/components/screens/membership/MembershipMembersView.tsx')).toContain(
-      'preserveLayoutBetween: COLLECTION_MORPH_MODES'
-    );
-    expect(readSrc('src/components/screens/tasks/TasksWorkspace.tsx')).toContain(
       'preserveLayoutBetween: COLLECTION_MORPH_MODES'
     );
     expect(readSrc('src/components/ui/kinetic/useKineticCollectionLayout.ts')).toContain(
@@ -2143,12 +2139,6 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
         kpiTag: '<ScreenKpisDropdownFromBanner',
         requireAfterPanel: false,
         mustContain: ["displayMainTab === 'inspections'", 'Traçabilité Visites GPS'],
-      },
-      {
-        file: 'src/components/screens/tasks/TasksWorkspace.tsx',
-        kpiTag: '<ScreenKpisDropdownFromBanner',
-        requireAfterPanel: false,
-        mustContain: ["displayTab !== 'automations'"],
       },
       {
         file: 'src/components/screens/venue/VenueInventoryView.tsx',

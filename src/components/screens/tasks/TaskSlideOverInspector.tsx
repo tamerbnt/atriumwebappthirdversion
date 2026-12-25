@@ -36,7 +36,7 @@ import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { toAlgiersDateString } from '../../../utils/categoryContextRegistry';
-import type { AtriumTask, StaffMember, TaskPriority, TaskStatus } from '../../../types/index';
+import type { AtriumTask, StaffMember, TaskPriority, TaskRoutineTemplate, TaskStatus } from '../../../types/index';
 
 export interface TaskSlideOverInspectorProps {
   isOpen: boolean;
@@ -59,6 +59,9 @@ export interface TaskSlideOverInspectorProps {
   onRemoveChecklistItem: (task: AtriumTask, itemId: string) => void;
   onAddComment: (task: AtriumTask, body: string, mentionStaffId?: string) => Promise<void> | void;
   onJumpToLink: (task: AtriumTask) => void;
+  routineTemplate?: TaskRoutineTemplate | null;
+  onToggleRoutineActive?: (template: TaskRoutineTemplate) => void;
+  onDeleteRoutine?: (template: TaskRoutineTemplate) => void;
   onDelete: (task: AtriumTask) => void;
   onCopied?: (text: string) => void;
   isReadOnly?: boolean;
@@ -85,6 +88,9 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
   onRemoveChecklistItem,
   onAddComment,
   onJumpToLink,
+  routineTemplate,
+  onToggleRoutineActive,
+  onDeleteRoutine,
   onDelete,
   onCopied,
   isReadOnly = false,
@@ -641,6 +647,67 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                 )}
               />
             </InspectorSection>
+
+            {routineTemplate && (
+              <InspectorSection
+                index={5}
+                title={L('Routine schedule', 'Planification de la routine', 'جدولة الروتين')}
+              >
+                <InspectorCard>
+                  <InspectorKeyValue
+                    label={L('Frequency', 'Fréquence', 'التكرار')}
+                    value={
+                      routineTemplate.frequency === 'weekdays'
+                        ? L('Weekdays', 'Jours ouvrés', 'أيام العمل')
+                        : routineTemplate.frequency === 'weekly'
+                        ? L('Weekly', 'Hebdomadaire', 'أسبوعي')
+                        : L('Daily', 'Quotidienne', 'يومي')
+                    }
+                  />
+                  <InspectorKeyValue
+                    label={L('Time', 'Heure', 'الوقت')}
+                    value={routineTemplate.timeOfDay || '09:00'}
+                  />
+                  <InspectorKeyValue
+                    label={L('Status', 'Statut', 'الحالة')}
+                    value={
+                      routineTemplate.isActive
+                        ? L('Active', 'Active', 'نشط')
+                        : L('Paused', 'En pause', 'متوقف')
+                    }
+                    tone={routineTemplate.isActive ? 'ok' : 'default'}
+                    isLast={isReadOnly}
+                  />
+                  {!isReadOnly && (onToggleRoutineActive || onDeleteRoutine) && (
+                    <div className="pt-3 flex items-center gap-2">
+                      {onToggleRoutineActive && (
+                        <Button
+                          type="button"
+                          tone="soft"
+                          size="sm"
+                          onClick={() => onToggleRoutineActive(routineTemplate)}
+                        >
+                          {routineTemplate.isActive
+                            ? L('Pause routine', 'Mettre en pause', 'إيقاف مؤقت')
+                            : L('Resume routine', 'Reprendre', 'استئناف')}
+                        </Button>
+                      )}
+                      {onDeleteRoutine && (
+                        <Button
+                          type="button"
+                          tone="ghost"
+                          size="sm"
+                          leading={<Trash2 size={14} strokeWidth={1.9} aria-hidden="true" />}
+                          onClick={() => onDeleteRoutine(routineTemplate)}
+                        >
+                          {L('Delete routine', 'Supprimer la routine', 'حذف الروتين')}
+                        </Button>
+                      )}
+                    </div>
+                  )}
+                </InspectorCard>
+              </InspectorSection>
+            )}
 
             {!isReadOnly && (
               <InspectorWideButton

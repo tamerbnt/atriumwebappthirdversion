@@ -103,7 +103,6 @@ const loadSettingsEmailIntegrationsTab = () => import('./settings/SettingsEmailI
 const loadSettingsMessagingTab = () => import('./settings/SettingsMessagingTab');
 const loadSettingsProfileTab = () => import('./settings/SettingsProfileTab');
 const loadSettingsPlanTab = () => import('./settings/SettingsPlanTab');
-const loadNotificationHistoryTab = () => import('./settings/NotificationHistoryTab');
 
 const SettingsBusinessFiscalTab = React.lazy(() =>
   loadSettingsBusinessFiscalTab().then((m) => ({ default: m.SettingsBusinessFiscalTab }))
@@ -141,9 +140,6 @@ const SettingsMessagingTab = React.lazy(() =>
 const SettingsProfileTab = React.lazy(() =>
   loadSettingsProfileTab().then((m) => ({ default: m.SettingsProfileTab }))
 );
-const NotificationHistoryTab = React.lazy(() =>
-  loadNotificationHistoryTab().then((m) => ({ default: m.NotificationHistoryTab }))
-);
 
 const SETTINGS_TAB_LOADERS: Partial<Record<SettingsTabId, () => Promise<unknown>>> = {
   profile: loadSettingsProfileTab,
@@ -154,7 +150,6 @@ const SETTINGS_TAB_LOADERS: Partial<Record<SettingsTabId, () => Promise<unknown>
   integrations: loadSettingsEmailIntegrationsTab,
   messaging: loadSettingsMessagingTab,
   reminders: loadReminderEngineWorkspace,
-  notification_history: loadNotificationHistoryTab,
   security_rbac: loadSecurityRbacWorkspace,
   license: loadSettingsPlanTab,
   branches_devices: loadAutoIdPeripheralsPod,
@@ -593,11 +588,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         value: 'reminders',
         label: t('phase2_reminder_tab', language),
         icon: <Bell size={20} strokeWidth={1.8} aria-hidden="true" />,
-      },
-      {
-        value: 'notification_history',
-        label: t('notif_history_tab', language),
-        icon: <History size={20} strokeWidth={1.8} aria-hidden="true" />,
       },
       {
         value: 'security_rbac',
@@ -1257,13 +1247,6 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       {phase2_5On && displayTab === 'reminders' && (
         <ReminderEngineWorkspace
           isViewOnly={isSettingsViewOnly}
-          focusSection={settingsFocusSection}
-          onClearFocus={clearSettingsFocusSection}
-        />
-      )}
-
-      {displayTab === 'notification_history' && (
-        <NotificationHistoryTab
           focusSection={settingsFocusSection}
           onClearFocus={clearSettingsFocusSection}
         />

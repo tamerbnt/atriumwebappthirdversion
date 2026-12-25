@@ -45,6 +45,14 @@ import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { BeadTabs } from '../../ui/live/BeadTabs';
+import { ArchivedTasksHistoryPanel, useArchivedTasksCount } from '../../common/history/ArchivedTasksHistoryPanel';
+import { useHistoryTabRequest, useNotificationHistoryCount } from '../../common/history/historyNavigation';
+
+const NotificationHistoryTab = React.lazy(() =>
+  import('../settings/NotificationHistoryTab').then((m) => ({
+    default: m.NotificationHistoryTab,
+  }))
+);
 import { t } from '../../../utils/i18n';
 import {
   EmbeddedUndoHistoryPanel,
@@ -94,11 +102,13 @@ type ActivityCategory =
   | 'subscriptions'
   | 'passes_courts'
   | 'checkins_freezes'
-  | 'undos';
+  | 'undos'
+  | 'archived_tasks'
+  | 'notifications';
 
 interface MembershipActivityItem {
   id: string;
-  stream: Exclude<ActivityCategory, 'all' | 'undos'>;
+  stream: Exclude<ActivityCategory, 'all' | 'undos' | 'archived_tasks' | 'notifications'>;
   kindLabel: string;
   reference: string;
   partyName: string;
@@ -207,6 +217,13 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   });
 
   const [activityCategory, setActivityCategory] = useState<ActivityCategory>('all');
+  const archivedTasksCount = useArchivedTasksCount(currentBusinessId, currentBranchId);
+  const notificationsCount = useNotificationHistoryCount(currentBusinessId, currentBranchId);
+  const handleRequestedHistoryTab = useCallback(
+    (tab: 'archived_tasks' | 'notifications') => setActivityCategory(tab),
+    []
+  );
+  useHistoryTabRequest(handleRequestedHistoryTab);
   const [searchQuery, setSearchQuery] = useState('');
   const [methodFilter, setMethodFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
@@ -1169,10 +1186,34 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
             count: undoController.undoneCount,
             icon: <RotateCcw size={15} strokeWidth={2} aria-hidden="true" />,
           },
+          {
+            value: 'archived_tasks',
+            label: isAr ? 'أرشيف المهام' : isEn ? 'Task Archive' : 'Archive tâches',
+            count: archivedTasksCount,
+          },
+          {
+            value: 'notifications',
+            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
+            count: notificationsCount,
+          },
         ]}
       />
 
       <ScreenPod variant="plain">
+        {activityCategory === 'archived_tasks' ? (
+          <ArchivedTasksHistoryPanel
+            businessId={currentBusinessId}
+            branchId={currentBranchId}
+            language={language}
+          />
+        ) : activityCategory === 'notifications' ? (
+          <React.Suspense
+            fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
+          >
+            <NotificationHistoryTab />
+          </React.Suspense>
+        ) : (
+        <>
         <ScreenCollectionToolbar
           ariaLabel={
             activityCategory === 'undos'
@@ -1295,6 +1336,8 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
               hasActiveFilters={hasActiveAdvancedFilters || statusFilter !== 'All' || searchQuery.trim().length > 0}
             />
           </TabTransitionPanel>
+        )}
+        </>
         )}
       </ScreenPod>
 

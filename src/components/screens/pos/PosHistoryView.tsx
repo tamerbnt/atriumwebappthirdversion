@@ -25,6 +25,15 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { useUndoHistory } from '../../../services/undoEngine';
 import { EmbeddedUndoHistoryPanel } from '../../ui/EmbeddedUndoHistoryPanel';
+import { BeadTabs } from '../../ui/live/BeadTabs';
+import { ArchivedTasksHistoryPanel, useArchivedTasksCount } from '../../common/history/ArchivedTasksHistoryPanel';
+import { useHistoryTabRequest, useNotificationHistoryCount } from '../../common/history/historyNavigation';
+
+const NotificationHistoryTab = React.lazy(() =>
+  import('../settings/NotificationHistoryTab').then((m) => ({
+    default: m.NotificationHistoryTab,
+  }))
+);
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
@@ -95,6 +104,14 @@ export const PosHistoryView: React.FC = () => {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [historySectionTab, setHistorySectionTab] = useState<'sales' | 'archived_tasks' | 'notifications'>('sales');
+  const archivedTasksCount = useArchivedTasksCount(currentBusinessId, currentBranchId);
+  const notificationsCount = useNotificationHistoryCount(currentBusinessId, currentBranchId);
+  const handleRequestedHistoryTab = useCallback(
+    (tab: 'archived_tasks' | 'notifications') => setHistorySectionTab(tab),
+    []
+  );
+  useHistoryTabRequest(handleRequestedHistoryTab);
   const [paymentFilter, setPaymentFilter] = useState<string>('all');
   const [branchFilter, setBranchFilter] = useState<string>('All');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
@@ -586,7 +603,45 @@ export const PosHistoryView: React.FC = () => {
       />
 
 
+      <BeadTabs
+        calm
+        value={historySectionTab}
+        onValueChange={(v) => setHistorySectionTab(v as 'sales' | 'archived_tasks' | 'notifications')}
+        aria-label={isAr ? 'السجل' : isEn ? 'History' : 'Historique'}
+        options={[
+          {
+            value: 'sales',
+            label: isAr ? 'المبيعات' : isEn ? 'Sales & Undos' : 'Ventes & Annulations',
+            count: allSales.length,
+          },
+          {
+            value: 'archived_tasks',
+            label: isAr ? 'أرشيف المهام' : isEn ? 'Task Archive' : 'Archive tâches',
+            count: archivedTasksCount,
+          },
+          {
+            value: 'notifications',
+            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
+            count: notificationsCount,
+          },
+        ]}
+      />
+
       <ScreenPod variant="plain">
+        {historySectionTab === 'archived_tasks' ? (
+          <ArchivedTasksHistoryPanel
+            businessId={currentBusinessId}
+            branchId={currentBranchId}
+            language={language}
+          />
+        ) : historySectionTab === 'notifications' ? (
+          <React.Suspense
+            fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
+          >
+            <NotificationHistoryTab />
+          </React.Suspense>
+        ) : (
+        <>
         <ScreenCollectionToolbar
           ariaLabel={
             isAr
@@ -774,6 +829,8 @@ export const PosHistoryView: React.FC = () => {
               }
             />
           </TabTransitionPanel>
+        )}
+        </>
         )}
       </ScreenPod>
 

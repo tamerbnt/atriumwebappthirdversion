@@ -6975,6 +6975,20 @@ export function openSettingsTabAction(
 ) {
   const biz = selectCurrentBusinessFromState(globalState);
   const permState = buildPermissionStateFromAppState(globalState);
+  if (tab === 'notification_history') {
+    if (typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.setItem('atrium_pending_history_tab', 'notifications');
+      } catch {
+        // ignore storage errors
+      }
+      if (typeof window.dispatchEvent === 'function') {
+        window.dispatchEvent(new CustomEvent('atrium:history-tab-request', { detail: 'notifications' }));
+      }
+    }
+    setScreenAction('history');
+    return;
+  }
   const settingsMode = getScreenAccessMode(
     biz?.category || 'membership_session',
     permState,
@@ -6984,7 +6998,6 @@ export function openSettingsTabAction(
   const isPersonalTab =
     tab === 'profile' ||
     tab === 'preferences' ||
-    tab === 'notification_history' ||
     tab === 'guide';
   const requestedTab: SettingsTabId =
     tab === 'integrations' && !isStoreSessionOwner(globalState) ? 'business_fiscal' : tab;

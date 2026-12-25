@@ -1,12 +1,12 @@
 import React, { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Archive,
   Bookmark,
   Check,
   CheckCircle2,
   CheckSquare,
   Clock,
   Hand,
+  Inbox,
   ListChecks,
   Pencil,
   Play,
@@ -20,7 +20,6 @@ import {
   X,
 } from 'lucide-react';
 import { Button, Toggle } from '@/atrium/core';
-import { BeadTabs } from '../../ui/live/BeadTabs';
 import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   ScreenHeaderBar,
@@ -83,21 +82,21 @@ import {
 import { getEffectiveUserRole, normalizeBusinessCategory } from '../../../utils/staffRules';
 import { getRoleDefinition } from '../../../utils/roleCatalog';
 import type { RolePermissionState } from '../../../utils/routePermissions';
-import { TeamDispatchBoard } from './TeamDispatchBoard';
+import { TeamDispatchBoard, type DispatchViewMode, type QuickCreatePayload } from './TeamDispatchBoard';
 import { useIsReadOnlyAuditor, useScreenAccessMode } from '../../../hooks/useIsReadOnlyAuditor';
 
 const loadTaskSlideOverInspector = () => import('./TaskSlideOverInspector');
-const loadRoutineConfigModal = () => import('./RoutineConfigModal');
 const loadTaskCalendarPod = () => import('./TaskCalendarPod');
+const loadStaffTasksDrawer = () => import('./StaffTasksInspectorDrawer');
 
 const TaskSlideOverInspector = React.lazy(() =>
   loadTaskSlideOverInspector().then((m) => ({ default: m.TaskSlideOverInspector }))
 );
-const RoutineConfigModal = React.lazy(() =>
-  loadRoutineConfigModal().then((m) => ({ default: m.RoutineConfigModal }))
-);
 const TaskCalendarPod = React.lazy(() =>
   loadTaskCalendarPod().then((m) => ({ default: m.TaskCalendarPod }))
+);
+const StaffTasksInspectorDrawer = React.lazy(() =>
+  loadStaffTasksDrawer().then((m) => ({ default: m.StaffTasksInspectorDrawer }))
 );
 import type {
   AtriumTask,
@@ -111,7 +110,7 @@ import type {
   TeamRecord,
 } from '../../../types/index';
 
-type TasksTabId = 'my_day' | 'team_board' | 'routines' | 'automations';
+type TasksQuickScope = 'all' | 'my_day' | 'routines';
 
 export const TasksWorkspace: React.FC = () => {
   const {
@@ -244,8 +243,10 @@ export const TasksWorkspace: React.FC = () => {
     currentUser.roleRank >= 6 ||
     ['owner', 'manager', 'gerant', 'direction', 'club_manager', 'branch_manager'].includes(effectiveRole);
 
-  // Core data state (Team Board opens first with calm two-pane drag-and-drop dispatch)
-  const [activeTab, setActiveTab] = useState<TasksTabId>('team_board');
+  // Core data state (single calm two-column dispatch screen — zero top tabs)
+  const isManagerLike = canManageAutomations;
+  const [dispatchView, setDispatchView] = useState<DispatchViewMode>('active');
+  const [quickScope, setQuickScope] = useState<TasksQuickScope>(() => (isManagerLike ? 'all' : 'my_day'));
   const [tasks, setTasks] = useState<AtriumTask[]>([]);
   const [teams, setTeams] = useState<TeamRecord[]>([]);
   const [rules, setRules] = useState<AutomationRule[]>([]);
@@ -255,8 +256,6 @@ export const TasksWorkspace: React.FC = () => {
 
   // View & Collection state (100% Membership Clients pattern)
   const [viewMode, setViewMode] = useState<'list' | 'grid' | 'calendar'>('list');
-  const tabTransition = useTabTransition(activeTab, { kind: 'bead' });
-  const displayTab = tabTransition.settledTab;
   const viewTransition = useTabTransition(viewMode, { kind: 'segmented', preserveLayoutBetween: COLLECTION_MORPH_MODES });
   const displayViewMode = viewTransition.settledTab;
   const [searchQuery, setSearchQuery] = useState('');
@@ -273,26 +272,11 @@ export const TasksWorkspace: React.FC = () => {
   const [expandedTaskIds, setExpandedTaskIds] = useState<Set<string>>(() => new Set());
   const [pinnedTaskIds, setPinnedTaskIds] = useState<Set<string>>(() => new Set());
   const [detailTaskId, setDetailTaskId] = useState<string | null>(null);
-
-  // Automation stage state
-  const [ruleSearch, setRuleSearch] = useState('');
-  const deferredRuleSearch = useDeferredValue(ruleSearch);
-  const [ruleStatusFilter, setRuleStatusFilter] = useState<'All' | 'Enabled' | 'Paused'>('All');
-  const [ruleModeFilter, setRuleModeFilter] = useState<'All' | 'live' | 'dry_run' | 'kill_switched'>('All');
-  const [rulePriorityFilter, setRulePriorityFilter] = useState<'All' | TaskPriority>('All');
-  const [ruleTriggerFilter, setRuleTriggerFilter] = useState<string>('All');
-  const [ruleViewMode, setRuleViewMode] = useState<'list' | 'grid'>('list');
-  const ruleViewTransition = useTabTransition(ruleViewMode, { kind: 'segmented', preserveLayoutBetween: COLLECTION_MORPH_MODES });
-  const displayRuleViewMode = ruleViewTransition.settledTab;
-  const [selectedRuleIds, setSelectedRuleIds] = useState<Set<string>>(() => new Set());
-  const [expandedRuleIds, setExpandedRuleIds] = useState<Set<string>>(() => new Set());
-  const [detailRuleId, setDetailRuleId] = useState<string | null>(null);
+  const [detailStaffId, setDetailStaffId] = useState<string | null>(null);
+  const [staffDrawerMounted, setStaffDrawerMounted] = useState(false);
 
   // Modals & Drawers
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
-  const [isRuleFilterModalOpen, setIsRuleFilterModalOpen] = useState(false);
-  const [isRoutineConfigOpen, setIsRoutineConfigOpen] = useState(false);
-  const [routineModalMounted, setRoutineModalMounted] = useState(false);
   const [inspectorMounted, setInspectorMounted] = useState(false);
   const [isSaveFilterOpen, setIsSaveFilterOpen] = useState(false);
   const [newFilterName, setNewFilterName] = useState('');
@@ -303,7 +287,6 @@ export const TasksWorkspace: React.FC = () => {
 
   const filterButtonRef = useRef<HTMLButtonElement | null>(null);
   const ruleFilterButtonRef = useRef<HTMLButtonElement | null>(null);
-  const routineBtnRef = useRef<HTMLButtonElement | null>(null);
   const panelOpenerRef = useRef<HTMLElement | null>(null);
   const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const lastSelectedIndexRef = useRef<number | null>(null);
@@ -464,17 +447,17 @@ export const TasksWorkspace: React.FC = () => {
   const deferredAssignee = useDeferredValue(assigneeFilter);
   const deferredKind = useDeferredValue(kindFilter);
 
-  const filteredTasks = useMemo(() => {
-    const q = deferredSearch.trim().toLowerCase();
-    const todayStr = toAlgiersDateString(new Date());
-    const nowMs = Date.now();
-    const saved = savedFilters.find((f) => f.id === selectedSavedFilterId);
+  const deferredQuickScope = useDeferredValue(quickScope);
 
-    const list = tasks.filter((task) => {
+  const matchesSharedTaskFilters = useCallback(
+    (task: AtriumTask, includeAssignee: boolean): boolean => {
       if (task.deletedAt || task.archivedAt) return false;
+      const q = deferredSearch.trim().toLowerCase();
+      const todayStr = toAlgiersDateString(new Date());
+      const nowMs = Date.now();
+      const saved = savedFilters.find((f) => f.id === selectedSavedFilterId);
 
-      // Tab scope
-      if (activeTab === 'my_day') {
+      if (deferredQuickScope === 'my_day' && task.status !== 'done') {
         const isMine =
           task.assignees.length === 0 ||
           task.assignees.some((a) => a.staffId === actorStaffId);
@@ -482,35 +465,22 @@ export const TasksWorkspace: React.FC = () => {
           ? toAlgiersDateString(new Date(task.dueAt)) <= todayStr
           : true;
         if (!isMine || !isDueTodayOrOverdue) return false;
-        if (deferredStatus === 'All' && (task.status === 'done' || task.status === 'cancelled')) {
-          return false;
-        }
-      } else if (activeTab === 'routines') {
+      } else if (deferredQuickScope === 'routines') {
         if (task.kind !== 'routine_checklist') return false;
       }
 
-      // Search
       if (q) {
         const staffNames = task.assignees
-          .map((a) => staffList.find((s) => s.id === a.staffId)?.fullName || '')
+          .map((a) => staffList.find((st) => st.id === a.staffId)?.fullName || '')
           .join(' ')
           .toLowerCase();
         const hay = `${task.title} ${task.description || ''} ${task.linkLabel || ''} ${staffNames}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
 
-      // Status quick segmented filter
-      if (deferredStatus === 'ActiveOpen') {
-        if (task.status === 'done' || task.status === 'cancelled') return false;
-      } else if (deferredStatus !== 'All') {
-        if (task.status !== deferredStatus) return false;
-      }
-
-      // KPI overdue / blocked alert filter
-      if (alertsOnly) {
+      if (alertsOnly && task.status !== 'done') {
         const isOverdue = Boolean(
           task.dueAt &&
-            task.status !== 'done' &&
             task.status !== 'cancelled' &&
             new Date(task.dueAt).getTime() < nowMs
         );
@@ -519,21 +489,18 @@ export const TasksWorkspace: React.FC = () => {
         }
       }
 
-      // Priority filter
       if (deferredPriority !== 'All' && task.priority !== deferredPriority) return false;
-
-      // Kind filter
       if (deferredKind !== 'All' && task.kind !== deferredKind) return false;
 
-      // Assignee filter
-      if (deferredAssignee === 'unassigned') {
-        if (task.assignees.length > 0) return false;
-      } else if (deferredAssignee !== 'All') {
-        if (!task.assignees.some((a) => a.staffId === deferredAssignee)) return false;
+      if (includeAssignee) {
+        if (deferredAssignee === 'unassigned') {
+          if (task.assignees.length > 0) return false;
+        } else if (deferredAssignee !== 'All') {
+          if (!task.assignees.some((a) => a.staffId === deferredAssignee)) return false;
+        }
       }
 
-      // Saved filter spec
-      if (saved) {
+      if (saved && task.status !== 'done') {
         if (saved.filterSpec.status?.length && !saved.filterSpec.status.includes(task.status)) {
           return false;
         }
@@ -546,6 +513,57 @@ export const TasksWorkspace: React.FC = () => {
       }
 
       return true;
+    },
+    [
+      deferredQuickScope,
+      deferredSearch,
+      deferredPriority,
+      deferredKind,
+      deferredAssignee,
+      alertsOnly,
+      selectedSavedFilterId,
+      savedFilters,
+      staffList,
+      actorStaffId,
+    ]
+  );
+
+  // Accurate counts for the right-column calm switcher (Active / Unassigned / Done)
+  const dispatchViewCounts = useMemo(() => {
+    let active = 0;
+    let unassigned = 0;
+    let done = 0;
+    for (const t of tasks) {
+      if (!matchesSharedTaskFilters(t, false)) continue;
+      if (t.status === 'cancelled') continue;
+      if (t.status === 'done') {
+        if (deferredAssignee === 'All' || t.assignees.some((a) => a.staffId === deferredAssignee)) {
+          done += 1;
+        }
+      } else if (t.assignees.length === 0) {
+        unassigned += 1;
+      } else if (
+        deferredAssignee === 'All' ||
+        t.assignees.some((a) => a.staffId === deferredAssignee)
+      ) {
+        active += 1;
+      }
+    }
+    return { active, unassigned, done };
+  }, [tasks, matchesSharedTaskFilters, deferredAssignee]);
+
+  const filteredTasks = useMemo(() => {
+    const list = tasks.filter((task) => {
+      if (task.deletedAt || task.archivedAt) return false;
+
+      const includeAssignee = dispatchView !== 'unassigned';
+      if (!matchesSharedTaskFilters(task, includeAssignee)) return false;
+      if (task.status === 'cancelled') return false;
+      if (dispatchView === 'done') return task.status === 'done';
+      if (dispatchView === 'unassigned') {
+        return task.status !== 'done' && task.assignees.length === 0;
+      }
+      return task.status !== 'done' && task.assignees.length > 0;
     });
 
     // Sort with pinned tasks first
@@ -569,6 +587,10 @@ export const TasksWorkspace: React.FC = () => {
         cmp = priorityRank[a.priority] - priorityRank[b.priority];
       } else if (sortBy === 'assignees') {
         cmp = a.assignees.length - b.assignees.length;
+      } else if (dispatchView === 'done') {
+        const aTime = new Date(a.completedAt || a.updatedAt).getTime();
+        const bTime = new Date(b.completedAt || b.updatedAt).getTime();
+        cmp = bTime - aTime;
       } else {
         const aTime = a.dueAt ? new Date(a.dueAt).getTime() : Number.MAX_SAFE_INTEGER;
         const bTime = b.dueAt ? new Date(b.dueAt).getTime() : Number.MAX_SAFE_INTEGER;
@@ -580,38 +602,12 @@ export const TasksWorkspace: React.FC = () => {
     return sorted;
   }, [
     tasks,
-    activeTab,
-    actorStaffId,
-    deferredSearch,
-    deferredStatus,
-    alertsOnly,
-    deferredPriority,
-    deferredKind,
-    deferredAssignee,
-    selectedSavedFilterId,
-    savedFilters,
-    staffList,
+    dispatchView,
+    matchesSharedTaskFilters,
     sortBy,
     sortDir,
     pinnedTaskIds,
   ]);
-
-  const filteredRules = useMemo(() => {
-    const q = deferredRuleSearch.trim().toLowerCase();
-    return rules.filter((r) => {
-      if (q && !r.name.toLowerCase().includes(q) && !r.triggerEvent.toLowerCase().includes(q)) {
-        return false;
-      }
-      if (ruleStatusFilter === 'Enabled' && (!r.isEnabled || r.killSwitched)) return false;
-      if (ruleStatusFilter === 'Paused' && r.isEnabled && !r.killSwitched) return false;
-      if (ruleModeFilter === 'live' && (r.dryRun || r.killSwitched)) return false;
-      if (ruleModeFilter === 'dry_run' && (!r.dryRun || r.killSwitched)) return false;
-      if (ruleModeFilter === 'kill_switched' && !r.killSwitched) return false;
-      if (rulePriorityFilter !== 'All' && r.ruleConfig.priority !== rulePriorityFilter) return false;
-      if (ruleTriggerFilter !== 'All' && r.triggerEvent !== ruleTriggerFilter) return false;
-      return true;
-    });
-  }, [rules, deferredRuleSearch, ruleStatusFilter, ruleModeFilter, rulePriorityFilter, ruleTriggerFilter]);
 
   const detailTask = useMemo(
     () => tasks.find((t) => t.id === detailTaskId && !t.deletedAt) || null,
@@ -622,57 +618,17 @@ export const TasksWorkspace: React.FC = () => {
     if (detailTask) setInspectorMounted(true);
   }, [detailTask]);
 
+  const detailStaff = useMemo(
+    () => staffList.find((m) => m.id === detailStaffId) || null,
+    [staffList, detailStaffId]
+  );
+
   useEffect(() => {
-    if (isRoutineConfigOpen) setRoutineModalMounted(true);
-  }, [isRoutineConfigOpen]);
-
-  const detailRule = useMemo(
-    () => rules.find((r) => r.id === detailRuleId) || null,
-    [rules, detailRuleId]
-  );
-
-  const handleTasksTabChange = useCallback((val: string) => {
-    setActiveTab(val as TasksTabId);
-    setSelectedTaskIds(new Set());
-    setStatusFilter('All');
-  }, []);
-
-  const handleTasksTabHover = useCallback((val: string) => {
-    if (val === 'routines') preloadTabModule(loadRoutineConfigModal);
-    if (val === 'team_board') preloadTabModule(loadTaskCalendarPod);
-  }, []);
-
-  const tasksTabOptions = useMemo(
-    () => [
-      {
-        value: 'team_board',
-        label: L('Team Board', 'Tableau équipe', 'لوحة الفريق'),
-        icon: <Users size={20} strokeWidth={1.8} aria-hidden="true" />,
-      },
-      {
-        value: 'my_day',
-        label: L('My Day', 'Mon jour', 'يومي'),
-        icon: <Clock size={20} strokeWidth={1.8} aria-hidden="true" />,
-      },
-      {
-        value: 'routines',
-        label: L('Daily Routines', 'Routines quotidiennes', 'الروتين اليومي'),
-        icon: <ListChecks size={20} strokeWidth={1.8} aria-hidden="true" />,
-      },
-      ...(canManageAutomations
-        ? [
-            {
-              value: 'automations' as const,
-              label: L('Automations', 'Règles auto', 'الأتمتة'),
-              icon: <ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" />,
-            },
-          ]
-        : []),
-    ],
-    [L, canManageAutomations]
-  );
+    if (detailStaff) setStaffDrawerMounted(true);
+  }, [detailStaff]);
 
   const handleResetModalFilters = useCallback(() => {
+    setQuickScope('all');
     setPriorityFilter('All');
     setAssigneeFilter('All');
     setKindFilter('All');
@@ -687,7 +643,8 @@ export const TasksWorkspace: React.FC = () => {
   }, [handleResetModalFilters]);
 
   const hasActiveAdvancedFilters = Boolean(
-    priorityFilter !== 'All' ||
+    quickScope !== 'all' ||
+      priorityFilter !== 'All' ||
       assigneeFilter !== 'All' ||
       kindFilter !== 'All' ||
       alertsOnly ||
@@ -695,6 +652,7 @@ export const TasksWorkspace: React.FC = () => {
   );
 
   const activeFiltersCount =
+    (quickScope !== 'all' ? 1 : 0) +
     (priorityFilter !== 'All' ? 1 : 0) +
     (assigneeFilter !== 'All' ? 1 : 0) +
     (kindFilter !== 'All' ? 1 : 0) +
@@ -703,6 +661,16 @@ export const TasksWorkspace: React.FC = () => {
 
   const activeChips: ActiveFilterChip[] = useMemo(() => {
     const chips: ActiveFilterChip[] = [];
+    if (quickScope !== 'all') {
+      chips.push({
+        key: 'scope',
+        label:
+          quickScope === 'my_day'
+            ? L('My Day', 'Ma journée', 'يومي')
+            : L('Routines', 'Routines', 'الروتين'),
+        onRemove: () => setQuickScope('all'),
+      });
+    }
     if (alertsOnly) {
       chips.push({
         key: 'alerts',
@@ -750,6 +718,7 @@ export const TasksWorkspace: React.FC = () => {
     }
     return chips;
   }, [
+    quickScope,
     alertsOnly,
     priorityFilter,
     kindFilter,
@@ -892,6 +861,50 @@ export const TasksWorkspace: React.FC = () => {
       reloadWorkspace();
     },
     [isReadOnly, actorStaffId, reloadWorkspace]
+  );
+
+  const handleQuickCreateTask = useCallback(
+    (payload: QuickCreatePayload) => {
+      if (isReadOnly) return;
+      extendActingStaffActivity();
+      const dueAt = payload.dueToday ? `${toAlgiersDateString(new Date())}T18:00:00` : null;
+      const res = tasksService.createTask({
+        accountId: currentBusiness.accountId,
+        businessId: currentBusiness.id,
+        branchId: currentBranchId,
+        category,
+        title: payload.title,
+        kind: quickScope === 'routines' ? 'routine_checklist' : 'follow_up',
+        priority: payload.priority,
+        dueAt,
+        assignedStaffIds: payload.assignToStaffId ? [payload.assignToStaffId] : [],
+        shiftAssignmentMode: payload.assignToStaffId ? 'direct' : 'team_pool',
+        createdByStaffId: actorStaffId,
+        actingStaffId: actorStaffId,
+      });
+      if (res.ok) {
+        reloadWorkspace();
+        showToast({
+          type: 'success',
+          title: payload.assignToStaffId
+            ? L('Task added', 'Tâche ajoutée', 'تمت إضافة المهمة')
+            : L('Prepared in Unassigned', 'Ajoutée en non assignée', 'أُضيفت إلى غير المعيّنة'),
+          message: payload.title,
+        });
+      }
+    },
+    [
+      isReadOnly,
+      extendActingStaffActivity,
+      currentBusiness.accountId,
+      currentBusiness.id,
+      currentBranchId,
+      category,
+      quickScope,
+      actorStaffId,
+      reloadWorkspace,
+      L,
+    ]
   );
 
   const handleAssignTasks = useCallback(
@@ -1119,31 +1132,13 @@ export const TasksWorkspace: React.FC = () => {
         .join(' | '),
       t.linkLabel || t.linkType || '',
     ]);
-    downloadCsvSafe(`tasks_${activeTab}_${toAlgiersDateString()}.csv`, headers, rows);
+    downloadCsvSafe(`tasks_${dispatchView}_${toAlgiersDateString()}.csv`, headers, rows);
     showToast({
       type: 'success',
       title: L('CSV Exported', 'Export CSV prêt', 'تم تصدير CSV'),
       message: `${rows.length} ${L('tasks exported', 'tâches exportées', 'مهام')}`,
     });
-  }, [filteredTasks, staffList, activeTab, L]);
-
-  const handleArchiveOld = () => {
-    if (isReadOnly) return;
-    const count = tasksService.archiveOldCompletedTasks(currentBusiness.id);
-    reloadWorkspace();
-    showToast({
-      type: 'info',
-      title: L('Archive check complete', 'Archivage terminé', 'تمت الأرشفة'),
-      message:
-        count > 0
-          ? `${count} ${L('completed tasks archived (90d+)', 'tâches archivées (>90j)', 'مهام مؤرشفة')}`
-          : L(
-              'No completed tasks older than 90 days.',
-              'Aucune tâche terminée >90 jours.',
-              'لا توجد مهام أقدم من 90 يوماً.'
-            ),
-    });
-  };
+  }, [filteredTasks, staffList, dispatchView, L]);
 
   const handleSaveCurrentFilter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -1158,7 +1153,7 @@ export const TasksWorkspace: React.FC = () => {
             ? [statusFilter as TaskStatus]
             : undefined,
         priority: priorityFilter !== 'All' ? [priorityFilter as TaskPriority] : undefined,
-        onlyMyDay: activeTab === 'my_day',
+        onlyMyDay: quickScope === 'my_day',
         onlyOverdue: alertsOnly,
       },
       isShared: true,
@@ -1173,52 +1168,6 @@ export const TasksWorkspace: React.FC = () => {
       message: created.name,
     });
   };
-
-  const handleExecuteAutomation = useCallback(
-    (rule: AutomationRule) => {
-      if (isReadOnly) return;
-      const presets = getTaskPresetsForCategory(category);
-      const sampleCandidates = [
-        {
-          title: `${rule.name} — ${presets[1]?.labelFr || 'Relance dossier'}`,
-          description: L(
-            'Generated from category automation rule.',
-            'Générée par la règle automatique métier.',
-            'مهمة مولدة تلقائياً حسب نشاط المؤسسة.'
-          ),
-          linkType:
-            presets[1]?.kind === 'routine_checklist'
-              ? ('member' as const)
-              : ('invoice' as const),
-          linkId: `auto_ref_${toAlgiersDateString()}`,
-          linkLabel: `#${toAlgiersDateString()}`,
-          dedupeKey: `${rule.triggerEvent}:sample:${toAlgiersDateString()}`,
-        },
-      ];
-      const res = tasksService.runAutomationWithSafetyValves({
-        ruleId: rule.id,
-        accountId: currentBusiness.accountId,
-        businessId: currentBusiness.id,
-        branchId: currentBranchId,
-        candidates: sampleCandidates,
-        actorStaffId,
-      });
-      reloadWorkspace();
-      showToast({
-        type: res.log.mode === 'live' ? 'success' : 'info',
-        title:
-          res.log.mode === 'dry_run'
-            ? L('Dry-Run Preview Ready', 'Aperçu Simulation prêt', 'نتائج المعاينة جاهزة')
-            : res.log.mode === 'blocked_cap'
-            ? L('Daily Cap Reached', 'Plafond journalier atteint', 'تم بلوغ الحد اليومي')
-            : res.log.mode === 'blocked_killswitch'
-            ? L('Kill Switch Active', 'Coupe-circuit activé', 'المفتاح الوقائي مفعل')
-            : L('Automation Executed', 'Automatisation exécutée', 'تم تشغيل القاعدة'),
-        message: `${res.log.previewItems.length} ${L('matched', 'correspondances', 'مطابقات')} · ${res.createdTasks.length} ${L('created', 'créées', 'منشأة')}`,
-      });
-    },
-    [isReadOnly, category, currentBusiness.accountId, currentBusiness.id, currentBranchId, actorStaffId, reloadWorkspace, L]
-  );
 
   // Kinetic Collection Stage Configuration for Tasks
   const taskColumns = useMemo(
@@ -1427,47 +1376,6 @@ export const TasksWorkspace: React.FC = () => {
   );
 
   // Automation stage row mapper
-  const ruleColumns = useMemo(
-    () => [
-      { key: 'name', label: L('Automation Rule', 'Règle automatique', 'القاعدة'), sortable: false },
-      { key: 'status', label: L('Mode', 'État', 'الوضع'), sortable: false },
-      { key: 'runs', label: L('Daily Quota', 'Quota / jour', 'الحد اليومي'), sortable: false },
-    ],
-    [L]
-  );
-
-  const getRuleRowData = useCallback(
-    (rule: AutomationRule): KineticRowData => ({
-      id: rule.id,
-      title: rule.name,
-      subline: rule.triggerEvent,
-      avatarText: 'AU',
-      avatarColor: rule.killSwitched ? '#E11D48' : rule.isEnabled ? '#059669' : '#D97706',
-      categoryLabel: rule.dryRun
-        ? L('Dry-Run Simulation', 'Simulation (Dry-run)', 'معاينة فقط')
-        : L('Live Creation', 'Création directe', 'توليد مباشر'),
-      statusLabel: rule.killSwitched
-        ? L('Kill-Switched', 'Coupe-circuit', 'موقوف طارئ')
-        : rule.isEnabled
-        ? L('Active', 'Activée', 'مفعلة')
-        : L('Paused', 'En pause', 'متوقفة'),
-      statusVariant: rule.killSwitched ? 'blocked' : rule.isEnabled ? 'active' : 'warning',
-      metricPrimary: `${rule.runsToday}/${rule.dailyCap}`,
-      metricSecondary: L('runs today', 'exécutions', 'اليوم'),
-      branchName: priorityLabel(rule.ruleConfig.priority),
-      detailCol1: { heading: L('Trigger Key', 'Déclencheur', 'المحفز'), primaryText: rule.triggerEvent },
-      detailCol2: {
-        heading: L('Lead Offset', 'Échéance auto', 'المهلة'),
-        primaryText: `+${rule.ruleConfig.dueOffsetHours}h`,
-      },
-      detailCol3: {
-        heading: L('Mode', 'Mode', 'الوضع'),
-        primaryText: rule.dryRun ? 'Dry-Run' : 'Live',
-      },
-    }),
-    [L, priorityLabel]
-  );
-
   // Selection handlers
   const handleSelectTaskRow = useCallback(
     (id: string, e: React.MouseEvent) => {
@@ -1531,7 +1439,7 @@ export const TasksWorkspace: React.FC = () => {
 
   // Quick status segmented options
   const taskStatusOptions = useMemo(() => {
-    if (activeTab === 'routines') {
+    if (quickScope === 'routines') {
       return [
         { value: 'All', label: L('All', 'Toutes', 'الكل') },
         { value: 'todo', label: L('To Do', 'À faire', 'للإنجاز') },
@@ -1546,11 +1454,24 @@ export const TasksWorkspace: React.FC = () => {
       { value: 'blocked', label: L('Blocked', 'Bloquées', 'متوقفة') },
       { value: 'done', label: L('Done', 'Terminées', 'منجزة') },
     ];
-  }, [activeTab, L]);
+  }, [quickScope, L]);
 
   // Filter Modal Sections
   const filterSections: KineticFilterSection[] = useMemo(
     () => [
+      {
+        id: 'scope',
+        label: L('View Scope', 'Périmètre', 'النطاق'),
+        value: quickScope,
+        resetValue: 'all',
+        onChange: (v) => setQuickScope((v || 'all') as TasksQuickScope),
+        kind: 'segmented',
+        options: [
+          { value: 'all', label: L('All', 'Toutes', 'الكل') },
+          { value: 'my_day', label: L('My Day', 'Ma journée', 'يومي') },
+          { value: 'routines', label: L('Routines', 'Routines', 'الروتين') },
+        ],
+      },
       {
         id: 'priority',
         label: L('Priority', 'Priorité', 'الأولوية'),
@@ -1609,126 +1530,45 @@ export const TasksWorkspace: React.FC = () => {
           ]
         : []),
     ],
-    [priorityFilter, kindFilter, assigneeFilter, activeStaff, savedFilters, selectedSavedFilterId, L]
-  );
-
-  const ruleTriggerOptions = useMemo(
-    () => Array.from(new Set(rules.map((r) => r.triggerEvent).filter(Boolean))),
-    [rules]
-  );
-
-  const ruleHasActiveFilters =
-    ruleModeFilter !== 'All' || rulePriorityFilter !== 'All' || ruleTriggerFilter !== 'All';
-  const ruleActiveFiltersCount =
-    (ruleModeFilter !== 'All' ? 1 : 0) +
-    (rulePriorityFilter !== 'All' ? 1 : 0) +
-    (ruleTriggerFilter !== 'All' ? 1 : 0);
-
-  const handleResetRuleModalFilters = useCallback(() => {
-    setRuleModeFilter('All');
-    setRulePriorityFilter('All');
-    setRuleTriggerFilter('All');
-  }, []);
-
-  const handleResetAllRuleFilters = useCallback(() => {
-    setRuleSearch('');
-    setRuleStatusFilter('All');
-    handleResetRuleModalFilters();
-  }, [handleResetRuleModalFilters]);
-
-  const ruleActiveChips: ActiveFilterChip[] = useMemo(() => {
-    const chips: ActiveFilterChip[] = [];
-    if (ruleModeFilter !== 'All') {
-      chips.push({
-        key: 'rule-mode',
-        label:
-          ruleModeFilter === 'live'
-            ? L('Live Creation', 'Création directe', 'توليد مباشر')
-            : ruleModeFilter === 'dry_run'
-            ? L('Dry-Run Simulation', 'Simulation (Dry-run)', 'معاينة فقط')
-            : L('Kill-Switched', 'Coupe-circuit', 'موقوف طارئ'),
-        onRemove: () => setRuleModeFilter('All'),
-      });
-    }
-    if (rulePriorityFilter !== 'All') {
-      chips.push({
-        key: 'rule-priority',
-        label: `${L('Priority', 'Priorité', 'الأولوية')}: ${priorityLabel(rulePriorityFilter)}`,
-        onRemove: () => setRulePriorityFilter('All'),
-      });
-    }
-    if (ruleTriggerFilter !== 'All') {
-      chips.push({
-        key: 'rule-trigger',
-        label: `${L('Trigger', 'Déclencheur', 'المحفز')}: ${ruleTriggerFilter}`,
-        onRemove: () => setRuleTriggerFilter('All'),
-      });
-    }
-    return chips;
-  }, [ruleModeFilter, rulePriorityFilter, ruleTriggerFilter, L, priorityLabel]);
-
-  const ruleFilterSections: KineticFilterSection[] = useMemo(
-    () => [
-      {
-        id: 'rule-mode',
-        label: L('Execution Mode', 'Mode d’exécution', 'وضع التشغيل'),
-        value: ruleModeFilter,
-        onChange: (v) => setRuleModeFilter(v as 'All' | 'live' | 'dry_run' | 'kill_switched'),
-        kind: 'segmented',
-        options: [
-          {
-            value: 'live',
-            label: L('Live', 'Direct', 'مباشر'),
-            count: rules.filter((r) => !r.dryRun && !r.killSwitched).length,
-          },
-          {
-            value: 'dry_run',
-            label: L('Dry-Run', 'Simulation', 'معاينة'),
-            count: rules.filter((r) => r.dryRun && !r.killSwitched).length,
-          },
-          {
-            value: 'kill_switched',
-            label: L('Kill Switch', 'Coupe-circuit', 'إيقاف طارئ'),
-            count: rules.filter((r) => r.killSwitched).length,
-          },
-        ],
-      },
-      {
-        id: 'rule-priority',
-        label: L('Generated Priority', 'Priorité générée', 'أولوية المهمة'),
-        value: rulePriorityFilter,
-        onChange: (v) => setRulePriorityFilter(v as 'All' | TaskPriority),
-        kind: 'segmented',
-        options: [
-          { value: 'urgent', label: L('Urgent', 'Urgente', 'عاجلة') },
-          { value: 'high', label: L('High', 'Haute', 'عالية') },
-          { value: 'normal', label: L('Normal', 'Normale', 'عادية') },
-          { value: 'low', label: L('Low', 'Basse', 'منخفضة') },
-        ],
-      },
-      ...(ruleTriggerOptions.length > 0
-        ? [
-            {
-              id: 'rule-trigger',
-              label: L('Trigger Event', 'Événement déclencheur', 'الحدث المحفز'),
-              value: ruleTriggerFilter,
-              onChange: setRuleTriggerFilter,
-              kind: 'tiles' as const,
-              columns: 2 as const,
-              options: ruleTriggerOptions.map((ev) => ({
-                value: ev,
-                label: ev,
-                count: rules.filter((r) => r.triggerEvent === ev).length,
-              })),
-            },
-          ]
-        : []),
-    ],
-    [ruleModeFilter, rulePriorityFilter, ruleTriggerFilter, ruleTriggerOptions, rules, L]
+    [quickScope, priorityFilter, kindFilter, assigneeFilter, activeStaff, savedFilters, selectedSavedFilterId, L]
   );
 
   // Empty State builder (100% Membership pattern)
   const taskEmptyState = useMemo(() => {
+    if (dispatchView === 'unassigned' && filteredTasks.length === 0 && !isErrorState && !searchQuery.trim() && !hasActiveAdvancedFilters) {
+      return (
+        <KineticEmptyStateMotion motionKey="tasks_unassigned_empty">
+          <EmptyState
+            variant="compact"
+            icon={<Inbox size={20} strokeWidth={1.8} aria-hidden="true" />}
+            title={L('No unassigned tasks', 'Aucune tâche non assignée', 'لا توجد مهام غير معيّنة')}
+            description={L(
+              'Use the quick-add bar above to prepare tasks, then drag them onto any teammate.',
+              'Ajoutez une tâche ci-dessus puis glissez-la sur la carte d’un membre.',
+              'أضف مهمة أعلاه ثم اسحبها إلى بطاقة أي عضو في الفريق.'
+            )}
+          />
+        </KineticEmptyStateMotion>
+      );
+    }
+
+    if (dispatchView === 'done' && filteredTasks.length === 0 && !isErrorState && !searchQuery.trim() && !hasActiveAdvancedFilters) {
+      return (
+        <KineticEmptyStateMotion motionKey="tasks_done_empty">
+          <EmptyState
+            variant="compact"
+            icon={<CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" />}
+            title={L('No completed tasks yet', 'Aucune tâche terminée', 'لا توجد مهام منجزة بعد')}
+            description={L(
+              'Completed tasks will appear here for quick review or reopening.',
+              'Les tâches terminées apparaîtront ici pour suivi ou réouverture.',
+              'ستظهر المهام المنجزة هنا للمراجعة أو إعادة الفتح.'
+            )}
+          />
+        </KineticEmptyStateMotion>
+      );
+    }
+
     if (isErrorState) {
       return (
         <KineticEmptyStateMotion motionKey="tasks_err">
@@ -1767,7 +1607,7 @@ export const TasksWorkspace: React.FC = () => {
 
     if (isFiltered) {
       return (
-        <KineticEmptyStateMotion motionKey={`tasks_filtered_${activeTab}_${searchQuery}`}>
+        <KineticEmptyStateMotion motionKey={`tasks_filtered_${dispatchView}_${quickScope}_${searchQuery}`}>
           <EmptyState
             variant="island"
             ghostRows={4}
@@ -1793,7 +1633,7 @@ export const TasksWorkspace: React.FC = () => {
       );
     }
 
-    if (activeTab === 'routines') {
+    if (quickScope === 'routines') {
       return (
         <KineticEmptyStateMotion motionKey="tasks_routines_empty">
           <EmptyState
@@ -1808,16 +1648,18 @@ export const TasksWorkspace: React.FC = () => {
               'قم بإعداد قوالب الروتين اليومي والخطوات والموظفين المكلفين.'
             )}
             primaryAction={{
-              label: L('Configure Routines', 'Configurer les routines', 'إعداد الروتين'),
-              icon: <Settings2 size={16} strokeWidth={2} aria-hidden="true" />,
-              onClick: () => setIsRoutineConfigOpen(true),
+              label: L('New Routine Task', 'Nouvelle routine', 'مهمة روتينية جديدة'),
+              icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+              onClick: () => {
+                if (!isReadOnly) openQuickTaskModal();
+              },
             }}
           />
         </KineticEmptyStateMotion>
       );
     }
 
-    if (activeTab === 'my_day') {
+    if (quickScope === 'my_day') {
       return (
         <KineticEmptyStateMotion motionKey="tasks_myday_empty">
           <EmptyState
@@ -1838,8 +1680,8 @@ export const TasksWorkspace: React.FC = () => {
               onClick: () => openQuickTaskModal(),
             }}
             secondaryAction={{
-              label: L('Open Team Board', 'Voir Tableau équipe', 'عرض لوحة الفريق'),
-              onClick: () => setActiveTab('team_board'),
+              label: L('Show All Tasks', 'Voir toutes les tâches', 'عرض كل المهام'),
+              onClick: () => setQuickScope('all'),
             }}
           />
         </KineticEmptyStateMotion>
@@ -1882,7 +1724,8 @@ export const TasksWorkspace: React.FC = () => {
     statusFilter,
     assigneeFilter,
     hasActiveAdvancedFilters,
-    activeTab,
+    dispatchView,
+    quickScope,
     isReadOnly,
     L,
     retry,
@@ -1951,7 +1794,7 @@ export const TasksWorkspace: React.FC = () => {
         icon={<CheckSquare size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={L('Tasks', 'Tâches', 'المهام')}
         kpis={
-          displayTab !== 'automations' ? (
+          (
             <ScreenKpisDropdownFromBanner
               heading={L('Operations & Execution Health', 'Pilotage Opérationnel & Routines', 'مؤشرات الإنجاز والروتين')}
               language={language}
@@ -1990,130 +1833,89 @@ export const TasksWorkspace: React.FC = () => {
                 )}`,
               }}
             />
-          ) : undefined
+          )
         }
-        secondaryActions={
-          <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
-            {activeTab !== 'automations' && (
-              <Button
-                ref={routineBtnRef}
-                type="button"
-                tone="soft"
-                size="md"
-                disabled={isReadOnly}
-                leading={<Settings2 size={16} strokeWidth={2} aria-hidden="true" />}
-                onMouseEnter={() => preloadTabModule(loadRoutineConfigModal)}
-                onClick={() => {
-                  if (!isReadOnly) setIsRoutineConfigOpen(true);
-                }}
-                data-testid="tasks-configure-routines-btn"
-              >
-                {L('Configure Routines', 'Configurer les routines', 'إعداد الروتين')}
-              </Button>
-            )}
-            <Button
-              type="button"
-              tone="soft"
-              size="md"
-              disabled={isReadOnly}
-              leading={<Archive size={16} strokeWidth={2} aria-hidden="true" />}
-              onClick={handleArchiveOld}
-            >
-              {L('Archive 90d+', 'Archiver >90j', 'أرشفة +90 يوم')}
-            </Button>
-          </div>
-        }
-        primaryAction={
-          activeTab === 'automations'
-            ? {
-                label: L('Configure Routines', 'Configurer les routines', 'إعداد الروتين'),
-                icon: <Settings2 size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => {
-                  if (!isReadOnly) setIsRoutineConfigOpen(true);
-                },
-                disabled: isReadOnly,
-                dataAction: 'configure-routines',
-              }
-            : {
-                label: L('New Task', 'Nouvelle tâche', 'مهمة جديدة'),
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => {
-                  if (!isReadOnly) openQuickTaskModal();
-                },
-                disabled: isReadOnly,
-                dataAction: 'add-task',
-              }
-        }
+        primaryAction={{
+          label: L('New Task', 'Nouvelle tâche', 'مهمة جديدة'),
+          icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+          onClick: () => {
+            if (!isReadOnly) openQuickTaskModal();
+          },
+          disabled: isReadOnly,
+          dataAction: 'add-task',
+        }}
       />
 
-      {/* Bead Tab Navigation Bar */}
-      <BeadTabs
-        calm
-        aria-label={L('Tasks Workspace Views', 'Vues des tâches', 'أقسام المهام')}
-        value={activeTab}
-        onValueChange={handleTasksTabChange}
-        onTransitionSettle={tabTransition.notifySettled}
-        onTabHover={handleTasksTabHover}
-        options={tasksTabOptions}
-      />
-
-      {/* Main Content Stage */}
-      <TabTransitionPanel
-        isSwitching={tabTransition.isSwitching}
-        revealKey={tabTransition.revealKey}
-        skeleton={<TasksTabSkeleton tab={tabTransition.activeTab} viewMode={viewMode} />}
-      >
-      {displayTab !== 'automations' ? (
+      {/* Main Single-Screen Calm Dispatch Stage */}
         <div className="flex flex-col gap-6 sm:gap-8">
           <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            ariaLabel={
-              displayTab === 'my_day'
-                ? L('My Day Focus', 'Tâches du jour', 'مهام اليوم')
-                : displayTab === 'routines'
-                ? L('Daily Routine Checklists', 'Routines quotidiennes', 'قوائم الروتين اليومي')
-                : L('Team Task Directory', 'Répertoire d’équipe', 'سجل مهام الفريق')
-            }
+            ariaLabel={L('Tasks', 'Tâches', 'المهام')}
             liveRegionText={`${filteredTasks.length} ${L('tasks', 'tâches', 'مهمة')}`}
             language={language}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
-            searchPlaceholder={L('Search tasks, staff, ref...', 'Rechercher tâche, membre...', 'بحث في المهام...')}
-            statusOptions={taskStatusOptions}
-            statusValue={statusFilter === 'ActiveOpen' ? 'All' : statusFilter}
-            onStatusChange={(val) => setStatusFilter(val)}
+            searchPlaceholder={L('Search tasks or people...', 'Rechercher tâche ou membre...', 'بحث في المهام...')}
+            statusOptions={[
+              {
+                value: 'active',
+                'aria-label': L('Active', 'En cours', 'النشطة'),
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{L('Active', 'En cours', 'النشطة')}</span>
+                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                      {dispatchViewCounts.active}
+                    </span>
+                  </span>
+                ),
+              },
+              {
+                value: 'unassigned',
+                'aria-label': L('Unassigned', 'Non assignées', 'غير معيّنة'),
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{L('Unassigned', 'Non assignées', 'غير معيّنة')}</span>
+                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                      {dispatchViewCounts.unassigned}
+                    </span>
+                  </span>
+                ),
+              },
+              {
+                value: 'done',
+                'aria-label': L('Done', 'Terminées', 'المنجزة'),
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>{L('Done', 'Terminées', 'المنجزة')}</span>
+                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                      {dispatchViewCounts.done}
+                    </span>
+                  </span>
+                ),
+              },
+            ]}
+            statusValue={dispatchView}
+            onStatusChange={(val) => {
+              const next = val as DispatchViewMode;
+              setDispatchView(next);
+              setSelectedTaskIds(new Set());
+              if (next === 'unassigned' && assigneeFilter !== 'All') {
+                setAssigneeFilter('All');
+              }
+            }}
             hasActiveAdvancedFilters={hasActiveAdvancedFilters}
             activeFiltersCount={activeFiltersCount}
             isFilterModalOpen={isFilterModalOpen}
             filterButtonRef={filterButtonRef}
             onToggleFilterModal={() => setIsFilterModalOpen((prev) => !prev)}
-            viewMode={viewMode}
-            onViewModeChange={(mode) => setViewMode(mode)}
-            onViewTransitionSettle={viewTransition.notifySettled}
-            showViewToggle
-            showCalendarToggle
+            viewMode="list"
+            onViewModeChange={() => {}}
+            showViewToggle={false}
+            showCalendarToggle={false}
             onExport={handleExportTasksCsv}
             exportTooltip={L('Export tasks CSV', 'Exporter les tâches en CSV', 'تصدير CSV')}
             extraTrailingControls={
-              displayTab === 'routines' ? (
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  data-sq="ctl"
-                  data-sq-border="none"
-                  data-testid="routines-config-toolbar-btn"
-                  disabled={isReadOnly}
-                  onMouseEnter={() => preloadTabModule(loadRoutineConfigModal)}
-                  onClick={() => {
-                    if (!isReadOnly) setIsRoutineConfigOpen(true);
-                  }}
-                  className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--brand-text)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
-                  title={L('Configure Routines', 'Configurer routines', 'إعداد الروتين')}
-                  aria-label={L('Configure Routines', 'Configurer routines', 'إعداد الروتين')}
-                >
-                  <Settings2 size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
-              ) : (
+              (
                 <button
                   type="button"
                   data-no-liquid="true"
@@ -2135,298 +1937,44 @@ export const TasksWorkspace: React.FC = () => {
             onResetAllFilters={handleResetFilters}
           />
 
-          <TabTransitionPanel
-            isSwitching={viewTransition.isSwitching}
-            revealKey={viewTransition.revealKey}
-            skeleton={<TasksTabSkeleton tab={displayTab} viewMode={viewTransition.activeTab} />}
-          >
-          {displayViewMode === 'calendar' ? (
-            <TaskCalendarPod
-              tasks={filteredTasks}
-              staffList={staffList}
-              language={language}
-              isLoading={isSyncing && tasks.length === 0}
-              hasActiveFilters={Boolean(
-                searchQuery.trim() || statusFilter !== 'All' || hasActiveAdvancedFilters
-              )}
-              onOpenTask={(task, openerEl) => handleOpenTaskDetails(task.id, openerEl)}
-              onCreateForDate={(dateStr) => {
-                if (!isReadOnly) openQuickTaskModal({ dueAt: `${dateStr}T17:00:00` });
-              }}
-              onResetFilters={handleResetFilters}
-            />
-          ) : displayTab === 'team_board' && displayViewMode === 'list' ? (
-            <TeamDispatchBoard
-              tasks={isErrorState ? [] : filteredTasks}
-              allTasks={isErrorState ? [] : tasks}
-              staffList={staffList}
-              assigneeFilter={assigneeFilter}
-              onAssigneeFilterChange={setAssigneeFilter}
-              selectedTaskIds={selectedTaskIds}
-              onToggleSelectTask={(id) =>
-                setSelectedTaskIds((prev) => {
-                  const next = new Set(prev);
-                  if (next.has(id)) next.delete(id);
-                  else next.add(id);
-                  return next;
-                })
-              }
-              onAssignTasks={handleAssignTasks}
-              onToggleDone={(task) =>
-                handleStatusTransition(task, task.status === 'done' ? 'todo' : 'done')
-              }
-              onOpenTask={(taskId, openerEl) => handleOpenTaskDetails(taskId, openerEl ?? undefined)}
-              emptyState={taskEmptyState}
-              isReadOnly={isReadOnly}
-              language={language}
-              openTaskId={detailTask ? detailTask.id : null}
-            />
-          ) : mountStage ? (
-            <KineticCollectionStage<AtriumTask>
-              scrollContainerRef={scrollContainerRef}
-              items={isErrorState ? [] : filteredTasks}
-              keyExtractor={(t) => t.id}
-              columns={taskColumns}
-              getRowData={getTaskRowData}
-              viewMode={displayViewMode}
-              filterKey={`${displayTab}|${deferredStatus}|${deferredPriority}|${deferredAssignee}|${deferredKind}|${alertsOnly}|${deferredSearch}`}
-              expandedIds={expandedTaskIds}
-              selectedIds={selectedTaskIds}
-              pinnedIds={pinnedTaskIds}
-              openItemId={detailTask ? detailTask.id : null}
-              sortBy={sortBy}
-              sortDir={sortDir}
-              language={language}
-              ariaLabel={L('Tasks Collection', 'Liste des tâches', 'قائمة المهام')}
-              emptyState={taskEmptyState}
-              onToggleSelectAll={handleToggleSelectAllTasks}
-              onToggleSort={handleToggleSort}
-              onSelectRow={handleSelectTaskRow}
-              onToggleExpand={handleToggleExpandTask}
-              onOpenDetails={handleOpenTaskDetails}
-              onEdit={
-                isReadOnly
-                  ? undefined
-                  : (id, originEl) => {
-                      if (originEl) panelOpenerRef.current = originEl;
-                      openQuickTaskModal({ editTaskId: id });
-                    }
-              }
-              onSecondaryAction={
-                isReadOnly
-                  ? undefined
-                  : (id) => {
-                      const target = filteredTasks.find((t) => t.id === id);
-                      if (target) handleStatusTransition(target, target.status === 'done' ? 'todo' : 'done');
-                    }
-              }
-              secondaryIcon={<CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
-              secondaryLabel={L('Toggle Done', 'Terminer / Réouvrir', 'إنجاز / فتح')}
-              onDelete={
-                isReadOnly
-                  ? undefined
-                  : (id) => {
-                      const target = filteredTasks.find((t) => t.id === id);
-                      if (target) handleDeleteTask(target);
-                    }
-              }
-              getFanActions={isReadOnly ? undefined : getTaskFanActions}
-              getDetailActions={getTaskDetailActions}
-              renderCustomRowDetail={renderTaskCustomDetail}
-            />
-          ) : viewMode === 'list' ? (
-            <SkeletonTable
-              columns={[
-                { width: '2.5*', minWidth: '180px' },
-                { width: '1.2*', minWidth: '100px' },
-                { width: '1.2*', minWidth: '100px' },
-              ]}
-              rowCount={6}
-              showHeaderControls={false}
-            />
-          ) : (
-            <SkeletonCardGrid count={6} />
-          )}
-          </TabTransitionPanel>
+          <TeamDispatchBoard
+            tasks={isErrorState ? [] : filteredTasks}
+            allTasks={isErrorState ? [] : tasks}
+            staffList={staffList}
+            assigneeFilter={assigneeFilter}
+            onAssigneeFilterChange={setAssigneeFilter}
+            dispatchView={dispatchView}
+            selectedTaskIds={selectedTaskIds}
+            onToggleSelectTask={(id) =>
+              setSelectedTaskIds((prev) => {
+                const next = new Set(prev);
+                if (next.has(id)) next.delete(id);
+                else next.add(id);
+                return next;
+              })
+            }
+            onAssignTasks={handleAssignTasks}
+            onQuickCreateTask={handleQuickCreateTask}
+            onToggleDone={(task) =>
+              handleStatusTransition(task, task.status === 'done' ? 'todo' : 'done')
+            }
+            onOpenTask={(taskId, openerEl) => {
+              setDetailStaffId(null);
+              handleOpenTaskDetails(taskId, openerEl ?? undefined);
+            }}
+            onOpenStaff={(staffId, openerEl) => {
+              if (openerEl) panelOpenerRef.current = openerEl;
+              setDetailTaskId(null);
+              setDetailStaffId(staffId);
+            }}
+            emptyState={taskEmptyState}
+            isReadOnly={isReadOnly}
+            language={language}
+            openTaskId={detailTask ? detailTask.id : null}
+            openStaffId={detailStaff ? detailStaff.id : null}
+          />
         </ScreenPod>
         </div>
-      ) : (
-        /* TAB 4: AUTOMATION RULES IN KINETIC COLLECTION STAGE */
-        <ScreenPod variant="plain">
-          <ScreenCollectionToolbar
-            ariaLabel={L('Automation Safety Valves', 'Règles d’Automatisation', 'قواعد الأتمتة الآمنة')}
-            liveRegionText={`${filteredRules.length} ${L('rules', 'règles', 'قواعد')}`}
-            language={language}
-            searchQuery={ruleSearch}
-            onSearchChange={setRuleSearch}
-            searchPlaceholder={L('Search rules...', 'Rechercher une règle...', 'بحث في القواعد...')}
-            statusOptions={[
-              { value: 'All', label: L('All', 'Toutes', 'الكل'), count: rules.length },
-              {
-                value: 'Enabled',
-                label: L('Enabled', 'Activées', 'مفعلة'),
-                count: rules.filter((r) => r.isEnabled && !r.killSwitched).length,
-              },
-              {
-                value: 'Paused',
-                label: L('Paused', 'Pause', 'متوقفة'),
-                count: rules.filter((r) => !r.isEnabled || r.killSwitched).length,
-              },
-            ]}
-            statusValue={ruleStatusFilter}
-            onStatusChange={(v) => setRuleStatusFilter(v as 'All' | 'Enabled' | 'Paused')}
-            hasActiveAdvancedFilters={ruleHasActiveFilters}
-            activeFiltersCount={ruleActiveFiltersCount}
-            isFilterModalOpen={isRuleFilterModalOpen}
-            filterButtonRef={ruleFilterButtonRef}
-            onToggleFilterModal={() => setIsRuleFilterModalOpen((prev) => !prev)}
-            viewMode={ruleViewMode}
-            onViewModeChange={(m) => setRuleViewMode(m === 'grid' ? 'grid' : 'list')}
-            onViewTransitionSettle={ruleViewTransition.notifySettled}
-            showViewToggle
-            activeChips={ruleActiveChips}
-            onResetAllFilters={handleResetAllRuleFilters}
-            onExport={() => {
-              downloadCsvSafe(
-                `automation_rules_${toAlgiersDateString()}.csv`,
-                ['ID', 'Rule', 'Trigger', 'Enabled', 'DryRun', 'RunsToday', 'DailyCap'],
-                filteredRules.map((r) => [
-                  r.id,
-                  r.name,
-                  r.triggerEvent,
-                  String(r.isEnabled),
-                  String(r.dryRun),
-                  String(r.runsToday),
-                  String(r.dailyCap),
-                ])
-              );
-            }}
-          />
-
-          <TabTransitionPanel
-            isSwitching={ruleViewTransition.isSwitching}
-            revealKey={ruleViewTransition.revealKey}
-            skeleton={<TasksTabSkeleton tab="my_day" viewMode={ruleViewTransition.activeTab} />}
-          >
-          {mountStage ? (
-            <KineticCollectionStage<AutomationRule>
-              items={filteredRules}
-              keyExtractor={(r) => r.id}
-              columns={ruleColumns}
-              getRowData={getRuleRowData}
-              viewMode={displayRuleViewMode}
-              filterKey={`rules|${ruleStatusFilter}|${ruleModeFilter}|${rulePriorityFilter}|${ruleTriggerFilter}|${deferredRuleSearch}`}
-              expandedIds={expandedRuleIds}
-              selectedIds={selectedRuleIds}
-              openItemId={detailRule ? detailRule.id : null}
-              sortBy="name"
-              sortDir="asc"
-              language={language}
-              ariaLabel={L('Automation Rules', 'Règles auto', 'قواعد الأتمتة')}
-              emptyState={
-                <KineticEmptyStateMotion motionKey={`rules_empty_${ruleSearch}_${ruleStatusFilter}_${ruleModeFilter}_${rulePriorityFilter}_${ruleTriggerFilter}`}>
-                  <EmptyState
-                    variant="island"
-                    ghostRows={3}
-                    ghostTracks={4}
-                    icon={<ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" />}
-                    title={L('No automation rules match', 'Aucune règle trouvée', 'لا توجد قواعد مطابقة')}
-                    description={L(
-                      'Reset your rule filter or create manual tasks using the New Task button.',
-                      'Réinitialisez le filtre ou créez des tâches manuellement.',
-                      'أعد ضبط الفلتر أو أنشئ مهام يدوياً.'
-                    )}
-                    primaryAction={
-                      ruleSearch || ruleStatusFilter !== 'All' || ruleHasActiveFilters
-                        ? {
-                            label: L('Reset Filter', 'Réinitialiser', 'إعادة ضبط'),
-                            onClick: handleResetAllRuleFilters,
-                          }
-                        : undefined
-                    }
-                  />
-                </KineticEmptyStateMotion>
-              }
-              onToggleSelectAll={() =>
-                setSelectedRuleIds((prev) =>
-                  prev.size === filteredRules.length
-                    ? new Set()
-                    : new Set(filteredRules.map((r) => r.id))
-                )
-              }
-              onToggleSort={() => {}}
-              onSelectRow={(id) =>
-                setSelectedRuleIds((prev) => {
-                  const next = new Set(prev);
-                  if (next.has(id)) next.delete(id);
-                  else next.add(id);
-                  return next;
-                })
-              }
-              onToggleExpand={(id) =>
-                setExpandedRuleIds((prev) => {
-                  const next = new Set(prev);
-                  if (next.has(id)) next.delete(id);
-                  else next.add(id);
-                  return next;
-                })
-              }
-              onOpenDetails={(id, openerEl) => {
-                if (openerEl) panelOpenerRef.current = openerEl;
-                setDetailRuleId(id);
-              }}
-              getFanActions={(rule) =>
-                isReadOnly
-                  ? []
-                  : [
-                      {
-                        id: 'run',
-                        label: rule.dryRun
-                          ? L('Simulate', 'Simuler', 'معاينة')
-                          : L('Run', 'Exécuter', 'تشغيل'),
-                        icon: <Play size={16} strokeWidth={2} aria-hidden="true" />,
-                        tone: 'accent',
-                        onClick: () => handleExecuteAutomation(rule),
-                      },
-                      {
-                        id: 'toggle',
-                        label: rule.isEnabled ? L('Pause', 'Pause', 'إيقاف') : L('Enable', 'Activer', 'تفعيل'),
-                        icon: <ShieldOff size={16} strokeWidth={2} aria-hidden="true" />,
-                        onClick: () => {
-                          if (isReadOnly) return;
-                          tasksService.updateAutomationRule(rule.id, { isEnabled: !rule.isEnabled });
-                          reloadWorkspace();
-                        },
-                      },
-                    ]
-              }
-              getDetailActions={(rule) => [
-                {
-                  id: 'inspect',
-                  label: L('Configure & Logs', 'Configurer & Logs', 'إعدادات وسجل'),
-                  primary: true,
-                  onClick: () => setDetailRuleId(rule.id),
-                },
-                ...(!isReadOnly
-                  ? [
-                      {
-                        id: 'run',
-                        label: rule.dryRun
-                          ? L('Preview Run', 'Simuler', 'معاينة')
-                          : L('Run Now', 'Exécuter', 'تشغيل'),
-                        onClick: () => handleExecuteAutomation(rule),
-                      },
-                    ]
-                  : []),
-              ]}
-            />
-          ) : (
-            <SkeletonTable rowCount={4} showHeaderControls={false} />
-          )}
-          </TabTransitionPanel>
-        </ScreenPod>
-      )}
-      </TabTransitionPanel>
 
       {/* Filter Modal */}
       <KineticFilterModal
@@ -2439,19 +1987,6 @@ export const TasksWorkspace: React.FC = () => {
         hasActiveFilters={hasActiveAdvancedFilters}
         onResetFilters={handleResetModalFilters}
         sections={filterSections}
-      />
-
-      {/* Automation Rules Filter Modal */}
-      <KineticFilterModal
-        isOpen={isRuleFilterModalOpen}
-        onClose={() => setIsRuleFilterModalOpen(false)}
-        triggerRef={ruleFilterButtonRef}
-        language={language}
-        displayCount={filteredRules.length}
-        entityPluralLabel={L('rules', 'règles', 'قواعد')}
-        hasActiveFilters={ruleHasActiveFilters}
-        onResetFilters={handleResetRuleModalFilters}
-        sections={ruleFilterSections}
       />
 
       {/* Task Slide-In Drawer */}
@@ -2510,6 +2045,53 @@ export const TasksWorkspace: React.FC = () => {
                 setScreenAction(jump.targetScreen as any);
               }
             }}
+            routineTemplate={
+              detailTask?.recurrenceId
+                ? routineTemplates.find((rt) => rt.id === detailTask.recurrenceId) || null
+                : null
+            }
+            onToggleRoutineActive={(tpl) => {
+              if (isReadOnly) return;
+              tasksService.upsertRoutineTemplate({
+                id: tpl.id,
+                accountId: tpl.accountId,
+                businessId: tpl.businessId,
+                branchId: tpl.branchId,
+                category,
+                title: tpl.title,
+                description: tpl.description,
+                priority: tpl.priority,
+                frequency: tpl.frequency,
+                timeOfDay: tpl.timeOfDay,
+                workweekMode: tpl.workweekMode,
+                skipWeekends: tpl.skipWeekends,
+                skipHolidays: tpl.skipHolidays,
+                steps: tpl.steps,
+                assignedStaffIds: tpl.assignedStaffIds,
+                shiftAssignmentMode: tpl.shiftAssignmentMode,
+                isActive: !tpl.isActive,
+                syncTodayTask: false,
+                actorStaffId,
+              });
+              reloadWorkspace();
+              showToast({
+                type: 'info',
+                title: !tpl.isActive
+                  ? L('Routine resumed', 'Routine reprise', 'تم استئناف الروتين')
+                  : L('Routine paused', 'Routine en pause', 'تم إيقاف الروتين مؤقتاً'),
+                message: tpl.title,
+              });
+            }}
+            onDeleteRoutine={(tpl) => {
+              if (isReadOnly) return;
+              tasksService.deleteRoutineTemplate(tpl.id);
+              reloadWorkspace();
+              showToast({
+                type: 'info',
+                title: L('Routine deleted', 'Routine supprimée', 'تم حذف الروتين'),
+                message: tpl.title,
+              });
+            }}
             onDelete={handleDeleteTask}
             onCopied={(txt) =>
               showToast({
@@ -2522,160 +2104,33 @@ export const TasksWorkspace: React.FC = () => {
         </React.Suspense>
       )}
 
-      {/* Automation Rule Slide-In Drawer */}
-      <KineticSlideOverInspector<AutomationRule>
-        isOpen={Boolean(detailRule)}
-        item={detailRule}
-        allItems={filteredRules}
-        keyExtractor={(r) => r.id}
-        openerElement={panelOpenerRef.current}
-        language={language}
-        title={detailRule?.name || ''}
-        subtitle={detailRule?.triggerEvent || ''}
-        avatarText="AU"
-        avatarColor="var(--pri)"
-        statusLabel={
-          detailRule?.killSwitched
-            ? L('Kill-Switched', 'Coupe-circuit', 'موقوف طارئ')
-            : detailRule?.isEnabled
-            ? L('Active', 'Activée', 'مفعلة')
-            : L('Paused', 'Pause', 'متوقفة')
-        }
-        holdToDelete={false}
-        onClose={() => setDetailRuleId(null)}
-        onSelectItem={(r) => setDetailRuleId(r.id)}
-        renderBody={(rule) => {
-          const logs = runLogs.filter((l) => l.ruleId === rule.id);
-          return (
-            <div className="flex flex-col gap-[var(--s4,16px)]">
-              {!isReadOnly && (
-                <InspectorQuickActions
-                  actions={[
-                    {
-                      id: 'run',
-                      label: rule.dryRun
-                        ? L('Preview Run', 'Simuler', 'معاينة التشغيل')
-                        : L('Run Live', 'Exécuter', 'تشغيل الآن'),
-                      icon: <Play size={16} strokeWidth={2} aria-hidden="true" />,
-                      primary: true,
-                      onClick: () => handleExecuteAutomation(rule),
-                    },
-                    {
-                      id: 'killswitch',
-                      label: rule.killSwitched
-                        ? L('Reset Kill Switch', 'Réarmer', 'إعادة التفعيل')
-                        : L('Kill Switch', 'Coupe-circuit', 'إيقاف طارئ'),
-                      icon: <ShieldOff size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: () => {
-                        if (isReadOnly) return;
-                        tasksService.updateAutomationRule(rule.id, {
-                          killSwitched: !rule.killSwitched,
-                        });
-                        reloadWorkspace();
-                      },
-                    },
-                  ]}
-                />
-              )}
-
-              <InspectorSection
-                index={1}
-                title={L('Safety Valve Controls', 'Paramètres & Coupe-circuit', 'ضوابط الأمان')}
-              >
-                <InspectorCard className="space-y-3 py-3">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="t-small font-medium">
-                      {L('Rule Enabled', 'Règle activée', 'القاعدة مفعلة')}
-                    </span>
-                    <Toggle
-                      checked={rule.isEnabled}
-                      disabled={isReadOnly}
-                      onCheckedChange={(v) => {
-                        if (isReadOnly) return;
-                        tasksService.updateAutomationRule(rule.id, { isEnabled: v });
-                        reloadWorkspace();
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--atr-divider)]">
-                    <span className="t-small font-medium">
-                      {L('Dry-Run Preview Only', 'Mode Simulation (Dry-run)', 'وضع المعاينة فقط')}
-                    </span>
-                    <Toggle
-                      checked={rule.dryRun}
-                      disabled={isReadOnly}
-                      onCheckedChange={(v) => {
-                        if (isReadOnly) return;
-                        tasksService.updateAutomationRule(rule.id, { dryRun: v });
-                        reloadWorkspace();
-                      }}
-                    />
-                  </div>
-                  <div className="pt-2 border-t border-[var(--atr-divider)]">
-                    <LabelInput
-                      type="number"
-                      disabled={isReadOnly}
-                      label={L('Daily Task Cap', 'Plafond journalier max', 'الحد اليومي للمهام')}
-                      value={String(rule.dailyCap)}
-                      onChange={(val) => {
-                        if (isReadOnly) return;
-                        tasksService.updateAutomationRule(rule.id, {
-                          dailyCap: Number(val || 10),
-                        });
-                        reloadWorkspace();
-                      }}
-                    />
-                  </div>
-                </InspectorCard>
-              </InspectorSection>
-
-              <InspectorSection index={2} title={L('Rule Telemetry', 'Indicateurs règle', 'إحصائيات القاعدة')}>
-                <InspectorCard>
-                  <InspectorKeyValue label={L('Runs Today', 'Exécutions du jour', 'مرات التشغيل اليوم')} value={`${rule.runsToday} / ${rule.dailyCap}`} />
-                  <InspectorKeyValue label={L('Trigger Event', 'Événement déclencheur', 'الحدث المحفز')} value={rule.triggerEvent} />
-                  <InspectorKeyValue label={L('Last Reset', 'Dernière remise à zéro', 'آخر إعادة ضبط')} value={rule.lastResetDate} isLast />
-                </InspectorCard>
-              </InspectorSection>
-
-              <InspectorSection index={3} title={L('Recent Execution Logs', 'Journal des exécutions', 'سجل التشغيل')}>
-                {logs.length === 0 ? (
-                  <KineticEmptyStateMotion motionKey={`rlog_empty_${rule.id}`}>
-                    <EmptyState
-                      variant="compact"
-                      icon={<Play size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No executions yet', 'Aucune exécution récente', 'لم يتم التشغيل بعد')}
-                      description={L(
-                        'Run a dry-run simulation above to preview candidate tasks.',
-                        'Lancez une simulation ci-dessus pour prévisualiser les tâches candidates.',
-                        'شغّل معاينة أعلاه لعرض المهام المرشحة.'
-                      )}
-                    />
-                  </KineticEmptyStateMotion>
-                ) : (
-                  <InspectorCard>
-                    {logs.slice(0, 6).map((log, idx) => (
-                      <InspectorListItem
-                        key={log.id}
-                        title={`${log.mode.toUpperCase()} · ${log.createdTaskCount} ${L('created', 'créées', 'منشأة')}`}
-                        subtitle={`${log.matchedCount} ${L('matched candidates', 'correspondances', 'مطابقات')}`}
-                        metaRight={new Date(log.createdAt).toLocaleTimeString([], {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}
-                        badge={{
-                          label: log.mode,
-                          tone: log.mode === 'live' ? 'ok' : log.mode === 'dry_run' ? 'accent' : 'danger',
-                        }}
-                        isLast={idx === Math.min(5, logs.length - 1)}
-                      />
-                    ))}
-                  </InspectorCard>
-                )}
-              </InspectorSection>
-            </div>
-          );
-        }}
-      />
+      {/* App-standard Slide-In Drawer for Staff Tasks & State */}
+      {(staffDrawerMounted || Boolean(detailStaff)) && (
+        <React.Suspense fallback={null}>
+          <StaffTasksInspectorDrawer
+            isOpen={Boolean(detailStaff)}
+            staff={detailStaff}
+            allStaff={staffList}
+            allTasks={tasks}
+            openerElement={panelOpenerRef.current}
+            isReadOnly={isReadOnly}
+            language={language}
+            onClose={() => setDetailStaffId(null)}
+            onSelectStaff={(m) => setDetailStaffId(m.id)}
+            onOpenTask={(taskId) => {
+              setDetailStaffId(null);
+              handleOpenTaskDetails(taskId);
+            }}
+            onAddTaskForStaff={(staffId) => {
+              if (isReadOnly) return;
+              setDetailStaffId(null);
+              setAssigneeFilter(staffId);
+              setDispatchView('active');
+              openQuickTaskModal();
+            }}
+          />
+        </React.Suspense>
+      )}
 
       {/* Floating Bulk Actions Bar */}
       <KineticFloatingBulkBar
@@ -2686,51 +2141,6 @@ export const TasksWorkspace: React.FC = () => {
         onDelete={isReadOnly ? undefined : () => handleBulkAction('delete')}
         onClear={() => setSelectedTaskIds(new Set())}
       />
-
-      {/* Daily Routine Templates Configurator Modal */}
-      {(routineModalMounted || isRoutineConfigOpen) && (
-        <React.Suspense fallback={null}>
-          <RoutineConfigModal
-            isOpen={isRoutineConfigOpen}
-            onClose={() => setIsRoutineConfigOpen(false)}
-            triggerRef={routineBtnRef}
-            templates={routineTemplates}
-            staffList={staffList}
-            category={category}
-            defaultWorkweekMode={getDefaultWorkweekMode(category)}
-            language={language}
-            isReadOnly={isReadOnly}
-            onSaveTemplate={(payload) => {
-              const { template, syncedTask } = tasksService.upsertRoutineTemplate({
-                ...payload,
-                accountId: currentBusiness.accountId,
-                businessId: currentBusiness.id,
-                branchId: currentBranchId,
-                category,
-                syncTodayTask: true,
-                actorStaffId,
-              });
-              reloadWorkspace();
-              showToast({
-                type: 'success',
-                title: L('Routine Template Saved', 'Modèle de routine enregistré', 'تم حفظ قالب الروتين'),
-                message: syncedTask
-                  ? `${template.title} · ${L('Synced to today', 'Synchronisé avec aujourd’hui', 'تمت المزامنة لليوم')}`
-                  : template.title,
-              });
-            }}
-            onDeleteTemplate={(templateId) => {
-              tasksService.deleteRoutineTemplate(templateId);
-              reloadWorkspace();
-              showToast({
-                type: 'info',
-                title: L('Template Deleted', 'Modèle supprimé', 'تم حذف القالب'),
-                message: L('Routine template removed.', 'Le modèle a été supprimé.', 'تم حذف قالب الروتين.'),
-              });
-            }}
-          />
-        </React.Suspense>
-      )}
 
       {/* Blocked Reason Modal */}
       <KineticModalShell

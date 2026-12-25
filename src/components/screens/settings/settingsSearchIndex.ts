@@ -607,21 +607,6 @@ export const SETTINGS_SEARCH_ENTRIES: SettingsSearchEntry[] = [
     summaryAr: 'الكاميرا، USB HID، NFC، طابعة 80mm وبطاقات CR80',
     keywords: ['capture', 'scanner', 'hid', 'nfc', 'cr80', '80mm', 'awb', 'barcode', 'طباعة', 'بطاقة'],
   },
-  {
-    id: 'notif_history_center',
-    tab: 'notification_history',
-    focusSection: 'notification_history_list',
-    titleEn: 'Notification History & Alert Archive',
-    titleFr: 'Historique des Notifications & Alertes',
-    titleAr: 'سجل الإشعارات وأرشيف التنبيهات',
-    tabLabelEn: 'Notification History',
-    tabLabelFr: 'Historique notifications',
-    tabLabelAr: 'سجل الإشعارات',
-    summaryEn: 'Search grouped alerts, activity, errors, and archived notifications for this branch',
-    summaryFr: 'Rechercher les alertes groupées, activités, erreurs et notifications archivées',
-    summaryAr: 'البحث في التنبيهات المجمعة والنشاط والأخطاء والإشعارات المؤرشفة لهذا الفرع',
-    keywords: ['notification', 'notifications', 'history', 'alerts', 'archive', 'errors', 'historique', 'alertes', 'notifications', 'سجل', 'إشعارات', 'تنبيهات', 'أرشيف'],
-  },
 ];
 
 function normalizeSearchToken(s: string): string {

@@ -4,7 +4,7 @@ import { Modal } from '../../ui/Modal';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { AtriumButton } from '../../ui/AtriumButton';
-import { Button, Segmented, notifyModalValidationError } from '@/atrium/core';
+import { Button, Segmented, Toggle, notifyModalValidationError } from '@/atrium/core';
 import {
   formatDisclosureSummary,
   resolveInitialDisclosureState,
@@ -23,6 +23,7 @@ import { tasksService } from '../../../lib/supabase/services/tasksService';
 import { notificationsService } from '../../../lib/supabase/services/notificationsService';
 import {
   TASK_LINK_REGISTRY,
+  getDefaultWorkweekMode,
   getTaskPresetsForCategory,
   toAlgiersDateString,
 } from '../../../utils/categoryContextRegistry';
@@ -35,6 +36,7 @@ import type {
   TaskLinkType,
   TaskPriority,
   TaskStatus,
+  WorkweekMode,
 } from '../../../types/index';
 
 interface QuickTaskModalProps {
@@ -106,6 +108,13 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
   const [checklistDrafts, setChecklistDrafts] = useState<string[]>([]);
   const [newStepInput, setNewStepInput] = useState('');
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false);
+  const defaultWorkweek = useMemo(() => getDefaultWorkweekMode(category), [category]);
+  const [routineFrequency, setRoutineFrequency] = useState<'daily' | 'weekdays' | 'weekly'>('daily');
+  const [routineTimeOfDay, setRoutineTimeOfDay] = useState('09:00');
+  const [routineWorkweek, setRoutineWorkweek] = useState<WorkweekMode>(defaultWorkweek);
+  const [routineSkipWeekends, setRoutineSkipWeekends] = useState(true);
+  const [routineSkipHolidays, setRoutineSkipHolidays] = useState(true);
+  const [routineIsActive, setRoutineIsActive] = useState(true);
 
   useEffect(() => {
     if (!quickTaskModal?.isOpen) return;
@@ -133,6 +142,31 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
         setDueTime('17:00');
       }
       setChecklistDrafts(editingTask.checklist.map((c) => c.label));
+      if (editingTask.recurrenceId && currentBusiness?.id) {
+        const ws = tasksService.loadWorkspace({
+          accountId: currentBusiness.accountId,
+          businessId: currentBusiness.id,
+          branchId: currentBranchId,
+          category,
+          staff: staffList,
+        });
+        const tpl = ws.routineTemplates.find((rt) => rt.id === editingTask.recurrenceId);
+        if (tpl) {
+          setRoutineFrequency(tpl.frequency);
+          setRoutineTimeOfDay(tpl.timeOfDay || '09:00');
+          setRoutineWorkweek(tpl.workweekMode || defaultWorkweek);
+          setRoutineSkipWeekends(tpl.skipWeekends);
+          setRoutineSkipHolidays(tpl.skipHolidays);
+          setRoutineIsActive(tpl.isActive);
+        }
+      } else {
+        setRoutineFrequency('daily');
+        setRoutineTimeOfDay('09:00');
+        setRoutineWorkweek(defaultWorkweek);
+        setRoutineSkipWeekends(true);
+        setRoutineSkipHolidays(true);
+        setRoutineIsActive(true);
+      }
       setNewStepInput('');
       setShowAdvancedOptions(
         resolveInitialDisclosureState(true, [
@@ -163,6 +197,12 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
     setDueDate(toAlgiersDateString(defaultDue));
     setDueTime('17:00');
     setChecklistDrafts([]);
+    setRoutineFrequency('daily');
+    setRoutineTimeOfDay('09:00');
+    setRoutineWorkweek(defaultWorkweek);
+    setRoutineSkipWeekends(true);
+    setRoutineSkipHolidays(true);
+    setRoutineIsActive(true);
     setNewStepInput('');
     setShowAdvancedOptions(
       Boolean(quickTaskModal.linkType || quickTaskModal.linkLabel)
@@ -261,6 +301,29 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
       });
 
       if (updated.ok && updated.task) {
+        if (kind === 'routine_checklist' && currentBusiness?.id && editingTask.recurrenceId) {
+          tasksService.upsertRoutineTemplate({
+            id: editingTask.recurrenceId,
+            accountId: currentBusiness.accountId,
+            businessId: currentBusiness.id,
+            branchId: currentBranchId,
+            category,
+            title: title.trim(),
+            description: description.trim() || undefined,
+            priority,
+            frequency: routineFrequency,
+            timeOfDay: routineTimeOfDay || '09:00',
+            workweekMode: routineWorkweek,
+            skipWeekends: routineSkipWeekends,
+            skipHolidays: routineSkipHolidays,
+            steps: checklistDrafts,
+            assignedStaffIds: effectiveStaffIds,
+            shiftAssignmentMode: shiftMode,
+            isActive: routineIsActive,
+            syncTodayTask: false,
+            actorStaffId: actingStaffSession?.staffId || currentUser?.id || null,
+          });
+        }
         window.dispatchEvent(new CustomEvent('atrium-task-updated', { detail: updated.task }));
         showToast({
           type: 'success',
@@ -292,26 +355,75 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
       return;
     }
 
-    const created = tasksService.createTask({
-      accountId: currentBusiness.accountId,
-      businessId: currentBusiness.id,
-      branchId: currentBranchId,
-      category,
-      title: title.trim(),
-      description: description.trim() || undefined,
-      kind,
-      priority,
-      dueAt: dueIso,
-      linkType: (linkType || undefined) as TaskLinkType | undefined,
-      linkId: linkId.trim() || undefined,
-      linkLabel: linkLabel.trim() || undefined,
-      taskTypeKey: presetKey || undefined,
-      assignedStaffIds: effectiveStaffIds,
-      shiftAssignmentMode: shiftMode,
-      checklistLabels: checklistDrafts.length > 0 ? checklistDrafts : undefined,
-      createdByStaffId: currentUser?.id || null,
-      actingStaffId: actingStaffSession?.staffId || currentUser?.id || null,
-    });
+    let createdTaskResult: { ok: true; task: ReturnType<typeof tasksService.createTask>['task'] } | null = null;
+    if (kind === 'routine_checklist') {
+      const { syncedTask } = tasksService.upsertRoutineTemplate({
+        accountId: currentBusiness.accountId,
+        businessId: currentBusiness.id,
+        branchId: currentBranchId,
+        category,
+        title: title.trim(),
+        description: description.trim() || undefined,
+        priority,
+        frequency: routineFrequency,
+        timeOfDay: routineTimeOfDay || '09:00',
+        workweekMode: routineWorkweek,
+        skipWeekends: routineSkipWeekends,
+        skipHolidays: routineSkipHolidays,
+        steps: checklistDrafts,
+        assignedStaffIds: effectiveStaffIds,
+        shiftAssignmentMode: shiftMode,
+        isActive: true,
+        syncTodayTask: true,
+        actorStaffId: actingStaffSession?.staffId || currentUser?.id || null,
+      });
+      if (syncedTask) {
+        createdTaskResult = { ok: true, task: syncedTask };
+      } else {
+        createdTaskResult = tasksService.createTask({
+          accountId: currentBusiness.accountId,
+          businessId: currentBusiness.id,
+          branchId: currentBranchId,
+          category,
+          title: title.trim(),
+          description: description.trim() || undefined,
+          kind,
+          priority,
+          dueAt: dueIso,
+          linkType: (linkType || undefined) as TaskLinkType | undefined,
+          linkId: linkId.trim() || undefined,
+          linkLabel: linkLabel.trim() || undefined,
+          taskTypeKey: presetKey || undefined,
+          assignedStaffIds: effectiveStaffIds,
+          shiftAssignmentMode: shiftMode,
+          checklistLabels: checklistDrafts.length > 0 ? checklistDrafts : undefined,
+          createdByStaffId: currentUser?.id || null,
+          actingStaffId: actingStaffSession?.staffId || currentUser?.id || null,
+        });
+      }
+    } else {
+      createdTaskResult = tasksService.createTask({
+        accountId: currentBusiness.accountId,
+        businessId: currentBusiness.id,
+        branchId: currentBranchId,
+        category,
+        title: title.trim(),
+        description: description.trim() || undefined,
+        kind,
+        priority,
+        dueAt: dueIso,
+        linkType: (linkType || undefined) as TaskLinkType | undefined,
+        linkId: linkId.trim() || undefined,
+        linkLabel: linkLabel.trim() || undefined,
+        taskTypeKey: presetKey || undefined,
+        assignedStaffIds: effectiveStaffIds,
+        shiftAssignmentMode: shiftMode,
+        checklistLabels: checklistDrafts.length > 0 ? checklistDrafts : undefined,
+        createdByStaffId: currentUser?.id || null,
+        actingStaffId: actingStaffSession?.staffId || currentUser?.id || null,
+      });
+    }
+    const created = createdTaskResult;
 
     if (created.ok) {
       const recipients =
@@ -433,7 +545,13 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
           <LabelSelect
             label={L('Type', 'Type', 'النوع')}
             value={kind}
-            onChange={(v) => setKind(v as TaskKind)}
+            onChange={(v) => {
+              const nextKind = v as TaskKind;
+              setKind(nextKind);
+              if (nextKind === 'routine_checklist') {
+                setShowAdvancedOptions(true);
+              }
+            }}
             options={[
               { value: 'follow_up', label: L('Follow-up', 'Relance', 'متابعة') },
               {
@@ -480,6 +598,76 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
             />
           )}
         </div>
+
+        {kind === 'routine_checklist' && (
+          <div className="p-4 rounded-[14px] bg-[var(--hover)]/65 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <span className="t-small font-semibold text-[var(--ink)]">
+                {L('Routine schedule', 'Planification de la routine', 'جدولة الروتين')}
+              </span>
+              {editingTask?.recurrenceId && (
+                <div className="flex items-center gap-2">
+                  <span className="t-cap text-[var(--muted)]">
+                    {routineIsActive ? L('Active', 'Active', 'نشط') : L('Paused', 'En pause', 'متوقف')}
+                  </span>
+                  <Toggle
+                    checked={routineIsActive}
+                    onCheckedChange={setRoutineIsActive} size="sm"
+                    aria-label={L('Routine active', 'Routine active', 'تفعيل الروتين')}
+                  />
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--s2,8px)]">
+              <LabelSelect
+                label={L('Frequency', 'Fréquence', 'التكرار')}
+                value={routineFrequency}
+                onChange={(v) => setRoutineFrequency(v as 'daily' | 'weekdays' | 'weekly')}
+                options={[
+                  { value: 'daily', label: L('Daily', 'Quotidienne', 'يومي') },
+                  { value: 'weekdays', label: L('Weekdays', 'Jours ouvrés', 'أيام العمل') },
+                  { value: 'weekly', label: L('Weekly', 'Hebdomadaire', 'أسبوعي') },
+                ]}
+              />
+              <LabelInput
+                label={L('Time', 'Heure', 'الوقت')}
+                type="time"
+                value={routineTimeOfDay}
+                onChange={setRoutineTimeOfDay}
+              />
+              <LabelSelect
+                label={L('Workweek', 'Semaine', 'أسبوع العمل')}
+                value={routineWorkweek}
+                onChange={(v) => setRoutineWorkweek(v as WorkweekMode)}
+                options={[
+                  { value: 'sun_thu', label: L('Sun – Thu', 'Dim – Jeu', 'أحد – خميس') },
+                  { value: 'mon_fri', label: L('Mon – Fri', 'Lun – Ven', 'إثنين – جمعة') },
+                  { value: 'mon_sat', label: L('Mon – Sat', 'Lun – Sam', 'إثنين – سبت') },
+                ]}
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-5 pt-0.5">
+              <label className="inline-flex items-center gap-2 text-[12.5px] text-[var(--ink)] cursor-pointer select-none">
+                <Toggle
+                  checked={routineSkipWeekends}
+                  onCheckedChange={setRoutineSkipWeekends} size="sm"
+                  aria-label={L('Skip weekends', 'Ignorer week-ends', 'تجاوز عطلة نهاية الأسبوع')}
+                />
+                <span>{L('Skip weekends', 'Ignorer week-ends', 'تجاوز العطلة الأسبوعية')}</span>
+              </label>
+              <label className="inline-flex items-center gap-2 text-[12.5px] text-[var(--ink)] cursor-pointer select-none">
+                <Toggle
+                  checked={routineSkipHolidays}
+                  onCheckedChange={setRoutineSkipHolidays} size="sm"
+                  aria-label={L('Skip holidays', 'Ignorer jours fériés', 'تجاوز الأعياد')}
+                />
+                <span>{L('Skip holidays', 'Ignorer jours fériés', 'تجاوز الأعياد')}</span>
+              </label>
+            </div>
+          </div>
+        )}
 
         {/* Due Date & Time */}
         <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-2.5">

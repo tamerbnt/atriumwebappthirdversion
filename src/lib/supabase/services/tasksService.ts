@@ -53,7 +53,7 @@ interface StoredTasksState {
   routineTemplates: TaskRoutineTemplate[];
 }
 
-const ARCHIVE_DAYS_THRESHOLD = 90;
+export const ARCHIVE_DAYS_THRESHOLD = 90;
 
 let cachedTasksState: StoredTasksState | null = null;
 let cachedTasksRaw: string | null = null;
@@ -1959,34 +1959,181 @@ export const tasksService = {
     return false;
   },
 
-  archiveOldCompletedTasks(businessId: string, now: Date = new Date()): number {
+  listArchivedTasks(params: {
+    businessId: string;
+    branchId?: string | null;
+  }): AtriumTask[] {
     const stored = readAllStored();
+    return stored.tasks
+      .filter(
+        (t) =>
+          t.businessId === params.businessId &&
+          !t.deletedAt &&
+          Boolean(t.archivedAt) &&
+          (!params.branchId || !t.branchId || t.branchId === params.branchId)
+      )
+      .sort((a, b) => {
+        const aTime = new Date(a.archivedAt || a.completedAt || a.updatedAt).getTime();
+        const bTime = new Date(b.archivedAt || b.completedAt || b.updatedAt).getTime();
+        return bTime - aTime;
+      });
+  },
+
+  countArchivableCompletedTasks(params: {
+    businessId: string;
+    branchId?: string | null;
+    now?: Date;
+  }): number {
+    const stored = readAllStored();
+    const now = params.now ?? new Date();
     const cutoffMs = now.getTime() - ARCHIVE_DAYS_THRESHOLD * 86_400_000;
-    const nowIso = now.toISOString();
-    let archivedCount = 0;
-    const archivedTasks: AtriumTask[] = [];
-    stored.tasks = stored.tasks.map((t) => {
+    let count = 0;
+    for (const t of stored.tasks) {
       if (
-        t.businessId === businessId &&
+        t.businessId === params.businessId &&
+        !t.deletedAt &&
         !t.archivedAt &&
+        (!params.branchId || !t.branchId || t.branchId === params.branchId) &&
         (t.status === 'done' || t.status === 'cancelled') &&
         t.completedAt &&
         new Date(t.completedAt).getTime() <= cutoffMs
       ) {
-        archivedCount += 1;
-        const nextTask: AtriumTask = { ...t, archivedAt: nowIso, updatedAt: nowIso };
-        archivedTasks.push(nextTask);
+        count += 1;
+      }
+    }
+    return count;
+  },
+
+  archiveOldCompletedTasksDetailed(
+    businessId: string,
+    now: Date = new Date(),
+    options?: { branchId?: string | null; actorStaffId?: string | null }
+  ): { count: number; archivedTaskIds: string[] } {
+    const stored = readAllStored();
+    const cutoffMs = now.getTime() - ARCHIVE_DAYS_THRESHOLD * 86_400_000;
+    const nowIso = now.toISOString();
+    const branchId = options?.branchId ?? null;
+    const actorStaffId = options?.actorStaffId ?? null;
+    const archivedEntries: Array<{ task: AtriumTask; activity: TaskActivityEntry }> = [];
+    stored.tasks = stored.tasks.map((t) => {
+      if (
+        t.businessId === businessId &&
+        !t.deletedAt &&
+        !t.archivedAt &&
+        (!branchId || !t.branchId || t.branchId === branchId) &&
+        (t.status === 'done' || t.status === 'cancelled') &&
+        t.completedAt &&
+        new Date(t.completedAt).getTime() <= cutoffMs
+      ) {
+        const activity: TaskActivityEntry = {
+          id: makeId('act'),
+          taskId: t.id,
+          actorStaffId,
+          eventType: 'archived',
+          payload: { thresholdDays: ARCHIVE_DAYS_THRESHOLD, archivedAt: nowIso },
+          createdAt: nowIso,
+        };
+        const nextTask: AtriumTask = {
+          ...t,
+          archivedAt: nowIso,
+          updatedAt: nowIso,
+          activity: [activity, ...(t.activity || [])],
+        };
+        archivedEntries.push({ task: nextTask, activity });
         return nextTask;
       }
       return t;
     });
-    if (archivedCount > 0) {
+    if (archivedEntries.length > 0) {
       writeAllStored(stored);
-      for (const mt of archivedTasks) {
-        void mirrorTaskToSupabase(mt);
+      for (const entry of archivedEntries) {
+        void mirrorTaskToSupabase(entry.task, {
+          newComments: [],
+          newActivity: [entry.activity],
+        });
       }
     }
-    return archivedCount;
+    return {
+      count: archivedEntries.length,
+      archivedTaskIds: archivedEntries.map((e) => e.task.id),
+    };
+  },
+
+  archiveOldCompletedTasks(businessId: string, now: Date = new Date()): number {
+    return this.archiveOldCompletedTasksDetailed(businessId, now).count;
+  },
+
+  unarchiveTask(params: {
+    taskId: string;
+    actorStaffId?: string | null;
+  }): AtriumTask | null {
+    const stored = readAllStored();
+    const idx = stored.tasks.findIndex((t) => t.id === params.taskId && !t.deletedAt);
+    if (idx < 0) return null;
+    const current = stored.tasks[idx];
+    if (!current.archivedAt) return current;
+    const nowIso = new Date().toISOString();
+    const activity: TaskActivityEntry = {
+      id: makeId('act'),
+      taskId: current.id,
+      actorStaffId: params.actorStaffId ?? null,
+      eventType: 'unarchived',
+      payload: { restoredFromArchiveAt: current.archivedAt },
+      createdAt: nowIso,
+    };
+    const restored: AtriumTask = {
+      ...current,
+      archivedAt: null,
+      updatedAt: nowIso,
+      activity: [activity, ...(current.activity || [])],
+    };
+    stored.tasks[idx] = restored;
+    writeAllStored(stored);
+    void mirrorTaskToSupabase(restored, {
+      newComments: [],
+      newActivity: [activity],
+    });
+    return restored;
+  },
+
+  unarchiveTasks(params: {
+    taskIds: string[];
+    actorStaffId?: string | null;
+  }): number {
+    if (!params.taskIds.length) return 0;
+    const idSet = new Set(params.taskIds);
+    const stored = readAllStored();
+    const nowIso = new Date().toISOString();
+    const restoredEntries: Array<{ task: AtriumTask; activity: TaskActivityEntry }> = [];
+    stored.tasks = stored.tasks.map((t) => {
+      if (!idSet.has(t.id) || t.deletedAt || !t.archivedAt) return t;
+      const activity: TaskActivityEntry = {
+        id: makeId('act'),
+        taskId: t.id,
+        actorStaffId: params.actorStaffId ?? null,
+        eventType: 'unarchived',
+        payload: { restoredFromArchiveAt: t.archivedAt },
+        createdAt: nowIso,
+      };
+      const restored: AtriumTask = {
+        ...t,
+        archivedAt: null,
+        updatedAt: nowIso,
+        activity: [activity, ...(t.activity || [])],
+      };
+      restoredEntries.push({ task: restored, activity });
+      return restored;
+    });
+    if (restoredEntries.length > 0) {
+      writeAllStored(stored);
+      for (const entry of restoredEntries) {
+        void mirrorTaskToSupabase(entry.task, {
+          newComments: [],
+          newActivity: [entry.activity],
+        });
+      }
+    }
+    return restoredEntries.length;
   },
 
   saveFilter(filter: Omit<TaskSavedFilter, 'id' | 'createdAt'>): TaskSavedFilter {

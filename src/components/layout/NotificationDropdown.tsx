@@ -33,6 +33,7 @@ import {
   setScreenAction as setScreen,
 } from '../../services/store';
 import { buildPermissionStateFromAppState } from '../../utils/auditorGuard';
+import { requestHistoryTab } from '../common/history/historyNavigation';
 import { useCanAccessScreen } from '../../hooks/useIsReadOnlyAuditor';
 import { resolveCategoryCapabilities } from '../../utils/categoryCapabilities';
 import { isRemindersEligibleCategory } from '../../utils/settingsPolicyResolver';
@@ -783,7 +784,8 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
             data-no-liquid=""
             data-testid="notif-open-history-btn"
             onClick={() => {
-              openSettingsTabAction('notification_history');
+              requestHistoryTab('notifications');
+              setScreen('history');
               onClose();
             }}
             className="t-small font-medium text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"

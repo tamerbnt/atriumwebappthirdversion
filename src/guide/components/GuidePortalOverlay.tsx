@@ -532,15 +532,8 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
     if (currentTourStep) {
       const hasActionHint = Boolean(currentTourStep.hint);
       const totalVisible = Math.max(1, visibleTourSteps.length);
-      const shownNum = Math.min(totalVisible, visibleTourIndex + 1);
-      const stepLabel =
-        language === 'ar'
-          ? `الخطوة ${shownNum} من ${totalVisible}`
-          : language === 'en'
-          ? `Step ${shownNum} of ${totalVisible}`
-          : `Étape ${shownNum} sur ${totalVisible}`;
       return {
-        label: stepLabel,
+        label: null as string | null,
         title: currentTourStep.title[language] || currentTourStep.title.fr,
         body: currentTourStep.body[language] || currentTourStep.body.fr,
         hint: currentTourStep.hint
@@ -1069,9 +1062,11 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
         {modalContent ? (
           <div className="atrium-guide-content" dir={isRtl ? 'rtl' : 'ltr'}>
             {/* Header label */}
-            <div className="atrium-guide-headrow">
-              <span className="atrium-guide-label">{modalContent.label}</span>
-            </div>
+            {modalContent.label ? (
+              <div className="atrium-guide-headrow">
+                <span className="atrium-guide-label">{modalContent.label}</span>
+              </div>
+            ) : null}
 
             {/* Title — Home screen typography */}
             <h3 id="gd-title" className="atrium-guide-title">
