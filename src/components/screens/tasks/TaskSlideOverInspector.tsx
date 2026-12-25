@@ -221,7 +221,7 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                 index={0}
                 title={L('Checklist progress', 'Progression des étapes', 'تقدم الخطوات')}
                 action={
-                  <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
+                  <span className="t-label font-medium tabular-nums text-[var(--muted)]">
                     {doneCount}/{totalSteps} ({pct}%)
                   </span>
                 }
@@ -288,19 +288,19 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                         >
                           <span
                             className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border transition-colors ${
-                              step.done
-                                ? 'bg-[var(--ok-bg)] border-[var(--ok-fg)]/40 text-[var(--ok-fg)]'
-                                : 'border-[var(--atr-divider)] bg-[var(--chip)] text-transparent'
-                            }`}
+ step.done
+ ? 'bg-[var(--ok-bg)] border-[var(--ok-fg)]/40 text-[var(--ok-fg)]'
+ : 'border-[var(--atr-divider)] bg-[var(--chip)] text-transparent'
+ }`}
                           >
                             <Check size={16} strokeWidth={2} aria-hidden="true" />
                           </span>
                           <span
                             className={`t-small truncate ${
-                              step.done
-                                ? 'line-through text-[var(--muted)]'
-                                : 'text-[var(--ink)]'
-                            }`}
+ step.done
+ ? 'line-through text-[var(--muted)]'
+ : 'text-[var(--ink)]'
+ }`}
                           >
                             {step.label}
                           </span>
@@ -606,10 +606,10 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                           if (!isReadOnly) onToggleAssignee(item, member.id);
                         }}
                         className={`px-3 py-2 flex items-center justify-between gap-2 text-start cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
-                          isAssigned
-                            ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
-                            : 'bg-[var(--chip)] [--sq-stroke:var(--line)] text-[var(--muted)]'
-                        }`}
+ isAssigned
+ ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
+ : 'bg-[var(--chip)] [--sq-stroke:var(--line)] text-[var(--muted)]'
+ }`}
                       >
                         <div className="min-w-0">
                           <div className="t-small font-semibold truncate">{member.fullName}</div>
@@ -617,10 +617,10 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                         </div>
                         <span
                           className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border ${
-                            isAssigned
-                              ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
-                              : 'border-[var(--atr-divider)] text-transparent'
-                          }`}
+ isAssigned
+ ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
+ : 'border-[var(--atr-divider)] text-transparent'
+ }`}
                         >
                           <Check size={16} strokeWidth={2} aria-hidden="true" />
                         </span>

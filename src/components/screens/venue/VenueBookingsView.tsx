@@ -662,16 +662,16 @@ export const VenueBookingsView: React.FC<VenueBookingsViewProps> = ({
           return (
             <span
               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full t-small font-semibold ${
-                isCheckedIn
-                  ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
-                  : isConfirmed
-                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                  : isTentative
-                  ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
-                  : isCompleted
-                  ? 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
-              }`}
+ isCheckedIn
+ ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
+ : isConfirmed
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : isTentative
+ ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+ : isCompleted
+ ? 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+ }`}
             >
               {isCheckedIn && <span className="w-1.5 h-1.5 rounded-full bg-purple-600 animate-pulse" />}
               {isCheckedIn

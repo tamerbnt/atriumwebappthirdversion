@@ -658,10 +658,10 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                     transition={itemTransition}
                     className={`rounded-[14px] transition-colors ${
-                      isDone
-                        ? 'opacity-65 hover:opacity-85 hover:bg-[var(--hover)]/60'
-                        : 'hover:bg-[var(--hover)]/75'
-                    }`}
+ isDone
+ ? 'opacity-65 hover:opacity-85 hover:bg-[var(--hover)]/60'
+ : 'hover:bg-[var(--hover)]/75'
+ }`}
                   >
                     <div
                       role="button"
@@ -682,10 +682,10 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                         aria-checked={isDone}
                         role="checkbox"
                         className={`mt-0.5 w-[18px] h-[18px] rounded-[6px] grid place-items-center shrink-0 transition-colors ${
-                          isDone
-                            ? 'bg-[var(--ink)] text-[var(--card)] border border-[var(--ink)]'
-                            : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_26%,transparent)] text-transparent hover:border-[var(--ink)]'
-                        }`}
+ isDone
+ ? 'bg-[var(--ink)] text-[var(--card)] border border-[var(--ink)]'
+ : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_26%,transparent)] text-transparent hover:border-[var(--ink)]'
+ }`}
                       >
                         <AnimatePresence initial={false}>
                           {isDone && (
@@ -711,10 +711,10 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                       <div className="flex-1 min-w-0 flex flex-col gap-1.5">
                         <span
                           className={`t-label leading-[1.35] truncate transition-colors ${
-                            isDone
-                              ? 'line-through text-[var(--text-3)] font-normal'
-                              : 'text-[var(--ink)] font-medium'
-                          }`}
+ isDone
+ ? 'line-through text-[var(--text-3)] font-normal'
+ : 'text-[var(--ink)] font-medium'
+ }`}
                         >
                           {task.title}
                         </span>
@@ -722,10 +722,10 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                         <div className="flex items-center flex-wrap gap-x-1.5 gap-y-1 t-cap text-[var(--text-3)]">
                           <span
                             className={`inline-flex items-center gap-1 tabular-nums ${
-                              due.isOverdue
-                                ? 'text-[var(--atr-danger)] font-medium'
-                                : ''
-                            }`}
+ due.isOverdue
+ ? 'text-[var(--atr-danger)] font-medium'
+ : ''
+ }`}
                           >
                             {due.isOverdue ? (
                               <AlertCircle size={12} strokeWidth={2} aria-hidden="true" />
@@ -813,19 +813,19 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                               >
                                 <span
                                   className={`w-[15px] h-[15px] rounded-[5px] grid place-items-center shrink-0 transition-colors ${
-                                    step.done
-                                      ? 'bg-[var(--ok-fg)] text-white border border-[var(--ok-fg)]'
-                                      : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_24%,transparent)] text-transparent group-hover/step:border-[var(--ink)]'
-                                  }`}
+ step.done
+ ? 'bg-[var(--ok-fg)] text-white border border-[var(--ok-fg)]'
+ : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_24%,transparent)] text-transparent group-hover/step:border-[var(--ink)]'
+ }`}
                                 >
                                   <Check size={10} strokeWidth={2.75} aria-hidden="true" />
                                 </span>
                                 <span
                                   className={`t-cap leading-[1.4] truncate ${
-                                    step.done
-                                      ? 'line-through text-[var(--text-3)]'
-                                      : 'text-[var(--text-2)] group-hover/step:text-[var(--ink)]'
-                                  }`}
+ step.done
+ ? 'line-through text-[var(--text-3)]'
+ : 'text-[var(--text-2)] group-hover/step:text-[var(--ink)]'
+ }`}
                                 >
                                   {step.label}
                                 </span>

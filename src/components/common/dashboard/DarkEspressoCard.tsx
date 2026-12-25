@@ -87,7 +87,7 @@ export const DarkEspressoCard: React.FC<DarkEspressoCardProps> = ({
       </div>
 
       <div className="flex items-baseline gap-[var(--num-unit-gap,6px)] z-10 mt-auto">
-        <span className="t-kpi-m text-[var(--brand-on-dark,var(--logo))] rtl:[font-family:var(--font-ui)] rtl:font-bold rtl:text-2xl">
+        <span className="t-kpi-m text-[var(--brand-on-dark,var(--logo))] rtl:rtl:font-bold rtl:t-kpi-m">
           {displayValue}
         </span>
         {unit && (

@@ -1,5 +1,4 @@
 import React from 'react';
-import { LayoutGrid } from 'lucide-react';
 import { showToast } from '../../../services/store';
 import { useTranslation } from '../../../utils/useTranslation';
 import { resolveScreenTitle } from '../../../utils/screenTitles';
@@ -51,22 +50,11 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   };
 
   return (
-    <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 min-w-0 max-w-full">
-      <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-4 min-w-0">
-          <div
-            data-sq="tile-lg"
-            data-sq-border="solid"
-            className="w-[var(--ph-tile,48px)] h-[var(--ph-tile,48px)] rounded-[var(--r-tile-lg,15px)] bg-[var(--tile)] flex items-center justify-center text-[var(--ink)] shrink-0"
-          >
-            <LayoutGrid size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h1 className="t-page text-[var(--ink)] truncate">
-              {displayTitle}
-            </h1>
-          </div>
-        </div>
+    <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-[var(--s4,16px)] min-w-0 max-w-full">
+      <div className="min-w-0 flex-1 flex items-center text-start">
+        <h1 className="t-page text-[var(--ink)] truncate">
+          {displayTitle}
+        </h1>
       </div>
 
       <div className="flex items-center gap-2 flex-wrap min-w-0 max-w-full">

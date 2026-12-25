@@ -218,7 +218,7 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
     >
       {/* Top Metadata Row — mirrors HomeHeroSetupCard */}
       <div className="relative z-10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 min-w-0 whitespace-nowrap text-[13px] font-medium tracking-normal normal-case text-[var(--muted)] tabular-nums">
+        <div className="flex items-center gap-2 min-w-0 whitespace-nowrap t-label text-[var(--muted)] tabular-nums">
           <span
             aria-hidden="true"
             className={`inline-block w-2 h-2 rounded-full ring-4 shrink-0 ${STATE_DOT_CLASS[state]} ${STATE_RING_CLASS[state]}`}
@@ -250,14 +250,14 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
           aria-haspopup="menu"
           data-testid="home-health-checks-btn"
           onClick={() => setOpenMenu((prev) => (prev === '__checks__' ? null : '__checks__'))}
-          className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer shrink-0 h-[32px] px-3 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+          className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer shrink-0 h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
         >
           <span>{l3(language, 'Contrôles', 'Checks', 'الفحص')}</span>
           <span
             aria-hidden="true"
             className={`inline-block w-1.5 h-1.5 border-e border-b border-current transition-transform duration-150 ${
-              isChecksOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
-            }`}
+ isChecksOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
+ }`}
           />
         </button>
       </div>
@@ -265,13 +265,12 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
       {/* Main Verdict Stage — compact proportions matching HomeHeroSetupCard */}
       <div className="relative z-10 flex flex-col items-start justify-center text-start w-full gap-1.5 my-auto py-1">
         <h2
-          style={{ textWrap: 'balance' }}
-          className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)]"
+          className="t-dialog text-[var(--ink)]"
         >
           {headline}
         </h2>
 
-        <p className="text-[14px] leading-[1.48] text-[var(--muted)] max-w-[44ch] line-clamp-2">
+        <p className="t-body text-[var(--muted)] max-w-[44ch] line-clamp-2">
           {summary}
         </p>
 
@@ -282,7 +281,7 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
             data-sound="select"
             onClick={onCtaClick}
             data-testid="home-health-cta"
-            className="atr-setup-cta rounded-full font-semibold inline-flex items-center justify-center cursor-pointer min-h-[38px] px-[18px] py-1.5 text-[13.5px] sm:text-[14px] tracking-[-0.005em] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+            className="atr-setup-cta rounded-full t-btn font-semibold inline-flex items-center justify-center cursor-pointer min-h-[38px] px-[18px] py-1.5 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
           >
             {ctaLabel}
           </button>
@@ -317,30 +316,30 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                     }
                   }}
                   className={`w-full -mx-2 px-2 py-1.5 rounded-[12px] flex flex-col items-start gap-0.5 text-start transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${
-                    isStatOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
-                  }`}
+ isStatOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+ }`}
                 >
-                  <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[22px] sm:text-[24px] leading-[1.15] tracking-[-0.02em] tabular-nums text-[var(--ink)] truncate">
+                  <span className="t-kpi-m tabular-nums text-[var(--ink)] truncate">
                     {stat.value}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-[13px] leading-[1.3] text-[var(--muted)] truncate max-w-full">
+                  <span className="inline-flex items-center gap-1.5 t-label font-normal text-[var(--muted)] truncate max-w-full">
                     <span className="truncate">{stat.label}</span>
                     {hasDropdown && (
                       <span
                         aria-hidden="true"
                         className={`inline-block w-1.5 h-1.5 border-e border-b border-current shrink-0 transition-transform duration-150 ${
-                          isStatOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
-                        }`}
+ isStatOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
+ }`}
                       />
                     )}
                   </span>
                 </button>
               ) : (
                 <div className="px-0 py-1.5 flex flex-col items-start gap-0.5 min-w-0">
-                  <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[22px] sm:text-[24px] leading-[1.15] tracking-[-0.02em] tabular-nums text-[var(--ink)] truncate">
+                  <span className="t-kpi-m tabular-nums text-[var(--ink)] truncate">
                     {stat.value}
                   </span>
-                  <span className="text-[13px] leading-[1.3] text-[var(--muted)] truncate max-w-full">
+                  <span className="t-label font-normal text-[var(--muted)] truncate max-w-full">
                     {stat.label}
                   </span>
                 </div>
@@ -362,10 +361,10 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
               className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] shadow-[0_18px_48px_rgba(0,0,0,0.16)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.62)] overflow-hidden"
             >
               <div className="px-4 py-2.5 border-b border-[var(--line)] flex items-baseline justify-between gap-2">
-                <span className="text-[13px] font-semibold tracking-normal normal-case text-[var(--ink)]">
+                <span className="t-label font-semibold text-[var(--ink)]">
                   {l3(language, 'Critères de santé', 'Health criteria', 'معايير السلامة')}
                 </span>
-                <span className="text-[13px] font-medium tabular-nums text-[var(--muted)]">
+                <span className="t-label tabular-nums text-[var(--muted)]">
                   {passingCount}/{totalChecks}
                 </span>
               </div>
@@ -379,15 +378,15 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                           className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[check.state]}`}
                         />
                         <div className="min-w-0 flex flex-col gap-0.5 text-start">
-                          <span className="text-[13.5px] font-semibold text-[var(--ink)] truncate">
+                          <span className="t-body font-semibold text-[var(--ink)] truncate">
                             {check.label}
                           </span>
-                          <span className="text-[13px] text-[var(--muted)] truncate">
+                          <span className="t-label font-normal text-[var(--muted)] truncate">
                             {check.detail}
                           </span>
                         </div>
                       </div>
-                      <span className="text-[13px] font-medium text-[var(--muted)] shrink-0 whitespace-nowrap">
+                      <span className="t-label text-[var(--muted)] shrink-0 whitespace-nowrap">
                         {getStateTagLabel(check.state, language)}
                       </span>
                     </>
@@ -433,10 +432,10 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
               className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] shadow-[0_18px_48px_rgba(0,0,0,0.16)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.62)] overflow-hidden"
             >
               <div className="px-4 py-2.5 border-b border-[var(--line)] flex items-baseline justify-between gap-2">
-                <span className="text-[13px] font-semibold tracking-normal normal-case text-[var(--ink)] truncate">
+                <span className="t-label font-semibold text-[var(--ink)] truncate">
                   {activeStat.dropdownTitle || activeStat.label}
                 </span>
-                <span className="text-[13px] font-medium tabular-nums text-[var(--muted)] shrink-0">
+                <span className="t-label tabular-nums text-[var(--muted)] shrink-0">
                   {activeStat.dropdownItems?.length || 0}
                 </span>
               </div>
@@ -461,18 +460,18 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                             className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[item.state]}`}
                           />
                           <div className="min-w-0 flex flex-col gap-0.5">
-                            <span className="text-[13.5px] font-semibold text-[var(--ink)] truncate">
+                            <span className="t-body font-semibold text-[var(--ink)] truncate">
                               {item.primary}
                             </span>
                             {item.secondary && (
-                              <span className="text-[13px] text-[var(--muted)] truncate tabular-nums">
+                              <span className="t-label font-normal text-[var(--muted)] truncate tabular-nums">
                                 {item.secondary}
                               </span>
                             )}
                           </div>
                         </div>
                         {item.trailing && (
-                          <span className="text-[13px] font-medium text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
+                          <span className="t-label text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
                             {item.trailing}
                           </span>
                         )}
@@ -481,7 +480,7 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                   ))}
                 </ul>
               ) : (
-                <div className="px-4 py-4 text-[13px] text-[var(--muted)]">
+                <div className="px-4 py-4 t-label font-normal text-[var(--muted)]">
                   {activeStat.dropdownEmptyLabel ||
                     l3(language, 'Aucun élément.', 'Nothing here right now.', 'لا توجد عناصر.')}
                 </div>
@@ -496,7 +495,7 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                       setOpenMenu(null);
                       activeStat.onDropdownFooterClick?.();
                     }}
-                    className="text-[13px] font-semibold text-[var(--ink)] hover:underline cursor-pointer"
+                    className="t-label font-semibold text-[var(--ink)] hover:underline cursor-pointer"
                   >
                     {activeStat.dropdownFooterLabel}
                   </button>

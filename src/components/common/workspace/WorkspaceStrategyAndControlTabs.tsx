@@ -1958,19 +1958,19 @@ export const WorkspaceAlertsTab: React.FC<{
                         }
                       }}
                       className={`sq-elev-card p-[var(--card-pad,18px)] flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
-                        isOpenItem
-                          ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
-                          : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                      }`}
+ isOpenItem
+ ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
                     >
                       <div className="flex items-start justify-between gap-2.5">
                         <div className="flex items-start gap-2.5 min-w-0">
                           <span
                             className={`inline-flex items-center justify-center shrink-0 mt-0.5 ${
-                              anom.severity === 'critical'
-                                ? 'text-[var(--atr-danger)]'
-                                : 'text-[var(--text-2)]'
-                            }`}
+ anom.severity === 'critical'
+ ? 'text-[var(--atr-danger)]'
+ : 'text-[var(--text-2)]'
+ }`}
                           >
                             <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
                           </span>
@@ -1983,10 +1983,10 @@ export const WorkspaceAlertsTab: React.FC<{
                         </div>
                         <span
                           className={`t-small font-medium shrink-0 tabular-nums ${
-                            anom.severity === 'critical'
-                              ? 'text-[var(--atr-danger)]'
-                              : 'text-[var(--text-2)]'
-                          }`}
+ anom.severity === 'critical'
+ ? 'text-[var(--atr-danger)]'
+ : 'text-[var(--text-2)]'
+ }`}
                         >
                           {anom.metricValue}
                         </span>
@@ -2033,18 +2033,18 @@ export const WorkspaceAlertsTab: React.FC<{
                         }
                       }}
                       className={`px-4 py-3 flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
-                        isOpenItem
-                          ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
-                          : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                      }`}
+ isOpenItem
+ ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
                     >
                       <div className="flex items-center gap-3 min-w-0">
                         <span
                           className={`inline-flex items-center justify-center shrink-0 ${
-                            anom.severity === 'critical'
-                              ? 'text-[var(--atr-danger)]'
-                              : 'text-[var(--text-2)]'
-                          }`}
+ anom.severity === 'critical'
+ ? 'text-[var(--atr-danger)]'
+ : 'text-[var(--text-2)]'
+ }`}
                         >
                           <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
                         </span>
@@ -3347,7 +3347,7 @@ export const WorkspaceControlTab: React.FC<{
                     </button>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-semibold leading-[16px] text-center flex items-center justify-center bg-[var(--ink)] text-[var(--card)] tabular-nums"
+                      className="pointer-events-none absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full t-small font-semibold leading-[16px] text-center flex items-center justify-center bg-[var(--ink)] text-[var(--card)] tabular-nums"
                     >
                       {archivedCount}
                     </span>
@@ -3442,10 +3442,10 @@ export const WorkspaceControlTab: React.FC<{
                             }
                           }}
                           className={`px-3.5 py-2.5 flex items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
-                            isOpenItem
-                              ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
-                              : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
-                          }`}
+ isOpenItem
+ ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+ : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ }`}
                         >
                           <div className="min-w-0">
                             <div className="t-label font-semibold text-[var(--ink)] truncate">
@@ -3550,10 +3550,10 @@ export const WorkspaceControlTab: React.FC<{
                           }
                         }}
                         className={`px-3.5 py-3 flex flex-wrap items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
-                          isOpenItem
-                            ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
-                            : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
-                        }`}
+ isOpenItem
+ ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+ : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ }`}
                       >
                         <div className="min-w-0">
                           <div className="t-label font-semibold text-[var(--ink)] truncate">
@@ -3696,10 +3696,10 @@ export const WorkspaceControlTab: React.FC<{
                           }
                         }}
                         className={`px-3.5 py-2.5 flex items-center justify-between gap-2.5 t-small cursor-pointer transition-colors ${
-                          isOpenItem
-                            ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
-                            : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
-                        }`}
+ isOpenItem
+ ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+ : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ }`}
                       >
                         <div className="min-w-0">
                           <div className="t-label font-semibold text-[var(--ink)] truncate">
@@ -3710,8 +3710,8 @@ export const WorkspaceControlTab: React.FC<{
                         {v.auditScore != null && (
                           <span
                             className={`t-small font-semibold tabular-nums shrink-0 ${
-                              v.auditScore >= 75 ? 'text-[var(--ok-fg)]' : 'text-[var(--text-2)]'
-                            }`}
+ v.auditScore >= 75 ? 'text-[var(--ok-fg)]' : 'text-[var(--text-2)]'
+ }`}
                           >
                             {v.auditScore}/100
                           </span>

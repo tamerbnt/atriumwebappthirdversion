@@ -369,19 +369,19 @@ const TopBarSearchDropdownBody = React.forwardRef<
                         onMouseEnter={() => setActiveIndex(rowIndex)}
                         onClick={() => handleSelectPrimary(match)}
                         className={`group flex items-center justify-between gap-[var(--s2,8px)] px-[var(--s2,8px)] py-[7px] rounded-[var(--r-row,12px)] cursor-pointer transition-colors ${
-                          isSelected
-                            ? 'bg-[var(--atr-hl)] text-[var(--ink)]'
-                            : 'hover:bg-[var(--hover)] text-[var(--muted)]'
-                        }`}
+ isSelected
+ ? 'bg-[var(--atr-hl)] text-[var(--ink)]'
+ : 'hover:bg-[var(--hover)] text-[var(--muted)]'
+ }`}
                       >
                         <div className="flex items-center gap-[10px] min-w-0 flex-1">
                           <div
                             data-sq="tile"
                             data-sq-border="none"
                             className={`w-[30px] h-[30px] rounded-[8px] flex items-center justify-center shrink-0 transition-colors ${getToneTileClasses(
-                              match.doc.tone,
-                              isSelected
-                            )}`}
+ match.doc.tone,
+ isSelected
+ )}`}
                           >
                             {renderSearchEntityIcon(match.doc.icon, 15)}
                           </div>
@@ -393,15 +393,15 @@ const TopBarSearchDropdownBody = React.forwardRef<
                               </span>
                               {match.doc.metaBadge && (
                                 <span
-                                  className={`shrink-0 text-[10px] font-medium px-[5px] py-[1px] rounded-[5px] tabular-nums ${
-                                    match.doc.tone === 'amber'
-                                      ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-                                      : match.doc.tone === 'blue'
-                                      ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
-                                      : match.doc.tone === 'brand'
-                                      ? 'bg-[var(--atr-hl)] text-[var(--brand-text)]'
-                                      : 'bg-[var(--chip)] text-[var(--muted)]'
-                                  }`}
+                                  className={`shrink-0 t-small font-medium px-[5px] py-[1px] rounded-[5px] tabular-nums ${
+ match.doc.tone === 'amber'
+ ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+ : match.doc.tone === 'blue'
+ ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+ : match.doc.tone === 'brand'
+ ? 'bg-[var(--atr-hl)] text-[var(--brand-text)]'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
                                 >
                                   {match.doc.metaBadge}
                                 </span>
@@ -435,10 +435,10 @@ const TopBarSearchDropdownBody = React.forwardRef<
                               handleSelectTrailing(match);
                             }}
                             className={`w-[28px] h-[28px] rounded-[8px] flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
-                              isSelected
-                                ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-2xs'
-                                : 'bg-transparent text-[var(--muted)] hover:bg-[var(--card)] hover:text-[var(--brand-text)]'
-                            }`}
+ isSelected
+ ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-2xs'
+ : 'bg-transparent text-[var(--muted)] hover:bg-[var(--card)] hover:text-[var(--brand-text)]'
+ }`}
                           >
                             {renderTrailingVerbIcon(match.doc.trailingAction.verb, 14)}
                           </button>

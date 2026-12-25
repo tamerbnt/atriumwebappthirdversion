@@ -223,7 +223,7 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
         />
       </button>
 
-      <span aria-hidden="true" className="text-[var(--text-3)] select-none px-0.5 text-[13px]">
+      <span aria-hidden="true" className="text-[var(--text-3)] select-none px-0.5 t-label">
         /
       </span>
 
@@ -266,7 +266,7 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
           >
             {formatDisplayDate(customStart, locale) || customStart}
           </button>
-          <span aria-hidden="true" className="text-[var(--text-3)] text-[12px]">
+          <span aria-hidden="true" className="text-[var(--text-3)] t-cap">
             →
           </span>
           <button
@@ -286,7 +286,7 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
         </div>
       )}
 
-      <span aria-hidden="true" className="text-[var(--text-3)] select-none px-0.5 text-[13px]">
+      <span aria-hidden="true" className="text-[var(--text-3)] select-none px-0.5 t-label">
         /
       </span>
 
@@ -355,10 +355,10 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
                 closeAll();
               }}
               className={`w-full px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-start transition-colors cursor-pointer ${
-                selectedBusinessFilter === 'all' && selectedBranchFilter === 'all'
-                  ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
-                  : 'text-[var(--ink)] hover:bg-[var(--hover)]'
-              }`}
+ selectedBusinessFilter === 'all' && selectedBranchFilter === 'all'
+ ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
+ : 'text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
             >
               <span className="t-small truncate">
                 {wtxt(language, 'All authorized sites', 'Tous les sites autorisés', 'جميع المواقع المصرح بها')}
@@ -393,8 +393,8 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
                         closeAll();
                       }}
                       className={`flex-1 min-w-0 px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-start cursor-pointer ${
-                        bizSelected ? 'bg-[var(--hover)] font-medium text-[var(--ink)]' : 'text-[var(--ink)]'
-                      }`}
+ bizSelected ? 'bg-[var(--hover)] font-medium text-[var(--ink)]' : 'text-[var(--ink)]'
+ }`}
                     >
                       <span className="min-w-0 flex items-center gap-2">
                         <span className="t-small font-medium truncate">{bizTitle}</span>
@@ -446,10 +446,10 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
                                 closeAll();
                               }}
                               className={`flex-1 min-w-0 px-2.5 py-1.5 rounded-xl flex items-center justify-between gap-2 text-start cursor-pointer ${
-                                brSelected
-                                  ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
-                                  : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-                              }`}
+ brSelected
+ ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
+ : 'text-[var(--text-2)] hover:text-[var(--ink)]'
+ }`}
                             >
                               <span className="min-w-0 flex items-center gap-2">
                                 <span className="t-small truncate">{br.name}</span>
@@ -550,10 +550,10 @@ export const WorkspaceScopeBar: React.FC<WorkspaceScopeBarProps> = React.memo(({
                   }
                 }}
                 className={`w-full px-3 py-2 rounded-xl flex items-center justify-between gap-2 t-small text-start transition-colors cursor-pointer ${
-                  isActive
-                    ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
-                    : 'text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
-                }`}
+ isActive
+ ? 'bg-[var(--hover)] text-[var(--ink)] font-medium'
+ : 'text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
               >
                 <span>{t(p.key, language)}</span>
                 {isActive && <Check size={14} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)]" />}

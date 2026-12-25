@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { GitMerge, AlertTriangle, ShieldAlert, X } from 'lucide-react';
+import { AlertTriangle, ShieldAlert, X } from 'lucide-react';
 import { KineticModalShell } from '../../ui/kinetic/KineticModalShell';
 import { LabelInput } from '../../ui/LabelInput';
 import { Button } from '@/atrium/core';
@@ -101,12 +101,6 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
           {/* Sticky Header */}
           <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
             <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0">
-              <div
-                data-sq="tile"
-                className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--chip)] text-[var(--ink)] dark:text-[var(--ink)] grid place-items-center shrink-0"
-              >
-                <GitMerge size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-dialog text-[var(--ink)] truncate m-0">
                 {L('Merge Duplicate Contacts', 'Fusionner deux fiches tiers', 'دمج ملفين مكررين')}
               </h3>
@@ -165,19 +159,19 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
 
             <div data-sq="panel" className="p-[var(--s3,12px)] bg-[var(--pod)] grid grid-cols-4 gap-2 text-center">
               <div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">{plan.linksMovedCount}</div>
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{plan.linksMovedCount}</div>
                 <div className="t-cap text-[var(--muted)]">{L('Links', 'Liens', 'روابط')}</div>
               </div>
               <div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">{plan.notesMovedCount}</div>
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{plan.notesMovedCount}</div>
                 <div className="t-cap text-[var(--muted)]">{L('Notes', 'Notes', 'ملاحظات')}</div>
               </div>
               <div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">{plan.tasksMovedCount}</div>
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{plan.tasksMovedCount}</div>
                 <div className="t-cap text-[var(--muted)]">{L('Tasks', 'Tâches', 'مهام')}</div>
               </div>
               <div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">{plan.commsMovedCount}</div>
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{plan.commsMovedCount}</div>
                 <div className="t-cap text-[var(--muted)]">{L('Messages', 'Messages', 'رسائل')}</div>
               </div>
             </div>

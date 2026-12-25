@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useCallback } from 'react';
-import { CheckCircle, Users, Phone, MapPin, ShieldCheck, PauseCircle } from 'lucide-react';
+import { CheckCircle, Phone, MapPin, ShieldCheck, PauseCircle } from 'lucide-react';
 import {
   selectCurrentBranchFromState,
   selectCurrentPmTalentsFromState,
@@ -333,10 +333,10 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
                           onClick={() => handleToggleDesiredRole(roleOpt.id)}
                           data-sq="ctl-sm"
                           className={`px-2.5 py-1 t-cap font-semibold transition-colors cursor-pointer ${
-                            active
-                              ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                              : 'bg-[var(--chip)] text-[var(--muted)]'
-                          }`}
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
                         >
                           {roleOpt.label}
                         </button>
@@ -433,12 +433,9 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
       <div className="xl:col-span-5">
         <ScreenPod>
           <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-              <h3 className="t-pod text-[var(--ink)]">
-                {isAr ? 'تقييم طلبات المنشطين' : isEn ? 'Recent Talent Signups' : 'Inscriptions Talents Récentes'}
-              </h3>
-            </div>
+            <h3 className="t-pod text-[var(--ink)]">
+              {isAr ? 'تقييم طلبات المنشطين' : isEn ? 'Recent Talent Signups' : 'Inscriptions Talents Récentes'}
+            </h3>
             <span className="px-2.5 py-0.5 rounded-full bg-[var(--chip)] text-[var(--ink)] t-small font-semibold tabular-nums">
               {pmTalents.length}
             </span>
@@ -458,13 +455,13 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
                       {talent.fullName}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                        talent.status === 'active'
-                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                          : talent.status === 'in_review'
-                          ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300'
-                          : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-                      }`}
+                      className={`px-2 py-0.5 rounded-full t-small font-semibold ${
+ talent.status === 'active'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : talent.status === 'in_review'
+ ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300'
+ : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+ }`}
                     >
                       {talent.status === 'active'
                         ? isAr ? 'نشط' : 'Actif'

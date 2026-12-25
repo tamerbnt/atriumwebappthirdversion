@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { FileText, Plus, Trash2, X, CheckCircle2, ChevronDown, ChevronUp, SlidersHorizontal, Building2 } from 'lucide-react';
+import { Plus, Trash2, X, CheckCircle2, ChevronDown, ChevronUp, SlidersHorizontal, Building2 } from 'lucide-react';
 import type {
   PromotionSourceType,
   TimbreCalculationBasis,
@@ -477,9 +477,6 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
       >
         <div className="flex items-center justify-between px-6 py-4 shrink-0 bg-[var(--atr-pop)]">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0">
-              <FileText size={18} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog text-[var(--ink)] truncate">
               {editingDraft
                 ? `${isAr ? 'تعديل المسودة' : isEn ? 'Edit Draft' : 'Modifier Brouillon'} · ${editingDraft.draftNumber}`
@@ -490,7 +487,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
                     : 'Nouvelle Pièce Commerciale Unifiée'}
             </h2>
             {!editingDraft && previewDocNumber && (
-              <span className="px-2 py-0.5 rounded bg-[var(--chip)] font-mono text-xs tabular-nums text-[var(--ink)] shrink-0">
+              <span className="px-2 py-0.5 rounded bg-[var(--chip)] t-small tabular-nums text-[var(--ink)] shrink-0">
                 {previewDocNumber}
               </span>
             )}
@@ -793,7 +790,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
           </div>
 
           {/* Collapsible Settlement Terms, Discounts, Promotions & Attachments */}
-          <div className=" pt-4 space-y-3">
+          <div className="pt-4 space-y-3">
             <button
               type="button"
               data-sq="ctl"
@@ -956,7 +953,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
               )}
             </div>
             {!editingDraft && docType !== 'avoir' && rewardsDraft.totalDiscountDzd > 0 && (
-              <div className="text-[11px] font-medium text-[var(--ink)]">
+              <div className="t-small font-medium text-[var(--ink)]">
                 -{formatMoney(Math.min(centimesToDzd(totals.netToPayCentimes), rewardsDraft.totalDiscountDzd))}
               </div>
             )}

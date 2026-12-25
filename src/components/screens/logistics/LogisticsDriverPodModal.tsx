@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PenTool, MapPin, CheckCircle2, RotateCcw, X, ChevronDown } from 'lucide-react';
+import { MapPin, CheckCircle2, RotateCcw, X, ChevronDown } from 'lucide-react';
 import { LogisticsShipment } from '../../../types';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { KineticModalShell, useRetainedModalValue } from '../../ui/kinetic';
@@ -194,9 +194,6 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
         >
           <div className="px-5 py-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--pri)]/12 text-[var(--ink)] flex items-center justify-center">
-                <PenTool size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <div>
                 <h2 className="t-card font-semibold text-[var(--ink)]">
                   {isAr ? 'توقيع وإثبات التسليم (POD)' : isEn ? 'Driver Proof of Delivery (POD)' : 'Preuve de Livraison Chauffeur (POD)'}

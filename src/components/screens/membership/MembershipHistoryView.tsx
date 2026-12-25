@@ -758,25 +758,25 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
           return (
             <span
               className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-                isRefunded
-                  ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-                  : isPending
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-                  : isLogged
-                  ? 'bg-[var(--chip)] text-[var(--ink)]'
-                  : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-              }`}
+ isRefunded
+ ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+ : isPending
+ ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+ : isLogged
+ ? 'bg-[var(--chip)] text-[var(--ink)]'
+ : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+ }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isRefunded
-                    ? 'bg-rose-500'
-                    : isPending
-                    ? 'bg-amber-500'
-                    : isLogged
-                    ? 'bg-[var(--muted)]'
-                    : 'bg-emerald-500'
-                }`}
+ isRefunded
+ ? 'bg-rose-500'
+ : isPending
+ ? 'bg-amber-500'
+ : isLogged
+ ? 'bg-[var(--muted)]'
+ : 'bg-emerald-500'
+ }`}
               />
               {getStatusLabel(item.status)}
             </span>
@@ -791,12 +791,12 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
           <div className="tabular-nums">
             <span
               className={`t-label font-semibold tabular-nums block ${
-                item.status === 'Refunded'
-                  ? 'line-through text-[var(--muted)]'
-                  : item.isOutflow
-                  ? 'text-[var(--danger-fg)]'
-                  : 'text-[var(--ink)]'
-              }`}
+ item.status === 'Refunded'
+ ? 'line-through text-[var(--muted)]'
+ : item.isOutflow
+ ? 'text-[var(--danger-fg)]'
+ : 'text-[var(--ink)]'
+ }`}
             >
               {item.isMonetary || item.amountDzd > 0
                 ? `${item.isOutflow ? '-' : ''}${formatMoney(item.amountDzd, businessCurrency)}`
@@ -1555,13 +1555,6 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
             className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] flex flex-col overflow-hidden"
           >
             <div className="shrink-0 flex items-center gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center shrink-0"
-              >
-                <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)]">
                 {isAr ? 'تأكيد استرجاع المعاملة' : isEn ? 'Confirm Transaction Refund' : 'Confirmer le remboursement'}
               </h3>
@@ -1641,13 +1634,6 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
             className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] flex flex-col overflow-hidden"
           >
             <div className="shrink-0 flex items-center gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center shrink-0"
-              >
-                <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <div className="min-w-0">
                 <h3 className="t-card font-semibold text-[var(--ink)]">
                   {isAr ? 'استرجاع / إلغاء العملية' : isEn ? 'Refund Transaction' : 'Rembourser l’opération'}

@@ -712,7 +712,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                   />
                 )}
 
-                <label className="flex items-center gap-2.5 min-h-[40px] self-end px-3 py-2 rounded-xl bg-[var(--panel)] border border-[var(--line)] cursor-pointer text-xs font-medium text-[var(--ink)]">
+                <label className="flex items-center gap-2.5 min-h-[40px] self-end px-3 py-2 rounded-xl bg-[var(--panel)] border border-[var(--line)] cursor-pointer t-small font-medium text-[var(--ink)]">
                   <input
                     type="checkbox"
                     checked={consentContact}

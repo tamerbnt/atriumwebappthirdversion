@@ -767,17 +767,17 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
             <div className="text-center">
               <span
                 className={`inline-flex items-center gap-2 px-3 py-1 rounded-full t-small font-semibold ${
-                  isDone
-                    ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
-                    : isProg
-                    ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
-                    : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                }`}
+ isDone
+ ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
+ : isProg
+ ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
               >
                 <span
                   className={`w-1.5 h-1.5 rounded-full ${
-                    isDone ? 'bg-emerald-500' : isProg ? 'bg-amber-500 animate-[live-heartbeat_1.2s_infinite]' : 'bg-neutral-400'
-                  }`}
+ isDone ? 'bg-emerald-500' : isProg ? 'bg-amber-500 animate-[live-heartbeat_1.2s_infinite]' : 'bg-neutral-400'
+ }`}
                 />
                 {isDone ? (isAr ? 'مكتمل' : 'Terminé') : isProg ? (isAr ? 'قيد التصنيع' : 'En Cours') : isAr ? 'مخطط' : 'Planifié'}
               </span>
@@ -1145,9 +1145,6 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
             const done = o.actualQuantityProduced || o.quantityProduced || 0;
             return (
               <div className="flex flex-col items-center justify-center w-full">
-                <div className="w-20 h-20 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center t-dialog font-semibold mb-3 select-none tabular-nums">
-                  <Factory size={20} strokeWidth={1.8} aria-hidden="true" />
-                </div>
                 <div className="flex items-center gap-2 max-w-[210px] mb-0.5">
                   <h3 className="t-card font-semibold text-[var(--ink)] truncate">{o.productName}</h3>
                   {isPinned && <span className="t-cap text-amber-500">📌</span>}
@@ -1433,12 +1430,12 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
                     </span>
                     <span
                       className={`px-2 py-0.5 rounded-full t-small font-semibold tabular-nums ${
-                        costing.costVarianceFlag === 'overrun'
-                          ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                          : costing.costVarianceFlag === 'under_budget'
-                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                      }`}
+ costing.costVarianceFlag === 'overrun'
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : costing.costVarianceFlag === 'under_budget'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                     >
                       {costing.variancePercent > 0 ? `+${costing.variancePercent}%` : `${costing.variancePercent}%`}
                     </span>
@@ -1686,9 +1683,6 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
           >
             <div className="shrink-0 px-6 py-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--atr-divider)] print:hidden">
               <div className="flex items-center gap-3">
-                <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0">
-                  <Printer size={20} strokeWidth={1.8} aria-hidden="true" />
-                </div>
                 <h3 className="font-semibold t-card text-[var(--ink)]">
                   {isAr ? 'بطاقة التتبع المرافقة للورشة (Fiche Suiveuse)' : "Fiche Suiveuse d'Atelier & Ordre de Travail"}
                 </h3>

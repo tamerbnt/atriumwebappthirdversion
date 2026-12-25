@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ChevronDown, HardHat, X } from 'lucide-react';
+import { ChevronDown, X } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -182,13 +182,6 @@ export const ContractorProjectModal: React.FC<ContractorProjectModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
-            >
-              <HardHat size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog font-semibold text-[var(--ink)] truncate">
               {initialData
                 ? (isAr ? 'تعديل بيانات الورشة' : 'Modifier le Chantier')

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Lock, X, Delete } from 'lucide-react';
+import { X, Delete } from 'lucide-react';
 import {
   selectCurrentBusinessFromState,
   selectCurrentStaffFromState,
@@ -137,16 +137,12 @@ export const PinVerificationModal: React.FC<PinVerificationModalProps> = ({
       <div
         data-sq="panel"
         className={`bg-[var(--atr-pop)] w-full p-[var(--s6)] flex flex-col gap-[var(--s4)] text-center transition-colors ${
-          shake ? 'animate-shake' : ''
-        }`}
+ shake ? 'animate-shake' : ''
+ }`}
         dir={isRtl ? 'rtl' : 'ltr'}
       >
           {/* Header with Close */}
-          <div className="flex items-center justify-between gap-[var(--s2)]">
-            <div className="w-[var(--seg-m-h,32px)]" />
-            <div data-sq="tile-lg" data-sq-border="none" className="w-[var(--tile-lg,48px)] h-[var(--tile-lg,48px)] bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center">
-              <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
+          <div className="flex items-center justify-end">
             <button
               type="button"
               onClick={onClose}
@@ -202,12 +198,12 @@ export const PinVerificationModal: React.FC<PinVerificationModalProps> = ({
                       : 'var(--line)',
                   } as React.CSSProperties}
                   className={`w-[var(--tile-lg,48px)] h-[var(--tile-lg,48px)] flex items-center justify-center t-dialog tabular-nums transition-all ${
-                    isError
-                      ? 'bg-rose-500/12 text-[var(--atr-danger)]'
-                      : hasDigit
-                      ? 'bg-[var(--chip)] text-[var(--ink)]'
-                      : 'bg-[var(--hover)] text-[var(--muted)]'
-                  }`}
+ isError
+ ? 'bg-rose-500/12 text-[var(--atr-danger)]'
+ : hasDigit
+ ? 'bg-[var(--chip)] text-[var(--ink)]'
+ : 'bg-[var(--hover)] text-[var(--muted)]'
+ }`}
                 >
                   {hasDigit ? '•' : ''}
                 </div>

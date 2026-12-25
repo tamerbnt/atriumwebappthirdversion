@@ -98,19 +98,19 @@ export const OnboardingAppearanceStep: React.FC<OnboardingAppearanceStepProps> =
                 data-sq-border="solid"
                 onClick={(e) => onSelectThemeMode(opt.mode, e)}
                 className={`group w-full px-3.5 py-2.5 rounded-[14px] text-start transition-[background-color,border-color,transform] duration-200 cursor-pointer flex items-center gap-3 ${
-                  isSelected
-                    ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
-                    : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
-                }`}
+ isSelected
+ ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
+ : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
+ }`}
               >
                 <div
                   data-sq="tile"
                   data-sq-border="none"
                   className={`w-9 h-9 rounded-[10px] flex items-center justify-center shrink-0 transition-colors ${
-                    isSelected
-                      ? 'bg-[var(--ob-accent-tint-strong)] text-[var(--ob-accent-fg)]'
-                      : 'bg-[var(--ob-inner-bg-elevated)] text-[var(--ob-text-body)] group-hover:text-[var(--ob-text-heading)]'
-                  }`}
+ isSelected
+ ? 'bg-[var(--ob-accent-tint-strong)] text-[var(--ob-accent-fg)]'
+ : 'bg-[var(--ob-inner-bg-elevated)] text-[var(--ob-text-body)] group-hover:text-[var(--ob-text-heading)]'
+ }`}
                 >
                   {opt.icon}
                 </div>
@@ -163,10 +163,10 @@ export const OnboardingAppearanceStep: React.FC<OnboardingAppearanceStepProps> =
                 data-sq-border="solid"
                 onClick={(e) => onSelectPalette(pal.id, e)}
                 className={`group w-full p-2.5 rounded-[14px] text-start transition-[background-color,border-color,transform] duration-200 cursor-pointer flex flex-col gap-2 ${
-                  isSelected
-                    ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
-                    : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
-                }`}
+ isSelected
+ ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
+ : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
+ }`}
               >
                 {/* Live Scoped Mini Workspace Preview */}
                 <div
@@ -225,7 +225,7 @@ export const OnboardingAppearanceStep: React.FC<OnboardingAppearanceStepProps> =
                     <span className="t-small font-semibold text-[var(--ob-text-heading)] truncate leading-tight">
                       {pal.name}
                     </span>
-                    <span className="text-[11px] text-[var(--ob-text-muted)] truncate leading-tight">
+                    <span className="t-small text-[var(--ob-text-muted)] truncate leading-tight">
                       {desc}
                     </span>
                   </div>

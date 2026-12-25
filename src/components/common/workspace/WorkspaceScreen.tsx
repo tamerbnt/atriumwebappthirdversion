@@ -1150,12 +1150,6 @@ export const WorkspaceScreen: React.FC = () => {
         className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
       >
         <div className="flex items-start gap-3.5 min-w-0">
-          <div
-            data-sq="tile"
-            className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-          >
-            <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
           <div className="min-w-0">
             <h3 className="t-card text-[var(--ink)]">
               {wtxt(

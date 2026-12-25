@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { FlaskConical, History, Play, AlertTriangle } from 'lucide-react';
+import { Play, AlertTriangle } from 'lucide-react';
 import type {
   BusinessCategory,
   CrmParty,
@@ -215,7 +215,6 @@ export const RewardsSimulatorPanel: React.FC<RewardsSimulatorPanelProps> = ({
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex items-center justify-between gap-2 pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><FlaskConical size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('Dry-Run Rule Simulator (No Wallet Mutation)', 'Testeur de Scénario à Blanc', 'محاكاة قاعدة المكافآت دون تعديل الرصيد')}
           </h4>
           <span className="t-cap text-[var(--muted)] tabular-nums">
@@ -312,7 +311,6 @@ export const RewardsSimulatorPanel: React.FC<RewardsSimulatorPanelProps> = ({
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><History size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('90-Day Historical Replay & Margin Forecast', 'Simulation Historique 90 Jours', 'محاكاة النشاط لآخر 90 يوماً')}
           </h4>
           <div className="flex items-center gap-2 shrink-0">
@@ -343,25 +341,25 @@ export const RewardsSimulatorPanel: React.FC<RewardsSimulatorPanelProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-[var(--s2,8px)]">
               <div className="p-3 rounded-xl bg-[var(--panel)]">
                 <div className="t-cap text-[var(--muted)]">{L('Events Evaluated', 'Événements analysés', 'الأحداث المحللة')}</div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
                   {replayResult.matchedEventsCount} / {replayResult.evaluatedEventsCount}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-[var(--panel)]">
                 <div className="t-cap text-[var(--muted)]">{L('Customers Reached', 'Clients touchés', 'العملاء المستفيدون')}</div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
                   {replayResult.uniqueCustomersRewarded}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-[var(--panel)]">
                 <div className="t-cap text-[var(--muted)]">{L('Projected Points / Stamps', 'Points / Tampons projetés', 'النقاط / الأختام')}</div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
                   {replayResult.projectedPoints.toLocaleString('en-US')} pts · {replayResult.projectedStamps}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-[var(--panel)]">
                 <div className="t-cap text-[var(--muted)]">{L('Projected Liability', 'Engagement Projeté', 'الالتزام المتوقع')}</div>
-                <div className="t-kpi-s font-bold tabular-nums text-[var(--brand-text)]">
+                <div className="t-kpi-m font-bold tabular-nums text-[var(--brand-text)]">
                   {formatMoney(centimesToDzd(replayResult.projectedLiabilityCentimes), currency)}
                 </div>
               </div>

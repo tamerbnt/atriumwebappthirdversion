@@ -124,10 +124,10 @@ const ScfQueueTab: React.FC<{ canManagePeriods: boolean }> = ({ canManagePeriods
               >
                 <div className="space-y-1 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono t-small font-semibold text-[var(--ink)]">
+                    <span className="tabular-nums t-small font-semibold text-[var(--ink)]">
                       {f.sourceRef}
                     </span>
-                    <span className="font-mono t-cap px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-200">
+                    <span className="tabular-nums t-cap px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-200">
                       {f.errorCode}
                     </span>
                     <span className="t-cap tabular-nums text-[var(--muted)]">
@@ -135,12 +135,12 @@ const ScfQueueTab: React.FC<{ canManagePeriods: boolean }> = ({ canManagePeriods
                     </span>
                     <span
                       className={`t-cap font-semibold ${
-                        f.status === 'resolved'
-                          ? 'text-[var(--ok-fg)]'
-                          : f.status === 'dismissed'
-                            ? 'text-[var(--muted)]'
-                            : 'text-amber-700 dark:text-amber-300'
-                      }`}
+ f.status === 'resolved'
+ ? 'text-[var(--ok-fg)]'
+ : f.status === 'dismissed'
+ ? 'text-[var(--muted)]'
+ : 'text-amber-700 dark:text-amber-300'
+ }`}
                     >
                       [{f.status}]
                     </span>
@@ -247,7 +247,6 @@ const ScfPeriodsChartTab: React.FC<{
       <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Lock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h3 className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'إغلاق وفتح الفترات المحاسبية' : isEn ? 'Accounting Period Locks' : 'Clôture & Réouverture des Périodes'}
             </h3>
@@ -303,13 +302,13 @@ const ScfPeriodsChartTab: React.FC<{
             {mergedPeriods.map((p) => (
               <div key={p.periodKey} className="atr-cv-auto p-2.5 px-3.5 flex items-center justify-between gap-2 t-cap">
                 <div className="flex items-center gap-2.5">
-                  <span className="font-mono font-semibold text-[var(--ink)]">{p.periodKey}</span>
+                  <span className="tabular-nums font-semibold text-[var(--ink)]">{p.periodKey}</span>
                   <span
                     className={`font-semibold ${
-                      p.status === 'closed'
-                        ? 'text-[var(--atr-danger)]'
-                        : 'text-[var(--ok-fg)]'
-                    }`}
+ p.status === 'closed'
+ ? 'text-[var(--atr-danger)]'
+ : 'text-[var(--ok-fg)]'
+ }`}
                   >
                     {p.status === 'closed' ? 'Clôturée' : 'Ouverte'}
                   </span>
@@ -397,7 +396,7 @@ const ScfPeriodsChartTab: React.FC<{
             <table className="w-full text-start border-collapse t-cap">
               <thead>
                 <tr className="bg-[var(--panel)] border-b border-[var(--line)] text-[var(--muted)]">
-                  <th className="p-2 text-start font-mono">Code</th>
+                  <th className="p-2 text-start tabular-nums">Code</th>
                   <th className="p-2 text-start">Intitulé</th>
                   <th className="p-2 text-start">Classe</th>
                   <th className="p-2 text-start">Nature</th>
@@ -406,7 +405,7 @@ const ScfPeriodsChartTab: React.FC<{
               <tbody className="divide-y divide-[var(--line)]">
                 {scfAccounts.map((a) => (
                   <tr key={a.id} className="atr-cv-auto">
-                    <td className="p-2 font-mono font-semibold text-[var(--ink)]">{a.code}</td>
+                    <td className="p-2 tabular-nums font-semibold text-[var(--ink)]">{a.code}</td>
                     <td className="p-2 text-[var(--ink)]">
                       {isAr ? a.labelAr : isEn ? a.labelEn : a.labelFr}
                     </td>
@@ -631,7 +630,7 @@ export const ScfSecondaryTabs: React.FC<ScfSecondaryTabsProps> = ({
               <table className="w-full text-start border-collapse tabular-nums t-cap">
                 <thead>
                   <tr className="bg-[var(--panel)] border-b border-[var(--line)] text-[var(--muted)]">
-                    <th className="p-2.5 text-start font-mono">Compte</th>
+                    <th className="p-2.5 text-start tabular-nums">Compte</th>
                     <th className="p-2.5 text-start">Intitulé SCF</th>
                     <th className="p-2.5 text-end">Mvt Débit</th>
                     <th className="p-2.5 text-end">Mvt Crédit</th>
@@ -649,7 +648,7 @@ export const ScfSecondaryTabs: React.FC<ScfSecondaryTabsProps> = ({
                   ) : (
                     trialBalance.rows.map((r) => (
                       <tr key={r.accountCode} className="atr-cv-auto hover:bg-[var(--hover)]">
-                        <td className="p-2.5 font-mono font-semibold text-[var(--ink)]">{r.accountCode}</td>
+                        <td className="p-2.5 tabular-nums font-semibold text-[var(--ink)]">{r.accountCode}</td>
                         <td className="p-2.5 text-[var(--ink)]">{r.accountLabel}</td>
                         <td className="p-2.5 text-end">{formatMoney(centimesToDzd(r.totalDebitCentimes), language)}</td>
                         <td className="p-2.5 text-end">{formatMoney(centimesToDzd(r.totalCreditCentimes), language)}</td>
@@ -721,7 +720,7 @@ export const ScfSecondaryTabs: React.FC<ScfSecondaryTabsProps> = ({
                 <thead>
                   <tr className="bg-[var(--panel)] border-b border-[var(--line)] text-[var(--muted)]">
                     <th className="p-2.5 text-start">Date</th>
-                    <th className="p-2.5 text-start font-mono">N° Écriture</th>
+                    <th className="p-2.5 text-start tabular-nums">N° Écriture</th>
                     <th className="p-2.5 text-start">Pièce</th>
                     <th className="p-2.5 text-start">Libellé</th>
                     <th className="p-2.5 text-end">Débit</th>
@@ -740,8 +739,8 @@ export const ScfSecondaryTabs: React.FC<ScfSecondaryTabsProps> = ({
                     generalLedger.rows.map((r) => (
                       <tr key={r.lineId} className="atr-cv-auto">
                         <td className="p-2.5">{r.entryDate}</td>
-                        <td className="p-2.5 font-mono font-semibold">{r.entryNumber}</td>
-                        <td className="p-2.5 font-mono">{r.pieceRef}</td>
+                        <td className="p-2.5 tabular-nums font-semibold">{r.entryNumber}</td>
+                        <td className="p-2.5 tabular-nums">{r.pieceRef}</td>
                         <td className="p-2.5">{r.libelle}</td>
                         <td className="p-2.5 text-end">
                           {r.debitCentimes > 0 ? formatMoney(centimesToDzd(r.debitCentimes), language) : '—'}
@@ -842,10 +841,10 @@ export const ScfSecondaryTabs: React.FC<ScfSecondaryTabsProps> = ({
                     />
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 t-small">
-                        <span className="font-mono font-semibold text-[var(--ink)]">{row.entryNumber}</span>
+                        <span className="tabular-nums font-semibold text-[var(--ink)]">{row.entryNumber}</span>
                         <span className="t-cap text-[var(--muted)]">{row.entryDate} · {row.pieceRef}</span>
                         {row.reconciled && row.reconciliationRef && (
-                          <span className="font-mono t-cap text-[var(--ok-fg)]">
+                          <span className="tabular-nums t-cap text-[var(--ok-fg)]">
                             [{row.reconciliationRef}]
                           </span>
                         )}

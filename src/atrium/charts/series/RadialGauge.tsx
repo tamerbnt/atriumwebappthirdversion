@@ -144,8 +144,8 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
               {typeof activeMetric.delta === 'number' && (
                 <span
                   className={`ax-chip ${
-                    activeMetric.delta >= 0 ? 'ax-chip-ok' : 'ax-chip-bad'
-                  }`}
+ activeMetric.delta >= 0 ? 'ax-chip-ok' : 'ax-chip-bad'
+ }`}
                 >
                   <span aria-hidden="true">{activeMetric.delta >= 0 ? '▲' : '▼'}</span>
                   <span dir="ltr">
@@ -267,7 +267,7 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
               textAnchor="middle"
               className="fill-[var(--ax-mut)]"
               style={{
-                fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                fontFamily: 'var(--font-ui)',
                 fontSize: '12px',
                 fontVariantNumeric: 'tabular-nums',
               }}
@@ -280,7 +280,7 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
               textAnchor="middle"
               className="fill-[var(--ax-mut)]"
               style={{
-                fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                fontFamily: 'var(--font-ui)',
                 fontSize: '12px',
                 fontVariantNumeric: 'tabular-nums',
               }}

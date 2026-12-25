@@ -1003,12 +1003,12 @@ export const VenueInventoryView: React.FC = () => {
           return (
             <span
               className={`inline-block px-2.5 py-1 rounded-full t-small font-semibold tracking-wide ${
-                u.status === 'Available'
-                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                  : u.status === 'Occupied'
-                  ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
-                  : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
-              }`}
+ u.status === 'Available'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : u.status === 'Occupied'
+ ? 'bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300'
+ : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'
+ }`}
             >
               {localizedStatus}
             </span>
@@ -1216,7 +1216,7 @@ export const VenueInventoryView: React.FC = () => {
           </ScreenHeaderKpisPortal>
           <ScreenPod variant="plain">
         {!perms.canManageCatalogue && (
-          <div className="mb-3 px-3.5 py-2 rounded-[10px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 text-[12.5px] font-medium text-[var(--text-2)]">
+          <div className="mb-3 px-3.5 py-2 rounded-[10px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 t-cap font-medium text-[var(--text-2)]">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
             <span>{boutiqueStrings.readOnlyBanner}</span>
           </div>
@@ -1592,23 +1592,23 @@ export const VenueInventoryView: React.FC = () => {
                         <div className="text-[var(--muted)] tabular-nums">
                           {v.makeModel || v.code} · {v.odometerKm ?? 0} km · Fuel {v.fuelLevelPct ?? 100}%
                         </div>
-                        <div className="flex flex-wrap gap-2 text-[11px]">
+                        <div className="flex flex-wrap gap-2 t-small">
                           <span className={`px-2 py-0.5 rounded ${
-                            al?.insuranceState === 'expired' || al?.insuranceState === 'expiring_soon'
-                              ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
-                              : al?.insuranceState === 'ok'
-                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                              : 'bg-black/[0.06] text-black/65 dark:bg-white/[0.08] dark:text-white/65'
-                          }`}>
+ al?.insuranceState === 'expired' || al?.insuranceState === 'expiring_soon'
+ ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+ : al?.insuranceState === 'ok'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : 'bg-black/[0.06] text-black/65 dark:bg-white/[0.08] dark:text-white/65'
+ }`}>
                             Insurance: {v.insuranceExpiry || '--'} ({al?.insuranceState || 'unset'})
                           </span>
                           <span className={`px-2 py-0.5 rounded ${
-                            al?.techControlState === 'expired' || al?.techControlState === 'expiring_soon'
-                              ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
-                              : al?.techControlState === 'ok'
-                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                              : 'bg-black/[0.06] text-black/65 dark:bg-white/[0.08] dark:text-white/65'
-                          }`}>
+ al?.techControlState === 'expired' || al?.techControlState === 'expiring_soon'
+ ? 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+ : al?.techControlState === 'ok'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : 'bg-black/[0.06] text-black/65 dark:bg-white/[0.08] dark:text-white/65'
+ }`}>
                             Tech Control: {v.techControlExpiry || '--'} ({al?.techControlState || 'unset'})
                           </span>
                         </div>

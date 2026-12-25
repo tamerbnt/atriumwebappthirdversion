@@ -589,8 +589,8 @@ export const TradingInventoryView: React.FC = () => {
             <div className="t-cap tabular-nums">
               <span
                 className={`font-semibold tabular-nums ${
-                  isLow ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--ink)]'
-                }`}
+ isLow ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--ink)]'
+ }`}
               >
                 {qty} {prod.unit || 'u'}
               </span>
@@ -1460,7 +1460,6 @@ export const TradingInventoryView: React.FC = () => {
         >
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
               <h2 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Ajouter un Nouveau Dépôt</span>
               </h2>
               <button

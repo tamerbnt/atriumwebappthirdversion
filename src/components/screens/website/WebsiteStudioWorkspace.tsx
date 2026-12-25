@@ -7,39 +7,7 @@ import React, {
   useState,
 } from 'react';
 import QRCode from 'qrcode';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  BarChart2,
-  CheckCircle2,
-  Copy,
-  Download,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  Globe,
-  History,
-  Image as ImageIcon,
-  Layers,
-  Lock,
-  MousePointerClick,
-  Package,
-  Palette,
-  PanelRightOpen,
-  PhoneCall,
-  Power,
-  QrCode,
-  RefreshCw,
-  Rocket,
-  Share2,
-  ShieldAlert,
-  ShoppingBag,
-  Sparkles,
-  Trash2,
-  Unlock,
-  Upload,
-  XCircle,
-} from 'lucide-react';
+import { AlertTriangle, ArrowUpRight, BarChart2, CheckCircle2, Copy, Download, ExternalLink, Eye, EyeOff, Globe, History, Image as ImageIcon, Layers, Lock, MousePointerClick, Package, Palette, PanelRightOpen, PhoneCall, Power, RefreshCw, Rocket, Share2, ShieldAlert, ShoppingBag, Sparkles, Trash2, Unlock, Upload, XCircle } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import {
@@ -3025,8 +2993,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           <div className="flex flex-col gap-4">
             <ScreenPod>
               <div className="flex items-center justify-between px-1">
-                <h2 className="t-pod text-[var(--ink)] flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><QrCode size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                <h2 className="t-pod text-[var(--ink)]">
                   <span>{L('Counter QR & Links', 'QR Comptoir & Liens', 'رمز QR والروابط')}</span>
                 </h2>
                 <Button
@@ -3108,8 +3075,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
 
             <ScreenPod>
               <div className="flex items-center justify-between px-1">
-                <h3 className="t-pod text-[var(--ink)] flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><History size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                <h3 className="t-pod text-[var(--ink)]">
                   <span>{L('Version Snapshots', 'Versions publiées', 'سجل النسخ')}</span>
                 </h3>
                 <button
@@ -3372,8 +3338,8 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                             aria-label={`Select accent ${hex}`}
                             onClick={() => handleDraftPatch({ draftContent: { accentHex: hex } })}
                             className={`w-7 h-7 rounded-full cursor-pointer transition-transform ${
-                              active ? 'scale-110 ring-2 ring-offset-2 ring-[var(--ink)]' : 'hover:scale-105'
-                            }`}
+ active ? 'scale-110 ring-2 ring-offset-2 ring-[var(--ink)]' : 'hover:scale-105'
+ }`}
                             style={{ backgroundColor: hex }}
                           />
                         );
@@ -3808,18 +3774,9 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           {!template.isRegulatedLight && (
             <ScreenPod>
               <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                <div className="flex items-center gap-2.5">
-                  <div
-                    data-sq="tile"
-                    data-sq-border="none"
-                    className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] grid place-items-center shrink-0"
-                  >
-                    <ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" />
-                  </div>
-                  <h3 className="t-pod text-[var(--ink)]">
-                    {L('Website Photo Showcase', 'Galerie Photos Vitrine (Site uniquement)', 'معرض صور الموقع')}
-                  </h3>
-                </div>
+                <h3 className="t-pod text-[var(--ink)]">
+                  {L('Website Photo Showcase', 'Galerie Photos Vitrine (Site uniquement)', 'معرض صور الموقع')}
+                </h3>
 
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="w-[170px]">
@@ -3998,11 +3955,11 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                         </div>
                         <div className="flex flex-col items-end gap-1.5 shrink-0">
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${
-                              item.isVisible
-                                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-                            }`}
+                            className={`px-2 py-0.5 rounded-full t-small font-semibold ${
+ item.isVisible
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+ }`}
                           >
                             {item.isVisible ? L('Visible', 'Visible', 'ظاهر') : L('Hidden', 'Masqué', 'مخفي')}
                           </span>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Plus, Scale, Trash2, X, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { Plus, Trash2, X, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import type {
   ScfAccount,
   ScfJournalCode,
@@ -208,12 +208,6 @@ export const ScfManualEntryModal: React.FC<ScfManualEntryModalProps> = ({
         {/* Pinned Header */}
         <div className="shrink-0 flex items-center justify-between gap-3 px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0">
-            <div
-              data-sq="tile"
-              className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--chip)] flex items-center justify-center text-[var(--ink)] shrink-0"
-            >
-              <Scale size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog text-[var(--ink)] truncate m-0">
               {isAr ? 'قيد محاسبي مزدوج (SCF 07-11)' : isEn ? 'New Double-Entry SCF Journal' : 'Nouvelle Écriture Comptable SCF'}
             </h2>

@@ -442,9 +442,9 @@ export const AutoGarageOrderDepthPanels: React.FC<AutoGarageOrderDepthPanelsProp
             />
             {!isReadOnlyAuditor && (runningLog ? (
               <AtriumButton
-                variant="secondary"
+                variant="danger"
                 size="sm"
-                className="w-full bg-rose-600 text-white hover:bg-rose-700"
+                className="w-full"
                 icon={<Square size={16} strokeWidth={2} aria-hidden="true" />}
                 onClick={handleStopBayTimer}
               >

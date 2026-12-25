@@ -141,8 +141,8 @@ export const CollectionGridCard: React.FC<CollectionGridCardProps> = ({
       <div
         onClick={onCardClick}
         className={`relative w-full max-w-[320px] p-6 sq-elev-card sq-elev-card-hover flex flex-col items-center justify-center text-center cursor-pointer ${
-          isSelected ? 'text-[var(--on-pri)]' : ''
-        }`}
+ isSelected ? 'text-[var(--on-pri)]' : ''
+ }`}
       >
         {/* Squircle card surface (background/stroke) so corner-fan buttons outside card bounds are never clipped */}
         <div
@@ -150,14 +150,14 @@ export const CollectionGridCard: React.FC<CollectionGridCardProps> = ({
           data-sq="card"
           data-sq-border={isSelected ? 'none' : 'solid'}
           className={`absolute inset-0 z-0 pointer-events-none transition-colors duration-200 ${
-            isSelected
-              ? 'bg-gradient-to-br from-[var(--pri)] to-[var(--pri-h)]'
-              : isHovered
-              ? 'bg-[var(--hover)]'
-              : isPinned
-              ? 'bg-[var(--card)] [--sq-stroke:var(--warn-bdr)]'
-              : 'bg-[var(--card)]'
-          }`}
+ isSelected
+ ? 'bg-gradient-to-br from-[var(--pri)] to-[var(--pri-h)]'
+ : isHovered
+ ? 'bg-[var(--hover)]'
+ : isPinned
+ ? 'bg-[var(--card)] [--sq-stroke:var(--warn-bdr)]'
+ : 'bg-[var(--card)]'
+ }`}
         />
 
         {/* ================= CORNER-FAN ACTION BUTTONS ANCHOR ================= */}
@@ -191,10 +191,10 @@ export const CollectionGridCard: React.FC<CollectionGridCardProps> = ({
                   transitionDelay: `${delay}ms`,
                 }}
                 className={`absolute -top-4 -right-4 w-9 h-9 rounded-full bg-[var(--card)] border-0 shadow-[0_4px_14px_rgba(23,19,15,0.1)] dark:shadow-[0_6px_16px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center transition-transform hover:scale-115 active:scale-95 cursor-pointer z-50 ${
-                  btn.isSpecialDelete
-                    ? 'hover:bg-red-500/10'
-                    : 'hover:bg-[var(--hover)]'
-                }`}
+ btn.isSpecialDelete
+ ? 'hover:bg-red-500/10'
+ : 'hover:bg-[var(--hover)]'
+ }`}
               >
                 {btn.icon}
               </button>

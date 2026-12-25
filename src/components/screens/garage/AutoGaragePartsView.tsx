@@ -767,10 +767,10 @@ export const AutoGaragePartsView: React.FC<any> = () => {
             <div className="flex items-center gap-2">
               <span
                 className={`tabular-nums font-semibold t-small px-2 py-1 rounded-full ${
-                  isLow
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                    : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                }`}
+ isLow
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
               >
                 {p.stockQuantity} u.
               </span>
@@ -1066,7 +1066,7 @@ export const AutoGaragePartsView: React.FC<any> = () => {
       </ScreenHeaderKpisPortal>
       <ScreenPod variant="plain">
         {!perms.canManageCatalogue && (
-          <div className="mb-3 px-3.5 py-2 rounded-[10px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 text-[12.5px] font-medium text-[var(--text-2)]">
+          <div className="mb-3 px-3.5 py-2 rounded-[10px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 t-cap font-medium text-[var(--text-2)]">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
             <span>{boutiqueStrings.readOnlyBanner}</span>
           </div>
@@ -1510,13 +1510,6 @@ export const AutoGaragePartsView: React.FC<any> = () => {
         >
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 shrink-0 bg-orange-50 dark:bg-orange-950/40 text-[var(--brand-text)] flex items-center justify-center font-semibold"
-              >
-                <Boxes size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)] truncate">
                 {partToEdit
                   ? isAr
@@ -1710,13 +1703,6 @@ export const AutoGaragePartsView: React.FC<any> = () => {
         >
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-10 h-10 shrink-0 bg-blue-50 dark:bg-blue-950/40 text-blue-600 flex items-center justify-center font-semibold"
-              >
-                <Package size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)] truncate">
                 {isAr ? 'طلبية تموين من المورد (Bon de Commande)' : 'Bon de Commande Fournisseur Gros'}
               </h2>
@@ -1922,7 +1908,7 @@ export const AutoGaragePartsView: React.FC<any> = () => {
 
               <div className="divide-y divide-[var(--atr-divider)] border-t border-[var(--atr-divider)]">
                 {bulkRestockParts.map((part) => (
-                  <div key={part.id} className="py-2.5 flex items-center justify-between text-xs">
+                  <div key={part.id} className="py-2.5 flex items-center justify-between t-small">
                     <span className="font-medium text-[var(--ink)] truncate">
                       {part.sku} · {part.name}
                     </span>

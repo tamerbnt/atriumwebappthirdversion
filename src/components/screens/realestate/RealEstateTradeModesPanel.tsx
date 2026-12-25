@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Building, CheckCircle2, GraduationCap, HardHat, Palmtree, Plus, Users } from 'lucide-react';
+import { Building, CheckCircle2, GraduationCap, HardHat, Palmtree, Plus } from 'lucide-react';
 import type {
   DevLot,
   DevProgram,
@@ -386,7 +386,6 @@ export const RealEstateTradeModesPanel: React.FC<RealEstateTradeModesPanelProps>
       <div className="space-y-5">
         <div className="space-y-3">
           <h2 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>{L('Specialized Real Estate Trade Modes', 'Modes Métiers Spécialisés', 'أنماط النشاط العقاري المتخصصة')}</span>
           </h2>
           <BeadTabs calm
@@ -428,7 +427,7 @@ export const RealEstateTradeModesPanel: React.FC<RealEstateTradeModesPanelProps>
                     <span>{c.callNumber} · {c.buildingName}</span>
                     <span>{formatMoney(c.totalBudgetDzd, businessCurrency)}</span>
                   </div>
-                  <div className="text-[11px] text-[var(--muted)] mt-1">
+                  <div className="t-small text-[var(--muted)] mt-1">
                     {c.allocations.map((a) => `${a.lotNumber}: ${formatMoney(a.amountDzd, businessCurrency)}`).join(' · ')}
                   </div>
                 </div>
@@ -489,7 +488,7 @@ export const RealEstateTradeModesPanel: React.FC<RealEstateTradeModesPanelProps>
                       <span>{lot.lotCode} · {lot.programName}</span>
                       <span>{formatMoney(lot.priceDzd, businessCurrency)}</span>
                     </div>
-                    <div className="text-[11px] text-[var(--muted)] mt-1">
+                    <div className="t-small text-[var(--muted)] mt-1">
                       {lot.milestones.map((m) => `${m.label}: ${(m.percentBps / 100).toFixed(0)}%`).join(' · ')}
                     </div>
                   </div>

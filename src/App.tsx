@@ -2522,7 +2522,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setScreenAction('registrations')}
-              className="px-3 py-1.5 rounded-[var(--rad-ctl)] bg-[var(--pri)] text-[var(--on-pri)] t-cap font-semibold hover:opacity-90 cursor-pointer"
+              className="px-3 py-1.5 rounded-[var(--rad-ctl)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-cap font-semibold cursor-pointer"
             >
               {language === 'ar' ? 'وضع الماسح الكامل' : 'Station Scan'}
             </button>
@@ -3292,7 +3292,7 @@ export default function App() {
       {isGmpQuotaExceeded && (
         <div
           role="status"
-          className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm flex items-center justify-center gap-3"
+          className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 t-small text-center sticky top-0 z-50 shadow-sm flex items-center justify-center gap-3"
         >
           <span>
             Google Maps Platform quota reached. If you are the app owner, visit{' '}
@@ -3309,7 +3309,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setIsGmpQuotaExceeded(false)}
-            className="px-2 py-0.5 rounded bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-semibold text-[11px] shrink-0"
+            className="px-2 py-0.5 rounded bg-amber-200/80 hover:bg-amber-300 text-amber-950 font-semibold t-small shrink-0"
           >
             Dismiss
           </button>
@@ -3529,7 +3529,7 @@ export default function App() {
                           <button
                             type="button"
                             onClick={openOnboarding}
-                            className="inline-flex items-center justify-center rounded-[var(--rad-ctl,10px)] bg-[var(--accent)] px-4 py-2 t-small font-semibold text-white hover:opacity-90 transition-opacity"
+                            className="inline-flex items-center justify-center rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 px-4 py-2 t-small font-semibold hover:opacity-90 transition-opacity"
                           >
                             {language === 'ar'
                               ? 'إعداد مساحة عمل'
@@ -3761,15 +3761,15 @@ export default function App() {
       {import.meta.env.DEV && !isAuthenticated && (
         <div
           className={`fixed z-[9955] bottom-4 flex items-center gap-2 ${
-            showDevPreview ? 'start-4' : 'end-4'
-          }`}
+ showDevPreview ? 'start-4' : 'end-4'
+ }`}
         >
           <button
             type="button"
             data-no-liquid="true"
             data-testid="dev-bypass-membership-btn"
             onClick={handleDevEnterMembership}
-            className="h-9 px-3.5 rounded-full inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.01em] bg-[#CF5A2E]/92 hover:bg-[#E06839] text-[#FAF5F0] border border-[#FFB08E]/40 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-full inline-flex items-center gap-2 t-cap font-semibold tracking-[0.01em] bg-[#CF5A2E]/92 hover:bg-[#E06839] text-[#FAF5F0] border border-[#FFB08E]/40 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer"
           >
             <span className="w-2 h-2 rounded-full bg-[#FFE2D4]" aria-hidden="true" />
             <span>Dev: Membership</span>
@@ -3786,7 +3786,7 @@ export default function App() {
                 setIsDevCategoryPreview(false);
               }
             }}
-            className="h-9 px-3.5 rounded-full inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.01em] bg-[#181512]/88 hover:bg-[#241E1A] text-[#FAF5F0] border border-[#FF8F63]/40 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer"
+            className="h-9 px-3.5 rounded-full inline-flex items-center gap-2 t-cap font-semibold tracking-[0.01em] bg-[#181512]/88 hover:bg-[#241E1A] text-[#FAF5F0] border border-[#FF8F63]/40 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer"
           >
             <span className="w-2 h-2 rounded-full bg-[#FF8F63]" aria-hidden="true" />
             <span>{showDevPreview ? 'Exit Dev Preview' : 'Dev: Categories'}</span>

@@ -342,10 +342,10 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
           sortable: true,
           renderCell: (it) => (
             <div className="min-w-0">
-              <div className="font-semibold text-[13.5px] text-[var(--text-1)] truncate">
+              <div className="font-semibold t-label text-[var(--text-1)] truncate">
                 {it.name}
               </div>
-              <div className="text-[12px] text-[var(--text-2)] font-mono truncate">
+              <div className="t-cap text-[var(--text-2)] tabular-nums truncate">
                 {it.sku}
                 {it.barcode ? ` · ${it.barcode}` : ''}
               </div>
@@ -357,7 +357,7 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
           header: strings.categoryFilterLabel,
           sortable: true,
           renderCell: (it) => (
-            <span className="text-[12.5px] text-[var(--text-2)]">{it.category}</span>
+            <span className="t-cap text-[var(--text-2)]">{it.category}</span>
           ),
         },
         {
@@ -367,7 +367,7 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
           renderCell: (it) => {
             if (it.kind === 'service') {
               return (
-                <span className="text-[12px] font-medium text-[var(--text-2)]">
+                <span className="t-cap font-medium text-[var(--text-2)]">
                   {strings.serviceTag}
                 </span>
               );
@@ -376,13 +376,13 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
             const isLow = !isOut && it.stockQuantity <= (it.reorderLevel || 5);
             return (
               <span
-                className={`inline-flex items-center h-[22px] px-2 rounded-[6px] text-[12px] font-semibold tabular-nums ${
-                  isOut
-                    ? 'bg-[var(--dbg)] text-[var(--atr-danger)]'
-                    : isLow
-                    ? 'bg-[var(--wbg)] text-[var(--atr-warn)] dark:text-[#F0C25A]'
-                    : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                }`}
+                className={`inline-flex items-center h-[22px] px-2 rounded-[6px] t-cap font-semibold tabular-nums ${
+ isOut
+ ? 'bg-[var(--dbg)] text-[var(--atr-danger)]'
+ : isLow
+ ? 'bg-[var(--wbg)] text-[var(--atr-warn)] dark:text-[#F0C25A]'
+ : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ }`}
               >
                 {isOut
                   ? strings.outOfStock
@@ -582,7 +582,7 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
     return (
       <div className="flex flex-col gap-6 sm:gap-8">
         {!canManageCatalogue && (
-          <div className="px-4 py-2.5 rounded-[12px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 text-[13px] font-medium text-[var(--text-2)]">
+          <div className="px-4 py-2.5 rounded-[12px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 t-label font-medium text-[var(--text-2)]">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
             <span>{strings.readOnlyBanner}</span>
           </div>
@@ -928,9 +928,9 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
 
                 {it.kind !== 'service' && (
                   <InspectorCard>
-                    <div className="flex items-center justify-between text-[12px] text-[var(--text-2)] mb-1.5">
+                    <div className="flex items-center justify-between t-cap text-[var(--text-2)] mb-1.5">
                       <span>{isAr ? 'مستوى المخزون' : isEn ? 'Stock Level' : 'Niveau de stock'}</span>
-                      <span className="font-mono font-semibold text-[var(--text-1)]">
+                      <span className="tabular-nums font-semibold text-[var(--text-1)]">
                         {it.stockQuantity} {it.unit || 'u'}
                       </span>
                     </div>

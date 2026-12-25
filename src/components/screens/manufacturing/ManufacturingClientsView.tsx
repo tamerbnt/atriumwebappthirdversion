@@ -1,5 +1,5 @@
 import React from 'react';
-import { Factory, PackageCheck, ShieldCheck } from 'lucide-react';
+import { PackageCheck } from 'lucide-react';
 import { showToast } from '../../../services/store';
 import { useManufacturingData } from './manufacturingData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -23,7 +23,6 @@ export const ManufacturingClientsView: React.FC = () => {
       tableName="mfg_clients"
       sourceVertical="manufacturing_production"
       entityType="member"
-      headerIcon={<Factory size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('manufacturing_production', 'clients', language)}
       subtitle="Comptes usine B2B, Incoterms, niveaux QC, plafonds crédit & badges portail NFC/GS1"
       singularLabel="Client Usine"

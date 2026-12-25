@@ -231,26 +231,26 @@ export const OnboardingPasswordStep: React.FC<OnboardingPasswordStepProps> = ({
             <div className="flex flex-wrap gap-x-[12px] gap-y-[4px] t-cap">
               <span
                 className={`inline-flex items-center gap-[4px] ${
-                  strength.checks.minLength ? 'text-emerald-400' : 'text-[var(--ob-text-dim,#BFA395)]'
-                }`}
+ strength.checks.minLength ? 'text-emerald-400' : 'text-[var(--ob-text-dim,#BFA395)]'
+ }`}
               >
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 {isAr ? '10+ أحرف' : isFr ? '10+ caractères' : '10+ chars'}
               </span>
               <span
                 className={`inline-flex items-center gap-[4px] ${
-                  hasLettersAndDigits ? 'text-emerald-400' : 'text-[var(--ob-text-dim,#BFA395)]'
-                }`}
+ hasLettersAndDigits ? 'text-emerald-400' : 'text-[var(--ob-text-dim,#BFA395)]'
+ }`}
               >
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 {isAr ? 'حروف وأرقام' : isFr ? 'Lettres & chiffres' : 'Letters & numbers'}
               </span>
               <span
                 className={`inline-flex items-center gap-[4px] ${
-                  strength.checks.notCommon && emailNotIncluded
-                    ? 'text-emerald-400'
-                    : 'text-[var(--ob-text-dim,#BFA395)]'
-                }`}
+ strength.checks.notCommon && emailNotIncluded
+ ? 'text-emerald-400'
+ : 'text-[var(--ob-text-dim,#BFA395)]'
+ }`}
               >
                 <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 {isAr ? 'فريدة وآمنة' : isFr ? 'Unique & sûre' : 'Not common / email'}

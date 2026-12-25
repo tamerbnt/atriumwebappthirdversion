@@ -1280,8 +1280,8 @@ export const BoutiqueCaissePanel: React.FC<BoutiqueCaissePanelProps> = ({
     <div
       dir={isRtl ? 'rtl' : 'ltr'}
       className={`flex flex-col gap-3 ${
-        isActiveTab ? 'boutique-caisse-locked flex-1 min-h-0' : ''
-      }`}
+ isActiveTab ? 'boutique-caisse-locked flex-1 min-h-0' : ''
+ }`}
     >
       {extraRegisterHeaderSlot && (
         <div className="shrink-0">{extraRegisterHeaderSlot}</div>
@@ -1485,10 +1485,10 @@ export const BoutiqueCaissePanel: React.FC<BoutiqueCaissePanelProps> = ({
       {ticketLines.length > 0 && perms.canSettleCash && (
         <div className="md:hidden fixed bottom-0 inset-x-0 z-30 h-[62px] px-4 bg-[var(--card)] border-t border-[var(--line)] flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[12px] text-[var(--muted)]">
+            <div className="t-cap text-[var(--muted)]">
               {strings.ticketTitle} · {ticketLines.reduce((s, l) => s + l.quantity, 0)} art.
             </div>
-            <div className="font-condensed font-bold text-[22px] leading-none tabular-nums text-[var(--ink)]">
+            <div className="font-bold t-kpi-m leading-none tabular-nums text-[var(--ink)]">
               {totalToPay.toLocaleString('fr-FR')} {businessCurrency}
             </div>
           </div>
@@ -1496,7 +1496,7 @@ export const BoutiqueCaissePanel: React.FC<BoutiqueCaissePanelProps> = ({
             type="button"
             data-no-liquid="true"
             onClick={() => handleCharge(totalToPay, 0)}
-            className="h-[42px] px-4 rounded-[11px] bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)] text-[13.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
+            className="h-[42px] px-4 rounded-[11px] bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)] t-label font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0 transition-colors"
           >
             <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
             <span>{strings.chargeCta(totalToPay.toLocaleString('fr-FR'))}</span>

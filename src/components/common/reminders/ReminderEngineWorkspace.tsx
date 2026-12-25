@@ -1,22 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Bell,
-  Clock,
-  ExternalLink,
-  FileText,
-  Info,
-  MessageCircle,
-  Moon,
-  Play,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Send,
-  ShieldBan,
-  AlertTriangle,
-  CheckCircle2,
-  Wifi,
-} from 'lucide-react';
+import { Clock, ExternalLink, FileText, Info, MessageCircle, Moon, Play, RefreshCw, RotateCcw, Search, Send, ShieldBan, AlertTriangle, CheckCircle2, Wifi } from 'lucide-react';
 import {
   shallowEqualObjects,
   useAtriumActions,
@@ -448,13 +431,6 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
         className="bg-[var(--panel)] p-[var(--pod-pad,18px)] flex flex-col gap-2"
       >
         <div className="flex items-center gap-3">
-          <div
-            data-sq="tile"
-            style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-            className="w-10 h-10 flex items-center justify-center shrink-0"
-          >
-            <Bell size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
           <div className="flex flex-col">
             <h2 className="t-pod text-[var(--ink)]">
               {t('phase2_reminder_title', language)}
@@ -487,26 +463,9 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
       >
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s3,12px)]">
           <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-              className="w-10 h-10 flex items-center justify-center shrink-0"
-            >
-              <Bell size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="t-pod text-[var(--ink)] truncate">
-                {t('phase2_reminder_title', language)}
-              </h2>
-              <p className="t-cap text-[var(--muted)] truncate">
-                {L(
-                  `${orderedRules.length} sector trigger rule(s) · auto-scans daily on session start`,
-                  `${orderedRules.length} règle(s) métier · analyse automatique au démarrage de session`,
-                  `${orderedRules.length} قاعدة مخصصة للنشاط · فحص تلقائي عند بدء الجلسة`
-                )}
-              </p>
-            </div>
+            <h2 className="t-pod text-[var(--ink)] truncate">
+              {t('phase2_reminder_title', language)}
+            </h2>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -565,12 +524,12 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
           </span>
           <span
             className={`px-2.5 py-0.5 rounded-md t-cap font-medium inline-flex items-center gap-1 ${
-              gatewayReadiness.email
-                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                : gatewayReadiness.emailNeedsAttention
-                ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-                : 'bg-[var(--chip)] text-[var(--muted)]'
-            }`}
+ gatewayReadiness.email
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : gatewayReadiness.emailNeedsAttention
+ ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
           >
             {gatewayReadiness.email ? (
               <CheckCircle2 size={13} aria-hidden="true" />
@@ -640,7 +599,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
               value={qhStart}
               aria-label={L('Quiet hours start time', 'Début heures calmes', 'بداية ساعات الهدوء')}
               onChange={(e) => setQhStart(e.target.value)}
-              className="bg-transparent text-sm font-medium tabular-nums text-[var(--ink)] outline-none disabled:opacity-60"
+              className="bg-transparent t-body font-medium tabular-nums text-[var(--ink)] outline-none disabled:opacity-60"
             />
           </label>
 
@@ -654,7 +613,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
               value={qhEnd}
               aria-label={L('Quiet hours end time', 'Fin heures calmes', 'نهاية ساعات الهدوء')}
               onChange={(e) => setQhEnd(e.target.value)}
-              className="bg-transparent text-sm font-medium tabular-nums text-[var(--ink)] outline-none disabled:opacity-60"
+              className="bg-transparent t-body font-medium tabular-nums text-[var(--ink)] outline-none disabled:opacity-60"
             />
           </label>
 
@@ -756,7 +715,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                       <div className="t-small font-medium text-[var(--ink)]">
                         {eventLabel}
                       </div>
-                      <div className="font-mono text-[11px] text-[var(--muted)]">
+                      <div className="tabular-nums t-small text-[var(--muted)]">
                         {meta.eventType}
                       </div>
                     </td>
@@ -860,11 +819,11 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                                   handleToggleChannel(rule.eventType, rule.channels, ch.id);
                                 }
                               }}
-                              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
-                                active
-                                  ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                                  : 'bg-[var(--panel)] text-[var(--muted)] hover:text-[var(--ink)]'
-                              }`}
+                              className={`px-2.5 py-1 rounded-md t-small font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--panel)] text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                             >
                               {ch.label}
                             </button>
@@ -942,7 +901,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
       >
         <div data-sq="card" className="bg-[var(--card)] overflow-hidden" dir={isAr ? 'rtl' : 'ltr'}>
           {/* Explanatory Banner */}
-          <div className="px-4 py-3 border-b border-[var(--atr-divider)] bg-[var(--panel)] flex items-start gap-2.5 text-xs text-[var(--ink)]">
+          <div className="px-4 py-3 border-b border-[var(--atr-divider)] bg-[var(--panel)] flex items-start gap-2.5 t-small text-[var(--ink)]">
             <Info size={16} strokeWidth={2} aria-hidden="true" className="shrink-0 mt-0.5 text-[var(--muted)]" />
             <span>
               {L(
@@ -956,7 +915,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
           {/* Sticky Progress Bar & Next Client Action */}
           <div className="sticky top-0 z-10 px-4 py-3 border-b border-[var(--atr-divider)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-col gap-1.5 flex-1 min-w-0">
-              <div className="flex items-center justify-between gap-2 text-xs font-semibold text-[var(--ink)] tabular-nums">
+              <div className="flex items-center justify-between gap-2 t-small font-semibold text-[var(--ink)] tabular-nums">
                 <span data-testid="whatsapp-checklist-progress-label">
                   {L(
                     `${waSentCount} of ${waChecklistItems.length} sent`,
@@ -988,7 +947,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
               data-testid="whatsapp-checklist-next-btn"
               disabled={readOnly || !nextUnsentChecklistItem}
               onClick={handleJumpToNextChecklistClient}
-              className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] text-xs font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)]"
+              className="min-h-[44px] px-4 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-small font-semibold inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)]"
             >
               <span>{L('Next client', 'Client suivant', 'العميل التالي')}</span>
             </button>
@@ -1001,7 +960,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
           {waPopupFallback && (
             <div
               aria-live="polite"
-              className="px-4 py-3 border-b border-[var(--atr-divider)] bg-[var(--warn-bg)] text-[var(--warn-fg)] text-xs flex flex-wrap items-center justify-between gap-2"
+              className="px-4 py-3 border-b border-[var(--atr-divider)] bg-[var(--warn-bg)] text-[var(--warn-fg)] t-small flex flex-wrap items-center justify-between gap-2"
             >
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <AlertTriangle size={15} aria-hidden="true" />
@@ -1024,7 +983,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
           )}
 
           {waChecklistItems.length === 0 ? (
-            <div className="p-6 text-center text-xs text-[var(--muted)]">
+            <div className="p-6 text-center t-small text-[var(--muted)]">
               {L(
                 'No WhatsApp reminders queued yet. Run a reminder scan to build today’s checklist.',
                 'Aucun rappel WhatsApp en attente. Lancez une analyse pour générer la liste du jour.',
@@ -1064,8 +1023,8 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                         }}
                         data-testid={`whatsapp-checklist-row-${item.log.id}`}
                         className={`transition-colors ${
-                          isFocused ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
-                        }`}
+ isFocused ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+ }`}
                       >
                         <td className="py-2.5 px-4">
                           <div className="t-small font-medium text-[var(--ink)]">{item.clientName}</div>
@@ -1075,23 +1034,23 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                           {item.phoneDisplay}
                         </td>
                         <td className="py-2.5 px-3">
-                          <p className="text-xs text-[var(--muted)] max-w-[320px] line-clamp-2">
+                          <p className="t-small text-[var(--muted)] max-w-[320px] line-clamp-2">
                             {item.log.message}
                           </p>
                         </td>
                         <td className="py-2.5 px-3 whitespace-nowrap">
                           {item.waStatus === 'sent' ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--ok-bg)] text-[var(--ok-fg)] text-xs font-medium">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--ok-bg)] text-[var(--ok-fg)] t-small font-medium">
                               <CheckCircle2 size={14} aria-hidden="true" />
                               <span>{L('Sent', 'Envoyé', 'مرسل')}</span>
                             </span>
                           ) : item.waStatus === 'opened' ? (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--warn-bg)] text-[var(--warn-fg)] text-xs font-medium">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--warn-bg)] text-[var(--warn-fg)] t-small font-medium">
                               <ExternalLink size={14} aria-hidden="true" />
                               <span>{L('Opened', 'Ouvert', 'مفتوح')}</span>
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--chip)] text-[var(--muted)] text-xs font-medium">
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[var(--chip)] text-[var(--muted)] t-small font-medium">
                               <Clock size={14} aria-hidden="true" />
                               <span>{L('To send', 'À envoyer', 'للإرسال')}</span>
                             </span>
@@ -1104,7 +1063,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                                 type="button"
                                 disabled={readOnly || !item.phoneValid}
                                 onClick={() => handleOpenWhatsAppChecklistRow(item)}
-                                className="min-h-[44px] px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
+                                className="min-h-[44px] px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500"
                               >
                                 <MessageCircle size={15} aria-hidden="true" />
                                 <span>{L('Open in WhatsApp', 'Ouvrir WhatsApp', 'فتح واتساب')}</span>
@@ -1116,7 +1075,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                                   type="button"
                                   disabled={readOnly}
                                   onClick={() => handleConfirmChecklistRowSent(item, true)}
-                                  className="min-h-[44px] px-3 rounded-xl bg-[var(--ok-bg)] text-[var(--ok-fg)] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                                  className="min-h-[44px] px-3 rounded-xl bg-[var(--ok-bg)] text-[var(--ok-fg)] t-small font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                                 >
                                   <CheckCircle2 size={14} aria-hidden="true" />
                                   <span>{L('Yes, sent', 'Oui, envoyé', 'نعم، تم')}</span>
@@ -1125,7 +1084,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                                   type="button"
                                   disabled={readOnly}
                                   onClick={() => handleConfirmChecklistRowSent(item, false)}
-                                  className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] border border-[var(--atr-divider)] text-[var(--ink)] text-xs font-medium cursor-pointer"
+                                  className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] border border-[var(--atr-divider)] text-[var(--ink)] t-small font-medium cursor-pointer"
                                 >
                                   {L('Not yet', 'Pas encore', 'ليس بعد')}
                                 </button>
@@ -1181,11 +1140,11 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                   key={tab.id}
                   type="button"
                   onClick={() => setStatusFilter(tab.id)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
-                    statusFilter === tab.id
-                      ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
-                      : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                  }`}
+                  className={`px-3 py-1.5 t-small font-medium rounded-md whitespace-nowrap shrink-0 transition-colors cursor-pointer tabular-nums ${
+ statusFilter === tab.id
+ ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                 >
                   {tab.label} ({tab.count})
                 </button>
@@ -1202,7 +1161,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                 onChange={(e) => setLogSearch(e.target.value)}
                 placeholder={L('Filter entity or key…', 'Filtrer entité ou clé…', 'تصفية السجل…')}
                 aria-label={L('Search delivery log', 'Rechercher dans le journal', 'بحث في سجل التذكيرات')}
-                className="w-full ps-8 pe-3 py-1.5 rounded-lg border border-[var(--atr-divider)] bg-[var(--panel)] text-xs text-[var(--ink)] outline-none"
+                className="w-full ps-8 pe-3 py-1.5 rounded-lg border border-[var(--atr-divider)] bg-[var(--panel)] t-small text-[var(--ink)] outline-none"
               />
             </div>
           </div>
@@ -1257,7 +1216,7 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
                         {log.channel}
                       </td>
                       <td className="py-2.5 px-3">{renderLogStatus(log.status)}</td>
-                      <td className="py-2.5 px-3 font-mono text-[11px] text-[var(--muted)] max-w-[220px] truncate">
+                      <td className="py-2.5 px-3 tabular-nums t-small text-[var(--muted)] max-w-[220px] truncate">
                         {log.idempotencyKey}
                       </td>
                       <td className="py-2.5 px-4 text-end t-cap text-[var(--muted)] tabular-nums whitespace-nowrap">

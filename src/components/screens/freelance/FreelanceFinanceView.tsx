@@ -1,19 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Wallet,
-  Plus,
-  ShieldCheck,
-  X,
-  Trash2,
-  Pin,
-  CheckCircle2,
-  Eye,
-  BadgeCheck,
-  AlertTriangle,
-  Upload,
-  FileCheck2,
-  SlidersHorizontal,
-} from 'lucide-react';
+import { Wallet, Plus, X, Trash2, Pin, CheckCircle2, Eye, BadgeCheck, AlertTriangle, Upload, FileCheck2, SlidersHorizontal } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -913,7 +899,6 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="t-label font-semibold text-[var(--ink)]">
                 {isAr
                   ? 'الاحتياطي الضريبي ومحاكاة الأرباح الصافية'
@@ -1009,7 +994,6 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BadgeCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="t-label font-semibold text-[var(--ink)]">
                 {t('free_depth_ae_pod_title', language)}
               </h3>
@@ -1087,12 +1071,12 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
                 <div className="h-2.5 w-full rounded-full bg-[var(--chip)] overflow-hidden">
                   <div
                     className={`h-full rounded-full transition-all ${
-                      aeSummary.isOverCeiling
-                        ? 'bg-rose-600'
-                        : aeSummary.isApproachingCeiling
-                        ? 'bg-amber-500'
-                        : 'bg-[var(--pri)]'
-                    }`}
+ aeSummary.isOverCeiling
+ ? 'bg-rose-600'
+ : aeSummary.isApproachingCeiling
+ ? 'bg-amber-500'
+ : 'bg-[var(--pri)]'
+ }`}
                     style={{ width: `${Math.min(100, Math.max(0, aeSummary.utilizationPct))}%` }}
                   />
                 </div>
@@ -1197,7 +1181,7 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
               <button
                 type="button"
                 onClick={handleBatchDeleteExpenses}
-                className="h-8 px-3 rounded-full bg-rose-600 hover:bg-rose-700 text-white t-small font-semibold flex items-center gap-2 transition-colors cursor-pointer"
+                className="h-8 px-3 rounded-full bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{isAr ? 'حذف المحدد' : isFr ? 'Supprimer' : 'Batch Delete'}</span>

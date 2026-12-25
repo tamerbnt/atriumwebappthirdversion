@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { ShoppingBag } from 'lucide-react';
+
 import {
   selectCurrentProductsFromState,
   shallowEqualObjects,
@@ -49,7 +49,6 @@ export const MembershipShopView: React.FC = React.memo(() => {
   return (
     <BoutiqueWorkspace
       category="membership_session"
-      headerIcon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
       headerTitle={
         isAr
           ? 'المتجر'

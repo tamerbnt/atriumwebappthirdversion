@@ -458,22 +458,19 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
   return (
     <div
       data-guide-target="settings-guide-docs"
-      className="flex flex-col gap-[var(--pod-gap,24px)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]"
+      className="flex flex-col gap-[var(--pod-gap,24px)]"
     >
       {/* Header — Home screen typography, spacing, and monochrome surface rules */}
       <div className="flex flex-col gap-[var(--card-gap,12px)]">
         <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s4,16px)] min-w-0">
           <div className="flex flex-col gap-[var(--s2,8px)] min-w-0 text-start">
-            <h2 className="text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)] truncate">
+            <h2 className="t-kpi-m font-semibold normal-case text-[var(--ink)] truncate">
               {pack?.overviewTitle[language] || headingCopy.title}
             </h2>
-            <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[60ch]">
-              {headingCopy.subtitle}
-            </p>
           </div>
 
           <div className="flex items-center gap-[10px] sm:gap-[12px] shrink-0">
-            <span className="text-[13px] font-medium tabular-nums text-[var(--muted)] px-2">
+            <span className="t-label font-medium tabular-nums text-[var(--muted)] px-2">
               {Math.round(overallRatio * 100)}%
             </span>
 
@@ -481,7 +478,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
               type="button"
               data-no-liquid="true"
               onClick={() => guideController.replayTourFull()}
-              className="whitespace-nowrap shrink-0 min-h-[40px] h-[40px] rounded-[12px] px-[18px] bg-[var(--ink)] text-[var(--card)] inline-flex items-center justify-center gap-2 text-[14px] font-semibold tracking-[-0.005em] cursor-pointer transition-opacity duration-150 hover:opacity-88 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+              className="whitespace-nowrap shrink-0 min-h-[40px] h-[40px] rounded-[12px] px-[18px] bg-[var(--ink)] text-[var(--card)] inline-flex items-center justify-center gap-2 t-body font-semibold tracking-[-0.005em] cursor-pointer transition-opacity duration-150 hover:opacity-88 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
             >
               <RotateCcw size={15} strokeWidth={2} aria-hidden="true" />
               <span>{snap.hasCompletedTour ? headingCopy.replay : headingCopy.resume}</span>
@@ -496,10 +493,10 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
           className="rounded-[var(--r-panel,24px)] bg-[var(--card)] border border-[var(--line)] px-4 sm:px-5 py-4 flex items-center justify-between gap-[var(--s3,12px)]"
         >
           <div className="flex flex-col gap-1.5 min-w-0 text-start">
-            <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
+            <div className="t-row font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
               {headingCopy.dotsLabel}
             </div>
-            <div className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] truncate">
+            <div className="t-body font-normal leading-[1.48] text-[var(--muted)] truncate">
               {headingCopy.dotsDesc}
             </div>
           </div>
@@ -533,23 +530,23 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
               >
                 <div className="flex flex-col gap-2 min-w-0 text-start">
                   <div className="flex items-baseline gap-2.5 min-w-0">
-                    <span className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
+                    <span className="t-row font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
                       {mission.title[language] || mission.title.fr}
                     </span>
-                    <span className="text-[12px] font-medium text-[var(--muted)] shrink-0">
+                    <span className="t-cap font-medium text-[var(--muted)] shrink-0">
                       {mission.moduleLabel[language] || mission.moduleLabel.fr}
                     </span>
                   </div>
-                  <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
+                  <p className="t-body font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
                     {mission.body[language] || mission.body.fr}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
                   <span
-                    className={`text-[13px] font-medium ${
-                      isDone ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
-                    }`}
+                    className={`t-label font-medium ${
+ isDone ? 'text-[var(--ink)]' : 'text-[var(--muted)]'
+ }`}
                   >
                     {isDone ? headingCopy.completedBadge : headingCopy.pendingBadge}
                   </span>
@@ -557,7 +554,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     type="button"
                     data-no-liquid="true"
                     onClick={() => guideController.startMission(mission.moduleId)}
-                    className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                    className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] t-label font-medium text-[var(--ink)] inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
                   >
                     <Play size={13} strokeWidth={2} aria-hidden="true" />
                     <span>{headingCopy.startMission}</span>
@@ -597,7 +594,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                 onChange={(e) => setShortcutQuery(e.target.value)}
                 placeholder={shortcutCopy.placeholder}
                 aria-label={shortcutCopy.placeholder}
-                className="w-full h-[36px] ps-9 pe-8 rounded-[10px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] placeholder:text-[var(--muted)] text-[13.5px] focus:outline-none focus:border-[var(--ink)] transition-colors"
+                className="w-full h-[36px] ps-9 pe-8 rounded-[10px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] placeholder:text-[var(--muted)] t-label focus:outline-none focus:border-[var(--ink)] transition-colors"
               />
               {shortcutQuery && (
                 <button
@@ -625,11 +622,11 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setShortcutScope(sc.id)}
-                    className={`px-3 h-[30px] rounded-[8px] text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-all ${
-                      active
-                        ? 'bg-white dark:bg-[#3A3A3C] text-[var(--ink)] font-semibold shadow-[0_2px_5px_rgba(0,0,0,0.08),0_0.5px_1px_rgba(0,0,0,0.06)]'
-                        : 'text-[rgba(23,19,15,0.62)] dark:text-[rgba(255,255,255,0.62)] font-medium hover:text-[var(--ink)]'
-                    }`}
+                    className={`px-3 h-[30px] rounded-[8px] t-label whitespace-nowrap shrink-0 cursor-pointer transition-all ${
+ active
+ ? 'bg-white dark:bg-[#3A3A3C] text-[var(--ink)] font-semibold shadow-[0_2px_5px_rgba(0,0,0,0.08),0_0.5px_1px_rgba(0,0,0,0.06)]'
+ : 'text-[rgba(23,19,15,0.62)] dark:text-[rgba(255,255,255,0.62)] font-medium hover:text-[var(--ink)]'
+ }`}
                   >
                     {sc.label}
                   </button>
@@ -641,7 +638,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
           {/* Hairline-separated shortcut rows */}
           {visibleShortcuts.length === 0 ? (
             <div className="py-8 px-4 flex flex-col items-center justify-center gap-2 text-center border-t border-[var(--line)]">
-              <p className="text-[14px] text-[var(--muted)]">{shortcutCopy.empty}</p>
+              <p className="t-body text-[var(--muted)]">{shortcutCopy.empty}</p>
               {shortcutQuery && (
                 <button
                   type="button"
@@ -649,7 +646,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     setShortcutQuery('');
                     setShortcutScope('all');
                   }}
-                  className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] cursor-pointer"
+                  className="h-[34px] px-3.5 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] t-label font-medium text-[var(--ink)] cursor-pointer"
                 >
                   {shortcutCopy.clear}
                 </button>
@@ -664,14 +661,14 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                 >
                   <div className="min-w-0 flex flex-col gap-1.5 text-start">
                     <div className="flex items-baseline gap-2 min-w-0">
-                      <span className="text-[14.5px] font-medium leading-[1.35] text-[var(--ink)] truncate">
+                      <span className="t-row font-medium leading-[1.35] text-[var(--ink)] truncate">
                         {getShortcutLocalizedText(shortcut.label, language)}
                       </span>
-                      <span className="text-[12px] text-[var(--muted)] shrink-0">
+                      <span className="t-cap text-[var(--muted)] shrink-0">
                         {shortcutCopy.scopeBadge[shortcut.scope]}
                       </span>
                     </div>
-                    <span className="text-[13.5px] leading-[1.5] text-[var(--muted)]">
+                    <span className="t-label leading-[1.5] text-[var(--muted)]">
                       {getShortcutLocalizedText(shortcut.description, language)}
                     </span>
                   </div>
@@ -679,7 +676,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     {shortcut.combos.map((combo, idx) => (
                       <React.Fragment key={`${shortcut.id}-${idx}`}>
                         {idx > 0 && (
-                          <span className="text-[12px] text-[var(--muted)] px-0.5">/</span>
+                          <span className="t-cap text-[var(--muted)] px-0.5">/</span>
                         )}
                         <ShortcutKbd combo={combo} variant="surface" mac={isMac} />
                       </React.Fragment>
@@ -711,13 +708,13 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                 key={doc.id}
                 className="py-5 flex flex-col gap-2 min-w-0 text-start"
               >
-                <div className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
+                <div className="t-row font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
                   {doc.title}
                 </div>
-                <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
+                <p className="t-body font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
                   {doc.summary}
                 </p>
-                <p className="text-[13px] font-normal leading-[1.45] text-[var(--muted)] pt-0.5">
+                <p className="t-label font-normal leading-[1.45] text-[var(--muted)] pt-0.5">
                   {doc.detail}
                 </p>
               </div>
@@ -725,7 +722,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
           </div>
 
           <div className="pt-5 border-t border-[var(--line)] flex flex-col gap-3 text-start">
-            <div className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
+            <div className="t-row font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
               {headingCopy.tourStepsTitle}
             </div>
             <div className="flex flex-wrap gap-2">
@@ -737,7 +734,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     type="button"
                     data-no-liquid="true"
                     onClick={() => guideController.startTour(rawIdx >= 0 ? rawIdx : 0)}
-                    className="px-3 py-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[13px] font-medium text-[var(--ink)] tabular-nums cursor-pointer transition-colors"
+                    className="px-3 py-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] t-label font-medium text-[var(--ink)] tabular-nums cursor-pointer transition-colors"
                   >
                     {idx + 1}. {st.title[language] || st.title.fr}
                   </button>

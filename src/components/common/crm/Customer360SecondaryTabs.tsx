@@ -1,25 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  Award,
-  Building2,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  FilePlus2,
-  Lock,
-  Mail,
-  MessageSquare,
-  Phone,
-  Plus,
-  RefreshCw,
-  Send,
-  ShieldBan,
-  StickyNote,
-  Ticket,
-  Trash2,
-  Wallet,
-} from 'lucide-react';
+import { AlertTriangle, Award, CheckCircle2, Clock, CreditCard, Lock, Mail, MessageSquare, Phone, Plus, RefreshCw, Send, ShieldBan, Ticket, Trash2, Wallet } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -111,8 +91,7 @@ const Customer360TasksTab: React.FC<{
   return (
     <div className="space-y-6">
       <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
-        <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-          <StickyNote size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+        <h4 className="m-0 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
           {L('Add Note / Call Log', 'Ajouter une note / compte-rendu', 'إضافة ملاحظة / مكالمة')}
         </h4>
         <LabelSelect
@@ -155,8 +134,7 @@ const Customer360TasksTab: React.FC<{
       </div>
 
       <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
-        <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-          <Clock size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+        <h4 className="m-0 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
           {L('Schedule Follow-Up Task', 'Planifier une relance', 'جدولة مهمة متابعة')}
         </h4>
         <LabelInput
@@ -210,13 +188,13 @@ const Customer360TasksTab: React.FC<{
             {partyTasks.map((task) => (
               <div
                 key={task.id}
-                className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px]"
+                className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] t-body"
               >
                 <div className="min-w-0 space-y-0.5">
                   <div className={task.status === 'done' ? 'line-through opacity-60 font-medium' : 'font-medium text-[var(--ink)]'}>
                     {task.title}
                   </div>
-                  <div className="text-[12px] text-[var(--muted)] tabular-nums">
+                  <div className="t-cap text-[var(--muted)] tabular-nums">
                     {task.channel} · {task.dueAt.slice(0, 10)} · {task.status}
                   </div>
                 </div>
@@ -240,10 +218,10 @@ const Customer360TasksTab: React.FC<{
           <div className="pt-2 border-t border-[var(--atr-divider)]">
             {partyNotes.slice(0, 6).map((n) => (
               <div key={n.id} className="atr-cv-auto py-3 border-b last:border-b-0 border-[var(--atr-divider)] space-y-1">
-                <div className="text-[12px] text-[var(--muted)]">
+                <div className="t-cap text-[var(--muted)]">
                   <span className="capitalize font-medium">{n.noteType}</span> · {n.authorName} · {n.createdAt.slice(0, 10)}
                 </div>
-                <div className="text-[13.5px] text-[var(--ink)] leading-[1.45]">{n.body}</div>
+                <div className="t-label text-[var(--ink)] leading-[1.45]">{n.body}</div>
               </div>
             ))}
           </div>
@@ -402,7 +380,7 @@ const Customer360CommsTab: React.FC<{
         {activeParty.optOutAll && (
           <div
             data-testid="crm-optout-alert"
-            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 text-[var(--atr-danger)] text-[13px] font-medium leading-[1.4]"
+            className="flex items-start gap-2.5 p-3.5 rounded-xl bg-rose-500/10 text-[var(--atr-danger)] t-label font-medium leading-[1.4]"
           >
             <ShieldBan size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 mt-0.5" />
             <span>
@@ -416,7 +394,7 @@ const Customer360CommsTab: React.FC<{
         )}
 
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <span className="text-[12.5px] text-[var(--muted)]">
+          <span className="t-cap text-[var(--muted)]">
             {commChannel === 'email'
               ? gatewayStatus.email
                 ? L('Brevo email connected', 'E-mail Brevo connecté', 'بريد Brevo متصل')
@@ -527,15 +505,15 @@ const Customer360CommsTab: React.FC<{
 
         <div className="p-3.5 rounded-xl bg-[var(--card)] text-[var(--ink)] space-y-1.5">
           {previewRender.subject && (
-            <div className="text-[13.5px] font-semibold">{previewRender.subject}</div>
+            <div className="t-label font-semibold">{previewRender.subject}</div>
           )}
-          <div className="text-[13.5px] leading-[1.5] whitespace-pre-wrap" dir={commLang === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="t-label leading-[1.5] whitespace-pre-wrap" dir={commLang === 'ar' ? 'rtl' : 'ltr'}>
             {previewRender.body}
           </div>
           {previewRender.missingVariables.length > 0 && (
             <div
               data-testid="crm-missing-vars-warning"
-              className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[var(--warn-fg)] text-[12px] font-medium"
+              className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[var(--warn-fg)] t-cap font-medium"
             >
               <span>
                 {L('Missing variables:', 'Variables manquantes :', 'متغيرات مفقودة:')}{' '}
@@ -560,11 +538,11 @@ const Customer360CommsTab: React.FC<{
                 key={ch}
                 type="button"
                 onClick={() => setCommChannel(ch)}
-                className={`px-3.5 py-2 rounded-full text-[13px] font-medium cursor-pointer transition-colors ${
-                  commChannel === ch
-                    ? 'bg-[var(--ink)] text-[var(--panel)]'
-                    : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
-                }`}
+                className={`px-3.5 py-2 rounded-full t-label font-medium cursor-pointer transition-colors ${
+ commChannel === ch
+ ? 'bg-[var(--ink)] text-[var(--panel)]'
+ : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
               >
                 {ch === 'whatsapp' ? 'WhatsApp' : 'Email'}
               </button>
@@ -622,12 +600,11 @@ const Customer360CommsTab: React.FC<{
           data-sq-border="none"
           className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-2 border-0"
         >
-          <h4 className="m-0 mb-1 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-            <Phone size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <h4 className="m-0 mb-1 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
             {L('Delivery Log', 'Journal d’envoi', 'سجل الإرسال')}
           </h4>
           {partyComms.length === 0 ? (
-            <p className="text-[13.5px] text-[var(--muted)] m-0 py-3">
+            <p className="t-label text-[var(--muted)] m-0 py-3">
               {L('No outbound messages logged yet.', 'Aucun envoi journalisé.', 'لا توجد رسائل مسجلة بعد.')}
             </p>
           ) : (
@@ -658,7 +635,7 @@ const Customer360CommsTab: React.FC<{
                 return (
                   <div
                     key={log.id}
-                    className="atr-cv-auto flex items-start justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[13.5px]"
+                    className="atr-cv-auto flex items-start justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] t-label"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="font-medium flex items-center gap-1.5 flex-wrap">
@@ -679,21 +656,21 @@ const Customer360CommsTab: React.FC<{
                         <span className="tabular-nums text-[var(--muted)] font-normal">
                           · {log.recipientAddress || '—'}
                         </span>
-                        <span className={`inline-flex items-center gap-1.5 text-[12px] font-medium ${statusTextCls}`}>
+                        <span className={`inline-flex items-center gap-1.5 t-cap font-medium ${statusTextCls}`}>
                           <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                           <span>{statusLabel}</span>
                         </span>
                       </div>
-                      <div className="text-[12px] text-[var(--muted)] tabular-nums">
+                      <div className="t-cap text-[var(--muted)] tabular-nums">
                         {actorName} · {log.createdAt ? `${log.createdAt.slice(0, 10)} ${log.createdAt.slice(11, 16)}` : `#${log.attempts}`}
                       </div>
                       {log.errorMessage && (
-                        <div className="text-[12px] text-[var(--atr-danger)] mt-0.5">
+                        <div className="t-cap text-[var(--atr-danger)] mt-0.5">
                           {log.errorCode ? `[${log.errorCode}] ` : ''}
                           {log.errorMessage}
                         </div>
                       )}
-                      <div className="text-[12.5px] text-[var(--muted)] truncate mt-0.5">
+                      <div className="t-cap text-[var(--muted)] truncate mt-0.5">
                         {log.renderedBody}
                       </div>
                     </div>
@@ -1012,19 +989,18 @@ const Customer360VaultTab: React.FC<{
       {/* Redesigned Wallet & Rewards Panel */}
       <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-            <Wallet size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <h4 className="m-0 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
             {isRegulatedLocked
               ? L('Prepaid Cash Avoir (Deposit Account)', 'Compte Avoir Cash Prépayé', 'حساب الرصيد النقدي المسبق')
               : L('Unified Wallet & Rewards', 'Portefeuille Unifié & Fidélité', 'المحفظة الموحدة والمكافآت')}
           </h4>
           {isRegulatedLocked ? (
-            <span className="text-[12px] text-[var(--warn-fg)] flex items-center gap-1.5 font-medium">
+            <span className="t-cap text-[var(--warn-fg)] flex items-center gap-1.5 font-medium">
               <Lock size={13} strokeWidth={1.85} aria-hidden="true" />
               {L('Promotional rewards locked', 'Fidélité promo verrouillée', 'المكافآت مقفلة مهنياً')}
             </span>
           ) : activeTier ? (
-            <span className="text-[12px] font-medium text-[var(--ink)] flex items-center gap-1.5">
+            <span className="t-cap font-medium text-[var(--ink)] flex items-center gap-1.5">
               <Award size={13} strokeWidth={1.85} aria-hidden="true" className="text-[var(--muted)]" />
               {activeTier.name} ({activeTier.pointsMultiplier}x)
             </span>
@@ -1034,24 +1010,24 @@ const Customer360VaultTab: React.FC<{
         {/* 4 Separated Balances — comfortable 2-col grid in drawer */}
         <div className={`grid grid-cols-1 ${isRegulatedLocked ? '' : 'sm:grid-cols-2'} gap-2.5`}>
           <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
-            <div className="text-[12px] text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash (Dépôt)', 'الرصيد النقدي المسبق')}</div>
-            <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{avoirDzd.toLocaleString('en-US')} DA</div>
+            <div className="t-cap text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash (Dépôt)', 'الرصيد النقدي المسبق')}</div>
+            <div className="mt-1 t-pod font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{avoirDzd.toLocaleString('en-US')} DA</div>
           </div>
           {!isRegulatedLocked && (
             <>
               <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
-                <div className="text-[12px] text-[var(--muted)]">{L('Reward Credit', 'Crédit Récompense', 'رصيد المكافآت')}</div>
-                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
+                <div className="t-cap text-[var(--muted)]">{L('Reward Credit', 'Crédit Récompense', 'رصيد المكافآت')}</div>
+                <div className="mt-1 t-pod font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
                   {creditDzd.toLocaleString('en-US')} DA
                 </div>
               </div>
               <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
-                <div className="text-[12px] text-[var(--muted)]">{L('Points Balance', 'Points Fidélité', 'رصيد النقاط')}</div>
-                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{pointsAvail.toLocaleString('en-US')} pts</div>
+                <div className="t-cap text-[var(--muted)]">{L('Points Balance', 'Points Fidélité', 'رصيد النقاط')}</div>
+                <div className="mt-1 t-pod font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">{pointsAvail.toLocaleString('en-US')} pts</div>
               </div>
               <div className="px-3.5 py-3 rounded-xl bg-[var(--card)] border-0">
-                <div className="text-[12px] text-[var(--muted)]">{L('Stamps & Vouchers', 'Tampons & Bons', 'الأختام والقسائم')}</div>
-                <div className="mt-1 text-[17px] font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
+                <div className="t-cap text-[var(--muted)]">{L('Stamps & Vouchers', 'Tampons & Bons', 'الأختام والقسائم')}</div>
+                <div className="mt-1 t-pod font-semibold tabular-nums tracking-[-0.02em] rtl:tracking-normal">
                   {walletAvail.stampsCount} ★ · {partyVouchers.length} 🎫
                 </div>
               </div>
@@ -1061,7 +1037,7 @@ const Customer360VaultTab: React.FC<{
 
         {/* Expiring Soon Breakdown */}
         {!isRegulatedLocked && expiringSoonLots.length > 0 && (
-          <div className="px-3.5 py-2.5 rounded-xl bg-amber-500/10 text-[12.5px] text-[var(--warn-fg)] flex items-center justify-between gap-2">
+          <div className="px-3.5 py-2.5 rounded-xl bg-amber-500/10 t-cap text-[var(--warn-fg)] flex items-center justify-between gap-2">
             <span className="flex items-center gap-2 font-medium">
               <Clock size={14} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
               {L(
@@ -1080,7 +1056,7 @@ const Customer360VaultTab: React.FC<{
         {!isRegulatedLocked && rewardsActive && (
           <div className="space-y-2 pt-1">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[12.5px] font-medium text-[var(--muted)] flex items-center gap-1.5">
+              <span className="t-cap font-medium text-[var(--muted)] flex items-center gap-1.5">
                 <Ticket size={14} strokeWidth={1.85} aria-hidden="true" />
                 {L('Personal Vouchers', 'Bons Personnels', 'القسائم الشخصية')}
               </span>
@@ -1105,7 +1081,7 @@ const Customer360VaultTab: React.FC<{
                 {partyVouchers.map((v) => (
                   <span
                     key={v.id}
-                    className="px-2.5 py-1 rounded-lg bg-[var(--card)] text-[12px] font-medium tabular-nums"
+                    className="px-2.5 py-1 rounded-lg bg-[var(--card)] t-cap font-medium tabular-nums"
                   >
                     {v.codeDisplay} ·{' '}
                     {v.rewardKind === 'discount_percent'
@@ -1120,7 +1096,7 @@ const Customer360VaultTab: React.FC<{
 
         {/* Guarded Manual Grant / Deposit Form */}
         <form onSubmit={handleManualGrantSubmit} className="space-y-3 pt-3 border-t border-[var(--atr-divider)]">
-          <div className="text-[12.5px] font-medium text-[var(--muted)]">
+          <div className="t-cap font-medium text-[var(--muted)]">
             {isRegulatedLocked
               ? L('Record Prepaid Cash Avoir Deposit', 'Enregistrer Dépôt Avoir Cash', 'تسجيل إيداع نقدي مسبق')
               : L('Guarded Manual Grant / Deposit (PIN & Audit Logged)', 'Attribution Manuelle Sécurisée (PIN & Audit)', 'منح يدوي مؤمّن (رمز سري وسجل تدقيق)')}
@@ -1242,13 +1218,13 @@ const Customer360VaultTab: React.FC<{
 
         {grantFeedback && (
           <div
-            className={`px-3.5 py-2.5 rounded-xl text-[12.5px] font-medium flex items-center gap-2 ${
-              grantFeedback.tone === 'error'
-                ? 'bg-rose-500/10 text-[var(--err-fg)]'
-                : grantFeedback.tone === 'info'
-                ? 'bg-amber-500/10 text-[var(--warn-fg)]'
-                : 'bg-emerald-500/10 text-[var(--ok-fg)]'
-            }`}
+            className={`px-3.5 py-2.5 rounded-xl t-cap font-medium flex items-center gap-2 ${
+ grantFeedback.tone === 'error'
+ ? 'bg-rose-500/10 text-[var(--err-fg)]'
+ : grantFeedback.tone === 'info'
+ ? 'bg-amber-500/10 text-[var(--warn-fg)]'
+ : 'bg-emerald-500/10 text-[var(--ok-fg)]'
+ }`}
           >
             {grantFeedback.tone === 'error' ? (
               <AlertTriangle size={15} strokeWidth={1.85} aria-hidden="true" className="shrink-0" />
@@ -1265,7 +1241,7 @@ const Customer360VaultTab: React.FC<{
             {partyLedger.slice(0, 8).map((l) => (
               <div
                 key={l.id}
-                className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[12.5px] text-[var(--ink)] tabular-nums"
+                className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] t-cap text-[var(--ink)] tabular-nums"
               >
                 <span className="truncate text-[var(--muted)]">
                   {l.entryType} · {l.currencyKind}
@@ -1284,7 +1260,7 @@ const Customer360VaultTab: React.FC<{
               partyWallets.slice(0, 5).map((w) => (
                 <div
                   key={w.id}
-                  className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[12.5px] text-[var(--ink)]"
+                  className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] t-cap text-[var(--ink)]"
                 >
                   <span className="text-[var(--muted)] truncate">{w.note || w.entryType}</span>
                   <span className="font-medium tabular-nums shrink-0">
@@ -1300,8 +1276,7 @@ const Customer360VaultTab: React.FC<{
       {/* Relationships (Company <-> Contact / Family / Fleet) */}
       {hydrated && (
         <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
-          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-            <Building2 size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <h4 className="m-0 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
             {L('Company, Family & Fleet Graph', 'Contacts Liés / Famille / Flotte', 'العلاقات والشركات المرتبطة')}
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1373,11 +1348,11 @@ const Customer360VaultTab: React.FC<{
                 return (
                   <div
                     key={rel.id}
-                    className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[13.5px] text-[var(--ink)]"
+                    className="atr-cv-auto flex items-center justify-between gap-3 py-3 border-b last:border-b-0 border-[var(--atr-divider)] t-label text-[var(--ink)]"
                   >
                     <div className="min-w-0">
                       <span className="font-medium">{other?.displayName || otherId}</span>{' '}
-                      <span className="text-[12px] text-[var(--muted)]">
+                      <span className="t-cap text-[var(--muted)]">
                         · {rel.relationshipKind.replace('_', ' ')}
                         {rel.roleTitle ? ` (${rel.roleTitle})` : ''}
                       </span>
@@ -1401,8 +1376,7 @@ const Customer360VaultTab: React.FC<{
       {/* Client Document Vault & Custom Fields */}
       {hydrated && (
         <div data-sq="card" data-sq-border="none" className="p-4 sm:p-5 rounded-2xl bg-[var(--panel)] text-[var(--ink)] space-y-4 border-0">
-          <h4 className="m-0 font-semibold text-[13px] text-[var(--muted)] flex items-center gap-2">
-            <FilePlus2 size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <h4 className="m-0 font-semibold t-label text-[var(--muted)] flex items-center gap-2">
             {L('KYC & Client Document Vault', 'Coffre Documentaire KYC / Contrats', 'خزينة الوثائق والمرفقات')}
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1424,7 +1398,7 @@ const Customer360VaultTab: React.FC<{
             <Button type="button" tone="soft" size={34} onClick={handleRegisterVaultEntry}>
               {L('Register', 'Indexer', 'تسجيل')}
             </Button>
-            <label className="inline-flex items-center justify-center min-h-[34px] px-3.5 rounded-xl bg-[var(--ink)] text-[var(--panel)] text-[13px] font-medium cursor-pointer hover:opacity-90 transition-opacity">
+            <label className="inline-flex items-center justify-center min-h-[34px] px-3.5 rounded-xl bg-[var(--ink)] text-[var(--panel)] t-label font-medium cursor-pointer hover:opacity-90 transition-opacity">
               {L('Upload', 'Fichier', 'رفع')}
               <input type="file" className="hidden" onChange={handleVaultFilePick} />
             </label>
@@ -1432,9 +1406,9 @@ const Customer360VaultTab: React.FC<{
           {partyAttachments.length > 0 && (
             <div className="pt-2 border-t border-[var(--atr-divider)]">
               {partyAttachments.map((att) => (
-                <div key={att.id} className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[13px] text-[var(--ink)]">
+                <div key={att.id} className="atr-cv-auto flex items-center justify-between gap-2 py-2.5 border-b last:border-b-0 border-[var(--atr-divider)] t-label text-[var(--ink)]">
                   <span className="font-medium truncate">{att.fileName}</span>
-                  <span className="text-[12px] text-[var(--muted)] tabular-nums shrink-0">
+                  <span className="t-cap text-[var(--muted)] tabular-nums shrink-0">
                     {Math.max(1, Math.round(att.sizeBytes / 1024))} KB · {att.createdAt.slice(0, 10)}
                   </span>
                 </div>
@@ -1444,7 +1418,7 @@ const Customer360VaultTab: React.FC<{
 
           {/* Custom Fields Section */}
           <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
-            <div className="text-[13px] font-semibold text-[var(--muted)] flex items-center gap-2">
+            <div className="t-label font-semibold text-[var(--muted)] flex items-center gap-2">
               <CreditCard size={15} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
               {L('Custom CRM Fields', 'Champs personnalisés CRM', 'حقول CRM مخصصة')}
             </div>

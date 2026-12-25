@@ -83,10 +83,10 @@ export const KineticRowFan: React.FC<KineticRowFanProps> = React.memo(({
             disabled={action.disabled}
             style={{ '--i': staggerIdx } as React.CSSProperties}
             className={`act border-0 bg-[var(--chip)] text-[var(--ink)] disabled:opacity-40 disabled:cursor-not-allowed ${
-              action.disabled ? 'cursor-not-allowed' : 'cursor-pointer'
-            } ${
-              action.isDanger ? 'act-danger' : ''
-            } ${className}`}
+ action.disabled ? 'cursor-not-allowed' : 'cursor-pointer'
+ } ${
+ action.isDanger ? 'act-danger' : ''
+ } ${className}`}
             aria-label={action.label}
             title={action.tooltip || action.label}
             onClick={(e) => {

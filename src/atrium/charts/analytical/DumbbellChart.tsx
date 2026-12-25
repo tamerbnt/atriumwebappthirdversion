@@ -150,8 +150,8 @@ export const DumbbellChart: React.FC<DumbbellChartProps> = React.memo(
                 onFocus={() => setHoveredIdx(idx)}
                 onBlur={() => setHoveredIdx(null)}
                 className={`ax-plot-focus ax-row-stack grid grid-cols-[minmax(76px,98px)_minmax(0,1fr)_auto] items-center gap-[var(--s3,12px)] px-[var(--s2,8px)] py-[var(--s1,4px)] rounded-[var(--r-ctl-sm,10px)] cursor-pointer transition-[background-color,opacity] duration-150 ${
-                  isHovered ? 'bg-[var(--ax-soft)]' : ''
-                }`}
+ isHovered ? 'bg-[var(--ax-soft)]' : ''
+ }`}
                 style={{ opacity: isDim ? 0.4 : 1 }}
               >
                 <span
@@ -217,12 +217,12 @@ export const DumbbellChart: React.FC<DumbbellChartProps> = React.memo(
                   </span>
                   <span
                     className={`ax-chip ${
-                      row.improved === null
-                        ? 'ax-chip-neutral'
-                        : row.improved
-                          ? 'ax-chip-ok'
-                          : 'ax-chip-neutral'
-                    }`}
+ row.improved === null
+ ? 'ax-chip-neutral'
+ : row.improved
+ ? 'ax-chip-ok'
+ : 'ax-chip-neutral'
+ }`}
                   >
                     <span aria-hidden="true">
                       {row.diff > 0 ? '▲' : row.diff < 0 ? '▼' : '•'}

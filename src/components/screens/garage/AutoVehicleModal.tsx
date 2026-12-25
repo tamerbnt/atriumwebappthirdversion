@@ -286,13 +286,6 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"
-            >
-              <Car size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {vehicleToEdit
@@ -358,7 +351,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
           </div>
 
           {isFleet && (
-            <div className=" pt-4 space-y-2.5">
+            <div className="pt-4 space-y-2.5">
               <div className="flex items-center gap-2 t-small font-semibold text-[var(--ink)]">
                 <Building2 size={18} strokeWidth={1.8} aria-hidden="true" />
                 <span>{isAr ? 'حساب أسطول الشركة المتعاقدة' : 'Compte Flotte Partenaire (Conventionné)'}</span>
@@ -459,7 +452,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
             />
           </div>
 
-          <div className=" pt-4 space-y-3">
+          <div className="pt-4 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <LabelInput
                 field="vehicleOwnerName"
@@ -497,7 +490,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
             />
           </div>
 
-          <div className=" pt-3">
+          <div className="pt-3">
             <button
               type="button"
               aria-expanded={showAdminDocs}

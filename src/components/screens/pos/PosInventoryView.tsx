@@ -1,11 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  Boxes,
-  Barcode,
-  ChevronDown,
-  Layers,
-  ArrowDownUp,
-} from 'lucide-react';
+import { Barcode, ChevronDown, Layers, ArrowDownUp } from 'lucide-react';
 import {
   formatDisclosureSummary,
   resolveInitialDisclosureState,
@@ -319,7 +313,6 @@ export const PosInventoryView: React.FC<PosInventoryViewProps> = ({
         category="pos_inventory"
         headerTitle={L('Inventory', 'Stock', 'المخزون')}
         headerSubtitle={currentBranch?.name}
-        headerIcon={<Boxes size={20} strokeWidth={1.8} aria-hidden="true" />}
         catalogItems={catalogItems}
         initialTab={initialTab}
         verticalTabs={verticalTabs}

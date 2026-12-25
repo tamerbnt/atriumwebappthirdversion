@@ -396,7 +396,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
         <div className="flex flex-wrap items-center justify-between gap-x-[var(--s4,16px)] gap-y-[var(--s2,8px)] w-full px-1 pb-1">
           {/* Left: Home-matched 16px semibold sentence-case heading + Polite aria-live count */}
           <div className="flex items-center gap-[var(--s2,8px)] min-w-[160px] flex-1">
-            <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+            <h2 className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
               {title}
             </h2>
             {liveRegionText && (
@@ -420,10 +420,10 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
       {activeChips.length > 0 && (
         <div
           className={`flex items-center gap-[var(--s2,8px)] flex-wrap ${
-            isSplitLayout ? '' : 'px-1'
-          } text-[13px] leading-[1.35]`}
+ isSplitLayout ? '' : 'px-1'
+ } t-label leading-[1.35]`}
         >
-          <span className="text-[var(--muted)] text-[13px]">
+          <span className="text-[var(--muted)] t-label">
             {language === 'ar'
               ? 'المرشحات النشطة:'
               : language === 'fr'
@@ -434,7 +434,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
             <span
               key={chip.key}
               title={chip.title || chip.label}
-              className="inline-flex items-center gap-[var(--pill-gap,6px)] h-[26px] px-[10px] rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] text-[13px] font-medium"
+              className="inline-flex items-center gap-[var(--pill-gap,6px)] h-[26px] px-[10px] rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-label font-medium"
             >
               <span>{chip.label}</span>
               <button
@@ -467,7 +467,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
                   ? 'Réinitialiser tous les filtres'
                   : 'Reset all filters'
               }
-              className="text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer px-[var(--s1,4px)]"
+              className="t-label font-medium text-[var(--muted)] hover:text-[var(--ink)] underline cursor-pointer px-[var(--s1,4px)]"
             >
               {language === 'ar' ? 'إعادة' : language === 'fr' ? 'Effacer' : 'Reset'}
             </button>

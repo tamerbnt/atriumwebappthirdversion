@@ -18,10 +18,10 @@ export interface BusinessBrandTileProps {
 }
 
 const SIZE_MAP: Record<NonNullable<BusinessBrandTileProps['size']>, { box: string; font: string; radius: string; pad: string }> = {
-  xs: { box: 'w-6 h-6', font: 'text-[10px]', radius: 'rounded-[7px]', pad: 'p-[3px]' },
-  sm: { box: 'w-7 h-7', font: 'text-[11px]', radius: 'rounded-[8px]', pad: 'p-[3.5px]' },
-  md: { box: 'w-9 h-9', font: 'text-[13px]', radius: 'rounded-[10px]', pad: 'p-[4px]' },
-  lg: { box: 'w-[52px] h-[52px]', font: 'text-[17px]', radius: 'rounded-[14px]', pad: 'p-1.5' },
+  xs: { box: 'w-6 h-6', font: 't-small', radius: 'rounded-[7px]', pad: 'p-[3px]' },
+  sm: { box: 'w-7 h-7', font: 't-small', radius: 'rounded-[8px]', pad: 'p-[3.5px]' },
+  md: { box: 'w-9 h-9', font: 't-label', radius: 'rounded-[10px]', pad: 'p-[4px]' },
+  lg: { box: 'w-[52px] h-[52px]', font: 't-pod', radius: 'rounded-[14px]', pad: 'p-1.5' },
 };
 
 export const BusinessBrandTile: React.FC<BusinessBrandTileProps> = ({

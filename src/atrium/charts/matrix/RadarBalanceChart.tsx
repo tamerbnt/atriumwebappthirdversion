@@ -209,7 +209,7 @@ export const RadarBalanceChart: React.FC<RadarBalanceChartProps> = React.memo(
                       isActive ? 'fill-[var(--ax-acc)] font-semibold' : 'fill-[var(--ax-sub)]'
                     }
                     style={{
-                      fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                      fontFamily: 'var(--font-ui)',
                       fontSize: '12px',
                       fontWeight: isActive ? 600 : 500,
                     }}

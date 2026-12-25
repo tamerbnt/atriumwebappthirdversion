@@ -1098,8 +1098,8 @@ export const AgricultureParcelsView: React.FC = () => {
                       </span>
                       <span
                         className={`t-small font-semibold tabular-nums ${
-                          isHigh ? 'text-red-600 dark:text-red-400' : 'text-blue-600 dark:text-blue-400'
-                        }`}
+ isHigh ? 'text-red-600 dark:text-red-400' : 'text-blue-600 dark:text-blue-400'
+ }`}
                       >
                         {pct}% ANRH
                       </span>
@@ -1339,10 +1339,10 @@ export const AgricultureParcelsView: React.FC = () => {
                     </div>
                     <span
                       className={`t-small font-semibold px-2.5 py-1 rounded-full tabular-nums ${
-                        rep.grossMarginDzd >= 0
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
-                      }`}
+ rep.grossMarginDzd >= 0
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
+ }`}
                     >
                       {rep.marginPct}% marge
                     </span>
@@ -1374,10 +1374,10 @@ export const AgricultureParcelsView: React.FC = () => {
                       <span className="text-[var(--muted)]">Marge Nette: </span>
                       <span
                         className={`font-semibold ${
-                          rep.grossMarginDzd >= 0
-                            ? 'text-emerald-600 dark:text-emerald-400'
-                            : 'text-red-600 dark:text-red-400'
-                        }`}
+ rep.grossMarginDzd >= 0
+ ? 'text-emerald-600 dark:text-emerald-400'
+ : 'text-red-600 dark:text-red-400'
+ }`}
                       >
                         {formatMoney(rep.grossMarginDzd, businessCurrency)} ({formatMoney(rep.profitPerHaDzd, businessCurrency)}/ha)
                       </span>

@@ -701,10 +701,10 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
         renderCell: (m) => (
           <span
             className={`inline-flex items-center px-2 py-1 rounded-full t-small font-semibold ${
-              m.status === 'Completed'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-            }`}
+ m.status === 'Completed'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ }`}
           >
             {m.status === 'Completed' ? (isAr ? 'مكتملة' : 'Clôturée') : isAr ? 'في التوزيع' : 'En Tournée'}
           </span>
@@ -1104,14 +1104,14 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
                         >
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--pri)] text-[var(--on-pri)] text-[11px] font-semibold shrink-0">
+                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold shrink-0">
                                 {stop.stopIndex}
                               </span>
                               <span className="font-semibold text-[var(--ink)] truncate">
                                 {stop.trackingCode}
                               </span>
                               {stop.deliveryMode === 'StopDesk' && (
-                                <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-[10px] font-semibold">
+                                <span className="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 t-small font-semibold">
                                   Stop-Desk
                                 </span>
                               )}
@@ -1282,13 +1282,6 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
         >
           <div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0">
             <div className="flex items-center gap-2.5">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold"
-              >
-                <Truck size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)]">
                 {manifestToEdit
                   ? isAr ? 'تعديل ورقة الطريق' : 'Modifier le Manifeste'

@@ -184,8 +184,8 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
               <span
                 key={c}
                 className={`ax-tk text-center ${
-                  active?.c === c ? 'text-[var(--ax-on)] font-semibold' : ''
-                }`}
+ active?.c === c ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
               >
                 {columnPrefix}
                 {c}
@@ -204,8 +204,8 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
             >
               <span
                 className={`ax-tk truncate pe-[var(--s1,4px)] ${
-                  active?.r === r ? 'text-[var(--ax-on)] font-semibold' : ''
-                }`}
+ active?.r === r ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
               >
                 {row.label}
               </span>
@@ -227,8 +227,8 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
                     role="gridcell"
                     aria-selected={isSelected}
                     className={`ax-pop-item h-[26px] rounded-[var(--r-check,6px)] flex items-center justify-center t-small tabular-nums cursor-pointer ${
-                      isSelected ? 'relative z-10' : ''
-                    }`}
+ isSelected ? 'relative z-10' : ''
+ }`}
                     style={{
                       background: cell.bg,
                       color: cell.color,

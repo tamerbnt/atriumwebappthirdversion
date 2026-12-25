@@ -260,7 +260,7 @@ export const StaffTasksInspectorDrawer: React.FC<StaffTasksInspectorDrawerProps>
                       label: (
                         <span className="inline-flex items-center gap-1">
                           <span>{L('Active', 'En cours', 'النشطة')}</span>
-                          <span className="text-[11px] opacity-60 tabular-nums">
+                          <span className="t-small opacity-60 tabular-nums">
                             {stats.activeTasks.length}
                           </span>
                         </span>
@@ -272,7 +272,7 @@ export const StaffTasksInspectorDrawer: React.FC<StaffTasksInspectorDrawerProps>
                       label: (
                         <span className="inline-flex items-center gap-1">
                           <span>{L('Done', 'Terminées', 'المنجزة')}</span>
-                          <span className="text-[11px] opacity-60 tabular-nums">
+                          <span className="t-small opacity-60 tabular-nums">
                             {stats.doneTasks.length}
                           </span>
                         </span>

@@ -684,10 +684,10 @@ export const RealEstateInspectionsView: React.FC<any> = () => {
           return (
             <span
               className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                isEntry
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-              }`}
+ isEntry
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
             >
               {isEntry ? (isAr ? 'معاينة دخول' : 'Entrée') : isAr ? 'معاينة خروج' : 'Sortie'}
             </span>
@@ -1621,7 +1621,7 @@ export const RealEstateInspectionsView: React.FC<any> = () => {
           dir={isAr ? 'rtl' : 'ltr'}
         >
           <div className="flex items-center justify-between gap-3">
-            <h2 className="t-h3 font-semibold text-[var(--ink)]">
+            <h2 className="t-pod font-semibold text-[var(--ink)]">
               {editingInspection
                 ? isAr
                   ? 'تعديل محضر المعاينة'
@@ -1801,12 +1801,9 @@ export const RealEstateInspectionsView: React.FC<any> = () => {
           className="bg-[var(--card)] text-[var(--ink)] p-6 space-y-4 w-full"
           dir={isAr ? 'rtl' : 'ltr'}
         >
-          <div className="flex items-center gap-2 text-[var(--warn-fg)]">
-            <Lock size={20} strokeWidth={2} aria-hidden="true" />
-            <h3 className="t-h3 font-semibold text-[var(--ink)]">
-              {isAr ? 'تأكيد الاعتماد والقفل النهائي' : isEn ? 'Confirm Permanent Lock' : 'Confirmer la validation définitive'}
-            </h3>
-          </div>
+          <h3 className="t-dialog font-semibold text-[var(--ink)]">
+            {isAr ? 'تأكيد الاعتماد والقفل النهائي' : isEn ? 'Confirm Permanent Lock' : 'Confirmer la validation définitive'}
+          </h3>
           <p className="t-small text-[var(--atr-ink-2)]">
             {isAr
               ? `بعد مصادقة محضر "${lockConfirmTarget?.propertyTitle || ''}" وقفله، يصبح غير قابل للتعديل أو الحذف نهائياً.`

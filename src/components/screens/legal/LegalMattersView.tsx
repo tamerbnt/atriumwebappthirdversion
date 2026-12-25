@@ -402,10 +402,10 @@ export const LegalMattersView: React.FC<LegalMattersViewProps> = ({ initialTab }
           return (
             <span
               className={`t-small font-semibold px-2 py-1 rounded-full ${
-                isPublished
-                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                  : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
-              }`}
+ isPublished
+ ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+ : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+ }`}
             >
               {isPublished
                 ? `Publié (${d.conservationVolume || 'Vol.'})`

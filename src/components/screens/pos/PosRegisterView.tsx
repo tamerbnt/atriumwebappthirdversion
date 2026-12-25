@@ -1,22 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveScreenTitle } from '../../../utils/screenTitles';
 import { printActivePrintModal } from '../../../utils/printEngine';
-import {
-  ShoppingBag,
-  UtensilsCrossed,
-  Settings2,
-  Volume2,
-  VolumeX,
-  LockOpen,
-  Printer,
-  Download,
-  FileCode2,
-  Share2,
-  Truck,
-  Package,
-  Store,
-  Wallet,
-} from 'lucide-react';
+import { UtensilsCrossed, Settings2, Volume2, VolumeX, LockOpen, Printer, Download, FileCode2, Share2, Truck, Package, Store, Wallet } from 'lucide-react';
 import {
   selectCurrentBranchFromState,
   selectCurrentBusinessConfigFromState,
@@ -1363,7 +1348,7 @@ export const PosRegisterView: React.FC<PosRegisterViewProps> = ({
         <span
           data-sq="ctl-sm"
           data-sq-border="solid"
-          className="h-8 px-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold bg-[var(--ok-bg)] text-[var(--ok-fg)]"
+          className="h-8 px-2.5 inline-flex items-center gap-1.5 t-cap font-semibold bg-[var(--ok-bg)] text-[var(--ok-fg)]"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-current" />
           <span>{L('Drawer Open', 'Caisse ouverte', 'الدرج مفتوح')}</span>
@@ -1416,7 +1401,7 @@ export const PosRegisterView: React.FC<PosRegisterViewProps> = ({
               <span
                 data-sq="ctl-sm"
                 data-sq-border="solid"
-                className="h-7 px-2.5 inline-flex items-center gap-1.5 text-[12px] font-semibold bg-[var(--atr-hl)] text-[var(--brand-text)]"
+                className="h-7 px-2.5 inline-flex items-center gap-1.5 t-cap font-semibold bg-[var(--atr-hl)] text-[var(--brand-text)]"
               >
                 <UtensilsCrossed size={20} strokeWidth={1.8} aria-hidden="true" />
                 <span>{selectedTable.label}</span>
@@ -1455,7 +1440,6 @@ export const PosRegisterView: React.FC<PosRegisterViewProps> = ({
         category="pos_inventory"
         headerTitle={resolveScreenTitle('pos_inventory', 'shop', language)}
         headerSubtitle={currentBranch?.name}
-        headerIcon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
         headerSecondaryActions={headerSecondaryActions}
         catalogItems={catalogItems}
         initialTab={mappedInitialTab}
@@ -1717,7 +1701,7 @@ export const PosRegisterView: React.FC<PosRegisterViewProps> = ({
                     </div>
                     <div className="pt-2 text-center space-y-2">
                       {taxContext.isIfu && (
-                        <div className="text-[10px] font-semibold text-black/75">
+                        <div className="t-small font-semibold text-black/75">
                           Régime IFU — TVA non applicable (0 %)
                         </div>
                       )}

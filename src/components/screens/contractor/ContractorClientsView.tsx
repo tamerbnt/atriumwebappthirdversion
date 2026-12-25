@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building, FileCheck, HardHat } from 'lucide-react';
+import { Building, FileCheck } from 'lucide-react';
 import { showToast } from '../../../services/store';
 import { useContractorData } from './contractorData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -24,7 +24,6 @@ export const ContractorClientsView: React.FC = () => {
       tableName="contractor_clients"
       sourceVertical="construction_contractor"
       entityType="member"
-      headerIcon={<HardHat size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('construction_contractor', 'clients', language)}
       subtitle="Marchés publics/privés, agréments CNAS/CACOBATPH, retenues de garantie & situations"
       singularLabel="Partenaire BTP"

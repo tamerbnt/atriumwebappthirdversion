@@ -256,16 +256,16 @@ export const MembershipStaffView: React.FC<any> = () => {
           <div className="flex items-center gap-2">
             <span
               className={`w-2 h-2 rounded-full ${
-                member.status === 'active'
-                  ? isPresent
-                    ? 'bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950'
-                    : 'bg-emerald-500'
-                  : member.status === 'on_leave' || member.status === 'vacation'
-                  ? 'bg-amber-500'
-                  : member.status === 'frozen'
-                  ? 'bg-rose-500'
-                  : 'bg-[var(--muted)]'
-              }`}
+ member.status === 'active'
+ ? isPresent
+ ? 'bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-950'
+ : 'bg-emerald-500'
+ : member.status === 'on_leave' || member.status === 'vacation'
+ ? 'bg-amber-500'
+ : member.status === 'frozen'
+ ? 'bg-rose-500'
+ : 'bg-[var(--muted)]'
+ }`}
             />
             <span className="t-small font-medium text-[var(--ink)]">
               {member.status === 'active'

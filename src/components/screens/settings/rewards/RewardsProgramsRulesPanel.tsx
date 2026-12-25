@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Award,
-  Plus,
-  Sparkles,
-  Power,
-  Trash2,
-  Ticket,
-  Layers,
-  CheckCircle2,
-  Lock,
-} from 'lucide-react';
+import { Award, Plus, Power, Trash2, CheckCircle2, Lock } from 'lucide-react';
 import type {
   Branch,
   BusinessCategory,
@@ -373,7 +363,6 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h4 className="t-card font-semibold text-[var(--ink)]">
               {L('Recommended Trade Recipes', 'Recettes Métier Recommandées', 'قوالب المكافآت الجاهزة')}
             </h4>
@@ -421,7 +410,6 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex items-center justify-between gap-2 pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('Programs & Budget Auto-Pause', 'Programmes & Plafonds Budgétaires', 'البرامج وسقوف الميزانية')}
           </h4>
           <span className="t-cap text-[var(--muted)] tabular-nums">
@@ -474,10 +462,10 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
                       <span className="t-small font-semibold text-[var(--ink)]">{prog.name}</span>
                       <span
                         className={`t-cap font-semibold ${
-                          prog.killSwitchActive || prog.status !== 'active'
-                            ? 'text-[var(--warn-fg)]'
-                            : 'text-[var(--ok-fg)]'
-                        }`}
+ prog.killSwitchActive || prog.status !== 'active'
+ ? 'text-[var(--warn-fg)]'
+ : 'text-[var(--ok-fg)]'
+ }`}
                       >
                         {prog.killSwitchActive
                           ? L('Kill-Switch Paused', 'Suspendu (Urgence)', 'متوقف مؤقتاً')
@@ -794,7 +782,6 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
         {/* Tiers */}
         <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Award size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('VIP Tiers & Multipliers', 'Paliers VIP & Multiplicateurs', 'مستويات الولاء والمضاعفات')}
           </h4>
           {canEdit && (
@@ -857,7 +844,6 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
         {/* Vouchers */}
         <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Ticket size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('One-Time Reward Vouchers', 'Bons Cadeaux & Remises (En ligne)', 'قسائم المكافآت الفردية')}
           </h4>
           {canEdit && (
@@ -910,7 +896,7 @@ export const RewardsProgramsRulesPanel: React.FC<RewardsProgramsRulesPanelProps>
             ) : (
               vouchers.slice(0, 12).map((v) => (
                 <div key={v.id} className="px-3 py-2 rounded-lg bg-[var(--panel)] flex justify-between items-center t-small tabular-nums">
-                  <span className="font-mono font-semibold text-[var(--ink)]">{v.codeDisplay}</span>
+                  <span className="tabular-nums font-semibold text-[var(--ink)]">{v.codeDisplay}</span>
                   <span className="text-[var(--muted)]">
                     {v.rewardKind === 'discount_percent'
                       ? `-${v.rewardValue}%`

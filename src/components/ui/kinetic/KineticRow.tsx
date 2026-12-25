@@ -279,12 +279,12 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
         data-sq-border="solid"
         data-sq-stroke-w={isSelected && !isOpen ? '1.5' : undefined}
         className={`slab ${
-          isOpen
-            ? '!bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
-            : isSelected
-            ? 'bg-[var(--card)] [--sq-stroke:var(--pri)]'
-            : 'bg-[var(--card)] [--sq-stroke:var(--sq-css-row)]'
-        }`}
+ isOpen
+ ? '!bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
+ : isSelected
+ ? 'bg-[var(--card)] [--sq-stroke:var(--pri)]'
+ : 'bg-[var(--card)] [--sq-stroke:var(--sq-css-row)]'
+ }`}
       />
 
       {/* 2. Expanding 4-Column Detail Island (.det + .dc) */}
@@ -321,10 +321,10 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
             onSelect?.(rowIdStr, e);
           }}
           className={`cb c-cb relative w-[var(--check,20px)] h-[var(--check,20px)] grid place-items-center p-0 cursor-pointer ${
-            isSelected
-              ? 'bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
-              : 'bg-[var(--card)] [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
-          }`}
+ isSelected
+ ? 'bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
+ }`}
         >
           <span className="inline-flex items-center justify-center shrink-0 text-[var(--on-pri)]">
             <Check size={16} strokeWidth={2.4} data-icon-role="checklist-check" aria-hidden="true" className={`transition-opacity duration-120 ${isSelected ? 'opacity-100' : 'opacity-0'}`} />
@@ -352,7 +352,7 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
                     e.stopPropagation();
                     onOpenDetails?.(rowIdStr, e.currentTarget);
                   }}
-                  className="nm border-0 bg-transparent p-0 text-left rtl:text-right text-[14.5px] leading-[1.35] font-medium tracking-[-0.01em] text-[var(--ink)] hover:text-[var(--brand-text)] truncate cursor-pointer"
+                  className="nm border-0 bg-transparent p-0 text-left rtl:text-right t-row leading-[1.35] font-medium tracking-[-0.01em] text-[var(--ink)] hover:text-[var(--brand-text)] truncate cursor-pointer"
                 >
                   {row.title}
                 </button>
@@ -375,13 +375,13 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
                   />
                 )}
                 {row.vipBadge && (
-                  <span className="inline-flex items-center h-[22px] text-[13px] font-medium text-[var(--warn-fg)] bg-[var(--warn-bg)] px-2 rounded-full shrink-0">
+                  <span className="inline-flex items-center h-[22px] t-label font-medium text-[var(--warn-fg)] bg-[var(--warn-bg)] px-2 rounded-full shrink-0">
                     {row.vipBadge}
                   </span>
                 )}
               </span>
               {row.subline && (
-                <small className="text-[13px] leading-[1.35] tabular-nums text-[var(--muted)] truncate">
+                <small className="t-label leading-[1.35] tabular-nums text-[var(--muted)] truncate">
                   {row.subline}
                 </small>
               )}
@@ -395,7 +395,7 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
             row.statusNode
           ) : (
             <span
-              className={`pill inline-flex items-center gap-[6px] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full text-[13px] font-medium whitespace-nowrap ${statusPillClass}`}
+              className={`pill inline-flex items-center gap-[6px] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-label font-medium whitespace-nowrap ${statusPillClass}`}
             >
               <i className="w-[6px] h-[6px] rounded-full bg-current shrink-0" />
               {row.statusLabel}
@@ -408,11 +408,11 @@ const KineticRowInner: React.FC<KineticRowProps> = ({
           <div className="dt c-dt min-w-0 flex flex-col gap-[2px] max-w-full">{row.metricNode}</div>
         ) : (
           <span className="dt c-dt flex flex-col gap-[2px] min-w-0 max-w-full">
-            <b className="text-[14px] leading-[1.3] font-medium tabular-nums text-[var(--ink)] truncate">
+            <b className="t-body leading-[1.3] font-medium tabular-nums text-[var(--ink)] truncate">
               {row.metricPrimary}
             </b>
             {row.metricSecondary && (
-              <small className="text-[13px] leading-[1.3] tabular-nums text-[var(--muted)] truncate">
+              <small className="t-label leading-[1.3] tabular-nums text-[var(--muted)] truncate">
                 {row.metricSecondary}
               </small>
             )}

@@ -1,28 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Kanban,
-  Plus,
-  Play,
-  CheckCircle2,
-  AlertTriangle,
-  Clock,
-  Calendar,
-  Layers,
-  X,
-  FileCheck,
-  Edit2,
-  Trash2,
-  CheckCircle,
-  Eye,
-  Languages,
-  Camera,
-  Award,
-  Receipt,
-  ShieldAlert,
-  ExternalLink,
-  List,
-  LayoutGrid,
-} from 'lucide-react';
+import { Kanban, Plus, Play, CheckCircle2, AlertTriangle, Clock, Calendar, Layers, X, FileCheck, Edit2, Trash2, CheckCircle, Eye, Languages, Camera, Receipt, ShieldAlert, ExternalLink, List, LayoutGrid } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -698,10 +675,10 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
               data-sq="tile"
               data-sq-border="none"
               className={`w-9 h-9 flex items-center justify-center font-semibold t-small shrink-0 ${
-                item.isCompleted
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                  : 'bg-[var(--chip)] text-[var(--ink)]'
-              }`}
+ item.isCompleted
+ ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
             >
               {item.isCompleted ? <CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" /> : <FileCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
             </div>
@@ -743,14 +720,14 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
         renderCell: (item) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-              item.stage === 'Approved'
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-                : item.stage === 'InProgress'
-                ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
-                : item.stage === 'ClientReview'
-                ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
-                : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-            }`}
+ item.stage === 'Approved'
+ ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+ : item.stage === 'InProgress'
+ ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
+ : item.stage === 'ClientReview'
+ ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
           >
             {t(STAGE_KEYS[item.stage], language)}
           </span>
@@ -770,8 +747,8 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
               <div className="flex items-center justify-between t-cap">
                 <span
                   className={`font-semibold tabular-nums ${
-                    isCreep ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
-                  }`}
+ isCreep ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-[var(--ink)]'
+ }`}
                 >
                   {item.loggedHours}h / {item.estimatedHours}h
                 </span>
@@ -782,8 +759,8 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
               <div className="w-full h-1.5 rounded-full bg-[var(--chip)] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    isCreep ? 'bg-rose-500' : pct >= 100 ? 'bg-emerald-500' : 'bg-[var(--pri)]'
-                  }`}
+ isCreep ? 'bg-rose-500' : pct >= 100 ? 'bg-emerald-500' : 'bg-[var(--pri)]'
+ }`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
@@ -1233,7 +1210,6 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Award size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h3 className="t-label font-semibold text-[var(--ink)]">
                   {t('free_depth_tab_translator', language)} ({translationEntries.length})
                 </h3>
@@ -1291,7 +1267,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-mono t-small font-semibold text-[var(--muted)]">
+                          <span className="tabular-nums t-small font-semibold text-[var(--muted)]">
                             {entry.registerNumber}
                           </span>
                           <span className="px-2 py-0.5 rounded-full t-small font-semibold bg-[var(--chip)] text-[var(--ink)]">
@@ -1299,10 +1275,10 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                           </span>
                           <span
                             className={`px-2 py-0.5 rounded-full t-small font-semibold ${
-                              entry.invoiceId
-                                ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                                : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
-                            }`}
+ entry.invoiceId
+ ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+ : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+ }`}
                           >
                             {entry.status}
                           </span>
@@ -1361,7 +1337,6 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Camera size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h3 className="t-label font-semibold text-[var(--ink)]">
                   {t('free_depth_tab_photo', language)} ({photoShoots.length})
                 </h3>
@@ -1429,7 +1404,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-mono t-small text-[var(--muted)]">
+                            <span className="tabular-nums t-small text-[var(--muted)]">
                               {shoot.shootDate} · {shoot.startTime}–{shoot.endTime}
                             </span>
                             {shoot.watermarkEnabled && (
@@ -1693,7 +1668,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={() => handleBatchSetStage('InProgress')}
-                className="px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-3 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--warn-fg)] border border-[var(--warn-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <Clock size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{t('free_deliv_stage_in_progress', language)}</span>
@@ -1704,7 +1679,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={() => handleBatchSetStage('ClientReview')}
-                className="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-3 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <Layers size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{t('free_deliv_stage_review', language)}</span>
@@ -1715,7 +1690,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={() => handleBatchSetStage('Approved')}
-                className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-3 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <CheckCircle size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{t('free_deliv_stage_delivered', language)}</span>
@@ -1727,7 +1702,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                   data-sq="ctl-sm"
                   data-sq-border="none"
                   onClick={handleBatchDeleteDeliverables}
-                  className="px-3 py-2 bg-red-600 hover:bg-red-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                  className="px-3 py-2 bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
                 >
                   <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                   <span>{isAr ? 'حذف المحدد' : isFr ? 'Supprimer' : 'Delete'}</span>
@@ -1937,10 +1912,10 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                               </span>
                               <span
                                 className={`font-semibold tabular-nums ${
-                                  isCreep
-                                    ? 'text-rose-600 dark:text-rose-400 font-semibold'
-                                    : 'text-[var(--atr-ink-2)]'
-                                }`}
+ isCreep
+ ? 'text-rose-600 dark:text-rose-400 font-semibold'
+ : 'text-[var(--atr-ink-2)]'
+ }`}
                               >
                                 {item.loggedHours}h / {item.estimatedHours}h ({ratioPercent}%)
                               </span>
@@ -2011,7 +1986,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                                         title: item.title,
                                       })
                                     }
-                                    className="h-7 w-7 rounded-full text-[var(--muted)] hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors cursor-pointer"
+                                    className="h-7 w-7 rounded-full text-[var(--muted)] hover:text-[var(--danger-fg)] hover:bg-[var(--danger-bg)] flex items-center justify-center transition-colors cursor-pointer"
                                     aria-label={t('free_deliv_delete', language)}
                                   >
                                     <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
@@ -2185,12 +2160,12 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
                         disabled={isReadOnlyAuditor}
                         onClick={() => !isReadOnlyAuditor && updateDeliverableStage(item.projectId, item.id, st.id)}
                         className={`px-3 py-2 t-small font-semibold transition-colors ${
-                          isReadOnlyAuditor ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer'
-                        } ${
-                          active
-                            ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:rgba(201,70,31,0.5)]'
-                            : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
-                        }`}
+ isReadOnlyAuditor ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer'
+ } ${
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:rgba(201,70,31,0.5)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
+ }`}
                       >
                         {t(STAGE_KEYS[st.id], language)}
                       </button>
@@ -2641,13 +2616,6 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center gap-3 text-rose-600 dark:text-rose-400 shrink-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-10 h-10 bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center shrink-0"
-              >
-                <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {t('free_deliv_delete', language)}
               </h3>
@@ -2706,13 +2674,6 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center gap-3 text-rose-600 dark:text-rose-400 shrink-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-10 h-10 bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center shrink-0"
-              >
-                <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {isAr ? 'حذف المشروع' : isFr ? 'Supprimer le Projet' : 'Delete Project'}
               </h3>

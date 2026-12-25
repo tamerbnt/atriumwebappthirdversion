@@ -1,5 +1,5 @@
 import React from 'react';
-import { Scale, Sprout, ThermometerSnowflake } from 'lucide-react';
+import { Scale, ThermometerSnowflake } from 'lucide-react';
 import { showToast } from '../../../services/store';
 import { useAgricultureData } from './agricultureData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -36,7 +36,6 @@ export const AgricultureClientsView: React.FC = () => {
       tableName="agri_clients"
       sourceVertical="agriculture_farming"
       entityType="member"
-      headerIcon={<Sprout size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('agriculture_farming', 'clients', language)}
       subtitle="Carte Fellaḥ, agréments sanitaires, chaîne du froid, pesées pont-bascule & pass QR tare"
       singularLabel="Partenaire Agricole"

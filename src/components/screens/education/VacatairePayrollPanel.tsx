@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Clock, CheckCircle2, Plus, Send, X } from 'lucide-react';
+import { CheckCircle2, Plus, Send, X } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import {
   useAtriumActions,
@@ -121,13 +121,6 @@ export const VacatairePayrollPanel: React.FC<VacatairePayrollPanelProps> = ({
     <ScreenPod variant="plain" data-testid="vacataire-payroll-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
         <div className="flex items-center gap-2.5">
-          <div
-            data-sq="tile"
-            data-sq-border="none"
-            className="w-9 h-9 bg-[var(--pri)]/12 text-[var(--atr-acc-text,#ab391a)] dark:text-[#FF8D7A] grid place-items-center shrink-0"
-          >
-            <Clock size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
           <h4 className="t-pod text-[var(--text-1)] dark:text-white">
             {L(
               'Vacataire Hourly Teaching Payroll',
@@ -208,12 +201,12 @@ export const VacatairePayrollPanel: React.FC<VacatairePayrollPanelProps> = ({
                   </div>
                   <span
                     className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-small font-semibold ${
-                      log.status === 'posted_to_payroll'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                        : log.status === 'cancelled'
-                        ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                    }`}
+ log.status === 'posted_to_payroll'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : log.status === 'cancelled'
+ ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
                   >
                     {log.status === 'posted_to_payroll' && <CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
                     {log.status === 'posted_to_payroll'

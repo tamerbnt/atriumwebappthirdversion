@@ -1,19 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowDown,
-  ArrowUp,
-  CheckCircle2,
-  Image as ImageIcon,
-  Layers,
-  Lock,
-  MapPin,
-  Palette,
-  Plus,
-  RefreshCw,
-  Trash2,
-  Upload,
-  Users,
-} from 'lucide-react';
+import { ArrowDown, ArrowUp, CheckCircle2, Lock, MapPin, Plus, RefreshCw, Trash2, Upload, Users } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -510,13 +496,10 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             className="p-4 bg-[var(--card)] space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Palette size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                <h3 className="t-small font-semibold text-[var(--ink)]">
-                  {s.studioBackgroundTitle}
-                </h3>
-              </div>
-              <div className="inline-flex items-center gap-2.5 text-xs text-[var(--ink)]">
+              <h3 className="t-card font-semibold text-[var(--ink)]">
+                {s.studioBackgroundTitle}
+              </h3>
+              <div className="inline-flex items-center gap-2.5 t-small text-[var(--ink)]">
                 <span className="t-cap text-[var(--muted)]">
                   {s.studioShowByAtrium}
                 </span>
@@ -547,22 +530,22 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                       })
                     }
                     className={`p-2.5 rounded-xl border text-start transition-all ${
-                      active
-                        ? 'ring-2 ring-[var(--pri)] border-[var(--pri)]'
-                        : 'border-[var(--atr-divider)] hover:opacity-90'
-                    }`}
+ active
+ ? 'ring-2 ring-[var(--pri)] border-[var(--pri)]'
+ : 'border-[var(--atr-divider)] hover:opacity-90'
+ }`}
                     style={{
                       backgroundColor: preset.surfaceBg,
                       color: preset.inkPrimary,
                     }}
                   >
-                    <div className="flex items-center justify-between gap-1 text-xs font-semibold">
+                    <div className="flex items-center justify-between gap-1 t-small font-semibold">
                       <span className="truncate">
                         {s[preset.labelKey as keyof typeof s] as string}
                       </span>
                       {active && <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />}
                     </div>
-                    <div className="text-[10px] opacity-75 mt-1 font-mono tabular-nums">
+                    <div className="t-small opacity-75 mt-1 tabular-nums">
                       AA {contrast.toFixed(1)}:1
                     </div>
                   </button>
@@ -578,12 +561,9 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             className="p-4 bg-[var(--card)] space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                <h3 className="t-small font-semibold text-[var(--ink)]">
-                  Hero Artwork & Media
-                </h3>
-              </div>
+              <h3 className="t-card font-semibold text-[var(--ink)]">
+                Hero Artwork & Media
+              </h3>
               <Button
                 type="button"
                 tone="soft"
@@ -626,7 +606,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             />
 
             {heroMode === 'generated_svg' && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1 items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 t-small pt-1 items-end">
                 <LabelSelect
                   label={s.studioHeroMotifLabel}
                   value={heroCfg.motif}
@@ -641,7 +621,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                 />
 
                 <label className="flex flex-col gap-1 text-[var(--ink)]">
-                  <span className="text-[11px] font-medium text-[var(--muted)]">
+                  <span className="t-small font-medium text-[var(--muted)]">
                     {s.studioHeroSeedLabel} ({heroCfg.seed})
                   </span>
                   <input
@@ -657,7 +637,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                 </label>
 
                 <label className="flex flex-col gap-1 text-[var(--ink)]">
-                  <span className="text-[11px] font-medium text-[var(--muted)]">
+                  <span className="t-small font-medium text-[var(--muted)]">
                     Hue (
                     {heroCfg.hueShift >= 0
                       ? `+${heroCfg.hueShift}`
@@ -776,7 +756,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                         }}
                       />
                     </button>
-                    <div className="space-y-2 text-[11px] text-[var(--ink)]">
+                    <div className="space-y-2 t-small text-[var(--ink)]">
                       <div className="font-semibold">
                         {s.heroFocalPointLabel} (
                         {site.draftContent.heroFocalPoint?.x ?? 50}% /{' '}
@@ -857,7 +837,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                   placeholder='<svg viewBox="0 0 560 440">...</svg>'
                 />
                 {svgError && (
-                  <p className="text-xs text-rose-600 dark:text-rose-400">
+                  <p className="t-small text-rose-600 dark:text-rose-400">
                     {svgError}
                   </p>
                 )}
@@ -873,12 +853,9 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
           data-sq-border="solid"
           className="p-4 bg-[var(--card)] space-y-3"
         >
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-            <h3 className="t-small font-semibold text-[var(--ink)]">
-              {s.studioModulesTitle}
-            </h3>
-          </div>
+          <h3 className="t-card font-semibold text-[var(--ink)]">
+            {s.studioModulesTitle}
+          </h3>
 
           <div className="space-y-2">
             {orderedModules.map((mod, idx) => {
@@ -907,7 +884,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                           mod.eyebrowFr ||
                           mod.kind.toUpperCase()}
                       </span>
-                      <span className="text-[10px] font-mono text-[var(--muted)] shrink-0">
+                      <span className="t-small tabular-nums text-[var(--muted)] shrink-0">
                         #{idx + 1} · {mod.kind}
                       </span>
                     </span>
@@ -915,7 +892,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                   summary={
                     <span className="inline-flex flex-wrap items-center gap-2">
                       <span>{mod.backgroundStyle || 'inherit'}</span>
-                      <span className="font-mono tabular-nums">
+                      <span className="tabular-nums">
                         · AA {fgRatio.toFixed(1)}:1
                       </span>
                       {accentWasAdjusted && (
@@ -1140,7 +1117,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                   {mergedTeamMembers.map((member, mIdx) => (
                     <div
                       key={member.id}
-                      className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-[10px] border border-[var(--atr-divider)] bg-[var(--panel)] text-[var(--ink)] text-xs"
+                      className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-[10px] border border-[var(--atr-divider)] bg-[var(--panel)] text-[var(--ink)] t-small"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Toggle
@@ -1164,7 +1141,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                             className="w-8 h-8 rounded-full object-cover shrink-0 border border-[var(--atr-divider)]"
                           />
                         ) : (
-                          <span className="w-8 h-8 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-bold text-[11px] shrink-0">
+                          <span className="w-8 h-8 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-bold t-small shrink-0">
                             {member.name.slice(0, 2).toUpperCase()}
                           </span>
                         )}
@@ -1172,7 +1149,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                           <div className="font-semibold truncate">
                             {member.name}
                           </div>
-                          <div className="text-[11px] text-[var(--muted)] truncate">
+                          <div className="t-small text-[var(--muted)] truncate">
                             {member.roleFr}
                           </div>
                         </div>
@@ -1279,7 +1256,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                 </div>
               )}
 
-              <div className="p-3 rounded-xl border border-[var(--atr-divider)] bg-[var(--chip)] flex flex-wrap items-end gap-2 text-xs">
+              <div className="p-3 rounded-xl border border-[var(--atr-divider)] bg-[var(--chip)] flex flex-wrap items-end gap-2 t-small">
                 <div className="flex-1 min-w-[130px]">
                   <LabelInput
                     label={s.fullNameLabel}

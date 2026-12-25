@@ -1,24 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Scale,
-  Plus,
-  Printer,
-  CheckCircle2,
-  X,
-  Download,
-  Edit,
-  Pin,
-  Save,
-  Check,
-  Users,
-  Coins,
-  Minus,
-  Package,
-  AlertTriangle,
-  Trash2,
-  QrCode,
-  Nfc,
-} from 'lucide-react';
+import { Scale, Plus, Printer, CheckCircle2, X, Download, Edit, Pin, Users, Coins, Minus, Package, AlertTriangle, Trash2, QrCode, Nfc } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -1532,10 +1513,10 @@ export const AgricultureHarvestView: React.FC<AgricultureHarvestViewProps> = ({ 
                     </div>
                     <span
                       className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                        p.isPaid
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                      }`}
+ p.isPaid
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                     >
                       {p.isPaid ? (isAr ? 'تم الصرف ✓' : 'Réglé ✓') : isAr ? 'مستحق' : 'À payer'}
                     </span>
@@ -1802,10 +1783,10 @@ export const AgricultureHarvestView: React.FC<AgricultureHarvestViewProps> = ({ 
                         </div>
                         <span
                           className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                            isLow
-                              ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                              : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          }`}
+ isLow
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
                         >
                           {item.stockQuantity} {item.unit}
                         </span>
@@ -2174,13 +2155,6 @@ export const AgricultureHarvestView: React.FC<AgricultureHarvestViewProps> = ({ 
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-orange-50 dark:bg-orange-950/40 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0"
-              >
-                <Scale size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)]">
                 {ticketToEdit
                   ? isAr
@@ -2409,13 +2383,6 @@ export const AgricultureHarvestView: React.FC<AgricultureHarvestViewProps> = ({ 
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0"
-              >
-                <Users size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)]">
                 {isAr ? 'تسجيل حضور وجني لعامل' : 'Pointer un Ouvrier Saisonnier'}
               </h2>

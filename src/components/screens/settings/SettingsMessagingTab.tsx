@@ -1,13 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertTriangle,
-  CheckCheck,
-  CheckCircle2,
-  Info,
-  MessageCircle,
-  Plus,
-  Save,
-} from 'lucide-react';
+import { AlertTriangle, CheckCheck, CheckCircle2, Info, Plus, Save } from 'lucide-react';
 import {
   selectCurrentBusinessConfigFromState,
   selectCurrentBusinessFromState,
@@ -197,44 +189,20 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div
-                data-sq="tile"
-                className="w-11 h-11 bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0"
-              >
-                <MessageCircle size={20} strokeWidth={1.9} aria-hidden="true" />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <h2 className="t-pod text-[var(--ink)]">
-                  {L('WhatsApp Messaging & Templates', 'Messagerie WhatsApp & Modèles', 'قوالب وإعدادات واتساب')}
-                </h2>
-                <p className="t-cap text-[var(--muted)]">
-                  {L(
-                    'Click-to-WhatsApp opens your WhatsApp app or WhatsApp Web with the message prefilled — you always review and tap Send yourself.',
-                    'Ouvrir dans WhatsApp pré-remplit le message dans WhatsApp ou WhatsApp Web — vous validez toujours l’envoi manuellement.',
-                    'يفتح النقر تطبيق واتساب أو واتساب ويب مع الرسالة جاهزة — وأنت تضغط إرسال بنفسك دائماً.'
-                  )}
-                </p>
-              </div>
+              <h2 className="t-pod text-[var(--ink)]">
+                {L('WhatsApp Messaging & Templates', 'Messagerie WhatsApp & Modèles', 'قوالب وإعدادات واتساب')}
+              </h2>
             </div>
           </div>
 
           <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex flex-col gap-0.5">
-              <span className="t-small font-semibold text-[var(--ink)]">
-                {L(
-                  'Show quick message preview before opening WhatsApp',
-                  'Afficher un aperçu rapide avant d’ouvrir WhatsApp',
-                  'إظهار معاينة سريعة قبل فتح واتساب'
-                )}
-              </span>
-              <span className="t-cap text-[var(--muted)]">
-                {L(
-                  'Lets you review or jump to template editing before opening the chat.',
-                  'Permet de relire ou modifier le message avant l’ouverture de la discussion.',
-                  'يتيح لك مراجعة النص أو تعديله قبل فتح المحادثة.'
-                )}
-              </span>
-            </div>
+            <span className="t-small font-semibold text-[var(--ink)]">
+              {L(
+                'Show quick message preview before opening WhatsApp',
+                'Afficher un aperçu rapide avant d’ouvrir WhatsApp',
+                'إظهار معاينة سريعة قبل فتح واتساب'
+              )}
+            </span>
             <Toggle
               aria-label={L(
                 'Show quick message preview before opening WhatsApp',
@@ -249,7 +217,7 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
             />
           </div>
 
-          <div className="p-3 rounded-xl bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap flex items-start gap-2">
+          <div className="p-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-[var(--muted)] t-cap flex items-start gap-2">
             <Info size={16} className="shrink-0 mt-0.5" aria-hidden="true" />
             <span>
               {L(
@@ -300,10 +268,10 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
                       type="button"
                       onClick={() => loadTemplateIntoForm(tpl)}
                       className={`min-h-[44px] p-3 rounded-xl border text-start flex flex-col gap-0.5 cursor-pointer transition-colors ${
-                        active
-                          ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
-                          : 'border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)]'
-                      }`}
+ active
+ ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
+ : 'border-[var(--line)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)]'
+ }`}
                     >
                       <span className="t-small font-semibold truncate">{tpl.name}</span>
                       <span className="t-cap text-[var(--muted)] truncate">{tpl.code}</span>
@@ -342,10 +310,10 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
                       type="button"
                       onClick={() => setEditLang(lng)}
                       className={`min-h-[38px] rounded-lg t-cap font-semibold uppercase cursor-pointer ${
-                        editLang === lng
-                          ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                          : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                      }`}
+ editLang === lng
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                     >
                       {lng}
                     </button>
@@ -365,7 +333,7 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
                   type="button"
                   disabled={!canEdit}
                   onClick={() => insertPlaceholder(tok)}
-                  className="min-h-[44px] px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] hover:bg-[var(--hover)] t-cap font-mono text-[var(--ink)] cursor-pointer"
+                  className="min-h-[44px] px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] hover:bg-[var(--hover)] t-cap tabular-nums text-[var(--ink)] cursor-pointer"
                 >
                   {tok}
                 </button>
@@ -413,7 +381,7 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
                   <p className="t-small whitespace-pre-wrap break-words leading-relaxed">
                     {previewText || '…'}
                   </p>
-                  <div className="flex items-center justify-end gap-1 text-[11px] opacity-70 tabular-nums">
+                  <div className="flex items-center justify-end gap-1 t-small opacity-70 tabular-nums">
                     <span>14:30</span>
                     <CheckCheck size={14} className="text-[#53bdeb]" aria-hidden="true" />
                   </div>
@@ -434,7 +402,7 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
               {canEdit && (
                 <button
                   type="submit"
-                  className="min-h-[44px] px-5 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-btn font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-5 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn font-semibold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Save size={16} aria-hidden="true" />
                   <span>{L('Save template', 'Enregistrer le modèle', 'حفظ القالب')}</span>

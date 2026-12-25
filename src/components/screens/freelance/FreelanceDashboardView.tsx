@@ -340,12 +340,12 @@ export const FreelanceDashboardView: React.FC = () => {
             <div className="w-full h-2.5 rounded-full bg-[var(--chip)] overflow-hidden">
               <div
                 className={`h-full rounded-full transition-all ${
-                  data.autoEntrepreneur.isOverCeiling
-                    ? 'bg-rose-600'
-                    : data.autoEntrepreneur.isApproachingCeiling
-                    ? 'bg-amber-500'
-                    : 'bg-[var(--pri)]'
-                }`}
+ data.autoEntrepreneur.isOverCeiling
+ ? 'bg-rose-600'
+ : data.autoEntrepreneur.isApproachingCeiling
+ ? 'bg-amber-500'
+ : 'bg-[var(--pri)]'
+ }`}
                 style={{ width: `${Math.min(100, Math.max(0, data.autoEntrepreneur.utilizationPct))}%` }}
               />
             </div>

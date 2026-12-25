@@ -628,7 +628,7 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
                       </div>
 
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 t-cap text-[var(--muted)] tabular-nums">
-                        {promo.code && <span className="font-mono font-semibold text-[var(--ink)]">{promo.code}</span>}
+                        {promo.code && <span className="tabular-nums font-semibold text-[var(--ink)]">{promo.code}</span>}
                         {promo.code && <span aria-hidden="true">·</span>}
                         <span>
                           {promo.autoApply
@@ -897,10 +897,10 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
                                 )
                               }
                               className={`px-2.5 py-1 rounded-md t-cap font-medium border cursor-pointer transition-colors ${
-                                checked
-                                  ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
-                                  : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
-                              }`}
+ checked
+ ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
+ : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
+ }`}
                             >
                               {item.label}
                             </button>
@@ -1064,10 +1064,10 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
                           )
                         }
                         className={`px-2 py-1 rounded-md t-cap font-medium border cursor-pointer transition-colors ${
-                          selected
-                            ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
-                            : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
-                        }`}
+ selected
+ ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
+ : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
+ }`}
                       >
                         {isAr ? d.ar : isFr ? d.fr : d.en}
                       </button>
@@ -1132,7 +1132,7 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
             <span className="t-cap font-semibold uppercase tracking-wide text-[var(--muted)]">
               {L('Net Payable (TTC)', 'Net à payer (TTC)', 'الصافي للدفع')}
             </span>
-            <span className="t-title font-bold text-[var(--brand-text)]">
+            <span className="t-card font-bold text-[var(--brand-text)]">
               {formatMoney(simResult.netPayableTtcDzd, currency)}
             </span>
           </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Banknote, Package, Store, Truck } from 'lucide-react';
+import { Banknote, Package } from 'lucide-react';
 import { selectCurrentBusinessConfigFromState, shallowEqualObjects, showToast, useAtriumSelector } from '../../../services/store';
 import { useLogisticsData } from './logisticsData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -92,7 +92,6 @@ export const LogisticsClientsView: React.FC<LogisticsClientsViewProps> = ({ init
       tableName="logistics_clients"
       sourceVertical="logistics_delivery"
       entityType="member"
-      headerIcon={<Store size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('logistics_delivery', 'clients', language)}
       subtitle="Boutiques COD, tarifs retour/commissions, RIB/CCP de reversement & pass guichet QR"
       singularLabel="Expéditeur / Client"

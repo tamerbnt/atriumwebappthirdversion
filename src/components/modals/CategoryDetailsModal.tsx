@@ -1,13 +1,5 @@
 import React, { useMemo } from 'react';
-import {
-  ArrowRight,
-  Briefcase,
-  CheckCircle2,
-  Clock,
-  Layers,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowRight, CheckCircle2, Clock, Sparkles, X } from 'lucide-react';
 import type { BusinessCategory, SupportedLanguage } from '../../types/index';
 import { KineticModalShell, useRetainedModalValue } from '../ui/kinetic/KineticModalShell';
 import { V7ModalHaloArtwork } from '../common/V7MembershipArtwork';
@@ -154,12 +146,6 @@ export const CategoryDetailsModal: React.FC<CategoryDetailsModalProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-[var(--s2,8px)]">
-                  <span
-                    className="inline-flex items-center justify-center shrink-0"
-                    style={{ color: details.emblemSpec.accentHex }}
-                  >
-                    <Layers size={18} strokeWidth={2} aria-hidden="true" />
-                  </span>
                   <h3 id="cat-modal-modules-heading" className="t-card font-semibold text-[var(--hero-t)]">
                     {isAr
                       ? 'ما الذي يتضمنه هذا القطاع؟'
@@ -240,12 +226,6 @@ export const CategoryDetailsModal: React.FC<CategoryDetailsModalProps> = ({
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-[var(--s2,8px)]">
-                  <span
-                    className="inline-flex items-center justify-center shrink-0"
-                    style={{ color: details.emblemSpec.accentHex }}
-                  >
-                    <Briefcase size={18} strokeWidth={2} aria-hidden="true" />
-                  </span>
                   <h3 id="cat-modal-trades-heading" className="t-card font-semibold text-[var(--hero-t)]">
                     {isAr
                       ? 'الأنشطة والمهن التي يدعمها هذا القطاع'
@@ -276,8 +256,8 @@ export const CategoryDetailsModal: React.FC<CategoryDetailsModalProps> = ({
                         } as React.CSSProperties
                       }
                       className={`onb-cascade-item px-[var(--s3,12px)] py-[var(--s2,8px)] rounded-[var(--r-ctl-sm,10px)] flex flex-col gap-0.5 ${
-                        comingSoon ? 'bg-white/[0.02] opacity-80' : 'bg-white/[0.04]'
-                      }`}
+ comingSoon ? 'bg-white/[0.02] opacity-80' : 'bg-white/[0.04]'
+ }`}
                     >
                       <div className="flex items-center justify-between gap-1.5 min-w-0">
                         <span className="t-small font-medium text-[var(--hero-t)] truncate">

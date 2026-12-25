@@ -1,23 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Building,
-  MapPin,
-  CheckCircle2,
-  HardHat,
-  FileSpreadsheet,
-  BookOpen,
-  Download,
-  Edit,
-  Pin,
-  TrendingUp,
-  Briefcase,
-  ShieldAlert,
-  Wrench,
-  Check,
-  Plus,
-  QrCode,
-  Printer,
-} from 'lucide-react';
+import { Building, MapPin, HardHat, FileSpreadsheet, BookOpen, Download, Edit, Pin, TrendingUp, Check, Plus, QrCode, Printer } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -1247,7 +1229,6 @@ export const ContractorSitesView: React.FC<ContractorSitesViewProps> = ({ initia
           <div className="p-4 space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Briefcase size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h2 className="t-label font-semibold text-[var(--ink)]">
                   {isAr ? 'مناقصات المشاريع ودراسة الأسعار' : 'Appels d’Offres, Études de Prix & Avenants'}
                 </h2>
@@ -1331,7 +1312,6 @@ export const ContractorSitesView: React.FC<ContractorSitesViewProps> = ({ initia
           <div className="p-4 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h2 className="t-label font-semibold text-[var(--ink)]">
                   {isAr ? 'الكفالات البنكية ومراحل التخطيط' : 'Cautions Bancaires & Jalons Planning'}
                 </h2>
@@ -1416,7 +1396,6 @@ export const ContractorSitesView: React.FC<ContractorSitesViewProps> = ({ initia
           <div className="p-4 space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Wrench size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h2 className="t-label font-semibold text-[var(--ink)]">
                   {isAr ? 'وضع التدخل السريع (كهرباء / سباكة)' : 'Mode Léger Électricité / Plomberie — Devis & Interventions Sans BOQ'}
                 </h2>

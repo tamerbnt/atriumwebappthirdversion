@@ -551,7 +551,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
               data-sq-border="none"
               disabled={effectiveLocked}
               onClick={handleMarkAllPresent}
-              className="h-10 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-40 text-white t-small font-semibold flex items-center gap-2 cursor-pointer transition-colors"
+              className="h-10 px-4 bg-[var(--card)] hover:bg-[var(--hover)] disabled:opacity-40 text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Check size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isRtl ? 'تحديد الكل حاضرون بلمسة واحدة' : 'Tout Marquer Présent (1 Clic)'}</span>
@@ -611,14 +611,14 @@ export const AcademyRollCallKiosk: React.FC = () => {
                 data-sq-border="solid"
                 data-sq-stroke-w={status !== 'present' ? 2 : undefined}
                 className={`p-4 transition-colors duration-200 h-full ${
-                  status === 'present'
-                    ? 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                    : status === 'absent'
-                    ? 'bg-rose-50/50 dark:bg-rose-950/20 [--sq-stroke:#fda4af] dark:[--sq-stroke:rgba(136,19,55,0.6)]'
-                    : status === 'late'
-                    ? 'bg-[var(--chip)] [--sq-stroke:transparent]'
-                    : 'bg-[var(--hover)] [--sq-stroke:transparent]'
-                }`}
+ status === 'present'
+ ? 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ : status === 'absent'
+ ? 'bg-rose-50/50 dark:bg-rose-950/20 [--sq-stroke:#fda4af] dark:[--sq-stroke:rgba(136,19,55,0.6)]'
+ : status === 'late'
+ ? 'bg-[var(--chip)] [--sq-stroke:transparent]'
+ : 'bg-[var(--hover)] [--sq-stroke:transparent]'
+ }`}
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div className="flex items-center gap-3">
@@ -653,10 +653,10 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     disabled={effectiveLocked}
                     onClick={() => handleSetStatus(student.id, 'present')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
-                      status === 'present'
-                        ? 'bg-emerald-600 text-white'
-                        : 'text-[var(--atr-ink-2)] hover:text-black'
-                    }`}
+ status === 'present'
+ ? 'bg-emerald-600 text-white'
+ : 'text-[var(--atr-ink-2)] hover:text-black'
+ }`}
                     title={isRtl ? 'حاضر' : 'Présent'}
                   >
                     <span>P</span>
@@ -669,10 +669,10 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     disabled={effectiveLocked}
                     onClick={() => handleSetStatus(student.id, 'absent')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
-                      status === 'absent'
-                        ? 'bg-rose-600 text-white'
-                        : 'text-[var(--atr-ink-2)] hover:text-rose-600'
-                    }`}
+ status === 'absent'
+ ? 'bg-rose-600 text-white'
+ : 'text-[var(--atr-ink-2)] hover:text-rose-600'
+ }`}
                     title={isRtl ? 'غائب' : 'Absent'}
                   >
                     <span>A</span>
@@ -685,10 +685,10 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     disabled={effectiveLocked}
                     onClick={() => handleSetStatus(student.id, 'late')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
-                      status === 'late'
-                        ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
-                        : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-                    }`}
+ status === 'late'
+ ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
                     title={isRtl ? 'متأخر' : 'En retard'}
                   >
                     <span>R</span>
@@ -701,10 +701,10 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     disabled={effectiveLocked}
                     onClick={() => handleSetStatus(student.id, 'excused')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
-                      status === 'excused'
-                        ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
-                        : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-                    }`}
+ status === 'excused'
+ ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
                     title={isRtl ? 'غياب مبرر' : 'Excusé'}
                   >
                     <span>E</span>
@@ -725,7 +725,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
                       data-sq="ctl-sm"
                       data-sq-border="none"
                       onClick={() => setNotifyingStudent(student)}
-                      className="flex items-center gap-1 px-2 py-1 bg-rose-100 hover:bg-rose-200 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200 font-semibold cursor-pointer transition-colors"
+                      className="flex items-center gap-1 px-2 py-1 bg-[var(--danger-bg)] hover:opacity-90 text-[var(--danger-fg)] border border-[var(--danger-bdr)] font-semibold cursor-pointer transition-colors"
                     >
                       <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
                       <span>{isRtl ? 'إشعار الولي' : "Avis d'absence"}</span>
@@ -814,13 +814,6 @@ export const AcademyRollCallKiosk: React.FC = () => {
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
             <div className="shrink-0 flex items-center gap-2.5 px-6 py-4">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-rose-100 text-rose-700 flex items-center justify-center shrink-0"
-              >
-                <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {isRtl ? 'إشعار فوري بغياب الطالب' : "Notification d'Absence Immédiate"}
               </h3>

@@ -207,10 +207,10 @@ export const DonutChart: React.FC<DonutChartProps> = React.memo(
                   data-sq="thumb"
                   data-sq-border="none"
                   className={`w-full flex items-center justify-between gap-[var(--s2,8px)] px-[var(--s2,8px)] py-[var(--s1,4px)] text-left rtl:text-right cursor-pointer transition-[background-color,opacity] duration-150 ${
-                    isActive
-                      ? 'bg-[var(--ax-soft)]'
-                      : 'hover:bg-[var(--ax-soft)]'
-                  }`}
+ isActive
+ ? 'bg-[var(--ax-soft)]'
+ : 'hover:bg-[var(--ax-soft)]'
+ }`}
                   style={{ opacity: isDim ? 0.55 : 1 }}
                 >
                   <span className="flex items-center gap-[var(--s2,8px)] min-w-0">

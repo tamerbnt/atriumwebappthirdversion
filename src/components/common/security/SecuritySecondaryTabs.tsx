@@ -8,7 +8,6 @@ import {
   KeyRound,
   Loader2,
   Lock,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   shallowEqualObjects,
@@ -505,9 +504,6 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
       >
         <div className="flex items-center justify-between gap-[var(--s2,8px)]">
           <div className="flex items-center gap-[var(--s2,8px)]">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]">
-              <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
-            </span>
             <h3 className="t-pod text-[var(--ink)]">
               {t('phase2_sec_session_policy_title', language)}
             </h3>
@@ -590,7 +586,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
         )}
 
         {policyError && (
-          <div className="flex items-center gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2 text-xs font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)]">
+          <div className="flex items-center gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2 t-small font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)]">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{policyError}</span>
           </div>
@@ -601,7 +597,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
             type="submit"
             data-sq="ctl"
             disabled={isViewOnly || savingPolicy}
-            className="h-[38px] px-[16px] bg-[var(--pri)] text-[var(--on-pri)] t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+            className="h-[38px] px-[16px] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
           >
             {savingPolicy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
             <span>{t('phase2_sec_save_policy', language)}</span>
@@ -615,26 +611,17 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
         className="bg-[var(--card)] p-[var(--pod-pad,16px)] flex flex-col gap-[var(--s4,16px)]"
       >
         <div className="flex items-center justify-between gap-[var(--s2,8px)]">
-          <div className="flex items-center gap-[var(--s2,8px)]">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]">
-              {is2faConfigured ? (
-                <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-              ) : (
-                <KeyRound size={20} strokeWidth={1.8} aria-hidden="true" />
-              )}
-            </span>
-            <h3 className="t-pod text-[var(--ink)]">
-              {t('phase2_sec_2fa_title', language)}
-            </h3>
-          </div>
+          <h3 className="t-pod text-[var(--ink)]">
+            {t('phase2_sec_2fa_title', language)}
+          </h3>
           <span
             className={`t-cap font-semibold ${
-              needsRecovery
-                ? 'text-[var(--warn-fg,var(--danger-fg))]'
-                : is2faConfigured
-                ? 'text-[var(--ok-fg)]'
-                : 'text-[var(--muted)]'
-            }`}
+ needsRecovery
+ ? 'text-[var(--warn-fg,var(--danger-fg))]'
+ : is2faConfigured
+ ? 'text-[var(--ok-fg)]'
+ : 'text-[var(--muted)]'
+ }`}
           >
             {needsRecovery ? copy.statusRecovery : is2faConfigured ? copy.statusOn : copy.statusOff}
           </span>
@@ -643,14 +630,14 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
         <p className="t-cap text-[var(--muted)]">{t('phase2_sec_2fa_desc', language)}</p>
 
         {needsRecovery && (
-          <div className="flex items-start gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2.5 text-xs font-medium bg-[var(--warn-bg,var(--danger-bg))] text-[var(--warn-fg,var(--danger-fg))]">
+          <div className="flex items-start gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2.5 t-small font-medium bg-[var(--warn-bg,var(--danger-bg))] text-[var(--warn-fg,var(--danger-fg))]">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>{copy.recoveryBanner}</span>
           </div>
         )}
 
         {wizardError && (
-          <div className="flex items-center gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2 text-xs font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)]">
+          <div className="flex items-center gap-2 rounded-[var(--r-ctl,10px)] px-3 py-2 t-small font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)]">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{wizardError}</span>
           </div>
@@ -667,7 +654,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
                 setStepUpPassword('');
                 setWizardMode('step_up_enable');
               }}
-              className="h-[38px] px-[16px] bg-[var(--pri)] text-[var(--on-pri)] t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
+              className="h-[38px] px-[16px] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed"
             >
               <KeyRound size={16} strokeWidth={2} aria-hidden="true" />
               <span>{copy.enableBtn}</span>
@@ -763,7 +750,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
                 type="submit"
                 data-sq="ctl"
                 disabled={wizardBusy || !stepUpEmail.trim() || !stepUpPassword}
-                className="h-[38px] px-[16px] bg-[var(--pri)] text-[var(--on-pri)] t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45"
+                className="h-[38px] px-[16px] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn inline-flex items-center gap-2 cursor-pointer disabled:opacity-45"
               >
                 {wizardBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 <span>{copy.verifyContinue}</span>
@@ -808,7 +795,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
                       <span>{copiedFlag === 'key' ? copy.copied : copy.copyKey}</span>
                     </button>
                   </div>
-                  <code className="block px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--line)] text-xs font-mono tracking-wider break-all text-[var(--ink)]">
+                  <code className="block px-2.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--line)] t-small tabular-nums tracking-wider break-all text-[var(--ink)]">
                     {enrollment.manualKey}
                   </code>
                 </div>
@@ -854,13 +841,13 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
                   setWizardError(null);
                 }}
                 placeholder={copy.enterSixDigits}
-                className="flex-1 h-[38px] px-3 rounded-[var(--r-ctl,10px)] bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] t-small tabular-nums font-mono tracking-[0.15em]"
+                className="flex-1 h-[38px] px-3 rounded-[var(--r-ctl,10px)] bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] t-small tabular-nums tracking-[0.15em]"
               />
               <button
                 type="submit"
                 data-sq="ctl"
                 disabled={isViewOnly || wizardBusy || totpVerifyInput.trim().length < 6}
-                className="h-[38px] px-[16px] bg-[var(--pri)] text-[var(--on-pri)] t-btn inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
+                className="h-[38px] px-[16px] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-45"
               >
                 {wizardBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                 <span>{t('phase2_sec_2fa_confirm_btn', language)}</span>
@@ -892,7 +879,7 @@ export const SecurityAuthPolicyTab: React.FC<{ language: Language; isViewOnly?: 
                   setWizardError(null);
                 }}
                 placeholder={t('phase2_sec_2fa_enter_code', language)}
-                className="flex-1 h-[38px] px-3 rounded-[var(--r-ctl,10px)] bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] t-small tabular-nums font-mono"
+                className="flex-1 h-[38px] px-3 rounded-[var(--r-ctl,10px)] bg-[var(--panel)] border border-[var(--line)] text-[var(--ink)] t-small tabular-nums"
               />
               <button
                 type="submit"

@@ -105,8 +105,8 @@ export const SkeletonTable: React.FC<SkeletonTableProps> = ({
         {/* Table Header Row */}
         <div
           className={`h-[var(--head-h,36px)] flex items-center px-[var(--row-inset,12px)] border-b border-[var(--atr-divider)] gap-[var(--col-gap,16px)] ${
-            calm ? 'bg-transparent' : 'bg-[var(--pod)]/80'
-          }`}
+ calm ? 'bg-transparent' : 'bg-[var(--pod)]/80'
+ }`}
         >
           <SkeletonBox width={20} height={20} rounded="rounded-[var(--r-check,6px)]" className="shrink-0" />
           {columns.map((col, idx) => (
@@ -594,8 +594,8 @@ const SkeletonPodCard: React.FC<{
       data-sq="card"
       data-sq-border="solid"
       className={`${spanClass} ${surfaceClass} p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--card-body-gap,20px)] ${
-        isKpi ? 'min-h-[var(--kpi-min-h,168px)]' : 'min-h-[248px]'
-      }`}
+ isKpi ? 'min-h-[var(--kpi-min-h,168px)]' : 'min-h-[248px]'
+ }`}
     >
       {/* Card Header */}
       <div className="flex items-start justify-between gap-[var(--card-head-gap,12px)]">

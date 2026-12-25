@@ -79,6 +79,51 @@ export function scanSourceForPhase1Violations({
     }
   }
 
+  // 4. Closed-system App UI typography guardrails (excludes print, card studio, website builder, AutoID/smart-pass, and server SSR)
+  const isExcludedTypographySurface =
+    !isClientSrc ||
+    relPath.startsWith('src/lib/cards/') ||
+    relPath.startsWith('src/website/') ||
+    /Print|Ordonnance|Decompte|Bordereau|Certificate|Payslip|CardStudio|CardCanvas|CardBranding|AutoId|SmartPass|PublicVerify|publicSiteSsrRenderer/i.test(
+      path.basename(relPath)
+    );
+  if (!isExcludedTypographySurface && /\.(ts|tsx)$/.test(relPath)) {
+    if (/Barlow\s*Condensed/i.test(content)) {
+      violations.push(`Closed typography violation: Barlow Condensed reference in ${relPath}`);
+    }
+    if (/\bfont-condensed\b/.test(content)) {
+      violations.push(`Closed typography violation: font-condensed class in ${relPath}`);
+    }
+    if (/\bfont-mono\b/.test(content)) {
+      violations.push(`Closed typography violation: font-mono class in ${relPath}`);
+    }
+    if (/\bfont-serif\b/.test(content)) {
+      violations.push(`Closed typography violation: font-serif class in ${relPath}`);
+    }
+    if (/text-\[(?:\d|clamp\(|var\(--t-)[^\]]*\]/.test(content)) {
+      violations.push(`Closed typography violation: arbitrary text-[...] size in ${relPath}`);
+    }
+    if (/\[font(?:-family)?:/.test(content)) {
+      violations.push(`Closed typography violation: inline [font-family:...] override in ${relPath}`);
+    }
+    if (/(?:^|[\s"'`:\{])text-(?:xs|sm|base|lg|xl|[2-5]xl)\b/m.test(content)) {
+      violations.push(`Closed typography violation: raw Tailwind text-xs..5xl size in ${relPath}`);
+    }
+    if (/\bt-(?:h2|h3|h4|title|kpi-s)\b/.test(content)) {
+      violations.push(`Closed typography violation: undefined t-* role class in ${relPath}`);
+    }
+    // 5. Closed calm button-system guardrails (no loud hardcoded rainbow slabs on buttons)
+    const btnRe = /<(?:Button|AtriumButton|button)\b[\s\S]{0,700}?>/g;
+    for (const bm of content.matchAll(btnRe)) {
+      const clsMatch = bm[0].match(/className=(?:"([^"]*)"|\{`([^`]*)`\})/);
+      const cls = clsMatch ? clsMatch[1] || clsMatch[2] || '' : '';
+      if (/\b!?bg-(?:blue|indigo|purple|violet|pink|emerald|green|teal|cyan|amber|yellow|orange|sky|lime|fuchsia|rose|red)-[567]00\b|\bbg-\[#DC2626\]/.test(cls)) {
+        violations.push(`Closed button violation: loud hardcoded background color on button in ${relPath}`);
+        break;
+      }
+    }
+  }
+
   return violations;
 }
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, DollarSign, ChevronDown } from 'lucide-react';
+import { X, ChevronDown } from 'lucide-react';
 import { StaffMember } from '../../../types/index';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { Button } from '@/atrium/core';
@@ -100,12 +100,6 @@ export const SalaryAdvanceModal: React.FC<SalaryAdvanceModalProps> = ({
         {/* Pinned Header */}
         <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0">
-            <div
-              data-sq="tile"
-              className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--chip)] flex items-center justify-center text-[var(--ink)] shrink-0"
-            >
-              <DollarSign size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="t-dialog text-[var(--ink)] truncate m-0">
               {isAr ? 'سلفة راتب' : isEn ? 'Salary Advance' : 'Acompte Salaire'}
             </h3>

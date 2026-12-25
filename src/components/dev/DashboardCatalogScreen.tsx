@@ -217,8 +217,8 @@ export const DashboardCatalogScreen: React.FC = () => {
           data-sq={width !== 'fluid' ? 'table' : undefined}
           data-sq-border={width !== 'fluid' ? 'dashed' : undefined}
           className={`grid ${gridColsClass} gap-[var(--card-gap,12px)] ${
-            width !== 'fluid' ? 'p-[var(--pod-pad,12px)] [--sq-stroke:var(--ax-bdr)]' : ''
-          }`}
+ width !== 'fluid' ? 'p-[var(--pod-pad,12px)] [--sq-stroke:var(--ax-bdr)]' : ''
+ }`}
         >
           {/* #1 KPI Spark Card */}
           <KpiSparkCard

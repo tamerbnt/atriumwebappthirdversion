@@ -1,23 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
-import {
-  CreditCard,
-  CheckCircle2,
-  ShieldCheck,
-  Printer,
-  Download,
-  Pin,
-  Receipt,
-  Users,
-  Send,
-  Coins,
-  Check,
-  Building2,
-  Trash2,
-  Plus,
-  Edit3,
-  Lock,
-  X,
-} from 'lucide-react';
+import { CreditCard, CheckCircle2, Printer, Download, Pin, Receipt, Send, Check, Trash2, Plus, Edit3, Lock, X } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -1063,10 +1045,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
         renderCell: (c) => (
           <span
             className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-              c.isPaid
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-            }`}
+ c.isPaid
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
           >
             {c.isPaid ? (isAr ? 'مدفوع' : 'Encaissé') : isAr ? 'معلق' : 'En attente'}
           </span>
@@ -1194,10 +1176,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                   data-sq-border="none"
                   onClick={() => setBillingMainTab(t.id)}
                   className={`px-3 py-2 t-small font-semibold cursor-pointer transition-all ${
-                    billingMainTab === t.id
-                      ? 'bg-[var(--card)] text-[var(--brand-text)] font-semibold'
-                      : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-                  }`}
+ billingMainTab === t.id
+ ? 'bg-[var(--card)] text-[var(--brand-text)] font-semibold'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
                 >
                   {t.label}
                 </button>
@@ -1225,10 +1207,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                 data-sq-border="none"
                 onClick={() => setBillingMainTab(t.id)}
                 className={`px-3 py-2 t-small font-semibold cursor-pointer transition-all ${
-                  billingMainTab === t.id
-                    ? 'bg-[var(--card)] text-[var(--brand-text)] font-semibold'
-                    : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-                }`}
+ billingMainTab === t.id
+ ? 'bg-[var(--card)] text-[var(--brand-text)] font-semibold'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
               >
                 {t.label}
               </button>
@@ -1435,7 +1417,6 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--info-fg)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Bordereau Mensuel de Télétransmission Chifa / CNAS</span>
               </h2>
               <div className="flex items-center gap-2">
@@ -1557,10 +1538,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                           </span>
                           <span
                             className={`px-2 py-0.5 rounded-[var(--r-check,6px)] t-cap font-semibold ${
-                              isSettled
-                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                                : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-                            }`}
+ isSettled
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ }`}
                           >
                             {isSettled ? 'Remboursé CNAS ✓' : 'Transmis · En attente virement'}
                           </span>
@@ -1691,10 +1672,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                         <span className="tabular-nums font-semibold t-small text-[var(--brand-text)]">{claim.ngapCode}</span>
                         <span
                           className={`px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                            rate === 100
-                              ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300'
-                              : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-                          }`}
+ rate === 100
+ ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300'
+ : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ }`}
                         >
                           {rate}% {rate === 100 ? 'ALD' : ''}
                         </span>
@@ -1731,10 +1712,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                     return (
                       <span
                         className={`px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                          transmitted
-                            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                            : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-                        }`}
+ transmitted
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
                       >
                         {transmitted ? 'Transmis ✓' : "Prêt à l'envoi"}
                       </span>
@@ -1911,7 +1892,6 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Rétrocession des Honoraires Médicaux &amp; Quotes-parts Polyclinique</span>
               </h2>
               <div className="flex items-center gap-2 shrink-0">
@@ -1995,10 +1975,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                           data-sq-border="none"
                           onClick={() => issueDoctorPayout({ practitionerId: doc.id })}
                           className={`px-2.5 py-1 font-semibold t-small transition-colors ${
-                            canIssue
-                              ? 'bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)] cursor-pointer'
-                              : 'bg-[var(--chip)] text-[var(--muted)] cursor-not-allowed'
-                          }`}
+ canIssue
+ ? 'bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)] cursor-pointer'
+ : 'bg-[var(--chip)] text-[var(--muted)] cursor-not-allowed'
+ }`}
                         >
                           {canIssue
                             ? 'Émettre Règlement'
@@ -2021,7 +2001,6 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3 pb-2 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><Coins size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Feuille de Caisse Journalière &amp; Clôture Secrétariat</span>
               </h2>
               <ListAdvancedMenuButton language={language} />
@@ -2089,12 +2068,12 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                         return (
                           <span
                             className={`t-small font-semibold block ${
-                              diff === 0
-                                ? 'text-emerald-600'
-                                : diff > 0
-                                ? 'text-blue-600'
-                                : 'text-rose-600'
-                            }`}
+ diff === 0
+ ? 'text-emerald-600'
+ : diff > 0
+ ? 'text-blue-600'
+ : 'text-rose-600'
+ }`}
                           >
                             Écart: {diff >= 0 ? `+${diff}` : diff} {businessCurrency}{' '}
                             {diff === 0
@@ -2154,7 +2133,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                             </span>
                             {isLockedClosure && (
                               <span
-                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--chip)] text-[var(--muted)] text-[10px] font-semibold"
+                                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[var(--chip)] text-[var(--muted)] t-small font-semibold"
                                 title={
                                   cl.source === 'legacy'
                                     ? isAr ? 'أرشيف قديم للقراءة فقط' : 'Archive historique en lecture seule'
@@ -2239,7 +2218,6 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 className="font-semibold t-label text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>
                   {isAr
                     ? 'المخزون والمستهلكات السريرية'
@@ -2306,8 +2284,8 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                           <div className="flex items-baseline gap-1 mt-0.5">
                             <span
                               className={`t-dialog font-semibold tabular-nums ${
-                                isCritical ? 'text-rose-600' : 'text-[var(--ink)]'
-                              }`}
+ isCritical ? 'text-rose-600' : 'text-[var(--ink)]'
+ }`}
                             >
                               {expiryInfo.validStockUnits}
                             </span>
@@ -2366,8 +2344,8 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                       <div className="w-full bg-[var(--chip)] h-1.5 rounded-full overflow-hidden">
                         <div
                           className={`h-full transition-all ${
-                            isCritical ? 'bg-rose-500' : 'bg-emerald-500'
-                          }`}
+ isCritical ? 'bg-rose-500' : 'bg-emerald-500'
+ }`}
                           style={{
                             width: `${Math.min(
                               100,
@@ -2589,10 +2567,10 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                         data-sq-border="none"
                         onClick={() => setPaymentMethod(method)}
                         className={`py-2 px-2 text-center t-small font-semibold transition-all cursor-pointer ${
-                          paymentMethod === method
-                            ? 'bg-[var(--atr-hl)] text-[var(--brand-text)]'
-                            : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
-                        }`}
+ paymentMethod === method
+ ? 'bg-[var(--atr-hl)] text-[var(--brand-text)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
+ }`}
                       >
                         {method}
                       </button>
@@ -2737,7 +2715,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       >
         <div className="flex flex-col max-h-[90dvh] bg-[var(--atr-pop)] text-[var(--ink)]">
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
-            <h3 className="t-h3 font-bold">
+            <h3 className="t-pod font-bold">
               {editingConsumable
                 ? isAr ? 'تعديل المستهلك الطبي' : isFr ? 'Modifier le Consommable' : 'Edit Consumable'
                 : isAr ? 'مستهلك طبي جديد' : isFr ? 'Nouveau Consommable' : 'New Consumable'}
@@ -2879,7 +2857,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       >
         {editingClosure && (
           <div className="bg-[var(--atr-pop)] text-[var(--ink)] p-6 space-y-4">
-            <h3 className="t-h3 font-bold">
+            <h3 className="t-pod font-bold">
               {isAr
                 ? `تعديل ملاحظات إغلاق ${editingClosure.date || editingClosure.closureDate}`
                 : isFr

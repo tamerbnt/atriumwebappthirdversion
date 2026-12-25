@@ -576,10 +576,10 @@ export const RealEstateLeasesView: React.FC<RealEstateLeasesViewProps> = ({ init
         renderCell: (l) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-              l.status === 'Active'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-            }`}
+ l.status === 'Active'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
           >
             {l.status === 'Active' ? (isAr ? 'سارٍ' : 'Actif') : isAr ? 'منتهي' : 'Clôturé'}
           </span>

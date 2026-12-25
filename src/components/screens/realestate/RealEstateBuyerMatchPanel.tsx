@@ -105,7 +105,6 @@ export const RealEstateBuyerMatchPanel: React.FC<RealEstateBuyerMatchPanelProps>
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>{L('Smart Buyer Match & WhatsApp Alerts', 'Rapprochement Acquéreurs & Alertes WhatsApp', 'مطابقة المشترين وإشعارات واتساب')}</span>
           </h2>
           {!isReadOnlyAuditor && (
@@ -165,10 +164,10 @@ export const RealEstateBuyerMatchPanel: React.FC<RealEstateBuyerMatchPanelProps>
                   </div>
                   <span
                     className={`px-2.5 py-1 rounded-full t-small font-semibold tabular-nums ${
-                      m.matchLevel === 'High'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                    }`}
+ m.matchLevel === 'High'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                   >
                     {m.score}%
                   </span>

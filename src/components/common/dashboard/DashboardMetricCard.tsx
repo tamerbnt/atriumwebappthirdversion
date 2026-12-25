@@ -64,12 +64,12 @@ export const DashboardMetricCard: React.FC<DashboardMetricCardProps> = ({
           {trend && (
             <span
               className={`t-small font-semibold tabular-nums ${
-                trendDirection === 'down'
-                  ? 'text-[var(--danger-fg)]'
-                  : trendDirection === 'neutral'
-                  ? 'text-[var(--muted)]'
-                  : 'text-[var(--ok-fg)]'
-              }`}
+ trendDirection === 'down'
+ ? 'text-[var(--danger-fg)]'
+ : trendDirection === 'neutral'
+ ? 'text-[var(--muted)]'
+ : 'text-[var(--ok-fg)]'
+ }`}
             >
               {trend}
             </span>
@@ -87,7 +87,7 @@ export const DashboardMetricCard: React.FC<DashboardMetricCardProps> = ({
       </div>
 
       <div className="flex items-baseline gap-[var(--num-unit-gap,6px)] mt-auto">
-        <span className="t-kpi-m text-[var(--ink)] rtl:[font-family:var(--font-ui)] rtl:font-bold rtl:text-2xl">
+        <span className="t-kpi-m text-[var(--ink)] rtl:rtl:font-bold rtl:t-kpi-m">
           {displayValue}
         </span>
       </div>

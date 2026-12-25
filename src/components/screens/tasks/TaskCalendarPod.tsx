@@ -250,24 +250,24 @@ export const TaskCalendarPod: React.FC<TaskCalendarPodProps> = React.memo(({
                 data-sq="card"
                 data-sq-border="solid"
                 className={`p-2.5 flex flex-col gap-2 transition-colors ${
-                  calScope === 'week' ? 'min-h-[240px]' : 'min-h-[140px]'
-                } ${
-                  isToday
-                    ? 'bg-[var(--card)] [--sq-stroke:var(--pri)]'
-                    : isOtherMonth
-                    ? 'bg-[var(--chip)]/65 opacity-65'
-                    : 'bg-[var(--card)]'
-                }`}
+ calScope === 'week' ? 'min-h-[240px]' : 'min-h-[140px]'
+ } ${
+ isToday
+ ? 'bg-[var(--card)] [--sq-stroke:var(--pri)]'
+ : isOtherMonth
+ ? 'bg-[var(--chip)]/65 opacity-65'
+ : 'bg-[var(--card)]'
+ }`}
               >
                 {/* Day Header */}
                 <div className="flex items-center justify-between gap-1 pb-1.5 border-b border-[var(--atr-divider)]">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span
-                      className={`w-6 h-6 rounded-full text-xs font-bold grid place-items-center tabular-nums shrink-0 ${
-                        isToday
-                          ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                          : 'bg-[var(--chip)] text-[var(--ink)]'
-                      }`}
+                      className={`w-6 h-6 rounded-full t-small font-bold grid place-items-center tabular-nums shrink-0 ${
+ isToday
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                     >
                       {dayDate.getDate()}
                     </span>
@@ -304,26 +304,26 @@ export const TaskCalendarPod: React.FC<TaskCalendarPodProps> = React.memo(({
                         data-sq-border="solid"
                         onClick={(e) => onOpenTask(task, e.currentTarget)}
                         className={`p-2 text-left rtl:text-right flex flex-col gap-1 cursor-pointer transition-transform duration-150 hover:-translate-y-0.5 ${
-                          isDone
-                            ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                            : isBlocked
-                            ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
-                            : isUrgent
-                            ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
-                            : 'bg-[var(--chip)] text-[var(--ink)]'
-                        }`}
+ isDone
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : isBlocked
+ ? 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300'
+ : isUrgent
+ ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                       >
                         <div className="flex items-start justify-between gap-1">
                           <span
                             className={`t-cap font-semibold line-clamp-2 leading-tight ${
-                              isDone ? 'line-through opacity-80' : ''
-                            }`}
+ isDone ? 'line-through opacity-80' : ''
+ }`}
                           >
                             {task.title}
                           </span>
                           {isDone && <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" className="shrink-0 mt-0.5" />}
                         </div>
-                        <div className="flex items-center justify-between gap-1 text-[10px] opacity-80 tabular-nums">
+                        <div className="flex items-center justify-between gap-1 t-small opacity-80 tabular-nums">
                           <span className="inline-flex items-center gap-0.5 truncate">
                             <Clock size={16} strokeWidth={2} aria-hidden="true" />
                             {task.dueAt

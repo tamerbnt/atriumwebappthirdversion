@@ -741,7 +741,7 @@ options={[
 ]}
 />
 {avoirCheck && (
-<div className={`t-cap tabular-nums font-medium ${avoirCheck.valid ? "text-emerald-700 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400"}`}>
+<div className={`t-cap tabular-nums font-medium ${avoirCheck.valid ?"text-emerald-700 dark:text-emerald-400":"text-rose-600 dark:text-rose-400"}`}>
 {avoirCheck.valid
 	? `${t("trading_composer_avoir_remaining", "Créditable restant")}: ${formatMoney(avoirCheck.remainingCreditableDzd, businessCurrency)}`
 	: `${t("trading_composer_avoir_exceeds", "L'avoir dépasse le solde facturé restant")} (${formatMoney(avoirCheck.remainingCreditableDzd, businessCurrency)})`}
@@ -909,7 +909,7 @@ options={activeTradingFormules.map((f) => ({
 }))}
 />
 )}
-<button type="button" onClick={addItemRow} data-sq="ctl-sm" data-sq-border="none" className="inline-flex items-center gap-2 px-3 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--ink)] hover:bg-[var(--pri)]/20 transition-colors">
+<button type="button" onClick={addItemRow} data-sq="ctl-sm" data-sq-border="none" className="inline-flex items-center gap-2 px-3 py-1 t-small font-medium bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)] transition-colors">
 <Plus size={16} strokeWidth={2} aria-hidden="true" />
 <span>{t("trading_composer_add_line")}</span>
 </button>

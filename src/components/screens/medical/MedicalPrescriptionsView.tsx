@@ -1,23 +1,6 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
 import { printActivePrintModal } from '../../../utils/printEngine';
-import {
-  Pill,
-  Printer,
-  FileText,
-  CheckCircle2,
-  QrCode,
-  Download,
-  Pin,
-  X,
-  ShieldCheck,
-  Plus,
-  Settings,
-  ShieldAlert,
-  Stethoscope,
-  Trash2,
-  Share2,
-  FileCode2,
-} from 'lucide-react';
+import { Pill, Printer, FileText, CheckCircle2, QrCode, Download, Pin, X, ShieldCheck, Plus, Settings, ShieldAlert, Trash2, Share2, FileCode2 } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -895,7 +878,6 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
         <ScreenPod variant="plain">
           <div className="space-y-4">
             <h3 className="font-semibold t-label text-[var(--ink)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Stethoscope size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>
                 {isAr
                   ? 'دليل الفحوصات والأعمال الطبية (NGAP)'
@@ -1447,10 +1429,10 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
                     )}
                     <div
                       className={`printable-document mt-3 p-4 rounded-[var(--r-card,16px)] border bg-white text-black shadow-sm relative overflow-hidden t-cap font-sans ${
-                        currentDoctorConfig.usePreprintedStationery
-                          ? 'border-dashed border-amber-300'
-                          : 'border-black/[0.12]'
-                      }`}
+ currentDoctorConfig.usePreprintedStationery
+ ? 'border-dashed border-amber-300'
+ : 'border-black/[0.12]'
+ }`}
                       style={{ minHeight: '340px' }}
                     >
                       {currentDoctorConfig.usePreprintedStationery ? (
@@ -1647,13 +1629,6 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
         >
               <div className="shrink-0 px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between bg-[var(--panel)]">
                 <div className="flex items-center gap-2">
-                  <div
-                    data-sq="tile"
-                    data-sq-border="none"
-                    className="w-9 h-9 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center"
-                  >
-                    <Pill size={20} strokeWidth={1.8} aria-hidden="true" />
-                  </div>
                   <h3 className="font-semibold t-label text-[var(--ink)]">
                     Nouvelle Prescription Médicale Sécurisée
                   </h3>

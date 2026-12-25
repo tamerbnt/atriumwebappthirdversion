@@ -289,10 +289,10 @@ export const Seek: React.FC<SeekProps> = React.memo(({
             handleToggle();
           }}
           className={`sek-lens-btn absolute start-0 top-0 h-full flex items-center justify-center cursor-pointer z-10 transition-colors ${
-            variant === "ghost"
-              ? "text-[var(--muted)] hover:text-[var(--ink)]"
-              : "text-[var(--muted)] hover:text-[var(--ink)]"
-          }`}
+ variant ==="ghost"
+ ?"text-[var(--muted)] hover:text-[var(--ink)]"
+ :"text-[var(--muted)] hover:text-[var(--ink)]"
+ }`}
           style={{
             width: `${shutSize}px`,
             background: 'none',

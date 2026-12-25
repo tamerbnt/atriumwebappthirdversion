@@ -237,7 +237,6 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
         <ScreenPod variant="plain">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h2 className="t-card font-semibold text-[var(--ink)]">
                 {L('Customer Credit Ledger (Carnet de dettes)', 'Carnet de Dettes Clients (Crédit Comptoir)', 'دفتر ديون الزبائن (الكريدت)')}
               </h2>
@@ -299,12 +298,12 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
                       </div>
                       <span
                         className={`t-cap font-semibold px-2 py-0.5 rounded-full tabular-nums ${
-                          c.overLimit
-                            ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
-                            : c.currentBalanceDzd > 0
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                            : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                        }`}
+ c.overLimit
+ ? 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'
+ : c.currentBalanceDzd > 0
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+ }`}
                       >
                         {formatMoney(c.currentBalanceDzd, businessCurrency)}
                       </span>
@@ -499,7 +498,6 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
       <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Eye size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h2 className="t-card font-semibold text-[var(--ink)]">
               {L('Optical Prescriptions & Lab Order Tracking', 'Ordonnances Optiques & Suivi Montage Atelier', 'وصفات البصريات ومتابعة ورشة العدسات')}
             </h2>
@@ -558,7 +556,7 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs tabular-nums bg-[var(--chip)] p-2.5 rounded-lg">
+                <div className="grid grid-cols-2 gap-2 t-small tabular-nums bg-[var(--chip)] p-2.5 rounded-lg">
                   <div>
                     <div className="font-semibold text-[var(--muted)]">OD (Right)</div>
                     <div className="font-semibold text-[var(--ink)]">

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Sprout, Check, ChevronDown } from 'lucide-react';
+import { X, Check, ChevronDown } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -204,13 +204,6 @@ export const AgriCropCycleModal: React.FC<AgriCropCycleModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
-            >
-              <Sprout size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog font-semibold text-[var(--ink)] truncate">
               {cycleToEdit
                 ? (isAr ? 'تعديل دورة المحصول الفلاحي' : 'Modifier le Cycle de Culture')

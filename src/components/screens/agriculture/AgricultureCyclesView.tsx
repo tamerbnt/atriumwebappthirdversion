@@ -746,10 +746,10 @@ export const AgricultureCyclesView: React.FC = () => {
               <div className="flex items-center gap-2">
                 <span
                   className={`inline-flex items-center px-2 py-1 rounded-full t-small font-semibold ${
-                    safety.isLocked
-                      ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                      : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                  }`}
+ safety.isLocked
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
                 >
                   {t.darDays} jours DAR
                 </span>
@@ -1522,10 +1522,10 @@ export const AgricultureCyclesView: React.FC = () => {
                     </span>
                     <span
                       className={`t-small font-semibold px-2.5 py-1 rounded-full tabular-nums ${
-                        rep.grossMarginDzd >= 0
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
-                      }`}
+ rep.grossMarginDzd >= 0
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
+ }`}
                     >
                       {rep.marginPct}% marge
                     </span>

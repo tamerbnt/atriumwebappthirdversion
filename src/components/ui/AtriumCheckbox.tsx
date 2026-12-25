@@ -33,8 +33,8 @@ export const AtriumCheckbox: React.FC<AtriumCheckboxProps> = ({
     <label
       htmlFor={inputId}
       className={`atr-checkbox inline-flex items-center gap-[var(--s2,8px)] select-none ${
-        disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
-      } ${className}`}
+ disabled ? 'opacity-45 cursor-not-allowed' : 'cursor-pointer'
+ } ${className}`}
     >
       <input
         id={inputId}

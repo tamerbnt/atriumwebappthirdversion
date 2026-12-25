@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, BookOpenCheck, Eye, Plus, ShoppingBag, Users, Wallet } from 'lucide-react';
+import { Award, Wallet } from 'lucide-react';
 import {
   selectCurrentBusinessConfigFromState,
   selectCurrentPosCreditEntriesFromState,
@@ -141,7 +141,6 @@ export const PosClientsView: React.FC = () => {
       tableName="pos_customers"
       sourceVertical="pos_inventory"
       entityType="member"
-      headerIcon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={L('Customers', 'Clients', 'العملاء')}
       subtitle={L(
         'Loyalty cards, Carnet debt ledger, optical prescriptions & Smart Pass',

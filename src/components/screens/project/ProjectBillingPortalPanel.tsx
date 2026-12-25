@@ -1,16 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import {
-  FileText,
-  CreditCard,
-  Printer,
-  CheckCircle2,
-  AlertTriangle,
-  Globe,
-  ShieldAlert,
-  RotateCcw,
-  ExternalLink,
-  Plus,
-} from 'lucide-react';
+import { FileText, CreditCard, Printer, CheckCircle2, AlertTriangle, Globe, ShieldAlert, RotateCcw, Plus } from 'lucide-react';
 import type {
   PMBatDeliverable,
   PMClientPortalReview,
@@ -331,10 +320,10 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
                   onClick={() => setSubView('billing')}
                   data-sq="ctl-sm"
                   className={`px-3 py-2 t-small font-semibold cursor-pointer transition-colors ${
-                    subView === 'billing'
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  }`}
+ subView === 'billing'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                 >
                   {t('pm_depth_tab_billing')} ({projectDocs.length})
                 </button>
@@ -343,10 +332,10 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
                   onClick={() => setSubView('portal')}
                   data-sq="ctl-sm"
                   className={`px-3 py-2 t-small font-semibold cursor-pointer transition-colors ${
-                    subView === 'portal'
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  }`}
+ subView === 'portal'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                 >
                   {t('pm_depth_tab_portal')} ({projectDeliverables.length})
                 </button>
@@ -477,13 +466,13 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
                                 {ms.title}
                               </span>
                               <span
-                                className={`px-2 py-0.5 rounded-[var(--r-check,6px)] text-[11px] font-semibold ${
-                                  (ms.approvedPct || 0) >= 100 || ms.isCompleted
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                    : (ms.approvedPct || 0) > 0
-                                    ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                                    : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                }`}
+                                className={`px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
+ (ms.approvedPct || 0) >= 100 || ms.isCompleted
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : (ms.approvedPct || 0) > 0
+ ? 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                               >
                                 {ms.approvedPct ?? (ms.isCompleted ? 100 : 0)}%{' '}
                                 {isAr ? 'معتمد' : isEn ? 'approved' : 'validé'}
@@ -584,17 +573,17 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
                               <span className="t-small font-semibold tabular-nums text-[var(--ink)]">
                                 {doc.docNumber || doc.draftNumber}
                               </span>
-                              <span className="px-2 py-0.5 rounded-[var(--r-check,6px)] text-[11px] font-semibold bg-[var(--chip)] uppercase">
+                              <span className="px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold bg-[var(--chip)] uppercase">
                                 {doc.docType}
                               </span>
                               <span
-                                className={`px-2 py-0.5 rounded-[var(--r-check,6px)] text-[11px] font-semibold ${
-                                  doc.status === 'Paid'
-                                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                    : doc.status === 'Draft'
-                                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                                    : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
-                                }`}
+                                className={`px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
+ doc.status === 'Paid'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : doc.status === 'Draft'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300'
+ }`}
                               >
                                 {doc.status}
                               </span>
@@ -686,7 +675,6 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ExternalLink size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                     <h3 className="t-label font-semibold text-[var(--ink)]">
                       {t('pm_depth_portal_heading')}
                     </h3>
@@ -747,10 +735,10 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
                           </div>
                           <span
                             className={`px-2.5 py-1 rounded-[var(--r-check,6px)] t-cap font-semibold tabular-nums ${
-                              atLimit
-                                ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                                : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                            }`}
+ atLimit
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                           >
                             {t('pm_depth_revision_counter', {
                               count: String(revCount),

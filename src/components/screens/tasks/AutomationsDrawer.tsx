@@ -132,11 +132,10 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
         {/* Header */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 shrink-0">
           <div className="min-w-0">
-            <h2 className="text-[19px] font-semibold tracking-[-0.02em] text-[var(--ink)] flex items-center gap-2.5">
-              <ShieldAlert size={18} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
-              <span>{L('Automations', 'Règles automatiques', 'الأتمتة')}</span>
+            <h2 className="t-dialog text-[var(--ink)]">
+              {L('Automations', 'Règles automatiques', 'الأتمتة')}
             </h2>
-            <p className="mt-1 text-[13px] text-[var(--muted)]">
+            <p className="mt-1 t-label text-[var(--muted)]">
               {L(
                 'Control automated task creation, dry-run previews, and safety caps.',
                 'Gérez la création automatique de tâches, les simulations et les plafonds.',
@@ -183,7 +182,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                   label: (
                     <span className="inline-flex items-center gap-1.5">
                       <span>{L('All', 'Toutes', 'الكل')}</span>
-                      <span className="text-[11.5px] opacity-60 tabular-nums">{counts.all}</span>
+                      <span className="t-small opacity-60 tabular-nums">{counts.all}</span>
                     </span>
                   ),
                 },
@@ -193,7 +192,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                   label: (
                     <span className="inline-flex items-center gap-1.5">
                       <span>{L('Active', 'Actives', 'مفعلة')}</span>
-                      <span className="text-[11.5px] opacity-60 tabular-nums">{counts.enabled}</span>
+                      <span className="t-small opacity-60 tabular-nums">{counts.enabled}</span>
                     </span>
                   ),
                 },
@@ -203,7 +202,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                   label: (
                     <span className="inline-flex items-center gap-1.5">
                       <span>{L('Paused', 'Pause', 'متوقفة')}</span>
-                      <span className="text-[11.5px] opacity-60 tabular-nums">{counts.paused}</span>
+                      <span className="t-small opacity-60 tabular-nums">{counts.paused}</span>
                     </span>
                   ),
                 },
@@ -223,7 +222,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={L('Search rules...', 'Rechercher une règle...', 'بحث في القواعد...')}
-                className="w-full h-9 ps-9 pe-8 rounded-[10px] bg-[var(--hover)]/70 text-[13px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--ink)]/20"
+                className="w-full h-9 ps-9 pe-8 rounded-[10px] bg-[var(--hover)]/70 t-label text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--ink)]/20"
               />
               {query && (
                 <button
@@ -290,11 +289,11 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               <ChevronRight size={15} strokeWidth={2} className="rtl:rotate-180" aria-hidden="true" />
                             )}
                           </span>
-                          <span className="text-[14.5px] font-medium text-[var(--ink)] truncate">
+                          <span className="t-row font-medium text-[var(--ink)] truncate">
                             {rule.name}
                           </span>
                         </div>
-                        <div className="mt-1 ps-[23px] flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] text-[var(--muted)] tabular-nums">
+                        <div className="mt-1 ps-[23px] flex flex-wrap items-center gap-x-2.5 gap-y-0.5 t-cap text-[var(--muted)] tabular-nums">
                           <span className={`font-medium ${stateTone}`}>{stateLabel}</span>
                           <span aria-hidden="true">·</span>
                           <span className="truncate max-w-[200px]">{rule.triggerEvent}</span>
@@ -353,7 +352,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
 
                         <div className="rounded-[14px] bg-[var(--hover)]/65 p-4 flex flex-col gap-3">
                           <div className="flex items-center justify-between gap-3">
-                            <span className="text-[13px] font-medium text-[var(--ink)]">
+                            <span className="t-label font-medium text-[var(--ink)]">
                               {L('Dry-run preview only', 'Simulation uniquement (Dry-run)', 'وضع المعاينة فقط')}
                             </span>
                             <Toggle
@@ -375,7 +374,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               }
                             />
                           </div>
-                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--muted)] tabular-nums">
+                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 t-cap text-[var(--muted)] tabular-nums">
                             <span>
                               {L('Lead offset', 'Échéance', 'المهلة')}: +{rule.ruleConfig.dueOffsetHours}h
                             </span>
@@ -387,11 +386,11 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
 
                         {/* Recent execution logs */}
                         <div>
-                          <div className="text-[12px] font-medium text-[var(--muted)] mb-2">
+                          <div className="t-cap font-medium text-[var(--muted)] mb-2">
                             {L('Recent runs', 'Exécutions récentes', 'سجل التشغيل')}
                           </div>
                           {logs.length === 0 ? (
-                            <p className="text-[12.5px] text-[var(--muted)]/85">
+                            <p className="t-cap text-[var(--muted)]/85">
                               {L(
                                 'No executions logged yet.',
                                 'Aucune exécution enregistrée.',
@@ -403,7 +402,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               {logs.map((log) => (
                                 <div
                                   key={log.id}
-                                  className="py-2 flex items-center justify-between gap-3 text-[12px] tabular-nums"
+                                  className="py-2 flex items-center justify-between gap-3 t-cap tabular-nums"
                                 >
                                   <div className="min-w-0 truncate text-[var(--ink)]">
                                     <span className="font-medium uppercase">{log.mode}</span>

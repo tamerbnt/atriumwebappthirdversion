@@ -269,17 +269,17 @@ export const AtriumLaunchLoader: React.FC<AtriumLaunchLoaderProps> = ({
       {/* Typography Hierarchy */}
       <div className="flex flex-col items-center gap-2 max-w-[36ch]">
         <h2
-          className={`t-dialog sm:text-[26px] font-bold tracking-tight ${
-            isLight ? 'text-[#14110F]' : 'text-[#FFF5EE]'
-          }`}
+          className={`t-kpi ${
+ isLight ? 'text-[#14110F]' : 'text-[#FFF5EE]'
+ }`}
         >
           {heading}
         </h2>
         <p
           key={captionIndex}
-          className={`atr-tab-reveal t-small sm:text-[14px] font-medium ${
-            isLight ? 'text-[#5C4E46]' : 'text-[#D9BEB0]'
-          }`}
+          className={`atr-tab-reveal t-body font-medium ${
+ isLight ? 'text-[#5C4E46]' : 'text-[#D9BEB0]'
+ }`}
         >
           {captions[captionIndex]}
         </p>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Package, ShieldCheck, CheckCircle2, X, KeyRound, Lock, AlertCircle } from 'lucide-react';
+import { Package, ShieldCheck, CheckCircle2, X, Lock, AlertCircle } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import { LogisticsShipment } from '../../../types';
 import { computeAlgerianFiscalStamp } from '../../../utils/logisticsRules';
@@ -142,7 +142,6 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 				<div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col">
 					<div className="flex items-center justify-between px-6 py-4 shrink-0">
 						<div className="flex items-center gap-2.5">
-							<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-semibold"><KeyRound size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 							<div>
 								<h3 className="font-semibold t-card text-[var(--ink)]">
 									{isAr ? 'تسليم الطرد للزبون بالمكتب (Stop-Desk)' : 'Remise Colis au Guichet Stop-Desk'}

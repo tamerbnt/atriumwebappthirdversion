@@ -26,15 +26,13 @@ export interface SettingsAccordionRowProps {
 }
 
 /**
- * Progressive-disclosure row container matching Atrium's KineticRow / KineticDetailIsland language:
- * - Collapsed: ~60px compact row with icon tile, title, live active summary, optional inline switch, and chevron.
+ * Progressive-disclosure row container matching Atrium's calm neutral language:
+ * - Collapsed: compact single-line row with title, optional meta/inline switch, and chevron.
  * - Expanded: smoothly drops open a subtle elevated detail sheet with the full configuration form/controls.
  */
 export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
   id,
-  icon,
   title,
-  summary,
   meta,
   inlineControl,
   isExpanded,
@@ -65,11 +63,7 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
       data-sq="card"
       data-sq-border="none"
       data-sq-mask="css"
-      className={`settings-acc-row overflow-hidden transition-[box-shadow,background-color] duration-200 ${
-        tone === 'danger'
-          ? 'bg-rose-50/50 dark:bg-rose-950/20'
-          : 'bg-[var(--card)]'
-      } ${className}`}
+      className={`settings-acc-row overflow-hidden transition-[box-shadow,background-color] duration-200 bg-[var(--card)] ${className}`}
     >
       {/* Compact Header Row */}
       <div
@@ -84,58 +78,22 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
             onToggle(id);
           }
         }}
-        className={`w-full min-h-[60px] px-4 sm:px-5 py-4 flex items-center justify-between gap-[var(--s3,12px)] text-start cursor-pointer select-none transition-colors duration-150 ${
-          tone === 'neutral'
-            ? 'hover:bg-[var(--hover)]'
-            : isExpanded
-            ? 'bg-[var(--atr-hl)]/55 hover:bg-[var(--atr-hl)]/75'
-            : 'hover:bg-[var(--hover)]'
-        }`}
+        className={`w-full min-h-[56px] px-4 sm:px-5 py-3.5 flex items-center justify-between gap-[var(--s3,12px)] text-start cursor-pointer select-none transition-colors duration-150 ${
+ isExpanded
+ ? 'bg-[var(--hover)]/65 hover:bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
+ }`}
       >
-        {/* Left: Icon Tile + Title + Live Summary */}
-        <div className="flex items-center gap-[var(--s3,12px)] min-w-0 flex-1">
-          {icon && (
-            <div
-              data-sq={tone === 'neutral' ? undefined : 'tile'}
-              data-sq-border={tone === 'neutral' ? undefined : 'none'}
-              style={
-                tone === 'danger' || tone === 'neutral'
-                  ? undefined
-                  : { backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }
-              }
-              className={`flex items-center justify-center shrink-0 ${
-                tone === 'neutral'
-                  ? 'w-5 h-5 text-[var(--muted)]'
-                  : tone === 'danger'
-                  ? 'w-9 h-9 bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                  : 'w-9 h-9'
-              }`}
-            >
-              {icon}
-            </div>
-          )}
-
-          <div className="flex flex-col gap-0.5 min-w-0 flex-1">
-            <div
-              className={
-                tone === 'neutral'
-                  ? "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate"
-                  : 't-label font-bold text-[var(--ink)] truncate'
-              }
-            >
-              {title}
-            </div>
-            {summary && (
-              <div
-                className={
-                  tone === 'neutral'
-                    ? "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-normal leading-[1.45] text-[var(--muted)] truncate"
-                    : 't-cap text-[var(--muted)] truncate'
-                }
-              >
-                {summary}
-              </div>
-            )}
+        {/* Left: Row Title (subtitles & colored icon tiles intentionally omitted) */}
+        <div className="flex items-center min-w-0 flex-1">
+          <div
+            className={
+              tone === 'neutral'
+                ? 't-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate'
+                : 't-label font-bold text-[var(--ink)] truncate'
+            }
+          >
+            {title}
           </div>
         </div>
 
@@ -145,7 +103,7 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
             <div
               className={
                 tone === 'neutral'
-                  ? 'hidden sm:flex items-center text-[13px] font-medium text-[var(--muted)] tabular-nums'
+                  ? 'hidden sm:flex items-center t-label font-medium text-[var(--muted)] tabular-nums'
                   : 'hidden sm:flex items-center t-cap font-semibold text-[var(--muted)] tabular-nums'
               }
             >
@@ -166,14 +124,14 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
           <span
             aria-hidden="true"
             className={`w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-colors duration-150 ${
-              tone === 'neutral'
-                ? isExpanded
-                  ? 'bg-[var(--hover)] text-[var(--ink)]'
-                  : 'bg-transparent text-[var(--muted)]'
-                : isExpanded
-                ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                : 'bg-[var(--chip)] text-[var(--ink)]'
-            }`}
+ tone === 'neutral'
+ ? isExpanded
+ ? 'bg-[var(--hover)] text-[var(--ink)]'
+ : 'bg-transparent text-[var(--muted)]'
+ : isExpanded
+ ? 'bg-[var(--hover)] text-[var(--ink)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
           >
             <ChevronDown size={16} strokeWidth={2} aria-hidden="true" className={`transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${ isExpanded ? 'rotate-180' : 'rotate-0' }`} />
           </span>
@@ -191,8 +149,8 @@ export const SettingsAccordionRow = React.memo<SettingsAccordionRowProps>(({
           <div className="settings-acc-inner">
             <div
               className={`settings-acc-sheet border-t border-[var(--line)] ${
-                tone === 'neutral' ? 'bg-[var(--card)] p-4 sm:p-5' : 'bg-[var(--panel)]/65 p-[var(--card-pad,18px)]'
-              } ${bodyClassName}`}
+ tone === 'neutral' ? 'bg-[var(--card)] p-4 sm:p-5' : 'bg-[var(--panel)]/65 p-[var(--card-pad,18px)]'
+ } ${bodyClassName}`}
             >
               {children}
             </div>

@@ -21,7 +21,7 @@ export const WhatsAppReadyBadge: React.FC<{
 
   if (!phone || !phone.trim()) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--muted)]">
+      <span className="inline-flex items-center gap-1.5 t-cap font-medium text-[var(--muted)]">
         <i className="w-1.5 h-1.5 rounded-full bg-current opacity-60" aria-hidden="true" />
         <span>{L('No phone', 'Sans téléphone', 'بدون هاتف')}</span>
       </span>
@@ -30,7 +30,7 @@ export const WhatsAppReadyBadge: React.FC<{
 
   if (!norm.whatsappReady) {
     return (
-      <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--warn-fg)]">
+      <span className="inline-flex items-center gap-1.5 t-cap font-medium text-[var(--warn-fg)]">
         <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
         <span>{L('Check format', 'Vérifier format', 'تحقق من الصيغة')}</span>
       </span>
@@ -38,7 +38,7 @@ export const WhatsAppReadyBadge: React.FC<{
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--ok-fg)]">
+    <span className="inline-flex items-center gap-1.5 t-cap font-medium text-[var(--ok-fg)]">
       <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
       <span>{L('WhatsApp-ready', 'Prêt WhatsApp', 'جاهز لواتساب')}</span>
     </span>
@@ -57,7 +57,7 @@ export const ContactConsentCheckbox: React.FC<{
   const bothChecked = Boolean(party.consentWhatsapp && party.consentEmail && !party.optOutAll);
 
   return (
-    <label className="flex items-center gap-2.5 min-h-[44px] py-2 cursor-pointer text-[13.5px] font-medium text-[var(--ink)]">
+    <label className="flex items-center gap-2.5 min-h-[44px] py-2 cursor-pointer t-label font-medium text-[var(--ink)]">
       <input
         type="checkbox"
         checked={bothChecked}
@@ -143,8 +143,8 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
           setOpen((v) => !v);
         }}
         className={`${
-          compact ? 'min-h-[40px] px-3.5 text-[13px]' : 'min-h-[44px] px-4 text-sm'
-        } rounded-xl bg-[var(--card)] border-0 text-[var(--ink)] font-medium inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors`}
+ compact ? 'min-h-[40px] px-3.5 t-label' : 'min-h-[44px] px-4 t-body'
+ } rounded-xl bg-[var(--card)] border-0 text-[var(--ink)] font-medium inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors`}
       >
         <Phone size={15} strokeWidth={1.8} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
         <span>{L('Contact', 'Contacter', 'تواصل')}</span>
@@ -178,13 +178,13 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
             onSelectEmail();
             triggerRef.current?.focus();
           }}
-          className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start text-xs font-semibold disabled:opacity-65 disabled:cursor-not-allowed`}
+          className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start t-small font-semibold disabled:opacity-65 disabled:cursor-not-allowed`}
         >
           <span className="inline-flex items-center gap-2">
             <Mail size={16} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
             <span>{L('Email', 'E-mail', 'البريد الإلكتروني')}</span>
           </span>
-          <span className="text-[11px] font-normal text-[var(--muted)] truncate max-w-[120px]">
+          <span className="t-small font-normal text-[var(--muted)] truncate max-w-[120px]">
             {optedOut
               ? L('Opted out', 'Opt-out', 'محظور')
               : effectiveEmail || L('No email', 'Sans e-mail', 'لا يوجد بريد')}
@@ -203,13 +203,13 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
             onSelectWhatsApp();
             triggerRef.current?.focus();
           }}
-          className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start text-xs font-semibold disabled:opacity-65 disabled:cursor-not-allowed`}
+          className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start t-small font-semibold disabled:opacity-65 disabled:cursor-not-allowed`}
         >
           <span className="inline-flex items-center gap-2">
             <MessageCircle size={16} aria-hidden="true" className="text-[var(--ok-fg)] shrink-0" />
             <span>WhatsApp</span>
           </span>
-          <span className="text-[11px] font-normal text-[var(--muted)] truncate max-w-[120px]">
+          <span className="t-small font-normal text-[var(--muted)] truncate max-w-[120px]">
             {optedOut
               ? L('Opted out', 'Opt-out', 'محظور')
               : phoneNorm.valid
@@ -228,13 +228,13 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
             data-atr-item=""
             tabIndex={-1}
             disabled
-            className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start text-xs font-semibold opacity-65 cursor-not-allowed`}
+            className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start t-small font-semibold opacity-65 cursor-not-allowed`}
           >
             <span className="inline-flex items-center gap-2">
               <Phone size={16} aria-hidden="true" className="shrink-0" />
               <span>{L('Call', 'Appeler', 'اتصال')}</span>
             </span>
-            <span className="text-[11px] font-normal text-[var(--muted)]">
+            <span className="t-small font-normal text-[var(--muted)]">
               {L('No phone', 'Sans tél.', 'بدون هاتف')}
             </span>
           </button>
@@ -245,13 +245,13 @@ export const ClientContactMenu: React.FC<ClientContactMenuProps> = ({
             tabIndex={-1}
             href={`tel:${effectivePhone}`}
             onClick={() => setOpen(false)}
-            className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start text-xs font-semibold text-[var(--ink)]`}
+            className={`${popoverClasses.item} w-full min-h-[44px] flex items-center justify-between gap-2 text-start t-small font-semibold text-[var(--ink)]`}
           >
             <span className="inline-flex items-center gap-2">
               <Phone size={16} aria-hidden="true" className="shrink-0" />
               <span>{L('Call', 'Appeler', 'اتصال')}</span>
             </span>
-            <span className="text-[11px] font-normal text-[var(--muted)] tabular-nums truncate max-w-[120px]">
+            <span className="t-small font-normal text-[var(--muted)] tabular-nums truncate max-w-[120px]">
               {phoneNorm.formatted || effectivePhone}
             </span>
           </a>

@@ -553,7 +553,7 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 bg-[var(--pri)]/10 text-[var(--brand-text)] font-semibold t-small tabular-nums flex flex-col items-center justify-center shrink-0"
+              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] font-semibold t-small tabular-nums flex flex-col items-center justify-center shrink-0"
             >
               <span>{apt.startTime}</span>
             </div>
@@ -590,25 +590,25 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
         renderCell: (apt) => (
           <span
             className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-              apt.status === 'InChair'
-                ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
-                : apt.status === 'Completed'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                : apt.status === 'Cancelled'
-                ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
-                : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
-            }`}
+ apt.status === 'InChair'
+ ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+ : apt.status === 'Completed'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+ : apt.status === 'Cancelled'
+ ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
+ : 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-300'
+ }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                apt.status === 'InChair'
-                  ? 'bg-amber-500'
-                  : apt.status === 'Completed'
-                  ? 'bg-emerald-500'
-                  : apt.status === 'Cancelled'
-                  ? 'bg-rose-500'
-                  : 'bg-indigo-500'
-              }`}
+ apt.status === 'InChair'
+ ? 'bg-amber-500'
+ : apt.status === 'Completed'
+ ? 'bg-emerald-500'
+ : apt.status === 'Cancelled'
+ ? 'bg-rose-500'
+ : 'bg-indigo-500'
+ }`}
             />
             {apt.status === 'InChair' ? t('salon_kpi_in_chair', language) : localizeStatus(apt.status, language)}
           </span>
@@ -987,7 +987,7 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
                   data-sq="ctl-sm"
                   data-sq-border="none"
                   onClick={handleToday}
-                  className="px-2 py-1 bg-[var(--pri)]/10 text-[var(--brand-text)] font-semibold cursor-pointer"
+                  className="px-2 py-1 bg-[var(--chip)] text-[var(--ink)] font-semibold cursor-pointer"
                 >
                   {t('salon_btn_today', language)}
                 </button>
@@ -1111,8 +1111,8 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
                         <div
                           key={col.id}
                           className={`p-4 ${
-                            index < columnsList.length - 1 ? 'border-r border-[var(--atr-divider)]' : ''
-                          }`}
+ index < columnsList.length - 1 ? 'border-r border-[var(--atr-divider)]' : ''
+ }`}
                         >
                           <div className="flex items-center justify-between">
                             <div className="flex items-center gap-2 min-w-0">
@@ -1186,10 +1186,10 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
                             <div
                               key={col.id}
                               className={`p-2 relative group ${
-                                index < columnsList.length - 1
-                                  ? 'border-r border-[var(--atr-divider)]'
-                                  : ''
-                              } ${closedReason ? 'bg-[var(--panel)]/75' : ''}`}
+ index < columnsList.length - 1
+ ? 'border-r border-[var(--atr-divider)]'
+ : ''
+ } ${closedReason ? 'bg-[var(--panel)]/75' : ''}`}
                             >
                               {apt ? (
                                 <button
@@ -1201,12 +1201,12 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
                                     setInspectingApt(apt);
                                   }}
                                   className={`w-full h-full text-left p-3 cursor-pointer transition-all border-0 ${
-                                    apt.status === 'InChair'
-                                      ? 'bg-amber-50 dark:bg-amber-950/35 hover:bg-amber-100/60 dark:hover:bg-amber-950/50'
-                                      : apt.status === 'Completed'
-                                      ? 'bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/45'
-                                      : 'bg-[var(--chip)] hover:bg-[var(--hover)]'
-                                  }`}
+ apt.status === 'InChair'
+ ? 'bg-amber-50 dark:bg-amber-950/35 hover:bg-amber-100/60 dark:hover:bg-amber-950/50'
+ : apt.status === 'Completed'
+ ? 'bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/50 dark:hover:bg-emerald-950/45'
+ : 'bg-[var(--chip)] hover:bg-[var(--hover)]'
+ }`}
                                 >
                                   <div className="flex items-center justify-between gap-1 mb-1">
                                     <span className="t-small font-semibold text-[var(--ink)] truncate">
@@ -1262,8 +1262,8 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
                                   data-sq-border="dashed"
                                   onClick={() => handleOpenAddModal(time, targetStaffId)}
                                   className={`w-full h-full min-h-[50px] border-0 [--sq-stroke:var(--sq-stroke-dashed)] flex items-center justify-center text-black/55 hover:text-[var(--brand-text)] transition-all cursor-pointer ${
-                                    closedReason ? 'opacity-70' : 'opacity-0 group-hover:opacity-100'
-                                  }`}
+ closedReason ? 'opacity-70' : 'opacity-0 group-hover:opacity-100'
+ }`}
                                 >
                                   {closedReason ? (
                                     <span className="t-cap text-black/45 dark:text-white/45">

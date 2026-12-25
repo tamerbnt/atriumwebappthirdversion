@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, CheckCircle2, Plus, Send, X } from 'lucide-react';
+import { CheckCircle2, Plus, Send, X } from 'lucide-react';
 import {
   selectCurrentMfgPieceRateEntriesFromState,
   shallowEqualObjects,
@@ -158,7 +158,6 @@ export const ManufacturingPieceRatePanel: React.FC<ManufacturingPieceRatePanelPr
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Award size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>
                 {L(
                   'Operator Piece-Rate Earnings & Payroll Bridge',
@@ -257,10 +256,10 @@ export const ManufacturingPieceRatePanel: React.FC<ManufacturingPieceRatePanelPr
                     <td className="py-2 px-3">
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                          entry.status === 'posted_to_payroll' || entry.status === 'paid'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                            : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                        }`}
+ entry.status === 'posted_to_payroll' || entry.status === 'paid'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                       >
                         {(entry.status === 'posted_to_payroll' || entry.status === 'paid') && <CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
                         <span>

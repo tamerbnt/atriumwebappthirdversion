@@ -174,7 +174,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
           />
 
           <div className="px-6 sm:px-8 pb-6 -mt-3 relative z-10 flex flex-col items-center text-center">
-            <p className="mb-2 text-[12px] font-medium tracking-[0.015em] text-[#B9AFA4] max-w-[36ch]">
+            <p className="mb-2 t-small text-[#B9AFA4] max-w-[36ch]">
               {isAr
                 ? 'برنامج دعوة أصحاب الأعمال · ليس للموظفين'
                 : isFr
@@ -182,16 +182,10 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                 : 'Business-owner referral · not for staff invites'}
             </p>
 
-            {/* One-Accent-Word Uppercase Headline matching DesktopUpgradeModal */}
+            {/* One-Accent-Word Headline matching DesktopUpgradeModal */}
             <h2
               id={titleId}
-              style={{
-                fontFamily: isRtl
-                  ? "'Cairo', 'Barlow Condensed', sans-serif"
-                  : "'Barlow Condensed', 'Inter', sans-serif",
-                textWrap: 'balance',
-              }}
-              className="text-[32px] sm:text-[40px] font-bold leading-[1.04] tracking-[0.025em] uppercase text-[#FBF8F5]"
+              className="t-hero text-[#FBF8F5]"
             >
               {isAr ? (
                 <>
@@ -214,7 +208,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
               )}
             </h2>
 
-            <p className="mt-2.5 text-[14px] leading-[1.55] text-[#B9AFA4] max-w-[38ch]">
+            <p className="mt-2.5 t-body leading-[1.55] text-[#B9AFA4] max-w-[38ch]">
               {isAr
                 ? `ادعُ أصحاب أعمال آخرين إلى Atrium. عن كل عمل جديد يستخدم التطبيق فعلياً، تحصل على +${rewardDays} يوماً في Essential.`
                 : isFr
@@ -230,13 +224,13 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                 return (
                   <div
                     key={idx}
-                    className={`h-10 rounded-[10px] border flex items-center justify-center gap-1 text-[12px] font-semibold tabular-nums ${
-                      unlocked
-                        ? 'bg-white/15 border-white/40 text-[#FBF8F5]'
-                        : pending
-                        ? 'bg-white/8 border-white/20 text-[#FBF8F5]/80'
-                        : 'bg-white/[0.03] border-white/10 text-[#B9AFA4]/60'
-                    }`}
+                    className={`h-10 rounded-[10px] border flex items-center justify-center gap-1 t-cap font-semibold tabular-nums ${
+ unlocked
+ ? 'bg-white/15 border-white/40 text-[#FBF8F5]'
+ : pending
+ ? 'bg-white/8 border-white/20 text-[#FBF8F5]/80'
+ : 'bg-white/[0.03] border-white/10 text-[#B9AFA4]/60'
+ }`}
                   >
                     {unlocked ? (
                       <CheckCircle2 size={13} strokeWidth={2.2} aria-hidden="true" />
@@ -258,11 +252,11 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                     className="w-44 h-44 rounded-[10px] bg-white p-2"
                   />
                 ) : (
-                  <div className="w-44 h-44 rounded-[10px] bg-white/10 flex items-center justify-center text-[12px] text-[#B9AFA4]">
+                  <div className="w-44 h-44 rounded-[10px] bg-white/10 flex items-center justify-center t-cap text-[#B9AFA4]">
                     {isAr ? 'جاري التوليد...' : isFr ? 'Génération...' : 'Generating...'}
                   </div>
                 )}
-                <span dir="ltr" className="text-[12px] font-mono text-[#FBF8F5] tracking-wider">
+                <span dir="ltr" className="t-cap tabular-nums text-[#FBF8F5] tracking-wider">
                   {summary.code}
                 </span>
               </div>
@@ -281,7 +275,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                   color: '#100D0B',
                   boxShadow: `0 0 38px -4px ${visualCtx.accentHex}90, 0 14px 30px -10px rgba(0, 0, 0, 0.88)`,
                 }}
-                className="w-full min-h-[54px] px-6 py-3 rounded-[14px] text-[15px] font-bold tracking-[0.01em] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-transform duration-150 hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#FBF8F5] focus-visible:outline-offset-2"
+                className="w-full min-h-[54px] px-6 py-3 rounded-[14px] t-card font-bold tracking-[0.01em] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-transform duration-150 hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#FBF8F5] focus-visible:outline-offset-2"
               >
                 {copied ? (
                   <Check size={18} strokeWidth={2.4} aria-hidden="true" />
@@ -309,7 +303,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                   type="button"
                   data-no-liquid="true"
                   onClick={handleWhatsAppShare}
-                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[12px] font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 t-cap font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <MessageCircle size={14} strokeWidth={2} aria-hidden="true" />
                   <span>WhatsApp</span>
@@ -318,7 +312,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                   type="button"
                   data-no-liquid="true"
                   onClick={() => setShowQr((v) => !v)}
-                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[12px] font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 t-cap font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <QrCode size={14} strokeWidth={2} aria-hidden="true" />
                   <span>{showQr ? (isAr ? 'إخفاء' : isFr ? 'Masquer' : 'Hide QR') : 'QR'}</span>
@@ -327,7 +321,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                   type="button"
                   data-no-liquid="true"
                   onClick={onOpenSettings}
-                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-[12px] font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="min-h-[42px] px-2 rounded-[10px] bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 t-cap font-medium text-[#FBF8F5] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Settings size={14} strokeWidth={2} aria-hidden="true" />
                   <span>{isAr ? 'التفاصيل' : isFr ? 'Suivi' : 'Details'}</span>
@@ -340,7 +334,7 @@ export const ReferralInviteModal: React.FC<ReferralInviteModalProps> = ({
                 data-no-liquid="true"
                 data-referral-modal-dismiss-forever="true"
                 onClick={onDontShowAgain}
-                className="mt-1 min-h-[36px] px-3 text-[12px] font-medium text-[#B9AFA4]/80 hover:text-[#FBF8F5] transition-colors cursor-pointer rounded-[8px]"
+                className="mt-1 min-h-[36px] px-3 t-cap font-medium text-[#B9AFA4]/80 hover:text-[#FBF8F5] transition-colors cursor-pointer rounded-[8px]"
               >
                 {isAr
                   ? 'لا تعرض هذه النافذة مجدداً'

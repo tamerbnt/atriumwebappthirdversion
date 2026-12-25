@@ -153,10 +153,10 @@ export const MonthlyAreaChart: React.FC<MonthlyAreaChartProps> = ({
                     type="button"
                     onClick={() => handlePeriodChange(opt.id)}
                     className={`px-[var(--seg-px,12px)] h-[calc(var(--seg-m-h,32px)-4px)] rounded-[var(--r-thumb,9px)] t-small transition-all duration-150 cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-[0_1px_3px_rgba(23,19,15,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+ isSelected
+ ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-[0_1px_3px_rgba(23,19,15,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                   >
                     {opt.label}
                   </button>
@@ -270,10 +270,10 @@ export const MonthlyAreaChart: React.FC<MonthlyAreaChartProps> = ({
               {deltaPct !== null && (
                 <span
                   className={`t-small font-semibold px-[var(--s2,8px)] py-[var(--s1,4px)] rounded-[var(--r-check,6px)] tabular-nums ${
-                    deltaPct >= 0
-                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                      : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
-                  }`}
+ deltaPct >= 0
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+ }`}
                 >
                   {deltaPct >= 0 ? `+${deltaPct}%` : `${deltaPct}%`}
                 </span>

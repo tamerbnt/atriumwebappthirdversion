@@ -62,10 +62,10 @@ export const MobilePhoneSimulator: React.FC<MobilePhoneSimulatorProps> = ({
               onClick={() => setMode('mobile')}
               data-sq="ctl-sm"
               className={`flex items-center gap-2 px-3 py-2 t-small font-semibold transition-all cursor-pointer ${
-                mode === 'mobile'
-                  ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                  : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-              }`}
+ mode === 'mobile'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
             >
               <Smartphone size={16} strokeWidth={2} aria-hidden="true" />
               <span>{t('pm_sim_mobile_mode')}</span>
@@ -76,10 +76,10 @@ export const MobilePhoneSimulator: React.FC<MobilePhoneSimulatorProps> = ({
               onClick={() => setMode('desktop')}
               data-sq="ctl-sm"
               className={`flex items-center gap-2 px-3 py-2 t-small font-semibold transition-all cursor-pointer ${
-                mode === 'desktop'
-                  ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                  : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-              }`}
+ mode === 'desktop'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
             >
               <Monitor size={16} strokeWidth={2} aria-hidden="true" />
               <span>{t('pm_sim_desktop_mode')}</span>

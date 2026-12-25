@@ -269,12 +269,9 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h2 className="text-xl font-semibold text-[var(--ink)]">
+          <h2 className="t-dialog font-semibold text-[var(--ink)]">
             {t('notif_history_title', language)}
           </h2>
-          <p className="t-small text-[var(--text-2)]">
-            {t('notif_history_desc', language)}
-          </p>
           <div className="t-cap text-[var(--text-3)] tabular-nums flex items-center gap-1.5 pt-0.5">
             <span>{t('notif_unread_summary', language, { count: String(unreadCount) })}</span>
             <span aria-hidden="true">·</span>
@@ -363,10 +360,10 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-[8px] t-cap font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                  statusFilter === tab.id
-                    ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
-                    : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-                }`}
+ statusFilter === tab.id
+ ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
+ : 'text-[var(--text-2)] hover:text-[var(--ink)]'
+ }`}
               >
                 {tab.label}
               </button>
@@ -382,10 +379,10 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                 type="button"
                 onClick={() => setCategoryFilter(tab.id)}
                 className={`px-2.5 py-1 rounded-[8px] t-cap whitespace-nowrap cursor-pointer transition-colors ${
-                  categoryFilter === tab.id
-                    ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
-                    : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-                }`}
+ categoryFilter === tab.id
+ ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
+ : 'text-[var(--text-2)] hover:text-[var(--ink)]'
+ }`}
               >
                 {tab.label}
               </button>
@@ -399,10 +396,10 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                 type="button"
                 onClick={() => setDateRange(tab.id)}
                 className={`px-2.5 py-1 rounded-[8px] t-cap whitespace-nowrap cursor-pointer transition-colors ${
-                  dateRange === tab.id
-                    ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
-                    : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-                }`}
+ dateRange === tab.id
+ ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
+ : 'text-[var(--text-2)] hover:text-[var(--ink)]'
+ }`}
               >
                 {tab.label}
               </button>
@@ -506,10 +503,10 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={`t-label truncate ${
-                          isUnread
-                            ? 'font-semibold text-[var(--ink)]'
-                            : 'font-normal text-[var(--text-1)]'
-                        }`}
+ isUnread
+ ? 'font-semibold text-[var(--ink)]'
+ : 'font-normal text-[var(--text-1)]'
+ }`}
                       >
                         {notif.title}
                       </span>
@@ -545,8 +542,8 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                       strokeWidth={2}
                       aria-hidden="true"
                       className={`text-[var(--text-3)] transition-transform duration-150 ${
-                        isExpanded ? 'rotate-180' : ''
-                      }`}
+ isExpanded ? 'rotate-180' : ''
+ }`}
                     />
                   </div>
                 </button>
@@ -661,7 +658,7 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
           <button
             type="button"
             onClick={() => openSettingsTabAction('reminders')}
-            className="text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] font-medium hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="text-[var(--ink)] font-medium hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
           >
             <Bell size={14} strokeWidth={2} aria-hidden="true" />
             <span>{t('notif_history_open_reminders', language)}</span>

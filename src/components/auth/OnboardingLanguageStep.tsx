@@ -75,20 +75,20 @@ export const OnboardingLanguageStep: React.FC<OnboardingLanguageStepProps> = ({
               onClick={() => onSelectLanguage(opt.code)}
               style={{ '--cascade-idx': idx + 2, '--cascade-step': '46ms' } as React.CSSProperties}
               className={`onb-cascade-item group relative p-[clamp(14px,2.2dvh,20px)] rounded-[var(--r-card,18px)] text-start transition-[background-color,transform,border-color] duration-200 cursor-pointer flex flex-col justify-between gap-[var(--s4,16px)] min-h-[146px] ${
-                isSelected
-                  ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
-                  : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
-              }`}
+ isSelected
+ ? 'bg-[var(--ob-accent-tint-bg)] [--sq-stroke:var(--ob-amber)]'
+ : 'bg-[var(--ob-inner-bg-subtle)] hover:bg-[var(--ob-inner-bg-hover)] [--sq-stroke:var(--ob-inner-border-soft)] hover:[--sq-stroke:var(--ob-inner-border-hover)]'
+ }`}
             >
               <div className="flex items-center justify-between w-full gap-2">
                 <div
                   data-sq="tile"
                   data-sq-border="solid"
                   className={`w-[42px] h-[42px] rounded-[12px] flex items-center justify-center t-small font-bold tracking-[0.06em] shrink-0 transition-colors ${
-                    isSelected
-                      ? 'bg-[var(--ob-accent-tint-strong)] text-[var(--ob-accent-fg)] [--sq-stroke:var(--ob-accent-tint-border)]'
-                      : 'bg-[var(--ob-inner-bg-elevated)] text-[var(--ob-text-body)] [--sq-stroke:var(--ob-inner-border-soft)] group-hover:text-[var(--ob-text-heading)]'
-                  }`}
+ isSelected
+ ? 'bg-[var(--ob-accent-tint-strong)] text-[var(--ob-accent-fg)] [--sq-stroke:var(--ob-accent-tint-border)]'
+ : 'bg-[var(--ob-inner-bg-elevated)] text-[var(--ob-text-body)] [--sq-stroke:var(--ob-inner-border-soft)] group-hover:text-[var(--ob-text-heading)]'
+ }`}
                 >
                   {opt.badge}
                 </div>
@@ -98,7 +98,7 @@ export const OnboardingLanguageStep: React.FC<OnboardingLanguageStepProps> = ({
                     <Check size={14} strokeWidth={2.6} aria-hidden="true" />
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--ob-inner-bg-elevated)] text-[11px] font-medium text-[var(--ob-text-dim)] tracking-[0.04em]">
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[var(--ob-inner-bg-elevated)] t-small font-medium text-[var(--ob-text-dim)] tracking-[0.04em]">
                     <Globe size={11} strokeWidth={2} aria-hidden="true" />
                     {opt.directionLabel}
                   </span>
@@ -108,9 +108,9 @@ export const OnboardingLanguageStep: React.FC<OnboardingLanguageStepProps> = ({
               <div className="flex flex-col gap-1 min-w-0">
                 <div
                   dir={opt.code === 'ar' ? 'rtl' : 'ltr'}
-                  className={`text-[19px] font-bold leading-snug transition-colors ${
-                    isSelected ? 'text-[var(--ob-text-heading)]' : 'text-[var(--ob-text-heading)]'
-                  }`}
+                  className={`t-dialog font-semibold leading-snug transition-colors ${
+ isSelected ? 'text-[var(--ob-text-heading)]' : 'text-[var(--ob-text-heading)]'
+ }`}
                 >
                   {opt.nativeName}
                 </div>

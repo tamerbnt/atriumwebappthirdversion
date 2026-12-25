@@ -168,8 +168,8 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
                       setActiveId((prev) => (prev === rect.id ? null : rect.id))
                     }
                     className={`inline-flex items-center gap-[var(--chart-swatch-gap,6px)] t-small cursor-pointer transition-opacity ${
-                      isDim ? 'opacity-40' : 'opacity-95'
-                    }`}
+ isDim ? 'opacity-40' : 'opacity-95'
+ }`}
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-[3px] shrink-0"
@@ -223,8 +223,8 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
                   { locale, format, currency, unit }
                 )})`}
                 className={`ax-tm-tile ax-plot-focus ax-pop-item absolute flex flex-col justify-between ${
-                  rect.w < 18 || rect.h < 28 ? 'p-[var(--s2,8px)]' : 'p-[var(--s3,12px)]'
-                } rounded-[var(--r-ctl,12px)] border-2 border-[var(--ax-slab)] text-left rtl:text-right overflow-hidden cursor-pointer`}
+ rect.w < 18 || rect.h < 28 ? 'p-[var(--s2,8px)]' : 'p-[var(--s3,12px)]'
+ } rounded-[var(--r-ctl,12px)] border-2 border-[var(--ax-slab)] text-left rtl:text-right overflow-hidden cursor-pointer`}
                 style={{
                   insetInlineStart: `${rect.x}%`,
                   top: `${rect.y}%`,
@@ -242,8 +242,8 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
                 {showLabel && (
                   <span
                     className={`t-small font-semibold w-full ${
-                      isNarrow || rect.h < 28 ? 'truncate' : 'line-clamp-2'
-                    }`}
+ isNarrow || rect.h < 28 ? 'truncate' : 'line-clamp-2'
+ }`}
                   >
                     {rect.label}
                   </span>
@@ -252,8 +252,8 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
                   <span className="flex items-baseline justify-between gap-[var(--s2,8px)] mt-auto w-full">
                     <span
                       className={`tabular-nums ${
-                        isLarge ? 't-unit font-semibold' : 't-card'
-                      }`}
+ isLarge ? 't-unit font-semibold' : 't-card'
+ }`}
                       dir="ltr"
                     >
                       {Math.round(rect.share)}%

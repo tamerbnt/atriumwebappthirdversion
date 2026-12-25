@@ -330,7 +330,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
           <div className="min-w-0">
             <div className="truncate font-medium text-[var(--ink)]">{task.title}</div>
             {task.linkLabel && (
-              <div className="truncate text-[12px] text-[var(--muted)]">{task.linkLabel}</div>
+              <div className="truncate t-cap text-[var(--muted)]">{task.linkLabel}</div>
             )}
           </div>
         ),
@@ -339,7 +339,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
         key: 'assignees',
         header: L('Assignees', 'Équipe', 'الفريق'),
         renderCell: (task) => (
-          <span className="truncate text-[13px] text-[var(--muted)]">{getAssigneeNames(task)}</span>
+          <span className="truncate t-label text-[var(--muted)]">{getAssigneeNames(task)}</span>
         ),
       },
       {
@@ -347,7 +347,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
         header: L('Status', 'Statut', 'الحالة'),
         sortable: true,
         renderCell: (task) => (
-          <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--ink)]">
+          <span className="inline-flex items-center gap-1.5 t-label text-[var(--ink)]">
             {task.status === 'cancelled' ? (
               <XCircle size={14} className="text-[var(--muted)]" aria-hidden="true" />
             ) : (
@@ -362,7 +362,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
         header: L('Completed', 'Terminée', 'تاريخ الإنجاز'),
         sortable: true,
         renderCell: (task) => (
-          <span className="tabular-nums text-[13px] text-[var(--muted)]">
+          <span className="tabular-nums t-label text-[var(--muted)]">
             {formatDateShort(task.completedAt)}
           </span>
         ),
@@ -372,7 +372,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
         header: L('Archived', 'Archivée', 'تاريخ الأرشفة'),
         sortable: true,
         renderCell: (task) => (
-          <span className="tabular-nums text-[13px] text-[var(--ink)]">
+          <span className="tabular-nums t-label text-[var(--ink)]">
             {formatDateShort(task.archivedAt)}
           </span>
         ),
@@ -684,7 +684,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
                       isLast={!task.description}
                     />
                     {task.description && (
-                      <div className="pt-2.5 text-[13px] leading-relaxed text-[var(--muted)] border-t border-[var(--line)]">
+                      <div className="pt-2.5 t-label leading-relaxed text-[var(--muted)] border-t border-[var(--line)]">
                         {task.description}
                       </div>
                     )}
@@ -743,12 +743,12 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
                         return (
                           <div key={comment.id} className="py-2.5 first:pt-0 last:pb-0">
                             <div className="flex items-baseline justify-between gap-2">
-                              <span className="text-[12px] font-medium text-[var(--ink)]">{author}</span>
-                              <span className="text-[11px] tabular-nums text-[var(--muted)]">
+                              <span className="t-cap font-medium text-[var(--ink)]">{author}</span>
+                              <span className="t-small tabular-nums text-[var(--muted)]">
                                 {formatDateShort(comment.createdAt)}
                               </span>
                             </div>
-                            <p className="mt-1 text-[13px] text-[var(--muted)] whitespace-pre-wrap">
+                            <p className="mt-1 t-label text-[var(--muted)] whitespace-pre-wrap">
                               {comment.body}
                             </p>
                           </div>
@@ -774,7 +774,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
                         return (
                           <div
                             key={entry.id}
-                            className="flex items-baseline justify-between gap-2 py-2 first:pt-0 last:pb-0 text-[12px]"
+                            className="flex items-baseline justify-between gap-2 py-2 first:pt-0 last:pb-0 t-cap"
                           >
                             <div className="min-w-0 truncate text-[var(--ink)]">
                               {formatEventType(entry.eventType)}

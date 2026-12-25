@@ -152,7 +152,7 @@ const AvatarWithRing: React.FC<{
     }
     return (
       <span
-        className="w-6 h-6 rounded-full bg-[var(--hover)] text-[var(--ink)] text-[10px] font-semibold inline-flex items-center justify-center shrink-0 ring-1 ring-[var(--panel)]"
+        className="w-6 h-6 rounded-full bg-[var(--hover)] text-[var(--ink)] t-small font-semibold inline-flex items-center justify-center shrink-0 ring-1 ring-[var(--panel)]"
         aria-hidden="true"
       >
         {member ? getInitials(member.fullName) : fallbackLabel}
@@ -213,7 +213,7 @@ const AvatarWithRing: React.FC<{
         />
       ) : (
         <span
-          className="w-9 h-9 rounded-full bg-[var(--hover)] text-[var(--ink)] text-[12px] font-semibold inline-flex items-center justify-center"
+          className="w-9 h-9 rounded-full bg-[var(--hover)] text-[var(--ink)] t-cap font-semibold inline-flex items-center justify-center"
           aria-hidden="true"
         >
           {member ? getInitials(member.fullName) : fallbackLabel}
@@ -274,10 +274,10 @@ const TaskStateRing: React.FC<{
   return (
     <span
       className={`w-5 h-5 rounded-full border-[1.5px] transition-colors inline-flex items-center justify-center ${
-        isOverdue
-          ? 'border-[var(--danger-fg)]/65 hover:border-[var(--danger-fg)]'
-          : 'border-[var(--muted)]/45 hover:border-[var(--ink)]'
-      }`}
+ isOverdue
+ ? 'border-[var(--danger-fg)]/65 hover:border-[var(--danger-fg)]'
+ : 'border-[var(--muted)]/45 hover:border-[var(--ink)]'
+ }`}
     />
   );
 };
@@ -733,7 +733,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
             : `→ ${stats.open + delta}`
           : L('Assigned', 'Assigné', 'معيّن');
       return (
-        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[var(--brand-fill,var(--pri))] text-[var(--panel)] text-[11.5px] font-semibold tabular-nums shrink-0 transition-all duration-150">
+        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[var(--brand-fill,var(--pri))] text-[var(--panel)] t-small font-semibold tabular-nums shrink-0 transition-all duration-150">
           {badgeLabel}
         </span>
       );
@@ -750,9 +750,9 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
     }
     return (
       <span
-        className={`inline-flex items-center gap-1.5 text-[12.5px] tabular-nums shrink-0 ${
-          hasAlert ? 'text-[var(--warn-fg)] font-semibold' : 'text-[var(--muted)]'
-        }`}
+        className={`inline-flex items-center gap-1.5 t-cap tabular-nums shrink-0 ${
+ hasAlert ? 'text-[var(--warn-fg)] font-semibold' : 'text-[var(--muted)]'
+ }`}
       >
         {hasAlert && (
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--warn-fg)] shrink-0" aria-hidden="true" />
@@ -769,10 +769,10 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
       <form
         onSubmit={handleQuickSubmit}
         className={`group flex flex-wrap items-center gap-2 rounded-[14px] transition-colors ${
-          prominent
-            ? 'bg-[var(--hover)]/65 px-3.5 py-2 mb-5 focus-within:bg-[var(--hover)] focus-within:ring-1 focus-within:ring-[var(--ink)]/15'
-            : 'px-2 py-2.5 mt-2 hover:bg-[var(--hover)]/40 focus-within:bg-[var(--hover)]/65 focus-within:ring-1 focus-within:ring-[var(--ink)]/10'
-        }`}
+ prominent
+ ? 'bg-[var(--hover)]/65 px-3.5 py-2 mb-5 focus-within:bg-[var(--hover)] focus-within:ring-1 focus-within:ring-[var(--ink)]/15'
+ : 'px-2 py-2.5 mt-2 hover:bg-[var(--hover)]/40 focus-within:bg-[var(--hover)]/65 focus-within:ring-1 focus-within:ring-[var(--ink)]/10'
+ }`}
       >
         <Plus
           size={16}
@@ -802,7 +802,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
                 )
               : L('Add a task...', 'Ajouter une tâche...', 'إضافة مهمة...')
           }
-          className="flex-1 min-w-[160px] h-7 bg-transparent text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)]/85 focus:outline-none"
+          className="flex-1 min-w-[160px] h-7 bg-transparent t-body text-[var(--ink)] placeholder:text-[var(--muted)]/85 focus:outline-none"
         />
 
         {showExtras && (
@@ -814,11 +814,11 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               title={L('Due today', "Pour aujourd'hui", 'مستحقة اليوم')}
               aria-label={L('Due today', "Pour aujourd'hui", 'مستحقة اليوم')}
               aria-pressed={quickDueToday}
-              className={`h-7 px-2 rounded-full inline-flex items-center gap-1 text-[12px] transition-colors cursor-pointer ${
-                quickDueToday
-                  ? 'bg-[var(--ink)] text-[var(--panel)] font-medium'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel)]/70'
-              }`}
+              className={`h-7 px-2 rounded-full inline-flex items-center gap-1 t-cap transition-colors cursor-pointer ${
+ quickDueToday
+ ? 'bg-[var(--ink)] text-[var(--panel)] font-medium'
+ : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel)]/70'
+ }`}
             >
               <Calendar size={13} strokeWidth={1.8} aria-hidden="true" />
               <span className="hidden sm:inline">{L('Today', "Auj.", 'اليوم')}</span>
@@ -831,17 +831,17 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               aria-label={L('High priority', 'Priorité haute', 'أولوية عالية')}
               aria-pressed={quickHighPriority}
               className={`h-7 w-7 rounded-full inline-flex items-center justify-center transition-colors cursor-pointer ${
-                quickHighPriority
-                  ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel)]/70'
-              }`}
+ quickHighPriority
+ ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+ : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--panel)]/70'
+ }`}
             >
               <Flag size={13} strokeWidth={1.9} aria-hidden="true" />
             </button>
             {quickTitle.trim().length > 0 && (
               <button
                 type="submit"
-                className="h-7 px-3 rounded-full bg-[var(--ink)] text-[var(--panel)] text-[12px] font-medium cursor-pointer hover:opacity-90 transition-opacity"
+                className="h-7 px-3 rounded-full bg-[var(--ink)] text-[var(--panel)] t-cap font-medium cursor-pointer hover:opacity-90 transition-opacity"
               >
                 {L('Add', 'Ajouter', 'إضافة')}
               </button>
@@ -881,14 +881,14 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
         onDragEnd={handleDragEnd}
         data-task-id={task.id}
         className={`group relative flex items-center gap-3.5 py-3.5 px-3 rounded-[14px] transition-all duration-150 ${
-          isBeingDragged
-            ? 'opacity-35 scale-[0.985]'
-            : isOpen
-            ? 'bg-[var(--hover)]'
-            : isSelected
-            ? 'bg-[var(--hover)]/75'
-            : 'hover:bg-[var(--hover)]/50'
-        } ${!isReadOnly && showTeamRail ? 'cursor-grab active:cursor-grabbing' : ''}`}
+ isBeingDragged
+ ? 'opacity-35 scale-[0.985]'
+ : isOpen
+ ? 'bg-[var(--hover)]'
+ : isSelected
+ ? 'bg-[var(--hover)]/75'
+ : 'hover:bg-[var(--hover)]/50'
+ } ${!isReadOnly && showTeamRail ? 'cursor-grab active:cursor-grabbing' : ''}`}
       >
         {/* Subtle hover-revealed grab handle */}
         {!isReadOnly && showTeamRail && (
@@ -913,10 +913,10 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               `تحديد ${task.title}`
             )}
             className={`w-4 h-4 rounded accent-[var(--ink)] cursor-pointer shrink-0 transition-opacity ${
-              isSelected || selectedTaskIds.size > 0
-                ? 'opacity-100'
-                : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
-            }`}
+ isSelected || selectedTaskIds.size > 0
+ ? 'opacity-100'
+ : 'opacity-0 group-hover:opacity-100 focus:opacity-100'
+ }`}
           />
         )}
 
@@ -945,17 +945,17 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
           className="flex-1 min-w-0 text-start cursor-pointer focus:outline-none"
         >
           <span
-            className={`block text-[14.5px] leading-[1.35] truncate ${
-              isDone
-                ? 'line-through text-[var(--muted)] font-normal'
-                : 'text-[var(--ink)] font-medium'
-            }`}
+            className={`block t-row leading-[1.35] truncate ${
+ isDone
+ ? 'line-through text-[var(--muted)] font-normal'
+ : 'text-[var(--ink)] font-medium'
+ }`}
           >
             {task.title}
           </span>
 
           {hasMetaLine && (
-            <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] text-[var(--muted)] tabular-nums">
+            <span className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 t-cap text-[var(--muted)] tabular-nums">
               {stateMeta && !isDone && (
                 <span className={`truncate max-w-[220px] ${stateMeta.tone}`}>
                   {stateMeta.label}
@@ -1003,10 +1003,10 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
         {showPriorityDot && (
           <span
             className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-              task.priority === 'urgent'
-                ? 'bg-[var(--danger-fg)]'
-                : 'bg-[var(--warn-fg)]'
-            }`}
+ task.priority === 'urgent'
+ ? 'bg-[var(--danger-fg)]'
+ : 'bg-[var(--warn-fg)]'
+ }`}
             title={
               task.priority === 'urgent'
                 ? L('Urgent', 'Urgent', 'عاجل')
@@ -1039,7 +1039,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
             <button
               type="button"
               onClick={() => onAssigneeFilterChange('All')}
-              className="shrink-0 h-10 px-4 rounded-full text-[13px] transition-colors cursor-pointer bg-[var(--ink)] text-[var(--panel)] font-semibold inline-flex items-center gap-1.5"
+              className="shrink-0 h-10 px-4 rounded-full t-label transition-colors cursor-pointer bg-[var(--ink)] text-[var(--panel)] font-semibold inline-flex items-center gap-1.5"
             >
               <span>{L('All team', 'Tous', 'الكل')}</span>
               <X size={13} strokeWidth={2.2} aria-hidden="true" />
@@ -1061,20 +1061,20 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
                 type="button"
                 aria-pressed={isStaffOpen}
                 onClick={(e) => onOpenStaff(member.id, e.currentTarget)}
-                className={`shrink-0 inline-flex items-center gap-2 h-10 ps-1.5 pe-3.5 rounded-full text-[13px] transition-colors cursor-pointer ${
-                  isStaffOpen
-                    ? 'bg-[var(--ink)] text-[var(--panel)] font-semibold'
-                    : 'bg-[var(--hover)] text-[var(--ink)] font-medium'
-                }`}
+                className={`shrink-0 inline-flex items-center gap-2 h-10 ps-1.5 pe-3.5 rounded-full t-label transition-colors cursor-pointer ${
+ isStaffOpen
+ ? 'bg-[var(--ink)] text-[var(--panel)] font-semibold'
+ : 'bg-[var(--hover)] text-[var(--ink)] font-medium'
+ }`}
               >
                 <AvatarWithRing member={member} size="sm" />
                 <span className="max-w-[110px] truncate">
                   {member.fullName.split(' ')[0]}
                 </span>
                 <span
-                  className={`tabular-nums text-[12px] ${
-                    !isStaffOpen && alert ? 'text-[var(--warn-fg)] font-semibold' : 'opacity-70'
-                  }`}
+                  className={`tabular-nums t-cap ${
+ !isStaffOpen && alert ? 'text-[var(--warn-fg)] font-semibold' : 'opacity-70'
+ }`}
                 >
                   {st.open}
                 </span>
@@ -1089,17 +1089,17 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
         <aside
           style={{ width: `calc(${splitPct}% - 14px)` }}
           className={`hidden lg:flex flex-col gap-2 lg:h-full lg:min-h-0 min-w-[210px] shrink-0 ${
-            isResizingSplit ? '' : 'transition-[width] duration-200 ease-out'
-          }`}
+ isResizingSplit ? '' : 'transition-[width] duration-200 ease-out'
+ }`}
           aria-label={L('Team members', 'Membres de l’équipe', 'أعضاء الفريق')}
         >
           {/* Quiet column header */}
           <div className="px-2 pb-1 flex items-center justify-between gap-2 min-h-[28px]">
-            <span className="text-[12.5px] font-medium text-[var(--muted)]">
+            <span className="t-cap font-medium text-[var(--muted)]">
               {L('Team', 'Équipe', 'الفريق')}
             </span>
             {isDragging ? (
-              <span className="text-[11.5px] text-[var(--ink)]/75">
+              <span className="t-small text-[var(--ink)]/75">
                 {isAddModeHover
                   ? L('Shift · Co-assign', 'Maj · Co-assigner', 'Shift · مشاركة')
                   : L('Drop on a card', 'Déposer sur une carte', 'أفلت على بطاقة')}
@@ -1108,7 +1108,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               <button
                 type="button"
                 onClick={() => onAssigneeFilterChange('All')}
-                className="text-[12px] font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                className="t-cap font-medium text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
               >
                 {L('Show all', 'Voir tous', 'عرض الكل')}
               </button>
@@ -1125,11 +1125,11 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               }}
               onDrop={(e) => handleTargetDrop(e, 'unassigned')}
               data-drop-target="unassigned"
-              className={`mx-1.5 mb-1 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[14px] border border-dashed text-[12.5px] transition-all duration-150 ${
-                dropTargetId === 'unassigned'
-                  ? 'border-[var(--brand-fill,var(--pri))] bg-[color-mix(in_srgb,var(--brand-fill,var(--pri))_10%,var(--panel))] text-[var(--brand-text,var(--pri))] font-semibold'
-                  : 'border-[var(--line)] bg-[var(--hover)]/35 text-[var(--muted)]'
-              }`}
+              className={`mx-1.5 mb-1 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-[14px] border border-dashed t-cap transition-all duration-150 ${
+ dropTargetId === 'unassigned'
+ ? 'border-[var(--brand-fill,var(--pri))] bg-[color-mix(in_srgb,var(--brand-fill,var(--pri))_10%,var(--panel))] text-[var(--brand-text,var(--pri))] font-semibold'
+ : 'border-[var(--line)] bg-[var(--hover)]/35 text-[var(--muted)]'
+ }`}
             >
               <span className="inline-flex items-center gap-2">
                 <Inbox size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -1157,7 +1157,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
                 value={railQuery}
                 onChange={(e) => setRailQuery(e.target.value)}
                 placeholder={L('Find person...', 'Trouver...', 'بحث عن عضو...')}
-                className="w-full h-9 ps-8 pe-7 rounded-[12px] bg-[var(--hover)]/65 text-[13px] text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--ink)]/20"
+                className="w-full h-9 ps-8 pe-7 rounded-[12px] bg-[var(--hover)]/65 t-label text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-1 focus:ring-[var(--ink)]/20"
               />
               {railQuery && (
                 <button
@@ -1210,16 +1210,16 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
                   onDrop={(e) => handleTargetDrop(e, member.id)}
                   data-drop-target={member.id}
                   className={`w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-[14px] text-start transition-all duration-150 ease-out cursor-pointer ${
-                    isHovered
-                      ? 'bg-[color-mix(in_srgb,var(--brand-fill,var(--pri))_11%,var(--panel))] ring-2 ring-inset ring-[var(--brand-fill,var(--pri))]/75'
-                      : justDroppedId === member.id
-                      ? 'bg-[color-mix(in_srgb,var(--ok-fg)_12%,var(--panel))] ring-2 ring-inset ring-[var(--ok-fg)]/45'
-                      : selected
-                      ? 'bg-[var(--hover)]'
-                      : isDragging
-                      ? 'bg-[var(--hover)]/35 ring-1 ring-inset ring-[var(--line)] hover:bg-[var(--hover)]/60'
-                      : 'hover:bg-[var(--hover)]/65'
-                  }`}
+ isHovered
+ ? 'bg-[color-mix(in_srgb,var(--brand-fill,var(--pri))_11%,var(--panel))] ring-2 ring-inset ring-[var(--brand-fill,var(--pri))]/75'
+ : justDroppedId === member.id
+ ? 'bg-[color-mix(in_srgb,var(--ok-fg)_12%,var(--panel))] ring-2 ring-inset ring-[var(--ok-fg)]/45'
+ : selected
+ ? 'bg-[var(--hover)]'
+ : isDragging
+ ? 'bg-[var(--hover)]/35 ring-1 ring-inset ring-[var(--line)] hover:bg-[var(--hover)]/60'
+ : 'hover:bg-[var(--hover)]/65'
+ }`}
                 >
                   <span className="flex items-center gap-3 min-w-0">
                     <AvatarWithRing
@@ -1230,16 +1230,16 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
                     />
                     <span className="flex flex-col min-w-0">
                       <span
-                        className={`text-[13.5px] leading-[1.3] truncate ${
-                          selected || isHovered
-                            ? 'text-[var(--ink)] font-semibold'
-                            : 'text-[var(--ink)] font-medium'
-                        }`}
+                        className={`t-label leading-[1.3] truncate ${
+ selected || isHovered
+ ? 'text-[var(--ink)] font-semibold'
+ : 'text-[var(--ink)] font-medium'
+ }`}
                       >
                         {member.fullName}
                       </span>
                       {roleSub && (
-                        <span className="text-[12px] leading-[1.3] text-[var(--muted)] truncate">
+                        <span className="t-cap leading-[1.3] text-[var(--muted)] truncate">
                           {roleSub}
                         </span>
                       )}
@@ -1251,7 +1251,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
             })}
 
             {visibleStaff.length === 0 && (
-              <p className="px-2.5 py-4 text-[12.5px] text-[var(--muted)]">
+              <p className="px-2.5 py-4 t-cap text-[var(--muted)]">
                 {L('No matching teammate', 'Aucun membre trouvé', 'لا يوجد عضو مطابق')}
               </p>
             )}
@@ -1285,18 +1285,18 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
         >
           <span
             className={`relative w-px h-full transition-all duration-150 flex items-start justify-center ${
-              isResizingSplit
-                ? 'w-[2px] bg-[var(--ink)]/30'
-                : 'bg-[var(--line)] group-hover:w-[1.5px] group-hover:bg-[var(--ink)]/20 group-focus-visible:w-[2px] group-focus-visible:bg-[var(--ink)]/35'
-            }`}
+ isResizingSplit
+ ? 'w-[2px] bg-[var(--ink)]/30'
+ : 'bg-[var(--line)] group-hover:w-[1.5px] group-hover:bg-[var(--ink)]/20 group-focus-visible:w-[2px] group-focus-visible:bg-[var(--ink)]/35'
+ }`}
           >
             <span
               aria-hidden="true"
               className={`sticky top-28 mt-6 w-[3px] h-9 rounded-full transition-colors duration-150 ${
-                isResizingSplit
-                  ? 'bg-[var(--ink)]/45'
-                  : 'bg-transparent group-hover:bg-[var(--ink)]/25 group-focus-visible:bg-[var(--ink)]/40'
-              }`}
+ isResizingSplit
+ ? 'bg-[var(--ink)]/45'
+ : 'bg-transparent group-hover:bg-[var(--ink)]/25 group-focus-visible:bg-[var(--ink)]/40'
+ }`}
             />
           </span>
         </div>
@@ -1309,7 +1309,7 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
             <button
               type="button"
               onClick={() => onAssigneeFilterChange('All')}
-              className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 t-cap text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
             >
               <span>{selectedMember.fullName}</span>
               <X size={13} strokeWidth={2} aria-hidden="true" />
@@ -1329,10 +1329,10 @@ export const TeamDispatchBoard: React.FC<TeamDispatchBoardProps> = ({
               <section key={section.id} className="flex flex-col">
                 {section.label && (
                   <div className="flex items-center gap-2 px-3 mb-1.5">
-                    <h3 className="text-[12px] font-medium text-[var(--muted)]">
+                    <h3 className="t-cap font-medium text-[var(--muted)]">
                       {section.label}
                     </h3>
-                    <span className="text-[11.5px] text-[var(--muted)]/75 tabular-nums">
+                    <span className="t-small text-[var(--muted)]/75 tabular-nums">
                       {section.items.length}
                     </span>
                   </div>

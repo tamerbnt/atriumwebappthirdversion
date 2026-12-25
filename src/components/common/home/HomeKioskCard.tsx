@@ -41,23 +41,23 @@ export const HomeKioskCard: React.FC<HomeKioskCardProps> = ({
         aria-label={config.ctaLabel || config.title}
         className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${className}`}
       >
-        <span className="text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
+        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
           {config.title}
         </span>
 
         <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
           {config.statusHint ? (
             typeof config.statusHint === 'string' ? (
-              <span className="text-[13px] font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
+              <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
                 {config.statusHint}
               </span>
             ) : (
               <span className="inline-flex items-baseline gap-1.5 leading-none border-b border-transparent pb-[1px] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap">
-                <span className="text-[13.5px] font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
+                <span className="t-label font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
                   {config.statusHint.value}
                 </span>
                 {config.statusHint.label ? (
-                  <span className="min-w-[72px] sm:min-w-[76px] text-start text-[13px] font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
+                  <span className="min-w-[72px] sm:min-w-[76px] text-start t-label font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
                     {config.statusHint.label}
                   </span>
                 ) : null}
@@ -89,19 +89,19 @@ export const HomeKioskCard: React.FC<HomeKioskCardProps> = ({
       <div className="relative z-10 flex flex-col gap-[var(--s4,16px)]">
         <div className="flex items-baseline justify-between gap-3">
           <div className="min-w-0 flex-1 flex flex-col items-start text-start gap-1">
-            <span className="text-[13px] font-medium tracking-normal normal-case text-[var(--muted)] block truncate">
+            <span className="t-label font-medium tracking-normal normal-case text-[var(--muted)] block truncate">
               {config.eyebrow}
             </span>
-            <h3 className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[clamp(1.375rem,1.9vw,1.625rem)] leading-[1.18] tracking-[-0.02em] normal-case text-[var(--ink)] truncate">
+            <h3 className="t-kpi-m font-semibold normal-case text-[var(--ink)] truncate">
               {config.title}
             </h3>
           </div>
 
           <div className="text-end shrink-0 flex flex-col gap-[2px]">
-            <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[24px] leading-[1.1] tracking-[-0.02em] text-[var(--ink)] tabular-nums block">
+            <span className="t-kpi-m font-semibold text-[var(--ink)] tabular-nums block">
               {config.metricValue}
             </span>
-            <span className="text-[13px] text-[var(--muted)] block whitespace-nowrap">
+            <span className="t-label text-[var(--muted)] block whitespace-nowrap">
               {config.metricLabel}
             </span>
           </div>
@@ -115,17 +115,17 @@ export const HomeKioskCard: React.FC<HomeKioskCardProps> = ({
                 className="py-[var(--s2,8px)] flex items-baseline justify-between gap-3"
               >
                 <div className="min-w-0 flex-1 flex flex-col gap-[2px]">
-                  <span className="text-[13.5px] font-medium text-[var(--ink)] truncate block">
+                  <span className="t-label font-medium text-[var(--ink)] truncate block">
                     {item.primary}
                   </span>
                   {item.secondary && (
-                    <span className="text-[13px] text-[var(--text-3)] truncate block tabular-nums">
+                    <span className="t-label text-[var(--text-3)] truncate block tabular-nums">
                       {item.secondary}
                     </span>
                   )}
                 </div>
                 {item.trailing && (
-                  <span className="text-[13px] font-semibold text-[var(--ink)] tabular-nums whitespace-nowrap shrink-0">
+                  <span className="t-label font-semibold text-[var(--ink)] tabular-nums whitespace-nowrap shrink-0">
                     {item.trailing}
                   </span>
                 )}
@@ -140,7 +140,7 @@ export const HomeKioskCard: React.FC<HomeKioskCardProps> = ({
           type="button"
           data-no-liquid="true"
           onClick={handleLaunch}
-          className="atr-setup-cta min-h-[40px] px-6 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center justify-center cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+          className="atr-setup-cta min-h-[40px] px-6 py-2 rounded-full t-label font-semibold inline-flex items-center justify-center cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
         >
           {config.ctaLabel}
         </button>

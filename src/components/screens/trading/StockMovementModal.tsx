@@ -1,14 +1,5 @@
 import React, { useState } from 'react';
-import {
-  X,
-  Boxes,
-  Plus,
-  Trash2,
-  ArrowRight,
-  CheckCircle,
-  TrendingDown,
-  TrendingUp,
-} from 'lucide-react';
+import { X, Plus, Trash2, ArrowRight, CheckCircle, TrendingDown, TrendingUp } from 'lucide-react';
 import {
   useAtriumSelector,
   shallowEqualObjects,
@@ -228,9 +219,6 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 bg-[var(--panel)] shrink-0">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/10 text-[var(--ink)] flex items-center justify-center font-semibold">
-              <Boxes size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h2 className="t-pod font-semibold text-[var(--ink)]">
                 {t('trading_stock_modal_title')}
@@ -373,7 +361,7 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
                 onClick={addItemRow}
                 data-sq="ctl-sm"
                 data-sq-border="none"
-                className="inline-flex items-center gap-1 px-2.5 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--ink)] hover:bg-[var(--pri)]/20 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 t-small font-medium bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)] transition-colors"
               >
                 <Plus size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{t('trading_stock_add_item')}</span>

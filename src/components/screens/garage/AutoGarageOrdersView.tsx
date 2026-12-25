@@ -1,19 +1,6 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
 import { useLiveEntityState } from '../../../hooks/useLiveEntityState';
-import {
-  Wrench,
-  Plus,
-  ChevronRight,
-  X,
-  ArrowRight,
-  Package,
-  Boxes,
-  QrCode,
-  Printer,
-  Share2,
-  Download,
-  Mail,
-} from 'lucide-react';
+import { Wrench, Plus, ChevronRight, X, ArrowRight, Package, QrCode, Printer, Share2, Download, Mail } from 'lucide-react';
 import { SendEmailSidePanel } from '../../common/messaging/SendEmailSidePanel';
 import { ClickToWhatsAppButton } from '../../common/messaging/ClickToWhatsAppButton';
 import {
@@ -1046,10 +1033,10 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
                     }
                   }}
                   className={`w-full h-full p-3 text-left rtl:text-right transition-colors t-cap ${
-                    bay.isOccupied
-                      ? 'bg-amber-50/70 dark:bg-amber-950/25 [--sq-stroke:#fcd34d] dark:[--sq-stroke:rgba(217,119,6,0.4)] cursor-pointer hover:bg-amber-100/70 dark:hover:bg-amber-950/40'
-                      : 'bg-[var(--card)] opacity-85 cursor-default'
-                  }`}
+ bay.isOccupied
+ ? 'bg-amber-50/70 dark:bg-amber-950/25 [--sq-stroke:#fcd34d] dark:[--sq-stroke:rgba(217,119,6,0.4)] cursor-pointer hover:bg-amber-100/70 dark:hover:bg-amber-950/40'
+ : 'bg-[var(--card)] opacity-85 cursor-default'
+ }`}
                 >
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-semibold text-[var(--ink)] truncate">P{bay.bayNumber}</span>
@@ -1151,10 +1138,10 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
                           data-sq="ctl"
                           data-sq-border={activeOrder?.id === order.id ? 'solid' : 'solid'}
                           className={`p-3 transition-colors space-y-2 ${
-                            activeOrder?.id === order.id
-                              ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
-                              : 'bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] hover:bg-[var(--hover)]'
-                          }`}
+ activeOrder?.id === order.id
+ ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
+ : 'bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] hover:bg-[var(--hover)]'
+ }`}
                         >
                           <button
                             type="button"
@@ -1570,7 +1557,7 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
                   <button
                     type="button"
                     onClick={() => setEmailRoOrder(order)}
-                    className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
+                    className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] t-small font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
                   >
                     <Mail size={16} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
                     <span>{isAr ? 'إرسال بريد' : isEn ? 'Send email' : 'Envoyer e-mail'}</span>
@@ -1791,7 +1778,6 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
         >
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
             <h3 className="font-semibold t-label text-[var(--ink)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Boxes size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>{isAr ? 'صرف قطعة غيار لأمر التصليح' : 'Sortie Pièce Magasin (Réquisition)'}</span>
             </h3>
             <button

@@ -418,11 +418,6 @@ export const SettingsFormulesTab: React.FC<SettingsFormulesTabProps> = ({
   );
 
   const titleText = isAr ? descriptor.titleAr : isFr ? descriptor.titleFr : descriptor.titleEn;
-  const subtitleText = isAr
-    ? descriptor.subtitleAr
-    : isFr
-    ? descriptor.subtitleFr
-    : descriptor.subtitleEn;
   const rateLabel = isAr
     ? descriptor.primaryRateLabelAr
     : isFr
@@ -608,8 +603,6 @@ export const SettingsFormulesTab: React.FC<SettingsFormulesTabProps> = ({
         }
       >
         <div className="flex flex-col gap-[var(--card-gap,12px)]">
-          <p className="t-cap text-[var(--muted)]">{subtitleText}</p>
-
           {/* Search & Status Filter Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s2,8px)] px-[var(--s3,12px)]">
             <div className="flex-1 max-w-md">
@@ -681,8 +674,8 @@ export const SettingsFormulesTab: React.FC<SettingsFormulesTabProps> = ({
                           <span className="t-card font-semibold text-[var(--ink)]">{plan.name}</span>
                           <span
                             className={`t-small font-semibold tabular-nums ${
-                              plan.isActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
-                            }`}
+ plan.isActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
+ }`}
                           >
                             {plan.isActive ? L('Active', 'Active', 'نشطة') : L('Archived', 'Archivée', 'مؤرشفة')}
                           </span>
@@ -787,8 +780,8 @@ export const SettingsFormulesTab: React.FC<SettingsFormulesTabProps> = ({
                           <span className="t-cap text-[var(--muted)]">{srv.category}</span>
                           <span
                             className={`t-small font-semibold tabular-nums ${
-                              isSrvActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
-                            }`}
+ isSrvActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
+ }`}
                           >
                             {isSrvActive ? L('Active', 'Active', 'نشطة') : L('Archived', 'Archivée', 'مؤرشفة')}
                           </span>
@@ -878,8 +871,8 @@ export const SettingsFormulesTab: React.FC<SettingsFormulesTabProps> = ({
                           <span className="t-card font-semibold text-[var(--ink)]">{frm.name}</span>
                           <span
                             className={`t-small font-medium ${
-                              frm.isActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
-                            }`}
+ frm.isActive ? 'text-[var(--ok-fg)]' : 'text-[var(--muted)]'
+ }`}
                           >
                             {frm.isActive ? L('Active', 'Active', 'نشطة') : L('Archived', 'Archivée', 'مؤرشفة')}
                           </span>

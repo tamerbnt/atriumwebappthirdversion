@@ -37,7 +37,7 @@ export const InspectorSection: React.FC<InspectorSectionProps> = ({
             <h3
               className={
                 isCalm
-                  ? '!m-0 text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]'
+                  ? '!m-0 t-label font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]'
                   : '!m-0 t-pod text-[var(--text-1)]'
               }
             >
@@ -90,11 +90,11 @@ export const InspectorQuickActions: React.FC<{
             disabled={act.disabled}
             title={act.tooltip || act.label}
             onClick={act.onClick}
-            className={`flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 text-[12.5px] font-medium leading-tight text-center transition-opacity transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-              act.primary
-                ? 'bg-[var(--ink)] hover:opacity-90 text-[var(--panel)]'
-                : 'bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)]'
-            }`}
+            className={`flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 t-cap font-medium leading-tight text-center transition-opacity transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+ act.primary
+ ? 'bg-[var(--ink)] hover:opacity-90 text-[var(--panel)]'
+ : 'bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)]'
+ }`}
           >
             <span className={`inline-flex items-center justify-center shrink-0 ${act.primary ? '' : 'text-[var(--muted)]'}`}>
               {act.icon}
@@ -119,19 +119,19 @@ export const InspectorQuickActions: React.FC<{
           title={act.tooltip || act.label}
           onClick={act.onClick}
           className={`flex flex-col items-center gap-[var(--s2,8px)] p-[var(--s3,12px)] rounded-[var(--r-card,16px)] t-small text-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
-            act.primary
-              ? '[--sq-stroke:var(--atr-pop)] bg-[var(--atr-hl)] text-[var(--brand-text)]'
-              : '[--sq-stroke:var(--sq-stroke-card)] bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
-          }`}
+ act.primary
+ ? '[--sq-stroke:var(--atr-pop)] bg-[var(--atr-hl)] text-[var(--brand-text)]'
+ : '[--sq-stroke:var(--sq-stroke-card)] bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
         >
           <span
             data-sq="tile"
             data-sq-border="none"
             className={`ic w-[var(--tile,40px)] h-[var(--tile,40px)] rounded-[var(--r-tile,12px)] grid place-items-center shrink-0 ${
-              act.primary
-                ? 'bg-[var(--card)]'
-                : 'bg-[var(--chip)]'
-            }`}
+ act.primary
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--chip)]'
+ }`}
           >
             {act.icon}
           </span>
@@ -211,13 +211,13 @@ export const InspectorKeyValue: React.FC<InspectorKeyValueProps> = ({
   return (
     <div
       className={`kv flex justify-between items-center gap-[var(--s3,12px)] py-3 ${
-        isCalm ? 'text-[14px] leading-[1.35]' : 't-body'
-      } ${isLast ? '' : 'border-b border-[var(--atr-divider)]'}`}
+ isCalm ? 't-body leading-[1.35]' : 't-body'
+ } ${isLast ? '' : 'border-b border-[var(--atr-divider)]'}`}
     >
       <span
         className={`${
-          isCalm ? 'text-[var(--muted)]' : 'text-[var(--text-2)]'
-        } flex items-center gap-2.5 shrink-0`}
+ isCalm ? 'text-[var(--muted)]' : 'text-[var(--text-2)]'
+ } flex items-center gap-2.5 shrink-0`}
       >
         {icon}
         <span>{label}</span>
@@ -226,16 +226,16 @@ export const InspectorKeyValue: React.FC<InspectorKeyValueProps> = ({
         {isCalm ? (
           <span
             className={`${mono ? 'tabular-nums' : ''} font-medium text-end truncate ${
-              TONE_COLOR_CLASS[tone]
-            }`}
+ TONE_COLOR_CLASS[tone]
+ }`}
           >
             {value}
           </span>
         ) : (
           <b
             className={`${mono ? 'tabular-nums' : ''} t-label text-right truncate ${
-              TONE_COLOR_CLASS[tone]
-            }`}
+ TONE_COLOR_CLASS[tone]
+ }`}
           >
             {value}
           </b>
@@ -310,8 +310,8 @@ export const InspectorProgressBar: React.FC<{
   return (
     <div
       className={`bar2 rounded-full overflow-hidden ${
-        isCalm ? 'h-[5px] bg-[var(--atr-divider)] mt-0.5 mb-2.5' : 'h-2 bg-[var(--line)]'
-      }`}
+ isCalm ? 'h-[5px] bg-[var(--atr-divider)] mt-0.5 mb-2.5' : 'h-2 bg-[var(--line)]'
+ }`}
     >
       <i
         ref={fillRef}
@@ -355,14 +355,14 @@ export const InspectorBigStat: React.FC<{
       <div
         className={
           isCalm
-            ? `big tabular-nums text-[28px] font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case ${colorClass}`
-            : `big t-kpi-m rtl:font-sans rtl:text-2xl ${colorClass}`
+            ? `big tabular-nums t-kpi font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case ${colorClass}`
+            : `big t-kpi-m rtl:font-sans rtl:t-kpi-m ${colorClass}`
         }
       >
         {value}
       </div>
       {caption && (
-        <p className={`${isCalm ? 'text-[13px] text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} m-0`}>
+        <p className={`${isCalm ? 't-label text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} m-0`}>
           {caption}
         </p>
       )}
@@ -375,7 +375,7 @@ export const InspectorBigStat: React.FC<{
           onClick={action.onClick}
           className={
             isCalm
-              ? `wide w-full h-[40px] border-0 rounded-xl text-[13.5px] font-medium cursor-pointer transition-opacity hover:opacity-90 ${
+              ? `wide w-full h-[40px] border-0 rounded-xl t-label font-medium cursor-pointer transition-opacity hover:opacity-90 ${
                   action.tone === 'dark'
                     ? 'bg-[var(--ink)] text-[var(--panel)]'
                     : 'bg-[var(--ink)] text-[var(--panel)]'
@@ -435,17 +435,17 @@ export const InspectorListItem: React.FC<InspectorListItemProps> = ({
     <div
       onClick={onClick}
       className={`li flex justify-between items-center py-3 ${
-        isCalm ? 'text-[14px] leading-[1.35]' : 't-body'
-      } gap-[var(--s3,12px)] ${
-        isLast ? '' : 'border-b border-[var(--atr-divider)]'
-      } ${onClick ? 'cursor-pointer hover:opacity-85 transition-opacity' : ''}`}
+ isCalm ? 't-body leading-[1.35]' : 't-body'
+ } gap-[var(--s3,12px)] ${
+ isLast ? '' : 'border-b border-[var(--atr-divider)]'
+ } ${onClick ? 'cursor-pointer hover:opacity-85 transition-opacity' : ''}`}
     >
       <span className="min-w-0 flex flex-col gap-0.5">
         <span className={`${isCalm ? 'font-medium text-[var(--ink)]' : 't-label text-[var(--text-1)]'} block truncate`}>
           {title}
         </span>
         {subtitle && (
-          <small className={`${isCalm ? 'text-[12px] text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} tabular-nums block truncate`}>
+          <small className={`${isCalm ? 't-cap text-[var(--muted)]' : 't-cap text-[var(--text-2)]'} tabular-nums block truncate`}>
             {subtitle}
           </small>
         )}
@@ -453,7 +453,7 @@ export const InspectorListItem: React.FC<InspectorListItemProps> = ({
       <span className="flex items-center gap-2.5 shrink-0">
         {metaRight && (
           isCalm ? (
-            <span className="text-[13.5px] font-medium tabular-nums text-[var(--ink)]">
+            <span className="t-label font-medium tabular-nums text-[var(--ink)]">
               {metaRight}
             </span>
           ) : (
@@ -464,15 +464,15 @@ export const InspectorListItem: React.FC<InspectorListItemProps> = ({
         )}
         {badge && (
           isCalm ? (
-            <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium whitespace-nowrap ${DOT_TEXT_CLASSES[badge.tone || 'neutral']}`}>
+            <span className={`inline-flex items-center gap-1.5 t-cap font-medium whitespace-nowrap ${DOT_TEXT_CLASSES[badge.tone || 'neutral']}`}>
               <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
               {badge.label}
             </span>
           ) : (
             <span
               className={`pill px-[var(--badge-px,6px)] h-[var(--badge-h,22px)] inline-flex items-center rounded-full t-small whitespace-nowrap ${
-                BADGE_CLASSES[badge.tone || 'neutral']
-              }`}
+ BADGE_CLASSES[badge.tone || 'neutral']
+ }`}
             >
               {badge.label}
             </span>
@@ -527,8 +527,8 @@ export const InspectorNotesField: React.FC<{
         }}
         placeholder={placeholder}
         className={`w-full box-border min-h-[84px] rounded-[var(--r-card,16px)] border-0 bg-transparent px-4 py-3 ${
-          isCalm ? 'text-[14px] leading-[1.45] text-[var(--ink)] placeholder:text-[var(--muted)]' : 't-body text-[var(--text-1)] placeholder:text-[var(--text-3)]'
-        } resize-y focus:outline-none`}
+ isCalm ? 't-body leading-[1.45] text-[var(--ink)] placeholder:text-[var(--muted)]' : 't-body text-[var(--text-1)] placeholder:text-[var(--text-3)]'
+ } resize-y focus:outline-none`}
       />
     </div>
   );
@@ -554,7 +554,7 @@ export const InspectorWideButton: React.FC<{
       onClick={onClick}
       className={
         isCalm
-          ? `wide w-full h-[40px] rounded-xl text-[13.5px] font-medium flex items-center justify-center gap-2 cursor-pointer transition-opacity transition-colors hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed ${
+          ? `wide w-full h-[40px] rounded-xl t-label font-medium flex items-center justify-center gap-2 cursor-pointer transition-opacity transition-colors hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed ${
               tone === 'neutral'
                 ? 'border-0 bg-[var(--panel)] text-[var(--ink)] hover:bg-[var(--hover)]'
                 : 'border-0 bg-[var(--ink)] text-[var(--panel)]'

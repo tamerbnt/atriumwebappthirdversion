@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase, FolderKanban, Printer } from 'lucide-react';
+import { FolderKanban } from 'lucide-react';
 import {
   selectCurrentPmBatDeliverablesFromState,
   selectCurrentPmClientsFromState,
@@ -83,7 +83,6 @@ export const ProjectClientsView: React.FC = () => {
       tableName="pm_clients"
       sourceVertical="project_milestone"
       entityType="pm_client"
-      headerIcon={<Briefcase size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('project_milestone', 'clients', language)}
       subtitle="Comptes annonceurs, contrats Retainer mensuels, projets & validation BAT"
       singularLabel="Annonceur"

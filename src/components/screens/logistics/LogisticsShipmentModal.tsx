@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Package, X, AlertCircle, ChevronDown } from 'lucide-react';
+import { X, AlertCircle, ChevronDown } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -322,13 +322,6 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold"
-            >
-              <Package size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'تسجيل طرد وشحنة جديدة (AWB)' : 'Nouvelle Expédition (AWB)'}
@@ -397,16 +390,16 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
                     <span
                       data-sq="ctl-sm"
                       className={`t-cap font-semibold px-2 py-0.5 whitespace-nowrap ${
-                        phoneValidation.operator === 'Mobilis'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                          : phoneValidation.operator === 'Djezzy'
-                          ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
-                          : phoneValidation.operator === 'Ooredoo'
-                          ? 'bg-[var(--chip)] text-[var(--ink)]'
-                          : phoneValidation.operator === 'Fixe'
-                          ? 'bg-[var(--hover)] text-[var(--ink)]'
-                          : 'bg-[var(--chip)] text-[var(--ink)]'
-                      }`}
+ phoneValidation.operator === 'Mobilis'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : phoneValidation.operator === 'Djezzy'
+ ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
+ : phoneValidation.operator === 'Ooredoo'
+ ? 'bg-[var(--chip)] text-[var(--ink)]'
+ : phoneValidation.operator === 'Fixe'
+ ? 'bg-[var(--hover)] text-[var(--ink)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                     >
                       {phoneValidation.valid ? phoneValidation.operator : 'Format Invalide'}
                     </span>

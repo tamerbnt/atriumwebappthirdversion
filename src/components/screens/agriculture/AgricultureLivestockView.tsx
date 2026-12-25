@@ -2026,14 +2026,14 @@ export const AgricultureLivestockView: React.FC = () => {
                     </div>
                     <span
                       className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                        ev.computedUrgency === 'overdue'
-                          ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                          : ev.computedUrgency === 'due_soon'
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          : ev.computedUrgency === 'completed'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : 'bg-neutral-100 text-black/75 dark:bg-neutral-800 dark:text-white/75'
-                      }`}
+ ev.computedUrgency === 'overdue'
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : ev.computedUrgency === 'due_soon'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : ev.computedUrgency === 'completed'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-neutral-100 text-black/75 dark:bg-neutral-800 dark:text-white/75'
+ }`}
                     >
                       {ev.computedUrgency === 'overdue'
                         ? isAr
@@ -2208,12 +2208,12 @@ export const AgricultureLivestockView: React.FC = () => {
                       </div>
                       <span
                         className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                          evalRes.alertStatus === 'critical'
-                            ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                            : evalRes.alertStatus === 'warning'
-                            ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                            : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        }`}
+ evalRes.alertStatus === 'critical'
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : evalRes.alertStatus === 'warning'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
                       >
                         {ch.currentTempC}°C / {ch.targetTempC}°C
                       </span>
@@ -2228,8 +2228,8 @@ export const AgricultureLivestockView: React.FC = () => {
                       <div className="w-full h-2 rounded-full bg-neutral-200 dark:bg-neutral-800 overflow-hidden">
                         <div
                           className={`h-full rounded-full ${
-                            evalRes.isOverCapacity ? 'bg-red-500' : 'bg-[var(--pri)]'
-                          }`}
+ evalRes.isOverCapacity ? 'bg-red-500' : 'bg-[var(--pri)]'
+ }`}
                           style={{ width: `${Math.min(100, evalRes.occupancyPct)}%` }}
                         />
                       </div>

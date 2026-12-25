@@ -1,12 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  Scissors,
-  Plus,
-  X,
-  Gift,
-  ShieldCheck,
-  ChevronDown,
-} from 'lucide-react';
+import { Plus, X, Gift, ShieldCheck, ChevronDown } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -386,7 +379,6 @@ export const AppointmentServicesView: React.FC = React.memo(() => {
         category="appointment_service"
         headerTitle={L('Services', 'Prestations', 'الخدمات')}
         headerSubtitle={currentBranch?.name}
-        headerIcon={<Scissors size={20} strokeWidth={1.8} aria-hidden="true" />}
         catalogItems={catalogItems}
         initialTab="catalogue"
         verticalTabs={verticalTabs}

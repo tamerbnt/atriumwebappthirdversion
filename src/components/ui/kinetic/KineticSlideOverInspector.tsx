@@ -519,10 +519,10 @@ function KineticSlideOverInspectorInner<T>({
           data-sq="panel"
           data-sq-border="solid"
           className={`relative w-full h-full ${
-            isCalm
-              ? 'bg-[var(--atr-pop)] text-[var(--ink)] [font-family:var(--font-ui)] rtl:[font-family:\'Cairo\',var(--font-ui)]'
-              : 'bg-[var(--panel)]'
-          } [--sq-stroke:var(--sq-stroke-pop)] flex flex-col overflow-hidden`}
+ isCalm
+ ? 'bg-[var(--atr-pop)] text-[var(--ink)]'
+ : 'bg-[var(--panel)]'
+ } [--sq-stroke:var(--sq-stroke-pop)] flex flex-col overflow-hidden`}
         >
         {isCalm ? (
           <div className="ph px-5 sm:px-6 pt-3.5 pb-4">
@@ -551,7 +551,7 @@ function KineticSlideOverInspectorInner<T>({
                       <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
                     </button>
                     {currentIdx >= 0 && allItems.length > 0 && (
-                      <span className="ms-1 text-[12px] tabular-nums text-[var(--muted)] font-medium">
+                      <span className="ms-1 t-cap tabular-nums text-[var(--muted)] font-medium">
                         {currentIdx + 1} / {allItems.length}
                       </span>
                     )}
@@ -619,7 +619,7 @@ function KineticSlideOverInspectorInner<T>({
                 <span
                   data-sq="tile-lg"
                   data-sq-border="none"
-                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold text-[18px] tracking-[-0.02em] grid place-items-center shrink-0 select-none"
+                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold t-unit tracking-[-0.02em] grid place-items-center shrink-0 select-none"
                   aria-hidden="true"
                 >
                   {avatarText}
@@ -629,13 +629,13 @@ function KineticSlideOverInspectorInner<T>({
               <div className="pmeta flex-1 min-w-0 flex flex-col gap-1">
                 <h2
                   id="kinetic-pnl-title"
-                  className="m-0 text-[22px] font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
+                  className="m-0 t-kpi-m font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
                 >
                   {title}
                 </h2>
 
                 {(categoryLabel || branchName) && (
-                  <div className="flex items-center gap-1.5 flex-wrap text-[13.5px] font-normal leading-[1.35] text-[var(--muted)]">
+                  <div className="flex items-center gap-1.5 flex-wrap t-label font-normal leading-[1.35] text-[var(--muted)]">
                     {categoryLabel && <span className="truncate max-w-full">{categoryLabel}</span>}
                     {categoryLabel && branchName && (
                       <span aria-hidden="true" className="opacity-45">·</span>
@@ -645,19 +645,19 @@ function KineticSlideOverInspectorInner<T>({
                 )}
 
                 {(statusLabel || subtitle || headerPills) && (
-                  <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[12.5px] leading-[1.3]">
+                  <div className="flex items-center gap-2 flex-wrap pt-0.5 t-cap leading-[1.3]">
                     {statusLabel && (
                       <span
                         className={`inline-flex items-center gap-1.5 font-medium ${
-                          statusClassName
-                            ? statusClassName
-                                .replace(/\bbg-[^\s]+/g, '')
-                                .replace(/\brounded[^\s]*/g, '')
-                                .replace(/\bpx-[^\s]+/g, '')
-                                .replace(/\bh-[^\s]+/g, '')
-                                .trim()
-                            : 'text-[var(--ok-fg)]'
-                        }`}
+ statusClassName
+ ? statusClassName
+ .replace(/\bbg-[^\s]+/g, '')
+ .replace(/\brounded[^\s]*/g, '')
+ .replace(/\bpx-[^\s]+/g, '')
+ .replace(/\bh-[^\s]+/g, '')
+ .trim()
+ : 'text-[var(--ok-fg)]'
+ }`}
                       >
                         <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                         {statusLabel}
@@ -726,9 +726,9 @@ function KineticSlideOverInspectorInner<T>({
               {statusLabel && (
                 <span
                   className={`pill inline-flex items-center gap-[var(--pill-gap,6px)] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small ${
-                    statusClassName ||
-                    'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                  }`}
+ statusClassName ||
+ 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ }`}
                 >
                   <i className="w-[var(--pill-dot,6px)] h-[var(--pill-dot,6px)] rounded-full bg-current" />
                   {statusLabel}
@@ -930,14 +930,14 @@ function KineticSlideOverInspectorInner<T>({
                     data-binder-panel="true"
                     data-binder-motion={binderMotion}
                     className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${
-                      isCalm ? 'px-5 sm:px-6 pt-5' : 'px-4 pt-3.5'
-                    } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
+ isCalm ? 'px-5 sm:px-6 pt-5' : 'px-4 pt-3.5'
+ } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
                   >
                     <div
                       ref={binderPanelRef}
                       className={`flex flex-col ${isCalm ? 'gap-7' : 'gap-[var(--drawer-section-gap,24px)]'} w-full ${
-                        isExpanded ? 'max-w-[980px] mx-auto' : ''
-                      }`}
+ isExpanded ? 'max-w-[980px] mx-auto' : ''
+ }`}
                     >
                       <TabTransitionPanel
                         surface="binder"
@@ -967,13 +967,13 @@ function KineticSlideOverInspectorInner<T>({
                 role="tabpanel"
                 data-anim={itemEpoch & 1}
                 className={`pb flex-1 min-h-0 overflow-y-auto overflow-x-hidden ${
-                  isCalm ? 'px-5 sm:px-6 pt-3' : 'px-5 pt-2'
-                } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
+ isCalm ? 'px-5 sm:px-6 pt-3' : 'px-5 pt-2'
+ } ${onDelete ? (isCalm ? 'pb-20' : 'pb-16') : 'pb-6'} select-text`}
               >
                 <div
                   className={`flex flex-col ${isCalm ? 'gap-7' : 'gap-[var(--drawer-section-gap,24px)]'} w-full ${
-                    isExpanded ? 'max-w-[980px] mx-auto' : ''
-                  }`}
+ isExpanded ? 'max-w-[980px] mx-auto' : ''
+ }`}
                 >
                   {renderBody(activeItem, activeTab, entranceEpoch)}
                 </div>

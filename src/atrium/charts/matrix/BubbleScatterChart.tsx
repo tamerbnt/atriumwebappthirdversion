@@ -198,8 +198,8 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
                     }
                     aria-pressed={!isOff}
                     className={`inline-flex items-center gap-[var(--chart-swatch-gap,6px)] t-small cursor-pointer transition-opacity ${
-                      isOff ? 'opacity-40 line-through' : 'opacity-95'
-                    }`}
+ isOff ? 'opacity-40 line-through' : 'opacity-95'
+ }`}
                   >
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
@@ -250,7 +250,7 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
                     textAnchor="end"
                     className="fill-[var(--ax-mut)]"
                     style={{
-                      fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                      fontFamily: 'var(--font-ui)',
                       fontSize: '12px',
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -276,7 +276,7 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
                   textAnchor="middle"
                   className="fill-[var(--ax-mut)]"
                   style={{
-                    fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                    fontFamily: 'var(--font-ui)',
                     fontSize: '12px',
                     fontVariantNumeric: 'tabular-nums',
                   }}

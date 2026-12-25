@@ -10,7 +10,6 @@ import {
   ImagePlus,
   Trash2,
   Check,
-  Palette,
   RotateCcw,
 } from 'lucide-react';
 import {
@@ -609,7 +608,7 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
           <h2 className="t-pod text-[var(--text-1)]">
             {L('My Organization', 'Mon entreprise', 'مؤسستي')} · {previewBrandName}
           </h2>
-          <span className="t-cap font-semibold text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]">
+          <span className="t-cap font-semibold text-[var(--muted)]">
             {isAr ? blueprint.labelAr : isFr ? blueprint.labelFr : blueprint.labelEn}
           </span>
         </div>
@@ -758,10 +757,10 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
                   }
                 }}
                 className={`rounded-2xl border-2 border-dashed p-3.5 sm:p-4 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  isDraggingLogo
-                    ? 'border-[var(--pri)] bg-[var(--atr-hl)]'
-                    : 'border-[var(--dash)] bg-[var(--panel)]'
-                }`}
+ isDraggingLogo
+ ? 'border-[var(--pri)] bg-[var(--atr-hl)]'
+ : 'border-[var(--dash)] bg-[var(--panel)]'
+ }`}
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <BusinessBrandTile
@@ -865,7 +864,7 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
                   />
                   <div className="min-w-0 flex flex-col">
                     <span className="t-cap font-semibold truncate text-[var(--hero-t)]">{previewBrandName}</span>
-                    <span className="text-[10px] text-[var(--hero-m)] truncate">
+                    <span className="t-small text-[var(--hero-m)] truncate">
                       {L('Rail & switcher preview', 'Aperçu rail', 'معاينة الشريط')}
                     </span>
                   </div>
@@ -919,8 +918,7 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
               {/* Document Accent Color Picker + Paper Contrast Guard */}
               <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="t-small font-semibold text-[var(--text-1)] inline-flex items-center gap-1.5">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Palette size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                  <span className="t-small font-semibold text-[var(--text-1)]">
                     {L('Document & Tile Accent Color', "Couleur d'accent des documents", 'لون التمييز للمستندات والهوية')}
                   </span>
                   {canEdit && (
@@ -948,10 +946,10 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
                         title={isAr ? sw.labelAr : isFr ? sw.labelFr : sw.label}
                         aria-label={isAr ? sw.labelAr : isFr ? sw.labelFr : sw.label}
                         className={`w-8 h-8 rounded-[10px] transition-transform cursor-pointer flex items-center justify-center ${
-                          active
-                            ? 'scale-105 ring-2 ring-offset-2 ring-[var(--ink)] ring-offset-[var(--card)]'
-                            : 'ring-1 ring-black/15 hover:scale-105'
-                        }`}
+ active
+ ? 'scale-105 ring-2 ring-offset-2 ring-[var(--ink)] ring-offset-[var(--card)]'
+ : 'ring-1 ring-black/15 hover:scale-105'
+ }`}
                         style={{ backgroundColor: sw.hex, color: swText }}
                       >
                         {active && <Check size={16} strokeWidth={2} aria-hidden="true" />}
@@ -987,7 +985,7 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
                     onBlur={() => commitAccentHex(hexInput, true)}
                     maxLength={7}
                     aria-label="Document Accent Hex"
-                    className="w-24 px-2.5 py-1.5 rounded-[10px] border border-[var(--line)] bg-[var(--panel)] font-mono t-cap uppercase text-[var(--ink)]"
+                    className="w-24 px-2.5 py-1.5 rounded-[10px] border border-[var(--line)] bg-[var(--panel)] tabular-nums t-cap uppercase text-[var(--ink)]"
                   />
                 </div>
 

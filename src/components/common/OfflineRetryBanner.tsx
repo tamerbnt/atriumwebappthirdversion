@@ -76,7 +76,7 @@ export const OfflineRetryBanner: React.FC<OfflineRetryBannerProps> = ({
           data-sq-border="none"
           onClick={handleRetry}
           disabled={isRetrying}
-          className="inline-flex items-center gap-[var(--btn-sm-gap,6px)] h-[var(--btn-sm-h,32px)] px-[var(--btn-sm-px,12px)] rounded-[var(--r-ctl-sm,10px)] bg-amber-200/80 hover:bg-amber-200 dark:bg-amber-900/80 dark:hover:bg-amber-800 text-amber-950 dark:text-amber-100 t-btn transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
+          className="inline-flex items-center gap-[var(--btn-sm-gap,6px)] h-[var(--btn-sm-h,32px)] px-[var(--btn-sm-px,12px)] rounded-[var(--r-ctl-sm,10px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--warn-fg)] border border-[var(--warn-bdr)] t-btn transition-colors shrink-0 disabled:opacity-40 cursor-pointer"
         >
           <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className={isRetrying ? 'animate-spin' : ''} />
           <span>{isRetrying ? 'Syncing...' : 'Retry Now'}</span>

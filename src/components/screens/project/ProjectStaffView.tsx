@@ -1,5 +1,5 @@
 import React from 'react';
-import { Briefcase } from 'lucide-react';
+
 import { ColumnDefinition } from '../../ui/collection';
 import { useStaffFoundation } from '../../common/staff/useStaffFoundation';
 import { StandardStaffScreen } from '../../common/staff/StandardStaffScreen';
@@ -223,7 +223,6 @@ export const ProjectStaffView: React.FC = () => {
       category="project_milestone"
       columns={columns}
       headerTitle={isAr ? 'فريق الوكالة' : isEn ? 'Agency Team' : 'Équipe Agence'}
-      headerIcon={<Briefcase size={20} strokeWidth={1.8} aria-hidden="true" />}
       categoryTitle={
         isAr
           ? 'فريق الوكالة الدائم والأدوار (مديرو المشاريع، الإبداع، الإشراف)'

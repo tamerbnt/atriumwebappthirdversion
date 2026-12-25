@@ -186,7 +186,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
         {/* Calm two-tier header */}
         <div className="px-5 sm:px-6 pt-4 pb-5 bg-[var(--card)] shrink-0">
           <div className="flex items-center justify-between gap-3 mb-4">
-            <span className="text-[12px] font-medium text-[var(--muted)] tabular-nums">
+            <span className="t-cap font-medium text-[var(--muted)] tabular-nums">
               {shareCode}
             </span>
             <button
@@ -199,13 +199,13 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
             </button>
           </div>
           <div className="min-w-0 space-y-1.5">
-            <h2 className="text-[22px] leading-[1.2] tracking-[-0.02em] font-semibold text-[var(--ink)] break-words">
+            <h2 className="t-kpi-m leading-[1.2] tracking-[-0.02em] font-semibold text-[var(--ink)] break-words">
               {shipment.recipientName}
             </h2>
-            <p className="text-[13px] text-[var(--muted)] truncate">
+            <p className="t-label text-[var(--muted)] truncate">
               {shipment.destinationWilaya} · {shipment.deliveryMode} · {shipment.recipientPhone}
             </p>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 text-[12px] text-[var(--muted)]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pt-0.5 t-cap text-[var(--muted)]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink)]">
                 <span className="w-[6px] h-[6px] rounded-full bg-[var(--ink)]/60 shrink-0" aria-hidden="true" />
                 {shipment.status}
@@ -214,7 +214,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
               <button
                 type="button"
                 onClick={handleCopyShareLink}
-                className="inline-flex items-center gap-1 font-mono text-[12px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 tabular-nums t-cap text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
                 title={isAr ? 'نسخ رابط التتبع' : isEn ? 'Copy tracking link' : 'Copier le lien de suivi'}
               >
                 <span>{shipment.trackingCode}</span>
@@ -232,7 +232,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
           {/* Tracking Link & AWB Pass */}
           <section className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+              <h3 className="t-label font-semibold tracking-[-0.01em] text-[var(--ink)]">
                 {isAr ? 'رابط التتبع وبطاقة AWB' : isEn ? 'Tracking link & AWB pass' : 'Lien tracking & passe AWB'}
               </h3>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -260,7 +260,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
               </div>
               <div className="flex-1 min-w-0 space-y-2">
                 <StandardBarcodeSvg value={shipment.trackingCode} format="code128" height={30} className="w-full h-8" />
-                <div className="text-[11px] font-mono break-all text-[var(--muted)]">
+                <div className="t-small tabular-nums break-all text-[var(--muted)]">
                   {shareUrl}
                 </div>
               </div>
@@ -269,7 +269,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
 
           {/* Journey Milestones */}
           <section className="space-y-3">
-            <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
+            <h3 className="t-label font-semibold tracking-[-0.01em] text-[var(--ink)]">
               {isAr ? 'مسار الشحنة الزمني' : isEn ? 'Parcel journey' : 'Chronologie d’acheminement'}
             </h3>
             <div className="bg-[var(--card)] rounded-[14px] space-y-1 overflow-hidden">
@@ -277,36 +277,36 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
                 <div
                   key={`${step.code}_${i}`}
                   className={`px-4 py-3.5 flex items-start justify-between gap-3 ${
-                    !step.completed && !step.isCurrent ? 'opacity-55' : ''
-                  }`}
+ !step.completed && !step.isCurrent ? 'opacity-55' : ''
+ }`}
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <span
                       aria-hidden="true"
                       className={`mt-1.5 w-2 h-2 rounded-full shrink-0 ${
-                        step.isCurrent
-                          ? 'bg-[var(--ink)] ring-4 ring-[var(--ink)]/10'
-                          : step.completed
-                          ? 'bg-[var(--ok-fg)]'
-                          : 'bg-[var(--muted)]/40'
-                      }`}
+ step.isCurrent
+ ? 'bg-[var(--ink)] ring-4 ring-[var(--ink)]/10'
+ : step.completed
+ ? 'bg-[var(--ok-fg)]'
+ : 'bg-[var(--muted)]/40'
+ }`}
                     />
                     <div className="space-y-0.5 min-w-0">
-                      <div className="text-[14px] font-medium text-[var(--ink)]">
+                      <div className="t-body font-medium text-[var(--ink)]">
                         {isAr ? step.titleAr : isEn ? step.titleEn : step.titleFr}
                       </div>
-                      <div className="text-[12px] text-[var(--muted)] flex items-center gap-1.5">
+                      <div className="t-cap text-[var(--muted)] flex items-center gap-1.5">
                         <MapPin size={13} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
                         <span className="truncate">{step.location}</span>
                       </div>
                       {step.notes && (
-                        <div className="text-[12px] text-[var(--atr-ink-2)] pt-0.5">
+                        <div className="t-cap text-[var(--atr-ink-2)] pt-0.5">
                           {step.notes}
                         </div>
                       )}
                     </div>
                   </div>
-                  <div className="text-[11px] font-mono tabular-nums text-[var(--muted)] flex items-center gap-1 shrink-0 pt-0.5">
+                  <div className="t-small tabular-nums text-[var(--muted)] flex items-center gap-1 shrink-0 pt-0.5">
                     <Clock size={12} strokeWidth={1.8} aria-hidden="true" />
                     <span>{step.timestamp ? step.timestamp.slice(0, 16).replace('T', ' ') : '—'}</span>
                   </div>
@@ -317,8 +317,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
 
           {/* Recipient Notification */}
           <form onSubmit={handleSendNotice} className="space-y-3.5 pt-2">
-            <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2">
-              <MessageSquare size={15} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
+            <h3 className="t-label font-semibold tracking-[-0.01em] text-[var(--ink)] flex items-center gap-2">
               <span>
                 {isAr ? 'إرسال إشعار للمستلم' : isEn ? 'Send recipient notification' : 'Notifier le destinataire'}
               </span>
@@ -326,27 +325,27 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
             <div className="bg-[var(--card)] rounded-[14px] p-4 space-y-3.5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <label className="block">
-                  <span className="text-[12px] font-medium text-[var(--muted)]">
+                  <span className="t-cap font-medium text-[var(--muted)]">
                     {isAr ? 'القناة' : isEn ? 'Channel' : 'Canal'}
                   </span>
                   <select
                     value={channel}
                     onChange={(e) => setChannel(e.target.value as 'whatsapp' | 'email')}
-                    className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 text-[13px]"
+                    className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 t-label"
                   >
                     <option value="whatsapp">WhatsApp ({shipment.recipientPhone})</option>
                     <option value="email">Email ({shipment.recipientName})</option>
                   </select>
                 </label>
                 <div className="flex flex-col justify-end pb-2">
-                  <span className="text-[12px] text-[var(--muted)] truncate">
+                  <span className="t-cap text-[var(--muted)] truncate">
                     {isAr ? 'العميل:' : isEn ? 'Merchant:' : 'Marchand :'}{' '}
                     <span className="text-[var(--ink)] font-medium">{shipment.merchantName}</span>
                   </span>
                 </div>
               </div>
               <label className="block">
-                <span className="text-[12px] font-medium text-[var(--muted)]">
+                <span className="t-cap font-medium text-[var(--muted)]">
                   {isAr ? 'نص الرسالة' : isEn ? 'Message text' : 'Texte du message'}
                 </span>
                 <textarea
@@ -354,7 +353,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder={defaultMsg}
-                  className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 text-[13px]"
+                  className="mt-1.5 w-full rounded-[10px] border border-[var(--atr-divider)] bg-[var(--pod)] text-[var(--ink)] px-3 py-2 t-label"
                 />
               </label>
               <AtriumButton type="submit" variant="primary" size="md" morph="stay" className="w-full justify-center">

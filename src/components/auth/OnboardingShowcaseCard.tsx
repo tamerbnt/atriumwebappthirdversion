@@ -359,8 +359,8 @@ export const OnboardingShowcaseCard: React.FC<OnboardingShowcaseCardProps> = Rea
                       width={slide.width}
                       height={slide.height}
                       className={`relative w-full h-full object-cover object-center pointer-events-none transition-opacity duration-300 ${
-                        isLoaded ? 'opacity-100' : 'opacity-0'
-                      }`}
+ isLoaded ? 'opacity-100' : 'opacity-0'
+ }`}
                       loading="eager"
                       decoding={idx === 0 ? 'sync' : 'async'}
                       fetchPriority={idx === 0 ? 'high' : 'low'}
@@ -385,8 +385,8 @@ export const OnboardingShowcaseCard: React.FC<OnboardingShowcaseCardProps> = Rea
                     }}
                     style={{ opacity: 0 }}
                     className={`absolute inset-y-0 w-px bg-gradient-to-b from-transparent via-white/60 to-transparent pointer-events-none ${
-                      visualDir >= 0 ? 'left-0' : 'right-0'
-                    }`}
+ visualDir >= 0 ? 'left-0' : 'right-0'
+ }`}
                   />
                 </div>
               );
@@ -425,12 +425,12 @@ export const OnboardingShowcaseCard: React.FC<OnboardingShowcaseCardProps> = Rea
                     <span className="block h-[3px] w-full rounded-full bg-white/30 overflow-hidden transition-colors group-hover/dot:bg-white/45">
                       <span
                         className={`block h-full w-full rounded-full ${
-                          isAr ? 'origin-right' : 'origin-left'
-                        } ${
-                          isActive
-                            ? 'bg-[var(--brand-on-dark,#FF8F63)] shadow-[0_0_8px_rgba(255,138,76,0.75)]'
-                            : 'bg-white/80'
-                        }`}
+ isAr ? 'origin-right' : 'origin-left'
+ } ${
+ isActive
+ ? 'bg-[var(--brand-on-dark,#FF8F63)] shadow-[0_0_8px_rgba(255,138,76,0.75)]'
+ : 'bg-white/80'
+ }`}
                         style={{
                           transform: `scaleX(${fillScale})`,
                         }}

@@ -148,7 +148,6 @@ export const RealEstateMaintenancePanel: React.FC<RealEstateMaintenancePanelProp
       <div className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Wrench size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>{L('Maintenance Tickets & Owner Chargebacks', 'Sinistres, Travaux & Imputation Bailleur', 'تذاكر الصيانة والخصم على الملاك')}</span>
           </h2>
           {!isReadOnlyAuditor && (
@@ -212,7 +211,7 @@ export const RealEstateMaintenancePanel: React.FC<RealEstateMaintenancePanelProp
                         {t.chargeTarget}
                       </span>
                       {t.ownerLedgerEntryId && (
-                        <span className="block text-[11px] text-amber-700 dark:text-amber-400 mt-0.5">
+                        <span className="block t-small text-amber-700 dark:text-amber-400 mt-0.5">
                           {L('Ledger debited', 'Débit enregistré', 'مقيد بالدفتر')}
                         </span>
                       )}

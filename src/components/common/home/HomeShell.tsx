@@ -341,7 +341,7 @@ export const HomeShell: React.FC<HomeShellProps> = ({
         {/* Reception Hall Welcome Header — Personalized Greeting */}
         <header className="flex flex-col xl:flex-row xl:items-center justify-between gap-[var(--s4,16px)] min-w-0 max-w-full shrink-0">
           <div className="min-w-0 flex-1 flex items-center text-start">
-            <h1 className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[clamp(1.75rem,2.3vw,2rem)] font-semibold leading-[1.15] rtl:leading-[1.25] tracking-[-0.025em] normal-case text-[var(--ink)] truncate">
+            <h1 className="t-page text-[var(--ink)] truncate">
               {greeting}
               {firstName ? (
                 <>
@@ -367,7 +367,7 @@ export const HomeShell: React.FC<HomeShellProps> = ({
                 size={44}
                 icon={dashboardIcon}
                 onClick={handleOpenDashboard}
-                className="whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] text-[14px] font-semibold tracking-[-0.005em] [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75]"
+                className="whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] t-body font-semibold tracking-[-0.005em] [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75]"
                 data-testid="home-open-dashboard-btn"
               >
                 {dashboardLabel || strings.dashboardCta}
@@ -385,9 +385,9 @@ export const HomeShell: React.FC<HomeShellProps> = ({
                     variant="primary"
                     size={44}
                     icon={quickActionsIcon || <Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
-                    className={`whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] text-[14px] font-semibold tracking-[-0.005em] transition-colors duration-150 [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75] ${
-                      open ? '[--b:var(--hover)]' : ''
-                    }`}
+                    className={`whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] t-body font-semibold tracking-[-0.005em] transition-colors duration-150 [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75] ${
+ open ? '[--b:var(--hover)]' : ''
+ }`}
                   >
                     {strings.quickActions}
                   </AtriumButton>

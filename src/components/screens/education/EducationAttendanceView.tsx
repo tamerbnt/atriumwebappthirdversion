@@ -793,8 +793,8 @@ export const EducationAttendanceView: React.FC<EducationAttendanceViewProps> = (
               <div className="w-20 h-2 rounded-full bg-[var(--chip)] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all ${
-                    rate >= minAttendancePercent ? 'bg-emerald-500' : rate >= warnAttendancePercent ? 'bg-amber-500' : 'bg-rose-500'
-                  }`}
+ rate >= minAttendancePercent ? 'bg-emerald-500' : rate >= warnAttendancePercent ? 'bg-amber-500' : 'bg-rose-500'
+ }`}
                   style={{ width: `${rate}%` }}
                 />
               </div>
@@ -816,12 +816,12 @@ export const EducationAttendanceView: React.FC<EducationAttendanceViewProps> = (
                 <span
                   key={rec.id}
                   className={`px-2 py-1 rounded-full t-small font-semibold ${
-                    rec.status === 'Present'
-                      ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                      : rec.status === 'Late'
-                      ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-                      : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                  }`}
+ rec.status === 'Present'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : rec.status === 'Late'
+ ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+ }`}
                 >
                   {rec.status === 'Present'
                     ? t('edu_roll_call_present')
@@ -1274,12 +1274,12 @@ export const EducationAttendanceView: React.FC<EducationAttendanceViewProps> = (
                   return stGrades.length > 0 ? (
                     <span
                       className={`font-semibold tabular-nums t-small ${
-                        avgPct >= 80
-                          ? 'text-emerald-600 dark:text-emerald-400'
-                          : avgPct >= 50
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : 'text-rose-600 dark:text-rose-400'
-                      }`}
+ avgPct >= 80
+ ? 'text-emerald-600 dark:text-emerald-400'
+ : avgPct >= 50
+ ? 'text-amber-600 dark:text-amber-400'
+ : 'text-rose-600 dark:text-rose-400'
+ }`}
                     >
                       {avgOnScale} / {activeScale}
                     </span>

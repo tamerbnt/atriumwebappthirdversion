@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Briefcase, Gavel, ShieldCheck } from 'lucide-react';
+import { Gavel, ShieldCheck } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import { useLegalData } from './legalData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -45,7 +45,6 @@ export const LegalClientsView: React.FC = () => {
       sourceVertical="legal_accounting"
       entityType="member"
       canDelete={canDeleteLegalRecords}
-      headerIcon={<Briefcase size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('legal_accounting', 'clients', language)}
       subtitle="Personnes physiques, sociétés, contrôle conflit d'intérêts, séquestre CARPA & KYC"
       singularLabel="Mandant"

@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { X, Calculator, Printer, CheckCircle2, TrendingUp, Info, Building2 } from 'lucide-react';
+import { X, Printer, Info } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import { formatMoney } from '../../../utils/rules';
 import { calculatePriceRevisionCoeff } from '../../../utils/contractorRules';
@@ -89,7 +89,6 @@ export const PriceRevisionModal: React.FC<PriceRevisionModalProps> = ({ isOpen, 
 <div data-sq="panel" data-sq-border="solid" dir={isAr ? 'rtl' : 'ltr'} className="printable-document print-format-a4 bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full flex flex-col max-h-[90dvh] overflow-hidden print:max-h-none print:overflow-visible print:shadow-none">
 <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] print:hidden">
 <div className="flex items-center gap-2.5 min-w-0">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0"><Calculator size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <h2 className="t-dialog font-semibold text-[var(--ink)] truncate">
 {isAr ? "حاسبة مراجعة الأسعار التعاقدية (CCAG المادة 54)" : "Calculateur de Révision des Prix (CCAG Art. 54)"}
 </h2>
@@ -180,7 +179,7 @@ M/M0: {calculation.materialRatio} (+{Math.round((calculation.materialRatio - 1) 
 <LabelInput field="contractBaseAmount" width="100%" height={40} corner={12} label={`Montant Initial des Travaux HT (${businessCurrency})`} type="number" value={contractBaseAmount} onChange={setContractBaseAmount} />
 </div>
 </div>
-<div className="hidden print:block border-t border-neutral-300 pt-3 text-xs space-y-1 text-neutral-900">
+<div className="hidden print:block border-t border-neutral-300 pt-3 t-small space-y-1 text-neutral-900">
 	<p><strong>Indices M.O. :</strong> S0 = {baseLaborS0} · S = {currentLaborS} (S/S0 = {calculation.laborRatio})</p>
 	<p><strong>Indices Matériaux :</strong> M0 = {baseMaterialM0} · M = {currentMaterialM} (M/M0 = {calculation.materialRatio})</p>
 	<p><strong>Pondération :</strong> a = {coeffA} · b = {coeffB} · c = {coeffC}</p>

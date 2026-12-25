@@ -415,16 +415,16 @@ export const PosStockMovementsPanel: React.FC = () => {
           return (
             <span
               className={`t-small font-semibold ${
-                isRestock
-                  ? 'text-emerald-600 dark:text-emerald-400'
-                  : isSale
-                  ? 'text-[var(--atr-ink-2)]'
-                  : isReturn
-                  ? 'text-blue-600 dark:text-blue-400'
-                  : isDamage
-                  ? 'text-red-600 dark:text-red-400'
-                  : 'text-amber-600 dark:text-amber-400'
-              }`}
+ isRestock
+ ? 'text-emerald-600 dark:text-emerald-400'
+ : isSale
+ ? 'text-[var(--atr-ink-2)]'
+ : isReturn
+ ? 'text-blue-600 dark:text-blue-400'
+ : isDamage
+ ? 'text-red-600 dark:text-red-400'
+ : 'text-amber-600 dark:text-amber-400'
+ }`}
             >
               {m.type === 'Sale'
                 ? isAr
@@ -464,10 +464,10 @@ export const PosStockMovementsPanel: React.FC = () => {
         renderCell: (m) => (
           <span
             className={`tabular-nums font-semibold t-small ${
-              m.quantity > 0
-                ? 'text-emerald-600 dark:text-emerald-400'
-                : 'text-red-600 dark:text-red-400'
-            }`}
+ m.quantity > 0
+ ? 'text-emerald-600 dark:text-emerald-400'
+ : 'text-red-600 dark:text-red-400'
+ }`}
           >
             {m.quantity > 0 ? `+${m.quantity}` : m.quantity}
           </span>

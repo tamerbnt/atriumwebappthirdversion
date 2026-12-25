@@ -208,8 +208,8 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
               <span
                 key={col}
                 className={`ax-tk text-center truncate ${
-                  active?.c === c ? 'text-[var(--ax-on)] font-semibold' : ''
-                }`}
+ active?.c === c ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
               >
                 {col}
               </span>
@@ -227,8 +227,8 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
             >
               <span
                 className={`ax-tk truncate pe-[var(--s1,4px)] ${
-                  active?.r === r ? 'text-[var(--ax-on)] font-semibold' : ''
-                }`}
+ active?.r === r ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
               >
                 {row}
               </span>
@@ -247,8 +247,8 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
                     role="gridcell"
                     aria-selected={isSelected}
                     className={`ax-pop-item h-[22px] rounded-[var(--r-check,6px)] cursor-pointer ${
-                      isSelected ? 'relative z-10' : ''
-                    }`}
+ isSelected ? 'relative z-10' : ''
+ }`}
                     style={{
                       background: cellMeta?.bg || 'var(--ax-soft)',
                       opacity: isCross ? 1 : 0.3,

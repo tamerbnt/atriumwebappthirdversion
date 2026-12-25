@@ -408,7 +408,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
     const parts = splitAccentHeadline(step.title);
     return (
       <div className="flex flex-col items-start text-start w-full gap-1.5">
-        <div className="inline-flex items-baseline gap-2 text-[13px] font-medium tracking-normal normal-case text-[var(--muted)]">
+        <div className="inline-flex items-baseline gap-2 t-label font-medium tracking-normal normal-case text-[var(--muted)]">
           <span>
             {step.completed ? strings.setupConfiguredBadge : strings.setupActionNeededBadge}
           </span>
@@ -422,13 +422,13 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
 
         <h3
           style={{ textWrap: 'balance' }}
-          className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)]"
+          className="t-kpi-m font-semibold normal-case text-[var(--ink)]"
         >
           {parts.prefix ? <span>{parts.prefix} </span> : null}
           <span>{parts.accent}</span>
         </h3>
 
-        <p className="text-[14px] leading-[1.48] text-[var(--muted)] max-w-[44ch] line-clamp-2">
+        <p className="t-body leading-[1.48] text-[var(--muted)] max-w-[44ch] line-clamp-2">
           {step.description}
         </p>
 
@@ -442,7 +442,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
             aria-hidden={!isInteractiveSlide}
             data-testid={isInteractiveSlide ? `home-setup-step-${step.id}` : undefined}
             onClick={isInteractiveSlide ? () => handleStepClick(step) : undefined}
-            className="atr-setup-cta rounded-full font-semibold inline-flex items-center justify-center cursor-pointer min-h-[38px] px-[18px] py-1.5 text-[13.5px] sm:text-[14px] tracking-[-0.005em] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+            className="atr-setup-cta rounded-full t-btn font-semibold inline-flex items-center justify-center cursor-pointer min-h-[38px] px-[18px] py-1.5 focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
           >
             {step.actionLabel}
           </button>
@@ -497,7 +497,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
         <>
           {/* Top Metadata Row: Progress Fraction · Step Segments · Text Settings Action */}
           <div className="relative z-20 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
-            <div className="flex items-baseline gap-2 shrink-0 whitespace-nowrap text-[13px] font-medium tracking-normal normal-case text-[var(--muted)] tabular-nums">
+            <div className="flex items-baseline gap-2 shrink-0 whitespace-nowrap t-label font-medium tracking-normal normal-case text-[var(--muted)] tabular-nums">
               <span className="text-[var(--ink)]">
                 {progress.completedCount}/{progress.totalCount}
               </span>
@@ -562,7 +562,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
               aria-label={strings.setupSettingsAria}
               title={strings.setupEditInSettings}
               onClick={() => openSettingsTabAction('business_fiscal')}
-              className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center cursor-pointer shrink-0 h-[32px] px-3 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+              className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center cursor-pointer shrink-0 h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
             >
               {l3(language, 'Paramètres', 'Settings', 'الإعدادات')}
             </button>
@@ -571,13 +571,13 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
           {/* Main Stage: Flush-Start Step Slide or Celebration */}
           {mode === 'celebration' ? (
             <div className="relative z-10 flex-1 flex flex-col items-start justify-center text-start gap-2.5 my-auto py-1">
-              <div className="text-[13px] font-medium tracking-normal normal-case text-[var(--muted)] tabular-nums">
+              <div className="t-label font-medium tracking-normal normal-case text-[var(--muted)] tabular-nums">
                 {progress.completedCount}/{progress.totalCount} · {progress.percent}%
               </div>
 
               <h3
                 style={{ textWrap: 'balance' }}
-                className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[clamp(1.5rem,2.4vw,2rem)] font-semibold leading-[1.15] rtl:leading-[1.25] tracking-[-0.025em] normal-case text-[var(--ink)]"
+                className="t-kpi font-semibold normal-case text-[var(--ink)]"
               >
                 {celebrationParts.prefix ? (
                   <span>{celebrationParts.prefix} </span>
@@ -585,7 +585,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
                 <span>{celebrationParts.accent}</span>
               </h3>
 
-              <p className="text-[14px] leading-[1.5] text-[var(--muted)] max-w-[46ch] line-clamp-2">
+              <p className="t-body leading-[1.5] text-[var(--muted)] max-w-[46ch] line-clamp-2">
                 {strings.setupCelebrationSubtitle}
               </p>
 
@@ -596,7 +596,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
                   data-no-drag="true"
                   data-sound="select"
                   onClick={() => openSettingsTabAction('business_fiscal')}
-                  className="atr-setup-cta min-h-[40px] px-6 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                  className="atr-setup-cta min-h-[40px] px-6 py-2 rounded-full t-label font-semibold inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
                 >
                   {strings.setupEditInSettings}
                 </button>
@@ -607,7 +607,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
                   data-no-drag="true"
                   data-testid="home-setup-dismiss-btn"
                   onClick={() => atriumActions.dismissSetupBanner()}
-                  className="atr-setup-ghost min-h-[40px] px-4 py-2 rounded-full text-[13px] font-medium inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                  className="atr-setup-ghost min-h-[40px] px-4 py-2 rounded-full t-label font-medium inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
                 >
                   {strings.setupDismiss}
                 </button>
@@ -640,7 +640,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
           {/* Bottom Step Navigation Strip (matches HomeAnchorCard divider rhythm) */}
           {mode === 'setup_steps' && steps.length > 1 && (
             <div className="relative z-20 pt-2.5 border-t border-[var(--line)] flex items-center justify-between gap-3">
-              <span className="text-[13px] text-[var(--muted)] tabular-nums truncate">
+              <span className="t-label text-[var(--muted)] tabular-nums truncate">
                 {activeStep?.title}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -650,7 +650,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
                   data-no-drag="true"
                   aria-label={leftAria}
                   onClick={() => handleEdgeNav('left')}
-                  className="atr-setup-ghost rounded-full font-medium cursor-pointer h-[32px] px-3 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                  className="atr-setup-ghost rounded-full font-medium cursor-pointer h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
                 >
                   {leftLabel}
                 </button>
@@ -660,7 +660,7 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
                   data-no-drag="true"
                   aria-label={rightAria}
                   onClick={() => handleEdgeNav('right')}
-                  className="atr-setup-ghost rounded-full font-medium cursor-pointer h-[32px] px-3 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                  className="atr-setup-ghost rounded-full font-medium cursor-pointer h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
                 >
                   {rightLabel}
                 </button>

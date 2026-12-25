@@ -515,7 +515,7 @@ export function LabelInput({
       </div>
 
       {displayError && (
-        <div className={`t-error-msg-slot${isErrorVisible ? " is-error" : ""}`}>
+        <div className={`t-error-msg-slot${isErrorVisible ?"is-error":""}`}>
           <div className="t-error-msg-inner">
             <p
               id={isErrorVisible ? resolvedErrorId : undefined}

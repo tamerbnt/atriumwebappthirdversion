@@ -656,10 +656,10 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                 }}
                 data-sq="ctl-sm"
                 className={`p-1 transition-colors cursor-pointer ${
-                  isPinned
-                    ? 'text-[var(--brand-text)] bg-[var(--pri)]/10'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                }`}
+ isPinned
+ ? 'text-[var(--brand-text)] bg-[var(--pri)]/10'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
               >
                 <Pin size={16} strokeWidth={2} aria-hidden="true" />
               </button>
@@ -811,10 +811,10 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                 onClick={() => updatePmAttendanceStatus(att.id, 'present')}
                 data-sq="check"
                 className={`px-2 py-1 t-small font-semibold cursor-pointer ${
-                  att.status === 'present'
-                    ? 'bg-emerald-600 text-white'
-                    : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--ok-bg)]'
-                }`}
+ att.status === 'present'
+ ? 'bg-emerald-600 text-white'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--ok-bg)]'
+ }`}
               >
                 {isAr ? 'حاضر' : isEn ? 'Present' : 'Présent'}
               </button>
@@ -823,10 +823,10 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                 onClick={() => updatePmAttendanceStatus(att.id, 'late', 15)}
                 data-sq="check"
                 className={`px-2 py-1 t-small font-semibold cursor-pointer ${
-                  att.status === 'late'
-                    ? 'bg-amber-500 text-white'
-                    : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--warn-bg)]'
-                }`}
+ att.status === 'late'
+ ? 'bg-amber-500 text-white'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--warn-bg)]'
+ }`}
               >
                 {isAr ? 'متأخر' : isEn ? 'Late' : 'Retard'}
               </button>
@@ -835,10 +835,10 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                 onClick={() => updatePmAttendanceStatus(att.id, 'absent')}
                 data-sq="check"
                 className={`px-2 py-1 t-small font-semibold cursor-pointer ${
-                  att.status === 'absent'
-                    ? 'bg-red-600 text-white'
-                    : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--danger-bg)]'
-                }`}
+ att.status === 'absent'
+ ? 'bg-red-600 text-white'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--danger-bg)]'
+ }`}
               >
                 {isAr ? 'غائب' : isEn ? 'Absent' : 'Absent'}
               </button>
@@ -976,10 +976,10 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
             data-sq="ctl"
             data-sq-border="none"
             className={`h-10 px-4 t-small font-semibold flex items-center gap-2 transition-colors cursor-pointer ${
-              showPhoneSimulator
-                ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
-            }`}
+ showPhoneSimulator
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)] hover:bg-[var(--hover)]'
+ }`}
           >
             <Smartphone size={16} strokeWidth={2} aria-hidden="true" />
             <span>
@@ -1504,8 +1504,8 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                       </span>
                       <span
                         className={`px-2 py-1 rounded-full t-small font-semibold ${
-                          getAttendanceBadge(att.status, language).pillClass
-                        }`}
+ getAttendanceBadge(att.status, language).pillClass
+ }`}
                       >
                         {getAttendanceBadge(att.status, language).label}
                       </span>
@@ -2212,8 +2212,8 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
                       </div>
                       <span
                         className={`px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                          getAttendanceBadge(att.status, language).pillClass
-                        }`}
+ getAttendanceBadge(att.status, language).pillClass
+ }`}
                       >
                         {getAttendanceBadge(att.status, language).label}
                       </span>

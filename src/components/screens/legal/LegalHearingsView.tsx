@@ -468,10 +468,10 @@ export const LegalHearingsView: React.FC<any> = () => {
             <div className="flex flex-col gap-0.5">
               <span
                 className={`t-small font-semibold px-2 py-1 rounded-full inline-block text-center ${
-                  isDone
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
-                }`}
+ isDone
+ ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+ : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+ }`}
               >
                 {isDone ? (isAr ? 'تمت' : 'Plaidée') : isAr ? 'مبرمجة' : 'Fixée'}
               </span>
@@ -1015,7 +1015,6 @@ export const LegalHearingsView: React.FC<any> = () => {
                 >
                   <div className="flex items-center justify-between pb-3 border-b border-[var(--atr-divider)] flex-wrap gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Calendar size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                       <h3 className="t-label font-semibold text-[var(--ink)]">
                         {isAr ? `جلسة يوم ${date}` : `Audience du ${date}`}
                       </h3>
@@ -1041,10 +1040,10 @@ export const LegalHearingsView: React.FC<any> = () => {
                             setDrawerOpenerEl(e.currentTarget);
                           }}
                           className={`w-full text-left rtl:text-right p-4 transition-colors cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 ${
-                            activeHearing?.id === h.id
-                              ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
-                              : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                          }`}
+ activeHearing?.id === h.id
+ ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
                         >
                           <div className="flex items-start gap-3 min-w-0">
                             <div
@@ -1095,10 +1094,10 @@ export const LegalHearingsView: React.FC<any> = () => {
                             )}
                             <span
                               className={`t-small font-semibold px-2 py-1 rounded-full ${
-                                h.isCompleted
-                                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
-                                  : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
-                              }`}
+ h.isCompleted
+ ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+ : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+ }`}
                             >
                               {h.isCompleted ? (isAr ? 'تمت' : 'Plaidée') : isAr ? 'مبرمجة' : 'Fixée'}
                             </span>
@@ -1555,7 +1554,6 @@ export const LegalHearingsView: React.FC<any> = () => {
         >
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Gavel size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {isAr
                   ? 'برمجة جلسة جديدة برول المحكمة'
@@ -1606,7 +1604,7 @@ export const LegalHearingsView: React.FC<any> = () => {
             {hearingDateCheck.wasShifted && (
               <div
                 data-sq="card"
-                className="p-2.5 bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs flex items-center gap-2"
+                className="p-2.5 bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-200 t-small flex items-center gap-2"
               >
                 <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                 <span>

@@ -347,8 +347,8 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           disabled={isDisabled}
           onClick={handlePrimaryClick}
           className={`${
-            compact ? 'min-h-[40px] px-3.5 text-[13px]' : 'min-h-[44px] px-4 text-sm'
-          } rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 cursor-pointer transition-colors`}
+ compact ? 'min-h-[34px] px-[var(--btn-sm-px,12px)] t-small' : 'min-h-[40px] px-[var(--btn-px,16px)] t-btn'
+ } rounded-[var(--r-ctl,12px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] font-semibold inline-flex items-center justify-center gap-[var(--btn-icon-gap,8px)] disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ink)] cursor-pointer transition-colors`}
         >
           {mode === 'card_share' && canTryMobileFileShare ? (
             <Share2 size={16} aria-hidden="true" className="shrink-0" />
@@ -363,7 +363,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           <button
             type="button"
             onClick={() => setEditingPhone((v) => !v)}
-            className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
+            className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] border border-[var(--line)] t-small font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
           >
             <Pencil size={14} aria-hidden="true" />
             <span>
@@ -377,7 +377,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
 
       {/* Missing or invalid phone edge states */}
       {!phoneNorm.valid && (
-        <div className="text-xs text-[var(--warn-fg)] flex items-center gap-1.5">
+        <div className="t-small text-[var(--warn-fg)] flex items-center gap-1.5">
           <AlertTriangle size={15} aria-hidden="true" className="shrink-0" />
           <span>
             {effectivePhone
@@ -401,11 +401,11 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
             value={phoneDraft}
             onChange={(e) => setPhoneDraft(e.target.value)}
             placeholder="0555 12 34 56"
-            className="flex-1 min-w-[160px] min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-sm text-[var(--ink)]"
+            className="flex-1 min-w-[160px] min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-body text-[var(--ink)]"
           />
           <button
             type="submit"
-            className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] text-xs font-semibold cursor-pointer"
+            className="min-h-[44px] px-4 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-small font-semibold cursor-pointer"
           >
             {L('Save', 'Enregistrer', 'حفظ')}
           </button>
@@ -426,7 +426,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
       >
         <div className="space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-xs font-semibold inline-flex items-center gap-1.5 text-[var(--ok-fg)]">
+            <span className="t-small font-semibold inline-flex items-center gap-1.5 text-[var(--ok-fg)]">
               <CheckCircle2 size={15} aria-hidden="true" />
               {L('WhatsApp-ready', 'Prêt pour WhatsApp', 'جاهز لواتساب')} · +{phoneNorm.waDigits}
             </span>
@@ -436,7 +436,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
                 setPopoverOpen(false);
                 openSettingsTab('messaging', 'whatsapp_templates');
               }}
-              className="text-xs font-semibold text-[var(--pri)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+              className="t-small font-semibold text-[var(--pri)] hover:underline inline-flex items-center gap-1 cursor-pointer"
             >
               <Pencil size={13} aria-hidden="true" />
               <span>{L('Edit templates', 'Modifier modèles', 'تعديل القوالب')}</span>
@@ -444,7 +444,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           </div>
 
           {hasConsentIssue && (
-            <div className="p-2.5 rounded-xl bg-[var(--warn-bg)] border border-[var(--warn-bdr)] text-xs space-y-1.5">
+            <div className="p-2.5 rounded-xl bg-[var(--warn-bg)] border border-[var(--warn-bdr)] t-small space-y-1.5">
               <div className="flex items-center gap-1.5 font-semibold text-[var(--warn-fg)]">
                 <AlertTriangle size={15} aria-hidden="true" className="shrink-0" />
                 <span>
@@ -486,7 +486,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
                 }
               }}
               aria-label={L('Choose WhatsApp template', 'Choisir un modèle WhatsApp', 'اختر قالب واتساب')}
-              className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-xs text-[var(--ink)]"
+              className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-small text-[var(--ink)]"
             >
               <option value="">{L('Current message', 'Message actuel', 'الرسالة الحالية')}</option>
               {waTemplates.map((t) => (
@@ -502,10 +502,10 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
             value={messageDraft}
             onChange={(e) => setMessageDraft(e.target.value)}
             dir={isAr ? 'rtl' : 'ltr'}
-            className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--card)] text-xs text-[var(--ink)]"
+            className="w-full p-2.5 rounded-xl border border-[var(--line)] bg-[var(--card)] t-small text-[var(--ink)]"
           />
 
-          <div className="flex items-center justify-between text-[11px] text-[var(--muted)]">
+          <div className="flex items-center justify-between t-small text-[var(--muted)]">
             <span>{messageDraft.length} chars</span>
             <button
               type="button"
@@ -517,7 +517,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           </div>
 
           {!isLikelyMobileDevice() && (
-            <div className="text-[11px] text-[var(--muted)] flex items-center gap-1.5">
+            <div className="t-small text-[var(--muted)] flex items-center gap-1.5">
               <Monitor size={14} aria-hidden="true" className="shrink-0" />
               <span>
                 {L(
@@ -530,7 +530,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
           )}
 
           {notOnWaOpen && (
-            <div className="p-2.5 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-xs space-y-2">
+            <div className="p-2.5 rounded-xl bg-[var(--panel)] border border-[var(--line)] t-small space-y-2">
               <p className="text-[var(--muted)]">
                 {L(
                   'If this client does not use WhatsApp, send an email instead.',
@@ -558,7 +558,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
             <button
               type="button"
               onClick={() => setPopoverOpen(false)}
-              className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] text-xs font-semibold text-[var(--ink)] cursor-pointer"
+              className="min-h-[44px] px-3 rounded-xl bg-[var(--panel)] t-small font-semibold text-[var(--ink)] cursor-pointer"
             >
               {L('Cancel', 'Annuler', 'إلغاء')}
             </button>
@@ -566,7 +566,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
               type="button"
               disabled={hasConsentIssue && !consentAck}
               onClick={() => void launchWhatsApp()}
-              className="min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+              className="min-h-[44px] px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold inline-flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
             >
               <MessageCircle size={16} aria-hidden="true" />
               <span>{primaryLabel}</span>
@@ -579,7 +579,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
       {popupBlockedUrl && (
         <div
           aria-live="polite"
-          className="p-3 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] text-xs space-y-1.5"
+          className="p-3 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] t-small space-y-1.5"
         >
           <div className="font-semibold text-[var(--warn-fg)] flex items-center gap-1.5">
             <AlertTriangle size={15} aria-hidden="true" />
@@ -612,7 +612,7 @@ export const ClickToWhatsAppButton: React.FC<ClickToWhatsAppButtonProps> = ({
         <div
           aria-live="polite"
           role="status"
-          className="p-3 rounded-xl border border-[var(--ok-fg)]/40 bg-[var(--ok-bg)] space-y-2 text-xs"
+          className="p-3 rounded-xl border border-[var(--ok-fg)]/40 bg-[var(--ok-bg)] space-y-2 t-small"
         >
           <div className="font-semibold text-[var(--ok-fg)] flex items-center gap-1.5">
             <MessageCircle size={16} aria-hidden="true" />

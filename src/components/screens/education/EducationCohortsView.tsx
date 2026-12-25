@@ -619,14 +619,14 @@ export const EducationCohortsView: React.FC = () => {
           return (
             <span
               className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-                isEnrolling
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-                  : isRunning
-                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                  : isCompleted
-                  ? 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-              }`}
+ isEnrolling
+ ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ : isRunning
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : isCompleted
+ ? 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
             >
               {cohort.status}
             </span>
@@ -970,25 +970,25 @@ export const EducationCohortsView: React.FC = () => {
                         data-sq-border="solid"
                         onClick={() => handleToggleMilestone(cohort.id, idx)}
                         className={`w-full text-left rtl:text-right flex items-start gap-3 p-3 transition-all cursor-pointer disabled:cursor-default ${
-                          milestone.completed
-                            ? '[--sq-stroke:#a7f3d0] dark:[--sq-stroke:rgba(6,78,59,0.5)] bg-[#DDF5E8]/40 dark:bg-emerald-950/20'
-                            : 'bg-[var(--pod)]'
-                        }`}
+ milestone.completed
+ ? '[--sq-stroke:#a7f3d0] dark:[--sq-stroke:rgba(6,78,59,0.5)] bg-[#DDF5E8]/40 dark:bg-emerald-950/20'
+ : 'bg-[var(--pod)]'
+ }`}
                       >
                         <span
                           data-sq="check"
                           data-sq-border={milestone.completed ? 'none' : 'solid'}
                           className={`w-5 h-5 flex items-center justify-center shrink-0 mt-0.5 ${
-                            milestone.completed ? 'bg-emerald-600 text-white' : 'bg-[var(--card)]'
-                          }`}
+ milestone.completed ? 'bg-emerald-600 text-white' : 'bg-[var(--card)]'
+ }`}
                         >
                           {milestone.completed && <Check size={16} strokeWidth={2.4} data-icon-role="checklist-check" aria-hidden="true" />}
                         </span>
                         <div className="min-w-0">
                           <span
                             className={`font-semibold t-label block ${
-                              milestone.completed ? 'text-[var(--muted)] line-through' : 'text-[var(--ink)]'
-                            }`}
+ milestone.completed ? 'text-[var(--muted)] line-through' : 'text-[var(--ink)]'
+ }`}
                           >
                             {milestone.title}
                           </span>

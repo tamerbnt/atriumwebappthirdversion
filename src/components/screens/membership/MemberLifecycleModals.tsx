@@ -1,16 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowRightLeft,
-  Check,
-  Copy,
-  PauseCircle,
-  PlayCircle,
-  Printer,
-  QrCode,
-  RotateCcw,
-  X,
-} from 'lucide-react';
+import { AlertTriangle, PauseCircle, PlayCircle, X } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { KineticModalShell } from '../../ui/kinetic/KineticModalShell';
 import { LabelInput } from '../../ui/LabelInput';
@@ -434,7 +423,7 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
                 {memberHistory.map((h) => (
                   <div
                     key={h.id}
-                    className="flex justify-between items-center text-xs py-1 text-[var(--ink)]"
+                    className="flex justify-between items-center t-small py-1 text-[var(--ink)]"
                   >
                     <span>
                       {h.action === 'freeze'
@@ -583,13 +572,6 @@ export const MemberPlanSwitchModal: React.FC<MemberPlanSwitchModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
-            >
-              <ArrowRightLeft size={18} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="min-w-0">
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {pickL(locale, 'Mid-Cycle Plan Switch', 'Changement de formule prorata', 'تغيير الباقة أثناء الدورة')}
@@ -656,7 +638,7 @@ export const MemberPlanSwitchModal: React.FC<MemberPlanSwitchModalProps> = ({
                   {formatMoney(centimesToDzd(Math.abs(preview.netDeltaCentimes)), currency)}
                 </b>
               </div>
-              <div className="flex justify-between text-xs text-[var(--muted)] pt-1">
+              <div className="flex justify-between t-small text-[var(--muted)] pt-1">
                 <span>
                   {pickL(locale, 'New expiry', 'Échéance', 'الانتهاء')}: {preview.nextExpirationDate}
                 </span>
@@ -857,13 +839,6 @@ export const MemberSessionRefundModal: React.FC<MemberSessionRefundModalProps> =
       >
         <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
-            >
-              <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="min-w-0">
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {pickL(locale, 'Refund Unused Sessions', 'Remboursement séances', 'استرداد الحصص المتبقية')}

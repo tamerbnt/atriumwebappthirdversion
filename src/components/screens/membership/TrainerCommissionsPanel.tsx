@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Award, Ban, CheckCircle2, Edit2, Plus, Send, Trash2, X } from 'lucide-react';
+import { Ban, CheckCircle2, Edit2, Plus, Send, Trash2, X } from 'lucide-react';
 import { Button, notifyModalValidationError } from '@/atrium/core';
 import {
   useAtriumActions,
@@ -154,13 +154,6 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
     <ScreenPod variant="plain" data-testid="trainer-commissions-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
         <div className="flex items-center gap-2.5">
-          <div
-            data-sq="tile"
-            data-sq-border="none"
-            className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] grid place-items-center shrink-0"
-          >
-            <Award size={20} strokeWidth={1.8} aria-hidden="true" />
-          </div>
           <h4 className="t-pod text-[var(--ink)]">
             {L('Trainer Coaching & Class Commissions', 'Commissions Coachs & Séances', 'عمولات المدربين والحصص')}
           </h4>
@@ -236,14 +229,14 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
                     </div>
                     <span
                       className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-small font-semibold ${
-                        isPaid
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
-                          : isPosted
-                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                          : isCancelled
-                          ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                      }`}
+ isPaid
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : isPosted
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : isCancelled
+ ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
                     >
                       {(isPaid || isPosted) && <CheckCircle2 size={15} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
                       {isPaid

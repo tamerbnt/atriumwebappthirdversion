@@ -143,7 +143,7 @@ export const CcpSlipModal: React.FC<CcpSlipModalProps> = ({
                   {t('pm_ccp_operations')}
                 </p>
                 {legalIdLines.length > 0 && (
-                  <p className="text-[11px] text-black/60 mt-1 tabular-nums">
+                  <p className="t-small text-black/60 mt-1 tabular-nums">
                     {legalIdLines.map((l) => `${l.label}: ${l.value}`).join(' · ')}
                   </p>
                 )}

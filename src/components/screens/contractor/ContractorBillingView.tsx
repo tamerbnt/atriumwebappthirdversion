@@ -840,10 +840,10 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
         renderCell: (d) => (
           <span
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full t-small font-semibold ${
-              d.status === 'Paid'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-            }`}
+ d.status === 'Paid'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ }`}
           >
             {d.status === 'Paid' ? (isAr ? 'مدفوع' : 'Réglé') : isAr ? 'معتمد BET' : 'Approuvé BET'}
           </span>
@@ -1011,10 +1011,10 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
           data-sq="thumb"
           data-sq-border="none"
           className={`flex items-center gap-2 px-3.5 py-2 t-small font-semibold transition-all cursor-pointer ${
-            billingSection === 'dgps'
-              ? 'bg-[var(--card)] text-[var(--brand-text)]'
-              : 'text-[var(--atr-ink-2)] hover:text-black'
-          }`}
+ billingSection === 'dgps'
+ ? 'bg-[var(--card)] text-[var(--brand-text)]'
+ : 'text-[var(--atr-ink-2)] hover:text-black'
+ }`}
         >
           <span>{isAr ? 'كشوف الحساب (DGP)' : 'Situations Client (DGP)'}</span>
           <span className="t-cap tabular-nums px-2 py-0.5 rounded-full bg-[var(--chip)]">
@@ -1027,10 +1027,10 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
           data-sq="thumb"
           data-sq-border="none"
           className={`flex items-center gap-2 px-3.5 py-2 t-small font-semibold transition-all cursor-pointer ${
-            billingSection === 'subcontractors'
-              ? 'bg-[var(--card)] text-[var(--brand-text)]'
-              : 'text-[var(--atr-ink-2)] hover:text-black'
-          }`}
+ billingSection === 'subcontractors'
+ ? 'bg-[var(--card)] text-[var(--brand-text)]'
+ : 'text-[var(--atr-ink-2)] hover:text-black'
+ }`}
         >
           <span>{isAr ? 'كشوف المقاولين الفرعيين' : 'Décomptes Sous-traitants'}</span>
           <span className="t-cap tabular-nums px-2 py-0.5 rounded-full bg-[var(--chip)]">
@@ -1427,13 +1427,6 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <div
-                data-sq="ctl-sm"
-                data-sq-border="none"
-                className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0"
-              >
-                <Plus size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="font-semibold t-label text-[var(--ink)]">
                 {isAr ? 'تحرير كشف حساب جديد (DGP)' : 'Établir une Nouvelle Situation DGP'}
               </h3>

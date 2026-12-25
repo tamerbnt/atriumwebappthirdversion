@@ -1107,10 +1107,10 @@ export const LogisticsCodView: React.FC<LogisticsCodViewProps> = ({ embedded = f
           return (
             <span
               className={`t-small font-semibold px-2 py-1 rounded-full ${
-                isSettled
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                  : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-              }`}
+ isSettled
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ }`}
             >
               {isSettled ? (isAr ? 'محوّل' : 'Viré') : isAr ? 'قيد التسوية' : 'À Régler'}
             </span>
@@ -1519,12 +1519,12 @@ export const LogisticsCodView: React.FC<LogisticsCodViewProps> = ({ embedded = f
                 renderCell: (d) => (
                   <span
                     className={`tabular-nums font-semibold t-small ${
-                      d.discrepancyDzd === 0
-                        ? 'text-emerald-600'
-                        : d.discrepancyDzd < 0
-                        ? 'text-red-600'
-                        : 'text-blue-600'
-                    }`}
+ d.discrepancyDzd === 0
+ ? 'text-emerald-600'
+ : d.discrepancyDzd < 0
+ ? 'text-red-600'
+ : 'text-blue-600'
+ }`}
                   >
                     {d.discrepancyDzd === 0 ? `0 ${businessCurrency}` : `${d.discrepancyDzd} ${businessCurrency}`}
                   </span>
@@ -1537,10 +1537,10 @@ export const LogisticsCodView: React.FC<LogisticsCodViewProps> = ({ embedded = f
                 renderCell: (d) => (
                   <span
                     className={`t-small font-semibold px-2 py-1 rounded-full ${
-                      d.status === 'Clean'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                        : 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
-                    }`}
+ d.status === 'Clean'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
+ }`}
                   >
                     {d.status === 'Clean' ? 'Décharge Conforme' : 'Manquant (Shortage)'}
                   </span>
@@ -1720,10 +1720,10 @@ export const LogisticsCodView: React.FC<LogisticsCodViewProps> = ({ embedded = f
                 renderCell: (r) => (
                   <span
                     className={`t-small font-semibold px-2 py-1 rounded-full ${
-                      r.status === 'Executed'
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                    }`}
+ r.status === 'Executed'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ }`}
                   >
                     {r.status === 'Executed' ? 'Exécuté' : 'En Attente'}
                   </span>
@@ -1827,10 +1827,10 @@ export const LogisticsCodView: React.FC<LogisticsCodViewProps> = ({ embedded = f
                           data-sq="tile"
                           data-sq-border="none"
                           className={`w-9 h-9 flex items-center justify-center font-semibold shrink-0 ${
-                            driver.employmentType === 'salaried'
-                              ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
-                              : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                          }`}
+ driver.employmentType === 'salaried'
+ ? 'bg-blue-500/15 text-blue-600 dark:text-blue-400'
+ : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+ }`}
                         >
                           {driver.employmentType === 'salaried' ? <Truck size={20} strokeWidth={1.8} aria-hidden="true" /> : <UserCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
                         </div>

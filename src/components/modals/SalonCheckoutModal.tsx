@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { X, Package, Gift, Sparkles, Scissors } from 'lucide-react';
+import { X, Package, Gift, Sparkles } from 'lucide-react';
 import {
   selectCurrentBranchFromState,
   selectCurrentBusinessConfigFromState,
@@ -396,12 +396,9 @@ export const SalonCheckoutModal: React.FC<SalonCheckoutModalProps> = ({
           className="bg-[var(--atr-pop)] border-0 [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
           <div className="px-6 py-4 flex items-center justify-between gap-3 shrink-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <Scissors size={18} strokeWidth={1.8} className="text-[var(--brand)] shrink-0" />
-              <h3 className="t-card font-semibold text-[var(--ink)] truncate">
-                {L('Appointment Checkout', 'Encaissement Rendez-vous', 'تحصيل الموعد')}
-              </h3>
-            </div>
+            <h3 className="t-dialog text-[var(--ink)] truncate min-w-0">
+              {L('Appointment Checkout', 'Encaissement Rendez-vous', 'تحصيل الموعد')}
+            </h3>
             <div className="flex items-center gap-2 shrink-0">
               {!hasActiveUnifiedRewards && settlement.loyaltyPointsEarned > 0 && (
                 <span className="t-small font-semibold tabular-nums text-[var(--ok-fg)]">

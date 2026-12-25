@@ -1,18 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import {
-  ExternalLink,
-  Eye,
-  Globe,
-  Maximize2,
-  Minimize2,
-  Monitor,
-  Palette,
-  PanelRightOpen,
-  Smartphone,
-  Sparkles,
-  Tablet,
-} from 'lucide-react';
+import { ExternalLink, Globe, Maximize2, Minimize2, Monitor, Palette, PanelRightOpen, Smartphone, Sparkles, Tablet } from 'lucide-react';
 import { Button, Segmented } from '@/atrium/core';
 import { ScreenPod } from '../../ui/kinetic';
 import { useTabTransition } from '../../../hooks/useTabTransition';
@@ -150,8 +138,8 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
         data-sq="panel"
         data-sq-border="solid"
         className={`relative w-full ${frameMaxWidth} ${
-          isExpanded ? 'h-full flex flex-col' : ''
-        } transition-[max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden shadow-[0_20px_50px_rgba(23,19,15,0.14)] bg-[var(--card)] border border-[var(--atr-divider)]`}
+ isExpanded ? 'h-full flex flex-col' : ''
+ } transition-[max-width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden shadow-[0_20px_50px_rgba(23,19,15,0.14)] bg-[var(--card)] border border-[var(--atr-divider)]`}
       >
         {/* Browser Chrome */}
         <div className="px-4 py-2.5 flex items-center justify-between gap-3 border-b bg-[var(--panel)] border-[var(--atr-divider)] shrink-0">
@@ -161,11 +149,11 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
             <span className="w-2.5 h-2.5 rounded-[3px] bg-emerald-400/80" />
           </div>
 
-          <div className="flex-1 max-w-md mx-auto px-3 py-1 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--chip)] text-[var(--ink)] text-[11px] font-medium flex items-center justify-center gap-1.5 truncate">
+          <div className="flex-1 max-w-md mx-auto px-3 py-1 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--chip)] text-[var(--ink)] t-small font-medium flex items-center justify-center gap-1.5 truncate">
             <Globe style={{ color: site.draftContent.accentHex }} size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
             <span className="truncate">/s/{site.slug}</span>
             <span className="opacity-50">·</span>
-            <span className="text-[10px] font-semibold opacity-75 uppercase shrink-0">
+            <span className="t-small font-semibold opacity-75 uppercase shrink-0">
               {site.status}
             </span>
           </div>
@@ -192,7 +180,7 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
               href={publicSiteUrl}
               target="_blank"
               rel="noreferrer"
-              className="h-7 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--chip)] text-[11px] font-semibold inline-flex items-center gap-1 hover:bg-[var(--hover)] shrink-0"
+              className="h-7 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--chip)] t-small font-semibold inline-flex items-center gap-1 hover:bg-[var(--hover)] shrink-0"
               style={{ color: site.draftContent.accentHex }}
               aria-label={publicSiteUrl}
             >
@@ -204,8 +192,8 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
         {/* Embedded Contained Scroll Viewport with Scaled True-Width Storefront + Overlay Portal */}
         <div
           className={`relative w-full ${
-            isExpanded ? 'flex-1 min-h-0' : 'h-[720px]'
-          }`}
+ isExpanded ? 'flex-1 min-h-0' : 'h-[720px]'
+ }`}
         >
           <div
             ref={scrollViewportRef}
@@ -334,22 +322,13 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
         <ScreenPod className="gap-4">
           {/* Studio Preview Control Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] grid place-items-center shrink-0"
-              >
-                <Eye size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <h2 className="t-pod text-[var(--ink)] truncate min-w-0">
-                {L(
-                  'Live Template Studio',
-                  'Aperçu en direct du modèle',
-                  'معاينة القالب التفاعلية'
-                )}
-              </h2>
-            </div>
+            <h2 className="t-pod text-[var(--ink)] truncate min-w-0">
+              {L(
+                'Live Template Studio',
+                'Aperçu en direct du modèle',
+                'معاينة القالب التفاعلية'
+              )}
+            </h2>
 
             <div className="flex flex-wrap items-center gap-2">
               <Segmented
@@ -458,7 +437,7 @@ export const WebsitePreviewStudio: React.FC<WebsitePreviewStudioProps> = React.m
               data-sq-border="solid"
               className="px-3.5 py-2.5 bg-[var(--card)] border border-[var(--atr-divider)] flex flex-wrap items-center justify-between gap-2.5"
             >
-              <div className="flex items-center gap-2 text-xs text-[var(--ink)] min-w-0">
+              <div className="flex items-center gap-2 t-small text-[var(--ink)] min-w-0">
                 <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                 <span className="font-medium">
                   {emptyFillableCount} {s.hiddenSectionsNotice}

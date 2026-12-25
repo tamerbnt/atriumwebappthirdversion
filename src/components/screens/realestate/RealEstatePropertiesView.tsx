@@ -634,10 +634,10 @@ export const RealEstatePropertiesView: React.FC<any> = () => {
             <div className="text-center">
               <span
                 className={`inline-flex items-center gap-2 px-3 py-1 rounded-full t-small font-semibold ${
-                  isRented
-                    ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400'
-                    : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                }`}
+ isRented
+ ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400'
+ : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
+ }`}
               >
                 <span className={`w-1.5 h-1.5 rounded-full ${isRented ? 'bg-blue-500' : 'bg-emerald-500'}`} />
                 {isRented ? (isAr ? 'مؤجر' : 'Loué') : isAr ? 'شاغر' : 'Disponible'}

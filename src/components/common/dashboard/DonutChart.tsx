@@ -108,10 +108,10 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                     type="button"
                     onClick={() => handlePeriodChange(opt.id)}
                     className={`px-[var(--seg-px,12px)] h-[calc(var(--seg-m-h,32px)-4px)] rounded-[var(--r-thumb,9px)] t-small transition-all duration-150 cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-xs'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+ isSelected
+ ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-xs'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                   >
                     {opt.label}
                   </button>
@@ -210,12 +210,12 @@ export const DonutChart: React.FC<DonutChartProps> = ({
             <div
               key={idx}
               className={`flex items-center gap-[var(--chart-swatch-gap,6px)] t-small cursor-pointer transition-all duration-200 ${
-                isHovered
-                  ? 'text-[var(--text-1)] font-semibold'
-                  : isOtherHovered
-                  ? 'text-[var(--text-3)]'
-                  : 'text-[var(--text-2)]'
-              }`}
+ isHovered
+ ? 'text-[var(--text-1)] font-semibold'
+ : isOtherHovered
+ ? 'text-[var(--text-3)]'
+ : 'text-[var(--text-2)]'
+ }`}
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
             >

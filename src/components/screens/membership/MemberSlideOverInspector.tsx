@@ -793,7 +793,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
         aria-labelledby="member-drawer-title"
         data-sq="panel"
         data-sq-border="solid"
-        className="pnl pnl-inspector fixed end-[14px] top-[14px] bottom-[14px] w-[clamp(420px,42vw,680px)] max-w-[calc(100vw-28px)] z-[51] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)] flex flex-col overflow-hidden [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] select-none"
+        className="pnl pnl-inspector fixed end-[14px] top-[14px] bottom-[14px] w-[clamp(420px,42vw,680px)] max-w-[calc(100vw-28px)] z-[51] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)] flex flex-col overflow-hidden select-none"
       >
         {activeMember && (
           <>
@@ -824,7 +824,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                     <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
                   </button>
                   {currentIndex >= 0 && allMembers.length > 0 && (
-                    <span className="ms-1 text-[12px] tabular-nums text-[var(--muted)] font-medium">
+                    <span className="ms-1 t-cap tabular-nums text-[var(--muted)] font-medium">
                       {currentIndex + 1} / {allMembers.length}
                     </span>
                   )}
@@ -874,7 +874,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                 <span
                   data-sq="tile-lg"
                   data-sq-border="none"
-                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold text-[18px] tracking-[-0.02em] grid place-items-center shrink-0"
+                  className="pav w-14 h-14 bg-[var(--chip)] text-[var(--ink)] font-semibold t-unit tracking-[-0.02em] grid place-items-center shrink-0"
                   aria-hidden="true"
                 >
                   {initials}
@@ -883,12 +883,12 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                 <div className="pt flex-1 min-w-0 flex flex-col gap-1">
                   <h2
                     id="member-drawer-title"
-                    className="m-0 text-[22px] font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
+                    className="m-0 t-kpi-m font-semibold tracking-[-0.025em] rtl:tracking-normal leading-[1.18] normal-case text-[var(--ink)] break-words"
                   >
                     {memberName}
                   </h2>
 
-                  <div className="flex items-center gap-1.5 flex-wrap text-[13.5px] font-normal leading-[1.35] text-[var(--muted)]">
+                  <div className="flex items-center gap-1.5 flex-wrap t-label font-normal leading-[1.35] text-[var(--muted)]">
                     <span className="truncate max-w-full">{planName}</span>
                     {memberBranch && (
                       <>
@@ -898,7 +898,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                     )}
                   </div>
 
-                  <div className="flex items-center gap-2 flex-wrap pt-0.5 text-[12.5px] leading-[1.3]">
+                  <div className="flex items-center gap-2 flex-wrap pt-0.5 t-cap leading-[1.3]">
                     <span className={`inline-flex items-center gap-1.5 font-medium ${statusTextCls}`}>
                       <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                       {statusLabel}
@@ -1005,8 +1005,8 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <div
                     ref={binderPanelRef}
                     className={`flex flex-col gap-7 w-full ${
-                      isExpanded ? 'max-w-[980px] mx-auto' : ''
-                    }`}
+ isExpanded ? 'max-w-[980px] mx-auto' : ''
+ }`}
                   >
                   <TabTransitionPanel
                     surface="binder"
@@ -1028,7 +1028,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq="card"
                             data-sq-border="none"
                             onClick={() => onCheckIn(activeMember)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--ink)] hover:opacity-90 text-[var(--panel)] text-[12.5px] font-medium leading-tight text-center transition-opacity cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--ink)] hover:opacity-90 text-[var(--panel)] t-cap font-medium leading-tight text-center transition-opacity cursor-pointer"
                           >
                             <UserCheck size={17} strokeWidth={1.85} aria-hidden="true" />
                             <span>{L('Check in', 'Présence', 'حضور')}</span>
@@ -1040,7 +1040,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq="card"
                             data-sq-border="none"
                             onClick={(e) => onEdit(activeMember, e.currentTarget)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             <Pencil size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                             <span>{L('Edit', 'Modifier', 'تعديل')}</span>
@@ -1052,7 +1052,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq="card"
                             data-sq-border="none"
                             onClick={() => onToggleBlock(activeMember)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             {isBlocked ? (
                               <Unlock size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
@@ -1068,7 +1068,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq="card"
                             data-sq-border="none"
                             onClick={() => onRenew(activeMember)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             <RotateCcw size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                             <span>{L('Renew', 'Renouveler', 'تجديد')}</span>
@@ -1081,7 +1081,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq-border="none"
                             data-testid="member-freeze-trigger"
                             onClick={() => setFreezeModalOpen(true)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             {isFrozenStatus ? (
                               <PlayCircle size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
@@ -1102,7 +1102,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq-border="none"
                             data-testid="member-switch-plan-trigger"
                             onClick={() => setSwitchPlanModalOpen(true)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             <ArrowRightLeft size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                             <span>{L('Switch plan', 'Changer pack', 'تبديل الباقة')}</span>
@@ -1115,7 +1115,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             data-sq-border="none"
                             data-testid="member-refund-sessions-trigger"
                             onClick={() => setRefundModalOpen(true)}
-                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                            className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                           >
                             <RotateCcw size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                             <span>{L('Refund', 'Rembourser', 'استرداد')}</span>
@@ -1131,7 +1131,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           data-sq-border="none"
                           data-testid="member-qr-pass-trigger"
                           onClick={() => setQrPassModalOpen(true)}
-                          className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] text-[12.5px] font-medium leading-tight text-center transition-colors cursor-pointer"
+                          className="flex flex-col items-center justify-center gap-1.5 min-h-[68px] py-3 px-2 border-0 bg-[var(--panel)] hover:bg-[var(--hover)] text-[var(--ink)] t-cap font-medium leading-tight text-center transition-colors cursor-pointer"
                         >
                           <QrCode size={17} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                           <span>{L('QR Pass', 'Badge QR', 'بطاقة QR')}</span>
@@ -1143,15 +1143,15 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 1 } as React.CSSProperties}>
                     <h3>{L('Subscription', 'Abonnement', 'الاشتراك')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Membership plan', 'Formule d’abonnement', 'باقة الاشتراك')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums text-end">{planName}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Expiration date', 'Date d’échéance', 'تاريخ الانتهاء')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums text-end">{memberExp || L('Not specified', 'Non spécifiée', 'غير محدد')}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Days remaining', 'Jours restants', 'الأيام المتبقية')}</span>
                         <span
                           className="font-medium tabular-nums text-end"
@@ -1169,7 +1169,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             : L(`${daysRemaining} days`, `${daysRemaining} jours`, `${daysRemaining} يوم`)}
                         </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Remaining sessions', 'Séances restantes', 'الحصص المتبقية')}</span>
                         {remainingSessions != null && totalPlanSessions != null ? (
                           <span className="font-medium tabular-nums text-end text-[var(--ink)]">
@@ -1180,7 +1180,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             {remainingSessions} · {L('Configure plan quota', 'Quota formule à définir', 'يرجى ضبط حصص الباقة')}
                           </span>
                         ) : (
-                          <span className="text-[13px] font-medium text-[var(--muted)] text-end">
+                          <span className="t-label font-medium text-[var(--muted)] text-end">
                             {L('Configure plan sessions in Settings', 'Définir séances dans Paramètres', 'يرجى ضبط الحصص في الإعدادات')}
                           </span>
                         )}
@@ -1198,7 +1198,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 2 } as React.CSSProperties}>
                     <h3>{L('Contact & access', 'Contact & accès', 'الاتصال والدخول')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)] flex items-center gap-2.5">
                           <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
                           {L('Phone', 'Téléphone', 'الهاتف')}
@@ -1219,7 +1219,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           )}
                         </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)] flex items-center gap-2.5">
                           <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
                           {L('Email', 'E-mail', 'البريد الإلكتروني')}
@@ -1247,7 +1247,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                     <h3>{L('Auto-renew & Family pack', 'Renouvellement & Famille', 'التجديد التلقائي والعائلة')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-3.5 border-0 space-y-3.5">
                       <div className="flex items-center justify-between gap-3">
-                        <span className="flex items-center gap-2.5 text-[14px] font-normal text-[var(--ink)]">
+                        <span className="flex items-center gap-2.5 t-body font-normal text-[var(--ink)]">
                           <RefreshCw size={16} strokeWidth={1.75} aria-hidden="true" className="text-[var(--muted)]" />
                           <span>{L('Auto-renew subscription', 'Renouvellement auto', 'تجديد تلقائي')}</span>
                         </span>
@@ -1270,7 +1270,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                       </div>
 
                       <div className="pt-3 space-y-2.5">
-                        <div className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--muted)]">
+                        <div className="flex items-center gap-2 t-cap font-medium text-[var(--muted)]">
                           <Users size={15} strokeWidth={1.75} aria-hidden="true" />
                           <span>{L('Family / Couple Pack ID', 'Groupe Famille / Couple', 'كود باقة العائلة')}</span>
                         </div>
@@ -1293,7 +1293,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                             value={familyRoleInput}
                             disabled={isReadOnlyAuditor}
                             onChange={(e) => setFamilyRoleInput(e.target.value as 'primary' | 'dependent')}
-                            className="h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs text-[var(--ink)] disabled:opacity-60"
+                            className="h-9 px-2.5 rounded-xl bg-[var(--card)] border border-[var(--line)] t-small text-[var(--ink)] disabled:opacity-60"
                           >
                             <option value="primary">{L('Primary', 'Titulaire', 'رئيسي')}</option>
                             <option value="dependent">{L('Dependent', 'Rattaché', 'تابع')}</option>
@@ -1350,18 +1350,18 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 0 } as React.CSSProperties}>
                     <h3>{L('Badge & turnstile', 'Badge & portique', 'البطاقة والبوابة')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Badge', 'Badge', 'البطاقة')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums">NFC-{activeMember.id.slice(0, 8).toUpperCase()}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Status', 'Statut', 'الحالة')}</span>
-                        <span className={`inline-flex items-center gap-1.5 text-[13.5px] font-medium ${statusTextCls}`}>
+                        <span className={`inline-flex items-center gap-1.5 t-label font-medium ${statusTextCls}`}>
                           <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                           {statusLabel}
                         </span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 t-body leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Remaining sessions', 'Séances restantes', 'الحصص المتبقية')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums">{remainingSessions}</span>
                       </div>
@@ -1415,7 +1415,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={log.id}
-                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35]"
+                              className="li flex justify-between items-center py-3 border-b-0 t-body leading-[1.35]"
                             >
                               <span>
                                 <span className="font-medium text-[var(--ink)] block">
@@ -1425,14 +1425,14 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                                     ? L('Front Desk Scanner', 'Scanner Accueil', 'ماسح الاستقبال')
                                     : L('Desk Check-in', 'Validation Accueil', 'تأكيد الاستقبال')}
                                 </span>
-                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
+                                <small className="tabular-nums t-cap text-[var(--muted)]">
                                   {tsLabel}
                                 </small>
                               </span>
                               <span
-                                className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${
-                                  ok ? 'text-[var(--ok-fg)]' : 'text-[var(--danger-fg)]'
-                                }`}
+                                className={`inline-flex items-center gap-1.5 t-label font-medium ${
+ ok ? 'text-[var(--ok-fg)]' : 'text-[var(--danger-fg)]'
+ }`}
                               >
                                 <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                 {ok ? L('Granted', 'Accepté', 'مقبول') : L('Denied', 'Refusé', 'مرفوض')}
@@ -1476,7 +1476,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                     <h3>{L('Balance due', 'Solde à régler', 'الرصيد المستحق')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-4 border-0">
                       <div
-                        className="big tabular-nums text-[28px] font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case my-0.5"
+                        className="big tabular-nums t-kpi font-semibold tracking-[-0.03em] rtl:tracking-normal leading-[1.15] normal-case my-0.5"
                         style={{
                           color: balanceAmount > 0 ? 'var(--atr-danger)' : 'var(--ink)',
                         }}
@@ -1537,24 +1537,24 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={doc.id}
-                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35] gap-2"
+                              className="li flex justify-between items-center py-3 border-b-0 t-body leading-[1.35] gap-2"
                             >
                               <span className="min-w-0">
                                 <span className="font-medium text-[var(--ink)] block truncate">
                                   {doc.docNumber || doc.draftNumber} · {doc.docType.toUpperCase()}
                                 </span>
-                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
+                                <small className="tabular-nums t-cap text-[var(--muted)]">
                                   {doc.docDate}
                                 </small>
                               </span>
                               <span className="flex items-center gap-2.5 shrink-0">
-                                <span className="font-medium text-[var(--ink)] tabular-nums text-[13.5px]">
+                                <span className="font-medium text-[var(--ink)] tabular-nums t-label">
                                   {formatMoney(Math.round(totalDzd), currency)}
                                 </span>
                                 <span
-                                  className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium ${
-                                    paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
-                                  }`}
+                                  className={`inline-flex items-center gap-1.5 t-cap font-medium ${
+ paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
+ }`}
                                 >
                                   <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                   {paid ? L('Paid', 'Payée', 'مدفوعة') : L('Due', 'À régler', 'مستحقة')}
@@ -1584,22 +1584,22 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={inv.id}
-                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35] gap-2"
+                              className="li flex justify-between items-center py-3 border-b-0 t-body leading-[1.35] gap-2"
                             >
                               <span>
                                 <span className="font-medium text-[var(--ink)] block">{label}</span>
-                                <small className="tabular-nums text-[12px] text-[var(--muted)]">
+                                <small className="tabular-nums t-cap text-[var(--muted)]">
                                   {dateStr}
                                 </small>
                               </span>
                               <span className="flex items-center gap-2.5 shrink-0">
-                                <span className="font-medium text-[var(--ink)] tabular-nums text-[13.5px]">
+                                <span className="font-medium text-[var(--ink)] tabular-nums t-label">
                                   {formatMoney(Math.round(inv.totalAmount), currency)}
                                 </span>
                                 <span
-                                  className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium ${
-                                    paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
-                                  }`}
+                                  className={`inline-flex items-center gap-1.5 t-cap font-medium ${
+ paid ? 'text-[var(--ok-fg)]' : 'text-[var(--warn-fg)]'
+ }`}
                                 >
                                   <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                                   {paid ? L('Paid', 'Payée', 'مدفوعة') : L('Due', 'À régler', 'مستحقة')}

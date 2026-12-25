@@ -84,25 +84,52 @@
   cursor: not-allowed;
 }
 
-/* tones */
+/* tones — single calm source of truth for screens, modals, drawers, popovers & portals */
 .accent {
-  --b: var(--pri);
-  --ob: var(--on-pri);
-  --q: var(--pri-h);
-}
-.outline {
-  --b: transparent;
-  --ob: var(--btn-outline-fg);
-  --q: var(--btn-outline-hover);
-  border-color: var(--btn-outline-bdr);
-  --sq-stroke: var(--btn-outline-bdr);
-}
-.soft {
-  --b: var(--atr-soft);
+  --b: var(--card);
   --ob: var(--ink);
   --q: var(--hover);
-  border-color: var(--line);
-  --sq-stroke: var(--line);
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
+  font-weight: 600;
+}
+.outline:not([class*='atr-danger']),
+.soft {
+  --b: var(--card);
+  --ob: var(--ink);
+  --q: var(--hover);
+  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+}
+.outline[class*='atr-danger'] {
+  --b: transparent;
+  --ob: var(--atr-danger);
+  --q: var(--danger-bg);
+  border-color: var(--atr-danger);
+  --sq-stroke: var(--atr-danger);
+}
+:global([data-atrium-theme='dark']) .accent,
+:global([data-theme='dark']) .accent,
+:global(.dark) .accent {
+  --b: #FFFFFF;
+  --ob: #0F0F0F;
+  --q: rgba(255, 255, 255, 0.86);
+  border-color: transparent;
+  --sq-stroke: transparent;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+:global([data-atrium-theme='dark']) .outline:not([class*='atr-danger']),
+:global([data-atrium-theme='dark']) .soft,
+:global([data-theme='dark']) .outline:not([class*='atr-danger']),
+:global([data-theme='dark']) .soft,
+:global(.dark) .outline:not([class*='atr-danger']),
+:global(.dark) .soft {
+  --b: color-mix(in srgb, var(--ink) 7%, var(--card));
+  --ob: var(--ink);
+  --q: color-mix(in srgb, var(--ink) 14%, var(--card));
+  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
 }
 .root.ghost {
   --b: transparent;
@@ -120,10 +147,12 @@
   --b: var(--ok-bg);
   --ob: var(--ok-fg);
   --q: var(--atr-okq);
+  border-color: color-mix(in srgb, var(--ok-fg) 18%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ok-fg) 18%, transparent);
 }
 
-.root:is(:not([data-sq]), [data-sq='none']):is(.accent, .success) {
-  border-width: 0;
+.root:is(:not([data-sq]), [data-sq='none']):is(.success) {
+  border-width: 1px;
   --sq-b-inset: 0px;
 }
 

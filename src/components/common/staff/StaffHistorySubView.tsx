@@ -1,13 +1,5 @@
 import React, { useState, useMemo, useCallback, useRef } from 'react';
-import {
-  FileText,
-  Clock,
-  Printer,
-  CheckCircle2,
-  Pin,
-  Eye,
-  Undo2,
-} from 'lucide-react';
+import { FileText, Clock, Printer, Pin, Eye, Undo2 } from 'lucide-react';
 import {
   StaffMember,
   StaffPayrollRunRecord,
@@ -258,10 +250,10 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
         renderCell: (log) => (
           <span
             className={`inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
-              log.type === 'in'
-                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                : 'bg-red-500/12 text-[var(--atr-danger)]'
-            }`}
+ log.type === 'in'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-red-500/12 text-[var(--atr-danger)]'
+ }`}
           >
             {log.type === 'in' ? (isAr ? 'دخول' : isEn ? 'In' : 'Arrivée') : isAr ? 'خروج' : isEn ? 'Out' : 'Sortie'}
           </span>
@@ -478,12 +470,6 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
                       style={{ padding: 'var(--pod-head-pad, 4px 12px 12px)' }}
                     >
                       <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-                        <div
-                          data-sq="tile"
-                          className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--ok-bg)] text-[var(--ok-fg)] flex items-center justify-center shrink-0"
-                        >
-                          <CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" />
-                        </div>
                         <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
                           <h4 className="t-card text-[var(--ink)] flex items-center gap-[var(--s2,8px)]">
                             <span>{run.title}</span>

@@ -703,10 +703,10 @@ export const LogisticsScannerView: React.FC = () => {
         renderCell: (s) => (
           <span
             className={`t-small font-semibold px-2 py-1 rounded-full ${
-              s.deliveryMode === 'StopDesk'
-                ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
-            }`}
+ s.deliveryMode === 'StopDesk'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
+ }`}
           >
             {s.deliveryMode === 'StopDesk' ? 'Stop-Desk' : 'Domicile'}
           </span>
@@ -719,12 +719,12 @@ export const LogisticsScannerView: React.FC = () => {
         renderCell: (s) => (
           <span
             className={`t-small font-semibold px-2 py-1 rounded-full ${
-              s.status === 'Delivered'
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                : s.status === 'Sorted'
-                ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
-                : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-            }`}
+ s.status === 'Delivered'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : s.status === 'Sorted'
+ ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ }`}
           >
             {localizeStatus(s.status, language)}
           </span>
@@ -848,10 +848,10 @@ export const LogisticsScannerView: React.FC = () => {
                     </span>
                     <span
                       className={`t-small font-semibold px-2 py-1 rounded-full ${
-                        activeBag.status === 'Sealed'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                      }`}
+ activeBag.status === 'Sealed'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ }`}
                     >
                       {localizeStatus(activeBag.status, language)}
                     </span>
@@ -992,12 +992,12 @@ export const LogisticsScannerView: React.FC = () => {
                     data-sq="ctl"
                     data-sq-border="none"
                     className={`p-3 t-cap flex items-center justify-between gap-2 ${
-                      h.status === 'success'
-                        ? 'bg-emerald-50 dark:bg-emerald-950/20'
-                        : h.status === 'duplicate'
-                        ? 'bg-amber-50 dark:bg-amber-950/25'
-                        : 'bg-red-50 dark:bg-red-950/20'
-                    }`}
+ h.status === 'success'
+ ? 'bg-emerald-50 dark:bg-emerald-950/20'
+ : h.status === 'duplicate'
+ ? 'bg-amber-50 dark:bg-amber-950/25'
+ : 'bg-red-50 dark:bg-red-950/20'
+ }`}
                   >
                     <div className="space-y-0.5 truncate">
                       <div className="tabular-nums font-semibold text-[var(--ink)]">{h.code}</div>
@@ -1296,7 +1296,6 @@ export const LogisticsScannerView: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h3 className="font-semibold t-label text-[var(--ink)]">
                   {isAr ? 'ختم وإغلاق كيس الشحن (Scellé de Sécurité)' : 'Pose du Scellé de Sécurité'}
                 </h3>

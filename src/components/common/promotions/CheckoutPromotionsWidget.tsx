@@ -164,8 +164,8 @@ export const CheckoutPromotionsWidget: React.FC<CheckoutPromotionsWidgetProps> =
   return (
     <div
       className={`${
-        compact ? 'p-2.5' : 'p-3'
-      } rounded-xl bg-[var(--panel)] border border-[var(--line)] space-y-2 text-[var(--ink)]`}
+ compact ? 'p-2.5' : 'p-3'
+ } rounded-xl bg-[var(--panel)] border border-[var(--line)] space-y-2 text-[var(--ink)]`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="t-small font-semibold flex items-center gap-1.5">
@@ -194,7 +194,7 @@ export const CheckoutPromotionsWidget: React.FC<CheckoutPromotionsWidgetProps> =
               }
             }}
             placeholder={L('Promo code (optional)', 'Code promo (optionnel)', 'رمز العرض (اختياري)')}
-            className="w-full h-8 px-2.5 pe-7 rounded-lg bg-[var(--card)] border border-[var(--line)] t-cap font-mono uppercase"
+            className="w-full h-8 px-2.5 pe-7 rounded-lg bg-[var(--card)] border border-[var(--line)] t-cap tabular-nums uppercase"
           />
           {draftInput && (
             <button

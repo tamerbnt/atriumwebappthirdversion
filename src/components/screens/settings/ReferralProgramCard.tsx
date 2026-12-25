@@ -1,18 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import QRCode from 'qrcode';
-import {
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  Gift,
-  MessageCircle,
-  QrCode,
-  RefreshCw,
-  ShieldAlert,
-  Users,
-  X,
-} from 'lucide-react';
+import { Check, CheckCircle2, Clock, Copy, MessageCircle, QrCode, RefreshCw, ShieldAlert, Users, X } from 'lucide-react';
 import { AtriumButton } from '../../ui/AtriumButton';
 import {
   referralService,
@@ -196,9 +184,6 @@ export const ReferralProgramCard: React.FC<ReferralProgramCardProps> = ({
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-[var(--s3,12px)]">
         <div className="flex items-start gap-[var(--s3,12px)] min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-[var(--surface-2)] flex items-center justify-center shrink-0 text-[var(--ink)]">
-            <Gift size={20} strokeWidth={1.9} aria-hidden="true" />
-          </div>
           <div className="flex flex-col gap-0.5 min-w-0">
             <h3 className="t-label font-bold text-[var(--ink)]">
               {isAr
@@ -286,12 +271,12 @@ export const ReferralProgramCard: React.FC<ReferralProgramCardProps> = ({
                 key={idx}
                 role="listitem"
                 className={`h-11 rounded-lg border flex items-center justify-center gap-1 t-cap font-semibold tabular-nums transition-colors ${
-                  unlocked
-                    ? 'bg-[var(--ok-bg,var(--surface-2))] border-[var(--ok-fg)] text-[var(--ok-fg)]'
-                    : pending
-                    ? 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--ink)]'
-                    : 'bg-transparent border-[var(--border)] text-[var(--text-3)]'
-                }`}
+ unlocked
+ ? 'bg-[var(--ok-bg,var(--surface-2))] border-[var(--ok-fg)] text-[var(--ok-fg)]'
+ : pending
+ ? 'bg-[var(--surface-2)] border-[var(--border)] text-[var(--ink)]'
+ : 'bg-transparent border-[var(--border)] text-[var(--text-3)]'
+ }`}
               >
                 {unlocked ? (
                   <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
@@ -322,7 +307,7 @@ export const ReferralProgramCard: React.FC<ReferralProgramCardProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center gap-2">
           <div
             dir="ltr"
-            className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] t-small text-[var(--ink)] font-mono truncate"
+            className="flex-1 min-w-0 px-3 py-2 rounded-lg bg-[var(--surface-2)] border border-[var(--border)] t-small text-[var(--ink)] tabular-nums truncate"
           >
             {summary.shareUrl}
           </div>
@@ -459,7 +444,7 @@ export const ReferralProgramCard: React.FC<ReferralProgramCardProps> = ({
                 {isAr ? 'جاري التوليد...' : isFr ? 'Génération...' : 'Generating...'}
               </div>
             )}
-            <span dir="ltr" className="t-small font-mono font-semibold text-[var(--ink)]">
+            <span dir="ltr" className="t-small tabular-nums font-semibold text-[var(--ink)]">
               {summary.code}
             </span>
           </div>

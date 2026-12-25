@@ -561,12 +561,12 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                 <div
                   key={notif.id}
                   className={`rounded-[14px] transition-colors ${
-                    isExpanded
-                      ? 'bg-[var(--hover)]/65'
-                      : isUnread
-                      ? 'hover:bg-[var(--hover)]/75'
-                      : 'opacity-80 hover:opacity-100 hover:bg-[var(--hover)]/60'
-                  }`}
+ isExpanded
+ ? 'bg-[var(--hover)]/65'
+ : isUnread
+ ? 'hover:bg-[var(--hover)]/75'
+ : 'opacity-80 hover:opacity-100 hover:bg-[var(--hover)]/60'
+ }`}
                 >
                   {/* Collapsed clickable header */}
                   <button
@@ -585,10 +585,10 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
                             className={`t-label leading-[1.3] truncate ${
-                              isUnread
-                                ? 'font-semibold text-[var(--ink)]'
-                                : 'font-normal text-[var(--text-1)]'
-                            }`}
+ isUnread
+ ? 'font-semibold text-[var(--ink)]'
+ : 'font-normal text-[var(--text-1)]'
+ }`}
                           >
                             {notif.title}
                           </span>
@@ -612,8 +612,8 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                             strokeWidth={2}
                             aria-hidden="true"
                             className={`text-[var(--text-3)] transition-transform duration-150 ${
-                              isExpanded ? 'rotate-180' : ''
-                            }`}
+ isExpanded ? 'rotate-180' : ''
+ }`}
                           />
                         </div>
                       </div>

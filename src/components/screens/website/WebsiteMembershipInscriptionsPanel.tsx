@@ -1,17 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
-import {
-  ClipboardList,
-  Plus,
-  Check,
-  X,
-  UserCheck,
-  Calendar,
-  Phone,
-  Mail,
-  Eye,
-  Pin,
-  Edit,
-} from 'lucide-react';
+import { Plus, Check, X, UserCheck, Calendar, Phone, Mail, Eye, Pin, Edit } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -413,17 +401,17 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
         return (
           <span
             className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-              isApp
-                ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-                : isDec
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-            }`}
+ isApp
+ ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+ : isDec
+ ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+ : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+ }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                isApp ? 'bg-emerald-500' : isDec ? 'bg-rose-500' : 'bg-amber-500'
-              }`}
+ isApp ? 'bg-emerald-500' : isDec ? 'bg-rose-500' : 'bg-amber-500'
+ }`}
             />
             {localizeStatus(lead.status, language)}
           </span>
@@ -715,14 +703,9 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
     <div className="space-y-4">
       {/* Compact Pipeline Summary Strip */}
       <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
-        <div className="flex items-center gap-2">
-          <span className="w-8 h-8 rounded-[10px] bg-[var(--atr-hl)] text-[var(--brand-text)] grid place-items-center shrink-0">
-            <ClipboardList size={20} strokeWidth={1.8} aria-hidden="true" />
-          </span>
-          <h3 className="t-small font-semibold text-[var(--ink)]">
-            {titleOverride || `${terminology.registration} ${t('reg_requests_title', language)}`}
-          </h3>
-        </div>
+        <h3 className="t-card font-semibold text-[var(--ink)]">
+          {titleOverride || `${terminology.registration} ${t('reg_requests_title', language)}`}
+        </h3>
         <div className="flex flex-wrap items-center gap-2">
           {!isReadOnlyAuditor && (
             <AtriumButton

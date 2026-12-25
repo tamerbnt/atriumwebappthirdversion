@@ -321,16 +321,6 @@ export const SettingsModulesTab: React.FC<SettingsModulesTabProps> = ({
               'شاشات مساحة العمل، الأجهزة وحزم النشاط'
             )}
           </h2>
-          <p className="t-small text-[var(--muted)] max-w-2xl">
-            {sectorContext.contextLine[langKey]}
-          </p>
-          <p className="t-cap text-[var(--muted)] mt-0.5">
-            {L(
-              'Hover or tap Info on any card to inspect affected screens and modals. Deactivating never deletes stored records.',
-              'Survolez ou touchez Info sur une carte pour voir les écrans impactés. La désactivation ne supprime aucune donnée.',
-              'مرّر أو اضغط على زر المعلومات لعرض الشاشات المتأثرة. الإخفاء لا يحذف أي بيانات محفوظة.'
-            )}
-          </p>
           {!canEdit && (
             <p className="t-cap font-semibold text-[var(--warn-fg)] mt-1">
               {L(
@@ -368,8 +358,8 @@ export const SettingsModulesTab: React.FC<SettingsModulesTabProps> = ({
                   }`}
                   style={ind.active ? { backgroundColor: sectorContext.accentHex } : undefined}
                   className={`w-2.5 h-2.5 rounded-[3px] transition-transform duration-300 motion-reduce:transition-none ${
-                    ind.active ? '' : 'bg-[var(--chip)] border border-[var(--dash)]/40'
-                  } ${isPulsing ? 'scale-125 ring-2 ring-[var(--ink)]/35' : ''}`}
+ ind.active ? '' : 'bg-[var(--chip)] border border-[var(--dash)]/40'
+ } ${isPulsing ? 'scale-125 ring-2 ring-[var(--ink)]/35' : ''}`}
                 />
               );
             })}

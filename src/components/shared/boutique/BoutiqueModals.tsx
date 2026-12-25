@@ -46,7 +46,7 @@ export const BoutiqueModalFrame: React.FC<{
         className="w-full max-h-[88dvh] rounded-[var(--r-panel,24px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-pop)] p-5 sm:p-6 flex flex-col gap-4 text-[var(--ink)] overflow-hidden select-text print:max-h-none print:overflow-visible print:shadow-none print:p-0 print:bg-white"
       >
         <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)] shrink-0 print:hidden">
-          <h3 className="m-0 text-[16px] font-semibold text-[var(--text-1)] truncate">
+          <h3 className="m-0 t-pod font-semibold text-[var(--text-1)] truncate">
             {title}
           </h3>
           <button
@@ -98,7 +98,7 @@ export const TicketNoteModal: React.FC<{
           onChange={(e) => setDraft(e.target.value)}
           placeholder={strings.notePlaceholder}
           autoFocus
-          className="w-full p-3 rounded-[12px] border border-[var(--atr-line)] focus:border-[var(--brand-fill,#C9461F)] bg-[var(--atr-bg)] text-[14px] text-[var(--text-1)] outline-none resize-none"
+          className="w-full p-3 rounded-[12px] border border-[var(--atr-line)] focus:border-[var(--brand-fill,#C9461F)] bg-[var(--atr-bg)] t-body text-[var(--text-1)] outline-none resize-none"
         />
         <div className="sticky bottom-0 bg-[var(--card)] flex justify-end gap-2 pt-3 border-t border-[var(--atr-divider)]">
           <AtriumButton variant="secondary" size="sm" onClick={onClose}>
@@ -143,8 +143,8 @@ export const TicketQuantityKeypadModal: React.FC<{
     >
       <div className="flex flex-col gap-3">
         <div className="p-3 rounded-[12px] bg-[var(--atr-bg)] border border-[var(--atr-line)] flex items-center justify-between">
-          <span className="text-[13px] text-[var(--text-2)]">{strings.actQuantity}</span>
-          <strong className="font-condensed font-bold text-[34px] leading-none tabular-nums text-[var(--text-1)]">
+          <span className="t-label text-[var(--text-2)]">{strings.actQuantity}</span>
+          <strong className="font-bold t-hero leading-none tabular-nums text-[var(--text-1)]">
             {clamped}
           </strong>
         </div>
@@ -156,7 +156,7 @@ export const TicketQuantityKeypadModal: React.FC<{
               type="button"
               data-no-liquid="true"
               onClick={() => (k === 'C' ? setQtyStr('0') : appendDigit(k))}
-              className="h-[46px] rounded-[11px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--pri)] text-[16px] font-semibold tabular-nums text-[var(--ink)] cursor-pointer"
+              className="h-[46px] rounded-[11px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--pri)] t-pod font-semibold tabular-nums text-[var(--ink)] cursor-pointer"
             >
               {k}
             </button>
@@ -282,20 +282,20 @@ export const RetourRefundModal: React.FC<{
                 data-no-liquid="true"
                 onClick={() => setSelectedSaleId(s.id)}
                 className={`p-2.5 rounded-[12px] border text-start cursor-pointer ${
-                  activeSale.id === s.id
-                    ? 'bg-[var(--atr-hl)] border-[var(--brand-fill,#C9461F)]'
-                    : 'bg-[var(--atr-bg)] border-[var(--atr-line)] hover:border-[var(--brand-fill,#C9461F)]'
-                }`}
+ activeSale.id === s.id
+ ? 'bg-[var(--atr-hl)] border-[var(--brand-fill,#C9461F)]'
+ : 'bg-[var(--atr-bg)] border-[var(--atr-line)] hover:border-[var(--brand-fill,#C9461F)]'
+ }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[12px] font-semibold text-[var(--text-1)]">
+                  <span className="tabular-nums t-cap font-semibold text-[var(--text-1)]">
                     #{s.id.slice(-6).toUpperCase()}
                   </span>
-                  <span className="text-[12.5px] font-bold tabular-nums text-[var(--text-1)]">
+                  <span className="t-cap font-bold tabular-nums text-[var(--text-1)]">
                     {formatMoney(s.totalAmount, businessCurrency)}
                   </span>
                 </div>
-                <div className="text-[12px] text-[var(--text-2)] truncate mt-0.5">
+                <div className="t-cap text-[var(--text-2)] truncate mt-0.5">
                   {s.memberName || strings.walkInTitle} ·{' '}
                   {new Date(s.createdAt).toLocaleTimeString('fr-FR', {
                     hour: '2-digit',
@@ -316,10 +316,10 @@ export const RetourRefundModal: React.FC<{
                     className="p-2.5 rounded-[12px] bg-[var(--atr-bg)] border border-[var(--atr-line)] flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <strong className="block text-[13.5px] font-semibold text-[var(--text-1)] truncate">
+                      <strong className="block t-label font-semibold text-[var(--text-1)] truncate">
                         {it.productName}
                       </strong>
-                      <small className="text-[12px] text-[var(--text-2)] tabular-nums">
+                      <small className="t-cap text-[var(--text-2)] tabular-nums">
                         {formatMoney(it.unitPrice, businessCurrency)} × {it.quantity}
                       </small>
                     </div>
@@ -333,22 +333,22 @@ export const RetourRefundModal: React.FC<{
                           const v = Math.max(0, Math.min(it.quantity, Number(e.target.value) || 0));
                           setReturnQtyByIndex((prev) => ({ ...prev, [idx]: v }));
                         }}
-                        className="w-16 h-9 px-2 rounded-[9px] border border-[var(--line)] bg-[var(--card)] text-center text-[13px] font-mono text-[var(--ink)]"
+                        className="w-16 h-9 px-2 rounded-[9px] border border-[var(--line)] bg-[var(--card)] text-center t-label tabular-nums text-[var(--ink)]"
                       />
-                      <span className="text-[12px] text-[var(--text-2)]">/ {it.quantity}</span>
+                      <span className="t-cap text-[var(--text-2)]">/ {it.quantity}</span>
                     </div>
                   </div>
                 );
               })}
             </div>
 
-            <label className="flex flex-col gap-1 text-[12.5px] font-medium text-[var(--text-2)]">
+            <label className="flex flex-col gap-1 t-cap font-medium text-[var(--text-2)]">
               <span>{strings.returnReasonLabel}</span>
               <input
                 type="text"
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
-                className="h-[38px] px-3 rounded-[10px] border border-[var(--atr-line)] bg-[var(--atr-bg)] text-[13.5px] text-[var(--text-1)]"
+                className="h-[38px] px-3 rounded-[10px] border border-[var(--atr-line)] bg-[var(--atr-bg)] t-label text-[var(--text-1)]"
               />
             </label>
 
@@ -397,9 +397,9 @@ export const ThermalReceiptModal: React.FC<{
       isPrintModal={true}
     >
       <div className="flex flex-col gap-3">
-        <div className="printable-document print-format-80mm p-4 rounded-[12px] bg-[#FFFFFF] text-[#111111] border border-[var(--atr-line)] font-mono text-[12px] leading-relaxed shadow-xs print:border-0 print:shadow-none print:p-2">
+        <div className="printable-document print-format-80mm p-4 rounded-[12px] bg-[#FFFFFF] text-[#111111] border border-[var(--atr-line)] tabular-nums t-cap leading-relaxed shadow-xs print:border-0 print:shadow-none print:p-2">
           <div className="text-center border-b border-dashed border-neutral-300 pb-2 mb-2">
-            <div className="font-bold text-[14px] uppercase">{businessName}</div>
+            <div className="font-bold t-body uppercase">{businessName}</div>
             <div className="text-neutral-600">{branchName}</div>
             <div className="mt-1">
               {strings.ticketTitle} {strings.ticketNumberPrefix} {receipt.ticketNo} ·{' '}
@@ -435,7 +435,7 @@ export const ThermalReceiptModal: React.FC<{
                 </span>
               </div>
             )}
-            <div className="flex justify-between font-bold text-[14px] pt-1 border-t border-neutral-300 mt-1">
+            <div className="flex justify-between font-bold t-body pt-1 border-t border-neutral-300 mt-1">
               <span>{strings.totalToPay}</span>
               <span className="tabular-nums">
                 {formatMoney(receipt.totalAmount, businessCurrency)}

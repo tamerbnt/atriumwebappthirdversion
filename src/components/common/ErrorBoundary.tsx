@@ -1,5 +1,5 @@
 import React, { Component, ErrorInfo, ReactNode } from 'react';
-import { AlertTriangle, Download, Home, RefreshCw, RotateCcw, Trash2 } from 'lucide-react';
+import { Download, Home, RefreshCw, RotateCcw, Trash2 } from 'lucide-react';
 import { AtriumButton } from '../ui/AtriumButton';
 import {
   exportOfflineQueueSnapshot,
@@ -101,14 +101,6 @@ export class ErrorBoundary extends Component<Props, State> {
               data-sq-border="solid"
               className="w-full bg-[var(--atr-pop,#262422)] [--sq-stroke:var(--sq-css-pop)] rounded-[var(--r-panel,24px)] p-[var(--s7,32px)] text-center flex flex-col items-center gap-[var(--s6,24px)]"
             >
-              <div
-                data-sq="tile-lg"
-                data-sq-border="solid"
-                className="w-[var(--tile-lg,48px)] h-[var(--tile-lg,48px)] rounded-[var(--r-tile-lg,15px)] bg-[var(--warn-bg)] [--sq-stroke:var(--warn-bdr)] text-[var(--warn-fg)] flex items-center justify-center"
-              >
-                <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-
               <div className="flex flex-col gap-[var(--s2,8px)]">
                 <h2 className="t-dialog text-[var(--ink,#FFFFFF)]">
                   {t('recovery_console_title', language)}

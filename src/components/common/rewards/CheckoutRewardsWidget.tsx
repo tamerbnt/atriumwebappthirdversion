@@ -205,8 +205,8 @@ export const CheckoutRewardsWidget: React.FC<CheckoutRewardsWidgetProps> = ({
   return (
     <div
       className={`${
-        compact ? 'p-2.5' : 'p-3'
-      } rounded-xl bg-[var(--panel)] border border-[var(--line)] space-y-2 text-[var(--ink)]`}
+ compact ? 'p-2.5' : 'p-3'
+ } rounded-xl bg-[var(--panel)] border border-[var(--line)] space-y-2 text-[var(--ink)]`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="t-small font-semibold flex items-center gap-1.5">
@@ -232,7 +232,7 @@ export const CheckoutRewardsWidget: React.FC<CheckoutRewardsWidgetProps> = ({
               value={voucherInput}
               onChange={(e) => setVoucherInput(e.target.value.toUpperCase())}
               placeholder={L('Voucher code (ATR-...)', 'Code bon (ATR-...)', 'رمز القسيمة (ATR-...)')}
-              className="w-full h-8 ps-8 pe-2.5 rounded-lg bg-[var(--card)] border border-[var(--line)] t-cap font-mono"
+              className="w-full h-8 ps-8 pe-2.5 rounded-lg bg-[var(--card)] border border-[var(--line)] t-cap tabular-nums"
             />
           </div>
           <AtriumButton type="button" size="sm" variant="ghost" onClick={handleApplyVoucher}>

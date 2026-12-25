@@ -686,17 +686,17 @@ export const LogisticsShipmentsView: React.FC<any> = () => {
           return (
             <span
               className={`inline-flex items-center gap-2 px-3 py-1 rounded-full t-small font-semibold ${
-                isDelivered
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
-                  : isOut
-                  ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'
-                  : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-              }`}
+ isDelivered
+ ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400'
+ : isOut
+ ? 'bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isDelivered ? 'bg-emerald-500' : isOut ? 'bg-amber-500' : 'bg-neutral-400'
-                }`}
+ isDelivered ? 'bg-emerald-500' : isOut ? 'bg-amber-500' : 'bg-neutral-400'
+ }`}
               />
               {isDelivered
                 ? isAr ? 'تم التوصيل' : 'Livré'

@@ -208,7 +208,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
       >
         {/* Borderless Header — visual separation via typography and whitespace */}
         <div className="flex items-baseline justify-between gap-3 px-0.5 pt-0.5 shrink-0">
-          <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+          <span className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
             {dialogTitle}
           </span>
           {hasActiveFilters && (
@@ -216,7 +216,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
               type="button"
               data-no-liquid="true"
               onClick={onResetFilters}
-              className="text-[13px] font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] rounded-[6px] px-1 shrink-0"
+              className="t-label font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] rounded-[6px] px-1 shrink-0"
             >
               {resetLabel}
             </button>
@@ -228,10 +228,10 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
           {savedFilters && savedFilters.items.length > 0 && (
             <div className="flex flex-col gap-2">
               <div className="flex items-baseline justify-between gap-2 px-0.5">
-                <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] text-[var(--muted)]">
+                <span className="t-label font-medium leading-[1.3] text-[var(--muted)]">
                   {savedHeading}
                 </span>
-                <span className="text-[13px] font-normal leading-[1.3] text-[var(--muted)] tabular-nums">
+                <span className="t-label font-normal leading-[1.3] text-[var(--muted)] tabular-nums">
                   {savedFilters.items.length}/{savedFilters.maxItems}
                 </span>
               </div>
@@ -240,24 +240,24 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                   <div
                     key={item.id}
                     className={`inline-flex items-center gap-1 rounded-[10px] pl-2.5 pr-1 rtl:pl-1 rtl:pr-2.5 h-[32px] max-w-full transition-colors ${
-                      item.isActive
-                        ? 'bg-[var(--ink)] text-[var(--card)]'
-                        : 'bg-[var(--hover)] text-[var(--ink)] hover:opacity-85'
-                    }`}
+ item.isActive
+ ? 'bg-[var(--ink)] text-[var(--card)]'
+ : 'bg-[var(--hover)] text-[var(--ink)] hover:opacity-85'
+ }`}
                   >
                     <button
                       type="button"
                       data-no-liquid="true"
                       title={item.tooltip || item.name}
                       onClick={() => savedFilters.onApply(item.id)}
-                      className="inline-flex items-center gap-1.5 min-w-0 cursor-pointer [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.2]"
+                      className="inline-flex items-center gap-1.5 min-w-0 cursor-pointer t-label font-medium leading-[1.2]"
                     >
                       <span className="truncate max-w-[140px]">{item.name}</span>
                       {item.count !== undefined && (
                         <span
                           className={`tabular-nums shrink-0 ${
-                            item.isActive ? 'opacity-75' : 'text-[var(--muted)]'
-                          }`}
+ item.isActive ? 'opacity-75' : 'text-[var(--muted)]'
+ }`}
                         >
                           {item.count}
                         </span>
@@ -273,8 +273,8 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                         savedFilters.onDelete(item.id);
                       }}
                       className={`w-[22px] h-[22px] rounded-[7px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-opacity opacity-65 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--ink)] ${
-                        item.isActive ? 'text-[var(--card)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                      }`}
+ item.isActive ? 'text-[var(--card)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                     >
                       <X size={13} strokeWidth={2} aria-hidden="true" />
                     </button>
@@ -293,7 +293,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
             return (
               <div key={section.id} className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between gap-2 px-0.5">
-                  <label className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] text-[var(--muted)]">
+                  <label className="t-label font-medium leading-[1.3] text-[var(--muted)]">
                     {section.label}
                   </label>
                   {section.value !== resetVal && (
@@ -301,7 +301,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                       type="button"
                       data-no-liquid="true"
                       onClick={() => section.onChange(resetVal)}
-                      className="text-[13px] font-normal leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                      className="t-label font-normal leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
                     >
                       {resetText}
                     </button>
@@ -375,12 +375,12 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                     cancelSave();
                   }
                 }}
-                className="w-full h-[38px] px-3 rounded-[12px] bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--muted)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/30"
+                className="w-full h-[38px] px-3 rounded-[12px] bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--muted)] t-label font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/30"
               />
               {saveError && (
                 <p
                   role="alert"
-                  className="text-[13px] font-medium leading-[1.3] text-[var(--danger-fg)] px-0.5"
+                  className="t-label font-medium leading-[1.3] text-[var(--danger-fg)] px-0.5"
                 >
                   {saveError}
                 </p>
@@ -391,7 +391,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                   tone="soft"
                   size={38}
                   onClick={cancelSave}
-                  className="px-3.5 rounded-[12px] [--r:12px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium"
+                  className="px-3.5 rounded-[12px] [--r:12px] t-label font-medium"
                 >
                   <span>{cancelLabel}</span>
                 </BrandedAtriumButton>
@@ -400,7 +400,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                   tone="accent"
                   size={38}
                   data-testid="filter-save-confirm-btn"
-                  className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em]"
+                  className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] t-body font-semibold tracking-[-0.005em]"
                 >
                   <span>{saveLabel}</span>
                 </BrandedAtriumButton>
@@ -417,7 +417,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                   onClick={startSave}
                   title={saveDisabledTooltip}
                   data-testid="filter-save-trigger-btn"
-                  className="px-3.5 shrink-0 rounded-[12px] [--r:12px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium"
+                  className="px-3.5 shrink-0 rounded-[12px] [--r:12px] t-label font-medium"
                 >
                   <span>{savedFilters.isCurrentAlreadySaved ? savedLabel : saveLabel}</span>
                 </BrandedAtriumButton>
@@ -426,7 +426,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                 tone="accent"
                 size={38}
                 onClick={onClose}
-                className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em] tabular-nums"
+                className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] t-body font-semibold tracking-[-0.005em] tabular-nums"
               >
                 <span>
                   {isAr

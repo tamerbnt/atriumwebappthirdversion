@@ -318,13 +318,6 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-9 h-9 shrink-0 bg-emerald-500/15 text-[var(--ok-fg)] flex items-center justify-center"
-            >
-              <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="t-card font-semibold text-[var(--ink)] truncate">
               {t('legal_depth_vault_studio_title', language)}
             </h3>
@@ -537,7 +530,7 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
               {uploadShaPreview && (
                 <div className="p-3 rounded-[var(--r-ctl,12px)] bg-[var(--panel)] border border-[var(--atr-divider)] t-cap">
                   <div className="text-[var(--muted)] mb-1">Empreinte SHA-256 calculée :</div>
-                  <div className="font-mono break-all text-[var(--ok-fg)]">
+                  <div className="tabular-nums break-all text-[var(--ok-fg)]">
                     {uploadShaPreview}
                   </div>
                 </div>

@@ -970,10 +970,10 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                   aria-current={isActive ? 'true' : undefined}
                   onClick={() => scrollKpiCardIntoView(idx)}
                   className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer border-0 ${
-                    isActive
-                      ? 'w-5 bg-[var(--ink)]'
-                      : 'w-1.5 bg-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[color-mix(in_srgb,var(--ink)_38%,transparent)]'
-                  }`}
+ isActive
+ ? 'w-5 bg-[var(--ink)]'
+ : 'w-1.5 bg-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[color-mix(in_srgb,var(--ink)_38%,transparent)]'
+ }`}
                 />
               );
             })}
@@ -1585,8 +1585,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                     }
                   }}
                   className={`group px-3 sm:px-4 py-3 rounded-xl cursor-pointer transition-colors flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between ${
-                    isOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
-                  }`}
+ isOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+ }`}
                 >
                   <div className="min-w-0 flex-1">
                     <div className="t-small font-medium text-[var(--ink)] truncate">

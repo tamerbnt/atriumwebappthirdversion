@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Clock, FileText, Plus, Printer, Trash2, CheckSquare, Square, Receipt, CheckCircle2 } from 'lucide-react';
+import { FileText, Plus, Printer, Trash2, CheckSquare, Square, Receipt, CheckCircle2 } from 'lucide-react';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { showToast } from '../../../services/store';
@@ -186,12 +186,11 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
     >
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)] dark:text-[var(--ok-fg)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-          <h3 className="text-base font-semibold text-stone-900 dark:text-stone-100">
+          <h3 className="t-card font-semibold text-stone-900 dark:text-stone-100">
             {t('legal_depth_time_billing_title', language)}
           </h3>
         </div>
-        <div className="flex items-center gap-4 text-xs text-stone-600 dark:text-stone-300 tabular-nums">
+        <div className="flex items-center gap-4 t-small text-stone-600 dark:text-stone-300 tabular-nums">
           <span>
             {unbilledEntries.length} {t('legal_depth_unbilled_entries', language)}
           </span>
@@ -240,7 +239,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+          <label className="block t-small font-medium text-stone-600 dark:text-stone-300 mb-1">
             {t('legal_depth_duration_min', language)}
           </label>
           <input
@@ -249,12 +248,12 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
             step={5}
             value={durationMinutes}
             onChange={(e) => setDurationMinutes(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
+            className="w-full px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-stone-600 dark:text-stone-300 mb-1">
+          <label className="block t-small font-medium text-stone-600 dark:text-stone-300 mb-1">
             {t('legal_depth_hourly_rate', language)}
           </label>
           <input
@@ -263,7 +262,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
             step={500}
             value={hourlyRateDzd}
             onChange={(e) => setHourlyRateDzd(Number(e.target.value))}
-            className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
+            className="w-full px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
           />
         </div>
 
@@ -284,11 +283,11 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder={t('legal_depth_time_desc_placeholder', language)}
-            className="w-full px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
+            className="w-full px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
           />
         </div>
 
-        <label className="flex items-center gap-2 text-xs text-stone-700 dark:text-stone-300 cursor-pointer pb-1.5">
+        <label className="flex items-center gap-2 t-small text-stone-700 dark:text-stone-300 cursor-pointer pb-1.5">
           <input
             type="checkbox"
             checked={isBillable}
@@ -306,7 +305,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
           <button
             type="button"
             onClick={handleSelectAllUnbilled}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-stone-700 dark:text-stone-200 hover:text-emerald-700 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 t-small font-medium text-stone-700 dark:text-stone-200 hover:text-emerald-700 whitespace-nowrap shrink-0"
           >
             {selectedIds.length > 0 && selectedIds.length === unbilledEntries.length ? (
               <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><CheckSquare size={16} strokeWidth={2} aria-hidden="true" /></span>
@@ -318,7 +317,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
 
           <div className="flex flex-wrap items-center gap-2">
             {(taxCtx.isIfu || taxCtx.isExonere) ? (
-              <span className="px-2.5 py-1.5 text-xs rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">
+              <span className="px-2.5 py-1.5 t-small rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">
                 {taxCtx.shortBadge} · TVA 0%
               </span>
             ) : (
@@ -326,7 +325,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
                 aria-label="TVA"
                 value={effectiveTvaRate}
                 onChange={(e) => setTvaRate(Number(e.target.value) as 0 | 9 | 19)}
-                className="px-2.5 py-1.5 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
+                className="px-2.5 py-1.5 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
               >
                 <option value={19}>TVA 19%</option>
                 <option value={9}>TVA 9%</option>
@@ -340,7 +339,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
               value={disbursementDzd || ''}
               onChange={(e) => setDisbursementDzd(Number(e.target.value) || 0)}
               placeholder={t('legal_depth_disbursements_placeholder', language)}
-              className="w-36 px-2.5 py-1.5 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
+              className="w-36 px-2.5 py-1.5 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
             />
 
             <select
@@ -349,7 +348,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
               onChange={(e) =>
                 setPaymentMethod(e.target.value as 'virement' | 'cheque' | 'especes' | 'baridimob')
               }
-              className="px-2.5 py-1.5 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
+              className="px-2.5 py-1.5 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
             >
               <option value="virement">Virement bancaire</option>
               <option value="cheque">Chèque</option>
@@ -374,7 +373,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
 
         {/* Time Entries Table */}
         <div className="overflow-x-auto border border-stone-200 dark:border-stone-800 rounded-lg">
-          <table className="w-full text-xs text-left rtl:text-right">
+          <table className="w-full t-small text-left rtl:text-right">
             <thead className="bg-stone-50 dark:bg-stone-800/70 text-stone-500 dark:text-stone-400 border-b border-stone-200 dark:border-stone-800">
               <tr>
                 <th className="py-2 px-3 w-8" />
@@ -414,7 +413,7 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
                           className="rounded border-stone-300 text-emerald-700"
                         />
                       </td>
-                      <td className="py-2 px-3 font-mono tabular-nums text-stone-600 dark:text-stone-300">
+                      <td className="py-2 px-3 tabular-nums text-stone-600 dark:text-stone-300">
                         {entry.entryDate}
                       </td>
                       <td className="py-2 px-3 text-stone-700 dark:text-stone-200">
@@ -423,13 +422,13 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
                       <td className="py-2 px-3 text-stone-900 dark:text-stone-100">
                         {entry.description}
                       </td>
-                      <td className="py-2 px-3 text-right font-mono tabular-nums">
+                      <td className="py-2 px-3 text-right tabular-nums">
                         {entry.durationMinutes} min
                       </td>
-                      <td className="py-2 px-3 text-right font-mono tabular-nums font-medium text-stone-900 dark:text-stone-100">
+                      <td className="py-2 px-3 text-right tabular-nums font-medium text-stone-900 dark:text-stone-100">
                         {formatMoney(amountDzd, businessCurrency)}
                       </td>
-                      <td className="py-2 px-3 text-xs">
+                      <td className="py-2 px-3 t-small">
                         <span
                           className={
                             entry.isBilled
@@ -469,18 +468,18 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
         {/* Generated Fee Invoices List */}
         {feeInvoices.length > 0 && (
           <div className="pt-2 space-y-2">
-            <h4 className="text-xs font-semibold text-stone-600 dark:text-stone-300">
+            <h4 className="t-small font-semibold text-stone-600 dark:text-stone-300">
               {t('legal_depth_recent_invoices_heading', language)}
             </h4>
             <div className="divide-y divide-stone-200 dark:divide-stone-800 border border-stone-200 dark:border-stone-800 rounded-lg">
               {feeInvoices.slice(0, 6).map((inv) => (
                 <div
                   key={inv.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 t-small"
                 >
                   <div className="flex items-center gap-2.5">
                     <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)] dark:text-[var(--ok-fg)]"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                    <span className="font-mono font-semibold text-stone-900 dark:text-stone-100">
+                    <span className="tabular-nums font-semibold text-stone-900 dark:text-stone-100">
                       {inv.invoiceNumber}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -492,14 +491,14 @@ export const LegalTimeBillingPanel: React.FC<LegalTimeBillingPanelProps> = ({
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono font-semibold tabular-nums text-stone-900 dark:text-stone-100">
+                    <span className="font-semibold tabular-nums text-stone-900 dark:text-stone-100">
                       {formatMoney(inv.totalTtcDzd, businessCurrency)}
                     </span>
                     <span
                       className={
                         inv.status === 'Paid'
-                          ? 'text-[11px] font-medium text-emerald-700 dark:text-emerald-400'
-                          : 'text-[11px] font-medium text-amber-700 dark:text-amber-400'
+                          ? 't-small font-medium text-emerald-700 dark:text-emerald-400'
+                          : 't-small font-medium text-amber-700 dark:text-amber-400'
                       }
                     >
                       {inv.status}

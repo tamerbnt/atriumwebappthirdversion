@@ -527,8 +527,8 @@ export const MedicalAgendaView: React.FC<any> = () => {
         renderCell: (a) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${getStatusBadge(
-              a.status
-            )}`}
+ a.status
+ )}`}
           >
             {a.status}
           </span>
@@ -607,10 +607,10 @@ export const MedicalAgendaView: React.FC<any> = () => {
                   data-sq-border="none"
                   onClick={() => setSlotIntervalMinutes(interval)}
                   className={`px-2 py-1 tabular-nums t-small font-semibold transition-all cursor-pointer ${
-                    slotIntervalMinutes === interval
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
-                  }`}
+ slotIntervalMinutes === interval
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
+ }`}
                 >
                   {interval}m
                 </button>
@@ -891,8 +891,8 @@ export const MedicalAgendaView: React.FC<any> = () => {
                                 data-sq="ctl"
                                 data-sq-border="none"
                                 className={`h-full p-2 flex flex-col justify-between transition-all ${getStatusBadge(
-                                  matchApt.status
-                                )}`}
+ matchApt.status
+ )}`}
                               >
                                 <button
                                   type="button"

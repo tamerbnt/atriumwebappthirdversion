@@ -1,14 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Calculator,
-  Scale,
-  Gavel,
-  CalendarDays,
-  Landmark,
-  CheckCircle2,
-  Plus,
-  RefreshCw,
-} from 'lucide-react';
+import { Calculator, Scale, Gavel, Landmark, CheckCircle2, Plus, RefreshCw } from 'lucide-react';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { BeadTabs } from '../../ui/live/BeadTabs';
@@ -385,7 +376,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
           />
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-stone-500 tabular-nums">
+        <div className="flex items-center gap-3 t-small text-stone-500 tabular-nums">
           <span>G50 Net Portfolio: {formatMoney(booksSummary.aggregateG50DueDzd, businessCurrency)}</span>
           <span aria-hidden="true">·</span>
           <span>{bailiffActs.length} Huissier</span>
@@ -412,63 +403,63 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={g50ClientName}
               onChange={(e) => setG50ClientName(e.target.value)}
               placeholder={t('legal_depth_client_entity_placeholder', language)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100"
             />
             <input
               type="text"
               value={g50ClientNif}
               onChange={(e) => setG50ClientNif(e.target.value)}
               placeholder="NIF (15 chiffres)"
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
             />
             <input
               type="month"
               value={g50Period}
               onChange={(e) => setG50Period(e.target.value)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 font-mono"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 text-stone-900 dark:text-stone-100 tabular-nums"
             />
             <AtriumButton type="submit" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
               {t('legal_depth_save_g50_btn', language)} ({formatMoney(g50Preview.totalG50DueCentimes / 100, businessCurrency)})
             </AtriumButton>
 
             <div>
-              <label className="block text-[11px] text-stone-500 mb-1">TVA Collectée ({businessCurrency})</label>
+              <label className="block t-small text-stone-500 mb-1">TVA Collectée ({businessCurrency})</label>
               <input
                 type="number"
                 min={0}
                 value={g50TvaCollectee}
                 onChange={(e) => setG50TvaCollectee(Number(e.target.value) || 0)}
-                className="w-full px-3 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
+                className="w-full px-3 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-stone-500 mb-1">TVA Déductible ({businessCurrency})</label>
+              <label className="block t-small text-stone-500 mb-1">TVA Déductible ({businessCurrency})</label>
               <input
                 type="number"
                 min={0}
                 value={g50TvaDeductible}
                 onChange={(e) => setG50TvaDeductible(Number(e.target.value) || 0)}
-                className="w-full px-3 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
+                className="w-full px-3 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-stone-500 mb-1">IRG Salaires ({businessCurrency})</label>
+              <label className="block t-small text-stone-500 mb-1">IRG Salaires ({businessCurrency})</label>
               <input
                 type="number"
                 min={0}
                 value={g50Irg}
                 onChange={(e) => setG50Irg(Number(e.target.value) || 0)}
-                className="w-full px-3 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
+                className="w-full px-3 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-[11px] text-stone-500 mb-1">Acompte IBS / Précompte ({businessCurrency})</label>
+              <label className="block t-small text-stone-500 mb-1">Acompte IBS / Précompte ({businessCurrency})</label>
               <input
                 type="number"
                 min={0}
                 value={g50Ibs}
                 onChange={(e) => setG50Ibs(Number(e.target.value) || 0)}
-                className="w-full px-3 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
+                className="w-full px-3 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-950 tabular-nums"
               />
             </div>
           </form>
@@ -479,17 +470,17 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               {clientLedgers.map((book) => (
                 <div
                   key={book.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
+                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 t-small"
                 >
                   <div>
-                    <span className="font-mono font-semibold">{book.dossierCode}</span>
+                    <span className="tabular-nums font-semibold">{book.dossierCode}</span>
                     <span className="mx-2 text-stone-400">·</span>
                     <span className="font-medium text-stone-900 dark:text-stone-100">{book.clientName}</span>
                     <span className="mx-2 text-stone-400">·</span>
-                    <span className="font-mono text-stone-500">{book.fiscalPeriod}</span>
+                    <span className="tabular-nums text-stone-500">{book.fiscalPeriod}</span>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="font-mono font-semibold tabular-nums">
+                    <span className="font-semibold tabular-nums">
                       G50 Net: {formatMoney(book.totalG50DueCentimes / 100, businessCurrency)}
                     </span>
                     <button
@@ -503,11 +494,11 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                           version: (book.version || 1) + 1,
                         })
                       }
-                      className={`px-2.5 py-1 rounded text-xs font-medium whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
-                        book.liasseReady
-                          ? 'bg-emerald-600 text-white'
-                          : 'border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200'
-                      }`}
+                      className={`px-2.5 py-1 rounded t-small font-medium whitespace-nowrap shrink-0 disabled:opacity-40 disabled:cursor-not-allowed ${
+ book.liasseReady
+ ? 'bg-emerald-600 text-white'
+ : 'border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-200'
+ }`}
                     >
                       {book.liasseReady ? 'Liasse DGI Prête' : 'Marquer Liasse Prête'}
                     </button>
@@ -543,13 +534,13 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={recipientName}
               onChange={(e) => setRecipientName(e.target.value)}
               placeholder={t('legal_depth_bailiff_recipient', language)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
             />
             <input
               type="date"
               value={serviceDate}
               onChange={(e) => setServiceDate(e.target.value)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 font-mono"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
             />
             <LabelSelect
               field="BailiffCpcaRecourse"
@@ -571,7 +562,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={bailiffName}
               onChange={(e) => setBailiffName(e.target.value)}
               placeholder="Nom de l'Huissier"
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
             />
             <LabelSelect
               field="BailiffServiceMode"
@@ -594,7 +585,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={bailiffFeeDzd}
               onChange={(e) => setBailiffFeeDzd(Number(e.target.value) || 0)}
               placeholder={`Émoluments (${businessCurrency})`}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
             />
             <AtriumButton type="submit" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
               {t('legal_depth_log_bailiff_btn', language)}
@@ -605,15 +596,15 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
           {bailiffActs.length > 0 && (
             <div className="divide-y divide-stone-200 dark:divide-stone-800 border border-stone-200 dark:border-stone-800 rounded-lg">
               {bailiffActs.map((act) => (
-                <div key={act.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs">
+                <div key={act.id} className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 t-small">
                   <div>
-                    <span className="font-mono font-semibold">{act.actNumber}</span>
+                    <span className="tabular-nums font-semibold">{act.actNumber}</span>
                     <span className="mx-2 text-stone-400">·</span>
                     <span>{act.recipientName}</span>
                     <span className="mx-2 text-stone-400">·</span>
                     <span className="text-stone-500">{act.serviceDate} ({act.serviceMode})</span>
                   </div>
-                  <div className="flex items-center gap-3 font-mono tabular-nums">
+                  <div className="flex items-center gap-3 tabular-nums">
                     <span>{formatMoney(act.feeCentimes / 100, businessCurrency)}</span>
                     {act.linkedCpcaDeadlineId && (
                       <span className="text-emerald-700 dark:text-emerald-400 font-sans font-medium">
@@ -637,21 +628,21 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={arbClaimant}
               onChange={(e) => setArbClaimant(e.target.value)}
               placeholder={t('legal_depth_arb_claimant', language)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
             />
             <input
               type="text"
               value={arbRespondent}
               onChange={(e) => setArbRespondent(e.target.value)}
               placeholder={t('legal_depth_arb_respondent', language)}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
             />
             <input
               type="text"
               value={arbSeat}
               onChange={(e) => setArbSeat(e.target.value)}
               placeholder="Siège (Alger / Paris / Genève)"
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
             />
             <input
               type="number"
@@ -659,7 +650,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
               value={arbAmountDzd}
               onChange={(e) => setArbAmountDzd(Number(e.target.value) || 0)}
               placeholder={`Montant en litige (${businessCurrency})`}
-              className="px-3 py-2 text-xs rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
+              className="px-3 py-2 t-small rounded-lg border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
             />
             <AtriumButton type="submit" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
               {t('legal_depth_open_arb_btn', language)}
@@ -672,17 +663,17 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
             return (
               <div
                 key={arb.id}
-                className="border border-stone-200 dark:border-stone-800 rounded-lg p-3 space-y-2.5 text-xs"
+                className="border border-stone-200 dark:border-stone-800 rounded-lg p-3 space-y-2.5 t-small"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <span className="font-mono font-semibold">{arb.caseCode}</span>
+                    <span className="tabular-nums font-semibold">{arb.caseCode}</span>
                     <span className="mx-2 text-stone-400">·</span>
                     <span className="font-medium">{arb.claimantName} c/ {arb.respondentName}</span>
                     <span className="mx-2 text-stone-400">·</span>
                     <span className="text-stone-500">{arb.arbitrationSeat} ({arb.rulesFramework})</span>
                   </div>
-                  <span className="font-mono tabular-nums font-semibold">
+                  <span className="tabular-nums font-semibold">
                     {prog.completedCount}/{prog.totalCount} jalons ({prog.progressPercent}%)
                   </span>
                 </div>
@@ -713,16 +704,16 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                         });
                       }}
                       className={`p-2 rounded border text-left transition-colors ${
-                        ms.status === 'done'
-                          ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
-                          : 'border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300'
-                      }`}
+ ms.status === 'done'
+ ? 'border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-300'
+ : 'border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-300'
+ }`}
                     >
                       <div className="flex items-center gap-1 font-medium">
                         <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
                         <span className="truncate">{ms.label}</span>
                       </div>
-                      <div className="font-mono text-[11px] opacity-75 mt-0.5">{ms.targetDate}</div>
+                      <div className="tabular-nums t-small opacity-75 mt-0.5">{ms.targetDate}</div>
                     </button>
                   ))}
                 </div>
@@ -736,12 +727,11 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           {/* CARPA Bank Statement Reconciliation & Escrow PIN Hash Setup */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)] dark:text-[var(--ok-fg)]"><Landmark size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+            <h4 className="t-small font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-2">
               {t('legal_depth_carpa_reconcil_heading', language)}
             </h4>
             {escrowAccounts.length === 0 ? (
-              <div className="text-xs text-stone-400 p-4 border border-stone-200 dark:border-stone-800 rounded-lg">
+              <div className="t-small text-stone-400 p-4 border border-stone-200 dark:border-stone-800 rounded-lg">
                 {t('legal_depth_no_escrow', language)}
               </div>
             ) : (
@@ -750,7 +740,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                 return (
                   <div
                     key={acc.id}
-                    className="border border-stone-200 dark:border-stone-800 rounded-lg p-3 space-y-2 text-xs"
+                    className="border border-stone-200 dark:border-stone-800 rounded-lg p-3 space-y-2 t-small"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-semibold text-stone-900 dark:text-stone-100">
@@ -758,8 +748,8 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                       </span>
                       <span
                         className={`font-medium tabular-nums ${
-                          recon.isReconciled ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
-                        }`}
+ recon.isReconciled ? 'text-emerald-700 dark:text-emerald-400' : 'text-amber-700 dark:text-amber-400'
+ }`}
                       >
                         {recon.statusLabel} ({formatMoney(recon.varianceCentimes / 100, businessCurrency)})
                       </span>
@@ -772,7 +762,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                           value={stmtDrafts[acc.id] ?? String(acc.bankStatementBalanceDzd ?? acc.currentBalanceDzd)}
                           onChange={(e) => setStmtDrafts((p) => ({ ...p, [acc.id]: e.target.value }))}
                           placeholder="Solde relevé bancaire"
-                          className="flex-1 px-2 py-1 text-xs rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
+                          className="flex-1 px-2 py-1 t-small rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
                         />
                         <AtriumButton
                           size="sm"
@@ -796,7 +786,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                           value={pinDrafts[acc.id] ?? ''}
                           onChange={(e) => setPinDrafts((p) => ({ ...p, [acc.id]: e.target.value }))}
                           placeholder="Définir PIN Titulaire"
-                          className="flex-1 px-2 py-1 text-xs rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+                          className="flex-1 px-2 py-1 t-small rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
                         />
                         <AtriumButton
                           size="sm"
@@ -817,8 +807,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
           {/* Judicial & Religious Holiday Calendar */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)] dark:text-[var(--ok-fg)]"><CalendarDays size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+              <h4 className="t-small font-semibold text-stone-700 dark:text-stone-200 flex items-center gap-2">
                 {t('legal_depth_holiday_calendar_title', language)}
               </h4>
               {!isReadOnlyAuditor && (
@@ -838,14 +827,14 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
                 type="date"
                 value={newHolidayDate}
                 onChange={(e) => setNewHolidayDate(e.target.value)}
-                className="px-2.5 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 font-mono"
+                className="px-2.5 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 tabular-nums"
               />
               <input
                 type="text"
                 value={newHolidayLabel}
                 onChange={(e) => setNewHolidayLabel(e.target.value)}
                 placeholder={t('legal_depth_holiday_label_ph', language)}
-                className="flex-1 px-2.5 py-1.5 text-xs rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
+                className="flex-1 px-2.5 py-1.5 t-small rounded border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800"
               />
               <AtriumButton type="submit" size="sm" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
                 {t('add', language)}
@@ -854,16 +843,16 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
             )}
             <div className="max-h-52 overflow-y-auto divide-y divide-stone-100 dark:divide-stone-800 border border-stone-200 dark:border-stone-800 rounded-lg">
               {holidays.map((h) => (
-                <div key={h.id} className="flex items-center justify-between px-3 py-1.5 text-xs">
+                <div key={h.id} className="flex items-center justify-between px-3 py-1.5 t-small">
                   <div>
-                    <span className="font-mono font-medium mr-2">{h.holidayDate}</span>
+                    <span className="tabular-nums font-medium mr-2">{h.holidayDate}</span>
                     <span className="text-stone-700 dark:text-stone-200">{h.label}</span>
                   </div>
                   {!isReadOnlyAuditor && (
                   <button
                     type="button"
                     onClick={() => onDeleteHoliday(h.id)}
-                    className="text-stone-400 hover:text-red-600 text-[11px]"
+                    className="text-stone-400 hover:text-red-600 t-small"
                   >
                     {t('delete', language)}
                   </button>

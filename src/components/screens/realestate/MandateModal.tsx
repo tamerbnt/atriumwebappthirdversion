@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { X, FileText, CheckCircle, Calculator, ShieldCheck, AlertTriangle, ChevronDown } from 'lucide-react';
+import { X, CheckCircle, Calculator, ShieldCheck, AlertTriangle, ChevronDown } from 'lucide-react';
 import { formatDisclosureSummary } from '../../../utils/modalDisclosure';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
@@ -282,7 +282,6 @@ export const MandateModal: React.FC<MandateModalProps> = ({
       <div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full max-h-[92dvh] overflow-hidden flex flex-col bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)]">
         <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-4">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></div>
             <div>
               <h2 className="t-dialog font-semibold">Nouveau Mandat d&apos;Agence (Décret 09-18)</h2>
             </div>

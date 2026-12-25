@@ -1,11 +1,5 @@
 import React, { useEffect } from 'react';
-import {
-  X,
-  Calendar,
-  Check,
-  AlertTriangle,
-  ChevronDown,
-} from 'lucide-react';
+import { X, Check, AlertTriangle, ChevronDown } from 'lucide-react';
 import { MedicalAppointmentSlot, MedicalPractitioner, MedicalPatient } from '../../../types';
 import { Button, notifyModalValidationError } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
@@ -160,9 +154,6 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
 			<div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
         <div className="shrink-0 px-6 py-4 flex items-center justify-between bg-[var(--panel)]">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[#0D9488]/15 text-[#0D9488] flex items-center justify-center font-semibold">
-              <Calendar size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-card font-semibold text-[var(--ink)]">Nouveau Rendez-vous Médical</h2>
           </div>
           <button

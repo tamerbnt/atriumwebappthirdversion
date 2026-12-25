@@ -241,7 +241,7 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
               data-no-liquid="true"
               data-testid="category-showcase-back-btn"
               onClick={onClose}
-              className="h-10 px-4 rounded-full inline-flex items-center gap-1.5 text-[14px] font-medium text-[#FAF5F0]/85 hover:text-[#FAF5F0] bg-[#100D0B]/65 hover:bg-white/12 border border-white/12 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="h-10 px-4 rounded-full inline-flex items-center gap-1.5 t-body font-medium text-[#FAF5F0]/85 hover:text-[#FAF5F0] bg-[#100D0B]/65 hover:bg-white/12 border border-white/12 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.45)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               <ChevronLeft
                 size={16}
@@ -322,8 +322,8 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
                       objectPosition: details.showcaseMeta.objectPosition || '50% 25%',
                     }}
                     className={`absolute inset-0 w-full h-full object-cover ${
-                      isPhotoLoaded ? 'opacity-100' : 'opacity-0 transition-opacity duration-200'
-                    }`}
+ isPhotoLoaded ? 'opacity-100' : 'opacity-0 transition-opacity duration-200'
+ }`}
                   />
                 )}
               </motion.div>
@@ -367,10 +367,10 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
                 transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 className="flex flex-col items-center gap-3 max-w-3xl"
               >
-                <h1 className="text-[clamp(2.1rem,4.8vw,3.85rem)] font-semibold tracking-[-0.035em] leading-[1.04] text-[#FAF5F0] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
+                <h1 className="t-hero text-[#FAF5F0] drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]">
                   {title}
                 </h1>
-                <p className="text-[clamp(1rem,1.6vw,1.25rem)] font-normal leading-[1.45] text-[#FAF5F0]/88 max-w-[44ch] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
+                <p className="t-unit font-normal text-[#FAF5F0]/88 max-w-[44ch] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
                   {promiseLine}
                 </p>
               </motion.div>
@@ -386,7 +386,7 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
             >
               <h2
                 id="showcase-included-heading"
-                className="text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold tracking-[-0.025em] text-[#FAF5F0]"
+                className="t-page text-[#FAF5F0]"
               >
                 {includedHeading}
               </h2>
@@ -404,7 +404,7 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
                     >
                       <Check size={17} strokeWidth={2.5} />
                     </span>
-                    <span className="text-[16px] font-medium leading-[1.4] text-[#FAF5F0]/92">
+                    <span className="t-pod font-medium leading-[1.4] text-[#FAF5F0]/92">
                       {coreMod.label[language] || coreMod.label.en}
                     </span>
                   </li>
@@ -413,16 +413,16 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
 
               {details.addonModules.length > 0 && (
                 <div className="pt-10 border-t border-white/[0.08] flex flex-col gap-7">
-                  <h3 className="text-[15px] font-medium text-[#FAF5F0]/55">
+                  <h3 className="t-card font-medium text-[#FAF5F0]/55">
                     {optionalHeading}
                   </h3>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-5">
                     {details.addonModules.slice(0, 6).map((mod) => (
                       <li key={mod.id} className="flex flex-col gap-1">
-                        <span className="text-[15px] font-medium text-[#FAF5F0]/86 leading-snug">
+                        <span className="t-card font-medium text-[#FAF5F0]/86 leading-snug">
                           {mod.label[language] || mod.label.en}
                         </span>
-                        <span className="text-[13px] text-[#FAF5F0]/48 leading-relaxed line-clamp-1">
+                        <span className="t-label text-[#FAF5F0]/48 leading-relaxed line-clamp-1">
                           {mod.description[language] || mod.description.en}
                         </span>
                       </li>
@@ -439,7 +439,7 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
             >
               <h2
                 id="showcase-trades-heading"
-                className="text-[clamp(1.35rem,2.2vw,1.75rem)] font-semibold tracking-[-0.025em] text-[#FAF5F0]"
+                className="t-page text-[#FAF5F0]"
               >
                 {builtForHeading}
               </h2>
@@ -450,9 +450,9 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
                   return (
                     <li
                       key={trade.id}
-                      className={`flex items-center gap-2 min-w-0 text-[15px] leading-snug ${
-                        comingSoon ? 'text-[#FAF5F0]/48' : 'text-[#FAF5F0]/84'
-                      }`}
+                      className={`flex items-center gap-2 min-w-0 t-card leading-snug ${
+ comingSoon ? 'text-[#FAF5F0]/48' : 'text-[#FAF5F0]/84'
+ }`}
                     >
                       <span className="truncate">
                         {trade.name[language] || trade.name.en}
@@ -509,7 +509,7 @@ export const CategoryShowcaseScreen: React.FC<CategoryShowcaseScreenProps> = ({
                   </div>
                 )}
 
-                <span className="text-[15px] font-medium text-[#FAF5F0]/88 truncate hidden sm:inline">
+                <span className="t-card font-medium text-[#FAF5F0]/88 truncate hidden sm:inline">
                   {title}
                 </span>
               </div>

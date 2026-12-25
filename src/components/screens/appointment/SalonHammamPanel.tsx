@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Sparkles, Users, AlertTriangle, Plus, CheckCircle2, Play, XCircle, Edit2, Trash2, CreditCard, Printer } from 'lucide-react';
+import { Sparkles, AlertTriangle, Plus, CheckCircle2, Play, XCircle, Edit2, Trash2, CreditCard, Printer } from 'lucide-react';
 import {
   selectCurrentBusinessConfigFromState,
   selectCurrentMembersFromState,
@@ -415,7 +415,6 @@ export const SalonHammamPanel: React.FC = React.memo(() => {
       >
         <div className="flex items-center justify-between pb-2 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h3 className="t-label font-semibold text-[var(--ink)]">
               {editingSessionId
                 ? isAr ? 'تعديل حجز الحمام' : isEn ? 'Edit Hammam Booking' : 'Modifier Séance Hammam'
@@ -582,10 +581,10 @@ export const SalonHammamPanel: React.FC = React.memo(() => {
                   type="button"
                   onClick={() => handleToggleAddon(addon.id)}
                   className={`px-2.5 py-1.5 rounded-lg t-cap font-medium transition-colors cursor-pointer ${
-                    active
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  }`}
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                 >
                   {addon.label} (+{formatMoney(addon.priceDzd, businessCurrency)})
                 </button>
@@ -645,7 +644,6 @@ export const SalonHammamPanel: React.FC = React.memo(() => {
       <div data-sq="card" className="p-4 bg-[var(--card)] space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h3 className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'جلسات الحمام والسبا' : isEn ? 'Hammam & Spa Cabin Sessions' : 'Planning Cabines Hammam & Spa'}
             </h3>

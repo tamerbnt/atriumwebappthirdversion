@@ -1,18 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
-import {
-  DollarSign,
-  Receipt,
-  CreditCard,
-  Banknote,
-  Building2,
-  CheckCircle2,
-  Clock,
-  Printer,
-  Send,
-  RotateCcw,
-  AlertCircle,
-  Wallet,
-} from 'lucide-react';
+import { DollarSign, Receipt, CreditCard, Building2, CheckCircle2, Clock, Printer, Send, RotateCcw, AlertCircle } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -964,21 +951,21 @@ export const MembershipFinanceView: React.FC<MembershipFinanceViewProps> = React
         renderCell: (tx) => (
           <span
             className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-              tx.status === 'Settled'
-                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                : tx.status === 'Reversed'
-                ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-                : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
-            }`}
+ tx.status === 'Settled'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : tx.status === 'Reversed'
+ ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+ : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+ }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                tx.status === 'Settled'
-                  ? 'bg-emerald-500'
-                  : tx.status === 'Reversed'
-                  ? 'bg-rose-500'
-                  : 'bg-amber-500'
-              }`}
+ tx.status === 'Settled'
+ ? 'bg-emerald-500'
+ : tx.status === 'Reversed'
+ ? 'bg-rose-500'
+ : 'bg-amber-500'
+ }`}
             />
             {getStatusLabel(tx.status)}
           </span>
@@ -993,12 +980,12 @@ export const MembershipFinanceView: React.FC<MembershipFinanceViewProps> = React
           <div className="tabular-nums">
             <span
               className={`tabular-nums t-label font-semibold block ${
-                tx.status === 'Reversed'
-                  ? 'line-through text-[var(--muted)]'
-                  : tx.direction === 'outflow'
-                  ? 'text-[var(--danger-fg)]'
-                  : 'text-[var(--ink)]'
-              }`}
+ tx.status === 'Reversed'
+ ? 'line-through text-[var(--muted)]'
+ : tx.direction === 'outflow'
+ ? 'text-[var(--danger-fg)]'
+ : 'text-[var(--ink)]'
+ }`}
             >
               {tx.direction === 'outflow' ? '-' : ''}
               {formatMoney(tx.amount, businessCurrency)}
@@ -1861,13 +1848,6 @@ export const MembershipFinanceView: React.FC<MembershipFinanceViewProps> = React
             className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] flex flex-col overflow-hidden"
           >
             <div className="shrink-0 flex items-center gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-rose-100 dark:bg-rose-950 text-rose-600 flex items-center justify-center shrink-0"
-              >
-                <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <div className="min-w-0">
                 <h3 className="t-card font-semibold text-[var(--ink)]">
                   {isAr ? 'استرجاع أو إلغاء الدفعة' : isEn ? 'Refund or Void Payment' : 'Rembourser ou Annuler'}

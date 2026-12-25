@@ -1,16 +1,5 @@
 import React, { useState } from 'react';
-import {
-  X,
-  FileSpreadsheet,
-  Activity,
-  AlertTriangle,
-  CheckCircle2,
-  Calendar,
-  User,
-  Plus,
-  Stethoscope,
-  Microscope,
-} from 'lucide-react';
+import { X, CheckCircle2, Plus, Microscope } from 'lucide-react';
 import { MedicalLabRecord, MedicalPatient, MedicalPractitioner } from '../../../types';
 import { Button, notifyModalValidationError } from '@/atrium/core';
 import { showToast, useAtriumActions } from '../../../services/store';
@@ -154,7 +143,6 @@ export const MedicalLabViewerModal: React.FC<MedicalLabViewerModalProps> = ({ is
 				<div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
 <div className="shrink-0 px-6 py-4 flex items-center justify-between bg-[var(--atr-pop)]">
 <div className="flex items-center gap-3 min-w-0">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[#0D9488]/15 text-[#0D9488] flex items-center justify-center font-semibold shrink-0"><Microscope size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <div className="flex items-center gap-2 flex-wrap min-w-0">
 <h2 className="t-dialog text-[var(--ink)] truncate">Dossier Biologique & Imagerie Médicale</h2>
 <span data-sq="ctl-sm" data-sq-border="none" className="t-cap tabular-nums px-2 py-0.5 bg-[var(--chip)] text-[var(--atr-ink-2)]">{patient.fullName}</span>

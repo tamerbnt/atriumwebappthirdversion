@@ -131,7 +131,7 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
     >
       {/* Top metadata row matching hero cards */}
       <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-1 min-w-0">
-        <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate min-w-0">
+        <h2 className="t-pod text-[var(--ink)] truncate min-w-0">
           {title || strings.historiqueTitle}
         </h2>
 
@@ -142,7 +142,7 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
                 type="button"
                 data-no-liquid="true"
                 onClick={resetFilters}
-                className="atr-setup-ghost rounded-full font-medium whitespace-nowrap cursor-pointer shrink-0 h-[32px] px-3.5 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                className="atr-setup-ghost rounded-full font-medium whitespace-nowrap cursor-pointer shrink-0 h-[32px] px-3.5 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
               >
                 {strings.historiqueReset}
               </button>
@@ -169,11 +169,11 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
                     {...triggerProps}
                     type="button"
                     data-no-liquid="true"
-                    className={`h-[36px] px-3 rounded-[10px] inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap cursor-pointer shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${
-                      open
-                        ? 'bg-[var(--hover)] text-[var(--ink)]'
-                        : 'bg-[rgba(118,118,128,0.11)] dark:bg-[rgba(118,118,128,0.24)] text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+                    className={`h-[36px] px-3 rounded-[10px] inline-flex items-center gap-1.5 t-label font-medium whitespace-nowrap cursor-pointer shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${
+ open
+ ? 'bg-[var(--hover)] text-[var(--ink)]'
+ : 'bg-[rgba(118,118,128,0.11)] dark:bg-[rgba(118,118,128,0.24)] text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                   >
                     <span>{l3(language, 'Plus', 'More', 'المزيد')}</span>
                     <ChevronDown
@@ -195,8 +195,8 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
         <div
           role="list"
           className={`divide-y divide-[var(--line)] min-w-0 ${
-            inHeroSlot ? 'flex-1 max-h-[240px] overflow-y-auto -mx-2 px-2' : ''
-          }`}
+ inHeroSlot ? 'flex-1 max-h-[240px] overflow-y-auto -mx-2 px-2' : ''
+ }`}
         >
           {visibleEvents.map((event, idx) => (
             <HomeKineticEventRow
@@ -212,8 +212,8 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
       ) : (
         <div
           className={`pt-2 min-h-[260px] flex flex-col ${
-            inHeroSlot ? 'flex-1 justify-center' : ''
-          }`}
+ inHeroSlot ? 'flex-1 justify-center' : ''
+ }`}
         >
           <KineticEmptyStateMotion motionKey={`history-empty-${activeFilter}-${language}`}>
             <EmptyState
@@ -258,7 +258,7 @@ export const HomeLiveHistoryPod: React.FC<HomeLiveHistoryPodProps> = ({
                   : Math.min(filteredEvents.length, prev + INCREMENT_STEP)
               )
             }
-            className="atr-setup-ghost rounded-full font-medium whitespace-nowrap cursor-pointer shrink-0 h-[32px] px-3.5 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+            className="atr-setup-ghost rounded-full font-medium whitespace-nowrap cursor-pointer shrink-0 h-[32px] px-3.5 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
           >
             {isShowingAll
               ? strings.historiqueShowLess

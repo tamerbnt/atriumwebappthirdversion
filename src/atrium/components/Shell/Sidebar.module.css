@@ -624,7 +624,7 @@
   pointer-events: none;
 }
 
-/* Badge: yellow pill #F5B83D with #1A1715 ink, 11px/600, padding 1 7, ends at 24px from edge */
+/* Badge: yellow pill #F5B83D with #1A1715 ink, 12px/600, padding 1 7, ends at 24px from edge */
 .badge {
   position: relative;
   z-index: 2;
@@ -636,9 +636,9 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-ui, sans-serif);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 15px;
+  line-height: 16px;
   font-variant-numeric: tabular-nums;
   background: var(--sb-badge-bg, #F5B83D);
   color: var(--sb-badge-fg, #1A1715);

@@ -327,14 +327,6 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
         {/* Top bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-[var(--s1,4px)] px-[var(--s3,12px)] pb-[var(--s2,8px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-            >
-              <FileText size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="t-pod text-[var(--ink)]">
               {viewMode === 'templates'
                 ? L('Document Templates', 'Modèles de documents', 'نماذج المستندات')
@@ -633,8 +625,8 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                         }
                         style={{ backgroundColor: hex }}
                         className={`w-7 h-7 rounded-[8px] flex items-center justify-center text-white cursor-pointer ${
-                          active ? 'ring-2 ring-offset-2 ring-[var(--text-1)]' : ''
-                        }`}
+ active ? 'ring-2 ring-offset-2 ring-[var(--text-1)]' : ''
+ }`}
                       >
                         {active && <Check size={16} strokeWidth={2} aria-hidden="true" />}
                       </button>
@@ -728,10 +720,10 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                                 })
                               }
                               className={`px-2 py-1 rounded-[8px] t-cap font-medium border cursor-pointer ${
-                                selected
-                                  ? 'bg-[var(--pri)] text-[var(--on-pri)] border-[var(--pri)]'
-                                  : 'bg-[var(--panel)] text-[var(--muted)] border-[var(--line)]'
-                              }`}
+ selected
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] border-[var(--pri)]'
+ : 'bg-[var(--panel)] text-[var(--muted)] border-[var(--line)]'
+ }`}
                             >
                               {isAr ? opt.ar : isFr ? opt.fr : opt.en}
                             </button>
@@ -762,10 +754,10 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                                 })
                               }
                               className={`px-2 py-1 rounded-[8px] t-cap font-medium border cursor-pointer ${
-                                selected
-                                  ? 'bg-[var(--hero)] text-[var(--hero-t)] border-[var(--hero)]'
-                                  : 'bg-[var(--panel)] text-[var(--muted)] border-[var(--line)]'
-                              }`}
+ selected
+ ? 'bg-[var(--hero)] text-[var(--hero-t)] border-[var(--hero)]'
+ : 'bg-[var(--panel)] text-[var(--muted)] border-[var(--line)]'
+ }`}
                             >
                               {isAr ? COLUMN_LABELS[col].ar : isFr ? COLUMN_LABELS[col].fr : COLUMN_LABELS[col].en}
                             </button>
@@ -887,7 +879,7 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
 
               <div dir="ltr" className="relative rounded-[14px] border border-[var(--atr-divider)] bg-white text-neutral-900 p-5 shadow-sm overflow-hidden min-h-[420px] flex flex-col justify-between gap-4">
                 {editorTemplate.watermarkText && (
-                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10 rotate-[-24deg] text-4xl font-black tracking-widest uppercase select-none">
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-10 rotate-[-24deg] t-hero font-black tracking-widest uppercase select-none">
                     {editorTemplate.watermarkText}
                   </div>
                 )}
@@ -907,18 +899,18 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                         />
                       )}
                       <div>
-                        <p className="text-sm font-bold text-neutral-900">
+                        <p className="t-body font-bold text-neutral-900">
                           {currentBusiness.displayName || currentBusiness.name}
                         </p>
                         {editorTemplate.showCompanyAddress && (
-                          <p className="text-[11px] text-neutral-600">
+                          <p className="t-small text-neutral-600">
                             {[currentBusiness.address, currentBusiness.phone, currentBusiness.email]
                               .filter(Boolean)
                               .join(' · ')}
                           </p>
                         )}
                         {previewLegalLines.length > 0 && (
-                          <p className="text-[10px] text-neutral-500 mt-1">
+                          <p className="t-small text-neutral-500 mt-1">
                             {previewLegalLines.map((l) => `${l.label}: ${l.value}`).join(' · ')}
                           </p>
                         )}
@@ -926,29 +918,29 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                     </div>
                     <div className="text-right">
                       <span
-                        className="text-xs font-bold uppercase tracking-wide"
+                        className="t-small font-bold uppercase tracking-wide"
                         style={{ color: editorTemplate.accentColor || '#E8643F' }}
                       >
                         {editorTemplate.name || editorTemplate.docType}
                       </span>
-                      <p className="text-[11px] font-mono text-neutral-500">N° XXXX-00001</p>
+                      <p className="t-small tabular-nums text-neutral-500">N° XXXX-00001</p>
                     </div>
                   </div>
 
                   {editorTemplate.headerNote && (
-                    <p className="text-[11px] text-neutral-600 italic mt-2">
+                    <p className="t-small text-neutral-600 italic mt-2">
                       {editorTemplate.headerNote}
                     </p>
                   )}
 
                   {editorTemplate.showClientFiscalIds && (
-                    <div className="mt-3 p-2.5 rounded bg-neutral-50 border border-neutral-200 text-[11px]">
+                    <div className="mt-3 p-2.5 rounded bg-neutral-50 border border-neutral-200 t-small">
                       <span className="font-semibold">Client :</span> —
                     </div>
                   )}
 
                   {/* Sample table */}
-                  <table className="w-full mt-3 text-[11px] border-collapse">
+                  <table className="w-full mt-3 t-small border-collapse">
                     <thead>
                       <tr className="border-b border-neutral-300 text-neutral-600">
                         <th className="py-1 text-left">Désignation</th>
@@ -996,7 +988,7 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                   </table>
 
                   {/* Totals summary */}
-                  <div className="mt-3 flex flex-col items-end text-[11px] gap-0.5 tabular-nums">
+                  <div className="mt-3 flex flex-col items-end t-small gap-0.5 tabular-nums">
                     <div>Total HT : <strong>{formatMoney(20000, businessCurrency)}</strong></div>
                     {!(ifuActive && editorTemplate.respectIfuZeroTva) ? (
                       <div>TVA (19%) : <strong>{formatMoney(3800, businessCurrency)}</strong></div>
@@ -1012,14 +1004,14 @@ export const DocumentTemplatesStudioPod: React.FC<DocumentTemplatesStudioPodProp
                   </div>
 
                   {editorTemplate.showAmountInWords && (
-                    <p className="mt-2 text-[10px] text-neutral-600">
+                    <p className="mt-2 t-small text-neutral-600">
                       Arrêté la présente pièce à la somme de : vingt mille dinars algériens.
                     </p>
                   )}
                 </div>
 
                 {/* Bottom QR / Stamp / Signature */}
-                <div className="pt-3 border-t border-neutral-200 flex items-end justify-between gap-2 text-[10px] text-neutral-600">
+                <div className="pt-3 border-t border-neutral-200 flex items-end justify-between gap-2 t-small text-neutral-600">
                   <div className="flex items-center gap-2">
                     {editorTemplate.showQr && <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><QrCode size={20} strokeWidth={1.8} aria-hidden="true" /></span>}
                     <span>{editorTemplate.footerNote}</span>

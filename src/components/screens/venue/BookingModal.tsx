@@ -1266,8 +1266,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <span>{t('venue_voucher_balance_due')}</span>
                 <span
                   className={`font-semibold tabular-nums ${
-                    balanceDue > 0 ? 'text-[var(--ink)]' : 'text-emerald-600'
-                  }`}
+ balanceDue > 0 ? 'text-[var(--ink)]' : 'text-emerald-600'
+ }`}
                 >
                   {formatCurrencyAmount(balanceDue, selectedUnit?.currency)}
                 </span>

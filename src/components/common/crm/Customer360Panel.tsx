@@ -580,7 +580,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
       : 'text-[var(--info-fg)]';
 
   const sectionHeadingCls =
-    'm-0 mb-2.5 text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]';
+    'm-0 mb-2.5 t-label font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]';
 
   return (
     <div data-testid="customer-360-panel" className="flex flex-col gap-6 sm:gap-8 select-text">
@@ -592,7 +592,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
           data-sq-border="none"
           className="p-4 rounded-2xl bg-[var(--warn-bg)] border border-[var(--warn-bdr)] space-y-3"
         >
-          <div className="flex items-start gap-2.5 text-[var(--warn-fg)] font-medium text-[13px] leading-[1.4]">
+          <div className="flex items-start gap-2.5 text-[var(--warn-fg)] font-medium t-label leading-[1.4]">
             <AlertTriangle size={16} strokeWidth={1.85} aria-hidden="true" className="shrink-0 mt-0.5" />
             <span>
               {duplicates[0].isSharedFamilyPhone
@@ -612,11 +612,11 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             {duplicates.slice(0, 3).map((dup) => (
               <div
                 key={dup.party.id}
-                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--panel)] text-[var(--ink)] text-[13.5px]"
+                className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[var(--panel)] text-[var(--ink)] t-label"
               >
                 <div className="min-w-0">
                   <span className="font-medium block truncate">{dup.party.displayName}</span>
-                  <span className="text-[12px] text-[var(--muted)] tabular-nums">
+                  <span className="t-cap text-[var(--muted)] tabular-nums">
                     {dup.reasons.join(' · ')}
                   </span>
                 </div>
@@ -640,38 +640,38 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
         <h3 className={sectionHeadingCls}>{L('Summary', 'Synthèse', 'ملخص')}</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Billed', 'Facturé', 'المفوتر')}</div>
-            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">{L('Billed', 'Facturé', 'المفوتر')}</div>
+            <div className="mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
               {summary.totalBilledDzd.toLocaleString('en-US')} DA
             </div>
           </div>
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Paid', 'Encaissé', 'المدفوع')}</div>
-            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] text-[var(--ok-fg)]">
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">{L('Paid', 'Encaissé', 'المدفوع')}</div>
+            <div className="mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] text-[var(--ok-fg)]">
               {summary.totalPaidDzd.toLocaleString('en-US')} DA
             </div>
           </div>
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Balance', 'Solde dû', 'الرصيد')}</div>
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">{L('Balance', 'Solde dû', 'الرصيد')}</div>
             <div
-              className={`mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] ${
-                summary.openBalanceDzd > 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--ink)]'
-              }`}
+              className={`mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] ${
+ summary.openBalanceDzd > 0 ? 'text-[var(--warn-fg)]' : 'text-[var(--ink)]'
+ }`}
             >
               {summary.openBalanceDzd.toLocaleString('en-US')} DA
             </div>
           </div>
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">
               {isRegulatedLocked
                 ? L('Prepaid Avoir', 'Avoir Prépayé', 'الرصيد المسبق')
                 : L('Wallet & Rewards', 'Avoir & Fidélité', 'المحفظة والمكافآت')}
             </div>
-            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+            <div className="mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
               {avoirDzd.toLocaleString('en-US')} DA
             </div>
             {!isRegulatedLocked && isRewardsActive && (
-              <div className="mt-0.5 text-[11.5px] text-[var(--muted)] tabular-nums truncate">
+              <div className="mt-0.5 t-small text-[var(--muted)] tabular-nums truncate">
                 +{promoCreditDzd.toLocaleString('en-US')} DA · {pointsAvail} pts
                 {activeTier ? ` · ${activeTier.name}` : ''}
                 {walletAvail.stampsCount > 0 || activeVouchersCount > 0
@@ -681,17 +681,17 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             )}
           </div>
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Open tasks', 'Relances', 'المهام')}</div>
-            <div className="mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">{L('Open tasks', 'Relances', 'المهام')}</div>
+            <div className="mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2]">
               {summary.openTasksCount}
             </div>
           </div>
           <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] text-[var(--ink)] px-4 py-3.5 border-0">
-            <div className="text-[12px] text-[var(--muted)] leading-[1.3]">{L('Loyalty score', 'Score RFM', 'تقييم RFM')}</div>
-            <div className={`mt-1 text-[17px] font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] inline-flex items-center gap-1.5 ${rfmTextCls}`}>
+            <div className="t-cap text-[var(--muted)] leading-[1.3]">{L('Loyalty score', 'Score RFM', 'تقييم RFM')}</div>
+            <div className={`mt-1 t-pod font-semibold tracking-[-0.02em] rtl:tracking-normal tabular-nums leading-[1.2] inline-flex items-center gap-1.5 ${rfmTextCls}`}>
               <span>{rfm.score}/100</span>
             </div>
-            <div className="mt-0.5 text-[11.5px] text-[var(--muted)] capitalize">
+            <div className="mt-0.5 t-small text-[var(--muted)] capitalize">
               {rfm.tier.replace('_', ' ')}
             </div>
           </div>
@@ -707,7 +707,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
           className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-4 space-y-4 border-0"
         >
           <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[14px]">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 t-body">
               <span className="font-medium text-[var(--ink)] tabular-nums">
                 {phoneNorm.valid && phoneNorm.e164
                   ? `${phoneNorm.e164} · ${phoneNorm.operator}`
@@ -721,7 +721,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             </div>
 
             {(activeParty.sharedPhoneGroup || summary.linkedVerticals.length > 0) && (
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-[var(--muted)]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 t-cap text-[var(--muted)]">
                 {activeParty.sharedPhoneGroup && (
                   <span>{L('Shared family line', 'Ligne familiale partagée', 'رقم عائلي مشترك')}</span>
                 )}
@@ -751,7 +751,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             <button
               type="button"
               onClick={() => setIsEmailPanelOpen(true)}
-              className="min-h-[40px] px-3.5 rounded-xl bg-[var(--card)] border-0 text-[13px] font-medium text-[var(--ink)] inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors"
+              className="min-h-[40px] px-3.5 rounded-xl bg-[var(--card)] border-0 t-label font-medium text-[var(--ink)] inline-flex items-center gap-2 hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer transition-colors"
             >
               <Mail size={15} strokeWidth={1.8} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
               <span>{L('Send email', 'Envoyer e-mail', 'إرسال بريد')}</span>
@@ -857,8 +857,8 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
 
           <div className="flex items-center justify-between gap-3 pt-3 border-t border-[var(--atr-divider)]">
             <div className="min-w-0">
-              <div className="text-[14px] text-[var(--ink)]">{L('Shared phone line', 'Téléphone partagé', 'رقم هاتف مشترك')}</div>
-              <div className="text-[12px] text-[var(--muted)]">{L('Keep family profiles separate', 'Séparer les fiches familiales', 'إبقاء ملفات العائلة منفصلة')}</div>
+              <div className="t-body text-[var(--ink)]">{L('Shared phone line', 'Téléphone partagé', 'رقم هاتف مشترك')}</div>
+              <div className="t-cap text-[var(--muted)]">{L('Keep family profiles separate', 'Séparer les fiches familiales', 'إبقاء ملفات العائلة منفصلة')}</div>
             </div>
             <LiveSwitch
               checked={Boolean(activeParty.sharedPhoneGroup)}
@@ -878,7 +878,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             {(activeParty.tags || []).map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] text-[12.5px] font-medium"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] t-cap font-medium"
               >
                 <Tag size={12} strokeWidth={1.85} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
                 <span>{tag}</span>
@@ -904,7 +904,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                   }
                 }}
                 placeholder={L('+ Add tag', '+ Tag / Seg.', '+ وسم')}
-                className="w-32 px-3 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] text-[12.5px] outline-none border-0 placeholder:text-[var(--muted)]"
+                className="w-32 px-3 py-1 rounded-full bg-[var(--card)] text-[var(--ink)] t-cap outline-none border-0 placeholder:text-[var(--muted)]"
               />
               {newTagInput.trim() && (
                 <Button type="button" tone="soft" size={28} onClick={handleAddTag}>
@@ -981,10 +981,10 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
               <div className="flex-1 min-w-0 space-y-3 w-full">
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[15px] font-semibold text-[var(--ink)] truncate">
+                    <span className="t-card font-semibold text-[var(--ink)] truncate">
                       {isAr ? previewTemplate.nameAr : isEn ? previewTemplate.name : previewTemplate.nameFr}
                     </span>
-                    <span className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium shrink-0 ${statusTextCls}`}>
+                    <span className={`inline-flex items-center gap-1.5 t-cap font-medium shrink-0 ${statusTextCls}`}>
                       <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                       {cardStatus === 'active'
                         ? L('Active', 'Active', 'نشطة')
@@ -995,12 +995,12 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                         : L('Draft', 'Brouillon', 'مسودة')}
                     </span>
                   </div>
-                  <div className="text-[12.5px] tabular-nums text-[var(--muted)]">
+                  <div className="t-cap tabular-nums text-[var(--muted)]">
                     #{previewNumber}
                     {issuedCard?.nfcUid ? ` · NFC ${issuedCard.nfcUid}` : ''}
                   </div>
                   {lastCardEvent && (
-                    <div className="text-[12px] text-[var(--muted)] truncate pt-0.5">
+                    <div className="t-cap text-[var(--muted)] truncate pt-0.5">
                       {L('Last event', 'Dernier événement', 'آخر حدث')}: {lastCardEvent.type} ·{' '}
                       {new Date(lastCardEvent.at).toLocaleDateString(isAr ? 'ar-DZ' : isEn ? 'en-US' : 'fr-FR')}
                     </div>
@@ -1114,7 +1114,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             />
           </div>
           <div className="flex items-center justify-between gap-3 py-3 border-b border-[var(--atr-divider)]">
-            <span className="text-[14px] text-[var(--ink)]">WhatsApp</span>
+            <span className="t-body text-[var(--ink)]">WhatsApp</span>
             <LiveSwitch
               checked={activeParty.consentWhatsapp && !activeParty.optOutAll}
               disabled={activeParty.optOutAll}
@@ -1129,7 +1129,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             />
           </div>
           <div className="flex items-center justify-between gap-3 py-3 border-b border-[var(--atr-divider)]">
-            <span className="text-[14px] text-[var(--ink)]">Email</span>
+            <span className="t-body text-[var(--ink)]">Email</span>
             <LiveSwitch
               checked={activeParty.consentEmail && !activeParty.optOutAll}
               disabled={activeParty.optOutAll}
@@ -1144,7 +1144,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
             />
           </div>
           <div className="flex items-center justify-between gap-3 py-3">
-            <span className="text-[14px] font-medium text-[var(--atr-danger)]">
+            <span className="t-body font-medium text-[var(--atr-danger)]">
               {L('Opt-out all', 'Refuser tout contact', 'حظر جميع الرسائل')}
             </span>
             <LiveSwitch
@@ -1193,7 +1193,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
           className="card bg-[var(--panel)] text-[var(--ink)] px-4 sm:px-5 py-1 border-0"
         >
           {summary.timeline.length === 0 ? (
-            <p className="py-8 text-center text-[13.5px] text-[var(--muted)] m-0">
+            <p className="py-8 text-center t-label text-[var(--muted)] m-0">
               {L(
                 'No cross-vertical interactions recorded yet.',
                 'Aucune interaction inter-modules enregistrée pour ce tiers.',
@@ -1212,7 +1212,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
               return (
                 <div
                   key={item.id}
-                  className="atr-cv-auto flex justify-between items-start gap-3 py-3.5 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35]"
+                  className="atr-cv-auto flex justify-between items-start gap-3 py-3.5 border-b last:border-b-0 border-[var(--atr-divider)] t-body leading-[1.35]"
                 >
                   <div className="flex items-start gap-2.5 min-w-0">
                     {isEmailComm && (
@@ -1239,9 +1239,9 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                           : item.title}
                       </div>
                       {item.subtitle && (
-                        <div className="text-[13px] text-[var(--muted)] truncate">{item.subtitle}</div>
+                        <div className="t-label text-[var(--muted)] truncate">{item.subtitle}</div>
                       )}
-                      <small className="block text-[12px] tabular-nums text-[var(--muted)] opacity-85">
+                      <small className="block t-cap tabular-nums text-[var(--muted)] opacity-85">
                         {timeLabel}
                         {item.vertical ? ` · ${item.vertical.replace('_', ' ')}` : ''}
                       </small>
@@ -1249,12 +1249,12 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
                   </div>
                   <div className="text-end shrink-0 space-y-0.5">
                     {item.amountDzd !== undefined && (
-                      <div className="font-medium tabular-nums text-[13.5px] text-[var(--ink)]">
+                      <div className="font-medium tabular-nums t-label text-[var(--ink)]">
                         {Math.round(item.amountDzd).toLocaleString('en-US')} DA
                       </div>
                     )}
                     {item.status && (
-                      <div className="text-[12px] text-[var(--muted)] capitalize">
+                      <div className="t-cap text-[var(--muted)] capitalize">
                         {item.status}
                       </div>
                     )}

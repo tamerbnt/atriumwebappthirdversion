@@ -358,7 +358,7 @@ export const PosHistoryView: React.FC = () => {
             <div className="font-semibold t-small text-[var(--ink)] truncate">
               {s.memberName || (isAr ? 'عميل مباشر' : isEn ? 'Walk-in Customer' : 'Client Comptoir')}
             </div>
-            <div className="t-cap text-[var(--muted)] truncate font-mono">
+            <div className="t-cap text-[var(--muted)] truncate tabular-nums">
               #{s.id.slice(-8)} · {s.cashierName || 'Caisse'}
             </div>
           </div>
@@ -395,8 +395,8 @@ export const PosHistoryView: React.FC = () => {
           return (
             <span
               className={`tabular-nums font-semibold t-small ${
-                isCompleted ? 'text-[var(--ink)]' : 'text-rose-600 dark:text-rose-400 line-through'
-              }`}
+ isCompleted ? 'text-[var(--ink)]' : 'text-rose-600 dark:text-rose-400 line-through'
+ }`}
             >
               {formatMoney(s.totalAmount || 0, businessCurrency)}
             </span>
@@ -413,12 +413,12 @@ export const PosHistoryView: React.FC = () => {
           return (
             <span
               className={`t-cap font-semibold px-2 py-0.5 rounded-md ${
-                st === 'Completed'
-                  ? SALE_PILL_OK
-                  : st === 'Refunded'
-                  ? SALE_PILL_WARN
-                  : SALE_PILL_DANGER
-              }`}
+ st === 'Completed'
+ ? SALE_PILL_OK
+ : st === 'Refunded'
+ ? SALE_PILL_WARN
+ : SALE_PILL_DANGER
+ }`}
             >
               {st === 'Completed'
                 ? isAr

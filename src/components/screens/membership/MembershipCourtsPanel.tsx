@@ -408,14 +408,14 @@ export const MembershipCourtsPanel: React.FC<{ language: string }> = ({ language
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
                       className={`px-2.5 py-0.5 rounded-full t-small font-semibold ${
-                        bk.status === 'Cancelled'
-                          ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
-                          : bk.status === 'Completed'
-                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                          : bk.status === 'CheckedIn'
-                          ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
-                      }`}
+ bk.status === 'Cancelled'
+ ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
+ : bk.status === 'Completed'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : bk.status === 'CheckedIn'
+ ? 'bg-sky-100 text-sky-800 dark:bg-sky-950/40 dark:text-sky-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
                     >
                       {bk.status}
                     </span>

@@ -1,14 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  ArrowDown,
-  ArrowUp,
-  Calendar,
-  ListChecks,
-  Plus,
-  Star,
-  Trash2,
-  X,
-} from 'lucide-react';
+import { ArrowDown, ArrowUp, Calendar, Plus, Star, Trash2, X } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -350,21 +341,18 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       className="p-4 bg-[var(--card)] space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ListChecks size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-          <h3 className="t-small font-semibold text-[var(--ink)]">
-            {lang === 'ar'
-              ? 'محتوى الأقسام المخصصة'
-              : lang === 'en'
-                ? 'Section Collections Content'
-                : 'Contenu des sections modulaires'}
-          </h3>
-        </div>
+        <h3 className="t-card font-semibold text-[var(--ink)]">
+          {lang === 'ar'
+            ? 'محتوى الأقسام المخصصة'
+            : lang === 'en'
+              ? 'Section Collections Content'
+              : 'Contenu des sections modulaires'}
+        </h3>
         {visibleTabs.length < tabOptions.length || showAllTabs ? (
           <button
             type="button"
             onClick={() => setShowAllTabs((prev) => !prev)}
-            className="text-[11px] font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
+            className="t-small font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
           >
             {showAllTabs
               ? lang === 'ar'
@@ -387,11 +375,11 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`px-2.5 py-1.5 rounded-[8px] border text-[11px] font-semibold transition-colors ${
-              activeTab === tab.id
-                ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
-                : 'border-[var(--atr-divider)] bg-[var(--chip)] text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
+            className={`px-2.5 py-1.5 rounded-[8px] border t-small font-semibold transition-colors ${
+ activeTab === tab.id
+ ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
+ : 'border-[var(--atr-divider)] bg-[var(--chip)] text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
           >
             {tab.label}
           </button>
@@ -400,7 +388,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Plans CRUD (max 4) */}
       {activeTab === 'plans' && (
-        <div className="space-y-2.5 text-xs">
+        <div className="space-y-2.5 t-small">
           <div className="space-y-1.5">
             {plans.map((p, idx) => (
               <div
@@ -409,7 +397,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
               >
                 <div className="min-w-0">
                   <div className="font-semibold truncate">{p.title}</div>
-                  <div className="text-[11px] text-[var(--muted)] tabular-nums">
+                  <div className="t-small text-[var(--muted)] tabular-nums">
                     {p.price} {p.currency || 'DZD'} / {s.monthlyLabel} ·{' '}
                     {p.yearlyPrice ?? Math.round(p.price * 0.8)} / {s.yearlyLabel}
                   </div>
@@ -551,7 +539,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Feature Cards Primary / Secondary CRUD */}
       {activeTab === 'featureCards' && (
-        <div className="space-y-2.5 text-xs">
+        <div className="space-y-2.5 t-small">
           <Segmented
             aria-label="Feature cards target"
             size="sm"
@@ -575,7 +563,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                   <div className="font-semibold truncate">
                     {c.title} {c.tag ? `· [${c.tag}]` : ''}
                   </div>
-                  <div className="text-[11px] text-[var(--muted)] truncate">{c.desc}</div>
+                  <div className="t-small text-[var(--muted)] truncate">{c.desc}</div>
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
                   <Button
@@ -682,7 +670,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Schedule Slots CRUD */}
       {activeTab === 'scheduleSlots' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {scheduleSlots.map((sl, idx) => (
             <div
               key={`${sl.day}-${idx}`}
@@ -769,7 +757,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Milestones CRUD */}
       {activeTab === 'milestones' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {milestones.map((m, idx) => (
             <div
               key={`${m.title}-${idx}`}
@@ -851,7 +839,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Testimonials CRUD */}
       {activeTab === 'testimonials' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {testimonials.map((t, idx) => (
             <div
               key={idx}
@@ -922,7 +910,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* FAQs CRUD */}
       {activeTab === 'faqs' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {faqs.map((f, idx) => (
             <div
               key={idx}
@@ -987,7 +975,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Logo Strip CRUD */}
       {activeTab === 'logoStrip' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           <div className="flex flex-wrap gap-1.5">
             {logoStrip.map((lbl, idx) => (
               <span
@@ -1039,7 +1027,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Blocked Calendar Days Toggle Grid */}
       {activeTab === 'blockedDays' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           <div className="flex items-center gap-1.5 text-[var(--muted)]">
             <Calendar size={20} strokeWidth={1.8} aria-hidden="true" />
             <span>Click days to block/unblock availability</span>
@@ -1060,11 +1048,11 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                       Array.from(next).sort((a, b) => a - b)
                     );
                   }}
-                  className={`h-8 rounded-[8px] font-bold border text-[11px] tabular-nums transition-colors ${
-                    isBlocked
-                      ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-300 line-through'
-                      : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
-                  }`}
+                  className={`h-8 rounded-[8px] font-bold border t-small tabular-nums transition-colors ${
+ isBlocked
+ ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-300 line-through'
+ : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+ }`}
                 >
                   {day}
                 </button>
@@ -1076,7 +1064,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Steps CRUD */}
       {activeTab === 'steps' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {steps.map((st, idx) => (
             <div
               key={`${st.title}-${idx}`}
@@ -1185,7 +1173,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Stats Band CRUD (max 4) */}
       {activeTab === 'stats' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {stats.map((st, idx) => (
             <div
               key={`${st.label}-${idx}`}
@@ -1298,7 +1286,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Price List / Rate Card CRUD */}
       {activeTab === 'priceRows' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {priceRows.map((row, idx) => (
             <div
               key={row.id || `${row.title}-${idx}`}
@@ -1306,7 +1294,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
             >
               <div className="min-w-0">
                 <div className="font-semibold truncate">{row.title}</div>
-                <div className="text-[11px] text-[var(--muted)] tabular-nums truncate">
+                <div className="t-small text-[var(--muted)] tabular-nums truncate">
                   {row.priceNumber || 0} {row.currency || 'DZD'}
                   {row.meta ? ` · ${row.meta}` : ''}
                 </div>
@@ -1415,7 +1403,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Gallery Text Captions CRUD */}
       {activeTab === 'galleryLabels' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           <div className="flex flex-wrap gap-1.5">
             {galleryLabels.map((lbl, idx) => (
               <span
@@ -1467,7 +1455,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Opening Hours Weekly Editor */}
       {activeTab === 'hours' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {HOURS_DAY_SPECS.map((spec) => {
             const currentHours = hours || {};
             const activeKey = currentHours[spec.primaryKey]
@@ -1508,7 +1496,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                   <span className="font-semibold">{dayLabel}</span>
                 </div>
                 {slot.closed ? (
-                  <span className="text-[11px] font-semibold text-rose-600 dark:text-rose-400">
+                  <span className="t-small font-semibold text-rose-600 dark:text-rose-400">
                     {s.closedDay}
                   </span>
                 ) : (
@@ -1517,14 +1505,14 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                       type="time"
                       value={slot.open || '09:00'}
                       onChange={(e) => updateDay({ open: e.target.value })}
-                      className="h-8 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--card)] text-[var(--ink)] text-xs tabular-nums"
+                      className="h-8 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--card)] text-[var(--ink)] t-small tabular-nums"
                     />
                     <span className="opacity-60">–</span>
                     <input
                       type="time"
                       value={slot.close || '18:00'}
                       onChange={(e) => updateDay({ close: e.target.value })}
-                      className="h-8 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--card)] text-[var(--ink)] text-xs tabular-nums"
+                      className="h-8 px-2 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--card)] text-[var(--ink)] t-small tabular-nums"
                     />
                   </div>
                 )}
@@ -1536,7 +1524,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
       {/* Vertical Map Pins CRUD (Properties, Neighborhoods, Hubs, Relay Zones, Emergency) */}
       {activeTab === 'mapPins' && (
-        <div className="space-y-2 text-xs">
+        <div className="space-y-2 t-small">
           {mapPins.map((pin, idx) => (
             <div
               key={pin.id || idx}
@@ -1546,7 +1534,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                 <div className="font-semibold truncate">
                   [{pin.pinKind}] {pin.label}
                 </div>
-                <div className="text-[11px] font-mono text-[var(--muted)]">
+                <div className="t-small tabular-nums text-[var(--muted)]">
                   {pin.lat.toFixed(4)}, {pin.lng.toFixed(4)}{' '}
                   {pin.address ? `· ${pin.address}` : ''}
                 </div>

@@ -1273,10 +1273,10 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
         renderCell: (a) => (
           <span
             className={`t-small font-semibold px-2 py-1 rounded-full inline-flex items-center gap-1 ${
-              a.isLocked
-                ? 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
-                : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-            }`}
+ a.isLocked
+ ? 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
           >
             {a.isLocked ? <Lock size={20} strokeWidth={1.8} aria-hidden="true" /> : <Unlock size={20} strokeWidth={1.8} aria-hidden="true" />}
             {a.isLocked ? (isAr ? 'مقفل' : 'Verrouillé') : isAr ? 'محرر' : 'Libéré'}
@@ -1765,7 +1765,7 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
                     className="p-4 bg-[var(--panel)] space-y-2"
                   >
                     {!esc.releasePinHash && (
-                      <p className="text-[11px] text-amber-700 dark:text-amber-300">
+                      <p className="t-small text-amber-700 dark:text-amber-300">
                         {isAr
                           ? 'يرجى تعيين رمز PIN للموثق من لوحة CARPA والأعياد أدناه قبل الإفراج.'
                           : 'Aucun PIN configuré — définissez le PIN titulaire dans le panneau CARPA & Jours Fériés ci-dessous avant le déblocage.'}
@@ -2341,7 +2341,6 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
               >
                 <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scale size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                     <h2 className="t-card font-semibold text-[var(--ink)] truncate">
                       {isAr
                         ? 'تسجيل قيد محاسبي مزدوج (SCF)'
@@ -2942,7 +2941,6 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
               >
                 <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><CreditCard size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                     <h2 className="t-card font-semibold text-[var(--ink)] truncate">
                       {isAr
                         ? 'قبض مبلغ نقدي مع طابع المادة 317'

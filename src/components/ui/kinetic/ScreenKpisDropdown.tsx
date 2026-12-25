@@ -125,7 +125,7 @@ export const ScreenHeaderPrimaryActionButton: React.FC<ScreenHeaderPrimaryAction
       data-guide-action={dataAction}
       onClick={(e) => onClick(e.currentTarget)}
       icon={icon ?? <Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
-      className="whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] text-[14px] font-semibold tracking-[-0.005em] [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75]"
+      className="whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px] px-[20px] gap-[8px] t-body font-semibold tracking-[-0.005em] [&_svg:not([data-sq-stroke])]:!w-[18px] [&_svg:not([data-sq-stroke])]:!h-[18px] [&_svg:not([data-sq-stroke])]:![stroke-width:1.75]"
     >
       {label}
     </AtriumButton>
@@ -186,11 +186,11 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={handleToggleOpen}
-        className={`relative inline-flex items-center justify-center gap-2 h-[44px] min-h-[44px] px-4 rounded-[12px] border text-[14px] font-medium tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--pri)] focus-visible:outline-offset-2 ${triggerActiveClasses}`}
+        className={`relative inline-flex items-center justify-center gap-2 h-[44px] min-h-[44px] px-4 rounded-[12px] border t-body font-medium tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--pri)] focus-visible:outline-offset-2 ${triggerActiveClasses}`}
       >
         <span>{buttonLabel}</span>
         {hasWarning && (
-          <span className="text-[13px] font-semibold leading-none text-[var(--warn-fg)] tabular-nums">
+          <span className="t-label font-semibold leading-none text-[var(--warn-fg)] tabular-nums">
             {warningBadgeCount}
           </span>
         )}
@@ -198,8 +198,8 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
           data-atr-chev=""
           aria-hidden="true"
           className={`inline-block w-[6px] h-[6px] border-e-[1.5px] border-b-[1.5px] border-current opacity-60 ms-0.5 transition-transform duration-150 ${
-            open ? '-rotate-[135deg] translate-y-[1.5px]' : 'rotate-45 -translate-y-[1.5px]'
-          }`}
+ open ? '-rotate-[135deg] translate-y-[1.5px]' : 'rotate-45 -translate-y-[1.5px]'
+ }`}
         />
       </button>
 
@@ -229,7 +229,7 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
         >
           {/* Borderless Header — exact calm reference scale */}
           <div className="flex items-baseline justify-between gap-3 px-2.5 pt-1 pb-2">
-            <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+            <span className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
               {headerTitle}
             </span>
             {hasActiveFilter && onReset && (
@@ -237,7 +237,7 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
                 type="button"
                 data-no-liquid="true"
                 onClick={handleReset}
-                className="text-[13px] font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-[6px] px-1 shrink-0"
+                className="t-label font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-[6px] px-1 shrink-0"
               >
                 {resetText}
               </button>
@@ -251,17 +251,17 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
               const content = (
                 <>
                   <div className="min-w-0 flex flex-col gap-0.5">
-                    <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14.5px] font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] truncate">
+                    <span className="t-row font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] truncate">
                       {row.label}
                     </span>
                     {(row.isActive || row.caption) && (
-                      <span className="text-[13px] font-normal leading-[1.3] text-[var(--muted)] truncate">
+                      <span className="t-label font-normal leading-[1.3] text-[var(--muted)] truncate">
                         {row.isActive ? row.filteredLabel || filteredText : row.caption}
                       </span>
                     )}
                   </div>
                   <span
-                    className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[22px] sm:text-[24px] font-semibold tracking-[-0.02em] leading-[1.15] tabular-nums shrink-0 ${colorClass}`}
+                    className={`t-kpi-m tabular-nums shrink-0 ${colorClass}`}
                   >
                     {row.value}
                   </span>
@@ -289,8 +289,8 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
                   aria-pressed={Boolean(row.isActive)}
                   onClick={() => handleRowClick(row)}
                   className={`w-full text-start rounded-[12px] px-2.5 py-2.5 transition-colors duration-150 cursor-pointer flex items-center justify-between gap-3 focus-visible:outline-2 focus-visible:outline-[var(--pri)] ${
-                    row.isActive ? 'bg-[var(--hover)]' : 'bg-transparent hover:bg-[var(--hover)]'
-                  }`}
+ row.isActive ? 'bg-[var(--hover)]' : 'bg-transparent hover:bg-[var(--hover)]'
+ }`}
                 >
                   {content}
                 </button>
@@ -305,17 +305,17 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
                   const content = (
                     <>
                       <div className="min-w-0 flex flex-col gap-0.5">
-                        <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] truncate">
+                        <span className="t-label font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] truncate">
                           {row.label}
                         </span>
                         {row.isActive && (
-                          <span className="text-[13px] font-normal leading-[1.3] text-[var(--muted)]">
+                          <span className="t-label font-normal leading-[1.3] text-[var(--muted)]">
                             {row.filteredLabel || filteredText}
                           </span>
                         )}
                       </div>
                       <span
-                        className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[22px] font-semibold tracking-[-0.02em] leading-[1.15] tabular-nums shrink-0 ${colorClass}`}
+                        className={`t-kpi-m font-semibold tracking-[-0.02em] leading-[1.15] tabular-nums shrink-0 ${colorClass}`}
                       >
                         {row.value}
                       </span>
@@ -343,8 +343,8 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
                       aria-pressed={Boolean(row.isActive)}
                       onClick={() => handleRowClick(row)}
                       className={`rounded-[12px] px-2.5 py-2 text-start transition-colors duration-150 cursor-pointer flex items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-[var(--pri)] ${
-                        row.isActive ? 'bg-[var(--hover)]' : 'bg-transparent hover:bg-[var(--hover)]'
-                      }`}
+ row.isActive ? 'bg-[var(--hover)]' : 'bg-transparent hover:bg-[var(--hover)]'
+ }`}
                     >
                       {content}
                     </button>
@@ -357,19 +357,19 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
           {footerRow && (
             <div className="px-2.5 pt-2.5 pb-1 flex items-center justify-between gap-3">
               <div className="min-w-0 flex flex-col gap-0.5">
-                <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.01em] leading-[1.3] text-[var(--ink)] truncate">
+                <span className="t-body font-semibold tracking-[-0.01em] leading-[1.3] text-[var(--ink)] truncate">
                   {footerRow.label}
                 </span>
                 {footerRow.caption && (
-                  <span className="text-[12.5px] font-normal leading-[1.3] text-[var(--muted)] truncate">
+                  <span className="t-cap font-normal leading-[1.3] text-[var(--muted)] truncate">
                     {footerRow.caption}
                   </span>
                 )}
               </div>
               <span
-                className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[22px] font-semibold tracking-[-0.02em] leading-[1.15] tabular-nums shrink-0 ${
-                  TONE_COLOR_CLASS[footerRow.tone || 'brand']
-                }`}
+                className={`t-kpi-m font-semibold tracking-[-0.02em] leading-[1.15] tabular-nums shrink-0 ${
+ TONE_COLOR_CLASS[footerRow.tone || 'brand']
+ }`}
               >
                 {footerRow.value}
               </span>

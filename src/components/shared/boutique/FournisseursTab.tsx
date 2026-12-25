@@ -440,10 +440,10 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         header: isAr ? 'الرقم' : isEn ? 'Document' : 'Document',
         renderCell: (d) => (
           <div>
-            <div className="font-mono font-semibold text-[13px] text-[var(--text-1)]">
+            <div className="tabular-nums font-semibold t-label text-[var(--text-1)]">
               {d.docNumber}
             </div>
-            <div className="text-[12px] text-[var(--text-2)]">{d.orderDate}</div>
+            <div className="t-cap text-[var(--text-2)]">{d.orderDate}</div>
           </div>
         ),
       },
@@ -451,7 +451,7 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         key: 'supplier',
         header: strings.tabSuppliers,
         renderCell: (d) => (
-          <span className="font-medium text-[13px] text-[var(--text-1)]">{d.supplierName}</span>
+          <span className="font-medium t-label text-[var(--text-1)]">{d.supplierName}</span>
         ),
       },
       {
@@ -459,11 +459,11 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         header: isAr ? 'الحالة' : isEn ? 'Status' : 'Statut',
         renderCell: (d) => (
           <span
-            className={`inline-flex items-center h-[22px] px-2 rounded-[6px] text-[12px] font-semibold ${
-              d.status === 'Received'
-                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                : 'bg-[var(--wbg)] text-[var(--atr-warn)] dark:text-[#F0C25A]'
-            }`}
+            className={`inline-flex items-center h-[22px] px-2 rounded-[6px] t-cap font-semibold ${
+ d.status === 'Received'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-[var(--wbg)] text-[var(--atr-warn)] dark:text-[#F0C25A]'
+ }`}
           >
             {d.status}
           </span>
@@ -489,10 +489,10 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         header: strings.tabSuppliers,
         renderCell: (s) => (
           <div>
-            <div className="font-semibold text-[13.5px] text-[var(--text-1)]">
+            <div className="font-semibold t-label text-[var(--text-1)]">
               {s.supplierName}
             </div>
-            <div className="text-[12px] text-[var(--text-2)]">
+            <div className="t-cap text-[var(--text-2)]">
               {[s.sector, s.city].filter(Boolean).join(' · ')}
             </div>
           </div>
@@ -502,7 +502,7 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         key: 'contact',
         header: 'Contact',
         renderCell: (s) => (
-          <div className="text-[12.5px] text-[var(--text-2)]">
+          <div className="t-cap text-[var(--text-2)]">
             <div>{s.phone}</div>
             <div className="truncate max-w-[180px]">{s.email}</div>
           </div>
@@ -512,7 +512,7 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         key: 'terms',
         header: isAr ? 'شروط الدفع' : isEn ? 'Terms' : 'Délai',
         renderCell: (s) => (
-          <div className="text-end text-[12.5px] font-mono tabular-nums text-[var(--text-1)]">
+          <div className="text-end t-cap tabular-nums text-[var(--text-1)]">
             {s.paymentTermsDays}j
           </div>
         ),
@@ -625,10 +625,10 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
               <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <strong className="block text-[14px] font-semibold text-[var(--text-1)]">
+              <strong className="block t-body font-semibold text-[var(--text-1)]">
                 {lowStockProducts.length} {strings.reorderSectionTitle}
               </strong>
-              <small className="block text-[12px] text-[var(--text-2)] truncate">
+              <small className="block t-cap text-[var(--text-2)] truncate">
                 {lowStockProducts
                   .slice(0, 4)
                   .map((p) => `${p.name} (${p.stockQuantity})`)

@@ -159,7 +159,6 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
       <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><UtensilsCrossed size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h2 className="t-card font-semibold text-[var(--ink)]">
               {L('Floor Plan & Table Assignment', 'Plan de Salle & Tables', 'مخطط الصالة والطاولات')}
             </h2>
@@ -215,12 +214,12 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
                 data-sq="card"
                 data-sq-border="solid"
                 className={`p-3.5 text-start cursor-pointer transition-all space-y-2 ${
-                  isSelected
-                    ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
-                    : isOccupied
-                    ? 'bg-amber-50 dark:bg-amber-950/30 [--sq-stroke:rgb(217,119,6)]'
-                    : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                }`}
+ isSelected
+ ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
+ : isOccupied
+ ? 'bg-amber-50 dark:bg-amber-950/30 [--sq-stroke:rgb(217,119,6)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="t-small font-semibold text-[var(--ink)] truncate">
@@ -228,10 +227,10 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
                   </span>
                   <span
                     className={`t-cap font-semibold px-2 py-0.5 rounded-full ${
-                      isOccupied
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                    }`}
+ isOccupied
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+ }`}
                   >
                     {isOccupied
                       ? L('Occupied', 'Occupée', 'مشغولة')
@@ -267,7 +266,6 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
       <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ChefHat size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h2 className="t-card font-semibold text-[var(--ink)]">
               {L('Kitchen Display Queue (KDS) & Active Orders', 'Écran Cuisine (KDS) & Commandes Actives', 'شاشة المطبخ والطلبات النشطة')}
             </h2>
@@ -330,14 +328,14 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
 
                     <span
                       className={`t-cap font-semibold px-2.5 py-1 rounded-full shrink-0 ${
-                        order.kdsStatus === 'ready'
-                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
-                          : order.kdsStatus === 'preparing'
-                          ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
-                          : order.kdsStatus === 'served'
-                          ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
-                      }`}
+ order.kdsStatus === 'ready'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+ : order.kdsStatus === 'preparing'
+ ? 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'
+ : order.kdsStatus === 'served'
+ ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+ }`}
                     >
                       {order.kdsStatus.toUpperCase()}
                     </span>

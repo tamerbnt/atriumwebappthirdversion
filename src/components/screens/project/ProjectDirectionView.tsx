@@ -1427,10 +1427,10 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
               {prof && prof.alertLevel !== 'ok' && (
                 <div
                   className={`t-cap font-semibold inline-flex items-center gap-1 ${
-                    prof.alertLevel === 'overrun'
-                      ? 'text-red-600 dark:text-red-400'
-                      : 'text-amber-700 dark:text-amber-300'
-                  }`}
+ prof.alertLevel === 'overrun'
+ ? 'text-red-600 dark:text-red-400'
+ : 'text-amber-700 dark:text-amber-300'
+ }`}
                 >
                   <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
                   <span>{Math.round(prof.budgetUtilizationPct)}%</span>
@@ -1455,12 +1455,12 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
             <div className="flex flex-col items-center gap-0.5">
               <span
                 className={`tabular-nums t-small font-semibold px-2 py-0.5 rounded-[var(--r-check,6px)] ${
-                  realMargin < 0
-                    ? 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40'
-                    : isBelowMarginTarget
-                    ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40'
-                    : 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
-                }`}
+ realMargin < 0
+ ? 'text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-950/40'
+ : isBelowMarginTarget
+ ? 'text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40'
+ : 'text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40'
+ }`}
               >
                 {realMargin.toFixed(1)}%
               </span>
@@ -1670,12 +1670,12 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
             </div>
             <div
               className={`t-cap font-medium ${
-                item.missingReceipt
-                  ? 'text-[var(--danger-fg)]'
-                  : item.hasFiscalInvoice
-                  ? 'text-[var(--ok-fg)]'
-                  : 'text-[var(--muted)]'
-              }`}
+ item.missingReceipt
+ ? 'text-[var(--danger-fg)]'
+ : item.hasFiscalInvoice
+ ? 'text-[var(--ok-fg)]'
+ : 'text-[var(--muted)]'
+ }`}
             >
               {item.kind === 'payroll'
                 ? localizeText(language, 'Pointage vérifié', 'Roll call verified', 'حضور مؤكد')
@@ -1983,12 +1983,12 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
           return (
             <span
               className={`tabular-nums t-small font-semibold ${
-                profit < 0
-                  ? 'text-[var(--danger-fg)]'
-                  : margin < targetMarginPercent
-                  ? 'text-[var(--warn-fg)]'
-                  : 'text-[var(--ok-fg)]'
-              }`}
+ profit < 0
+ ? 'text-[var(--danger-fg)]'
+ : margin < targetMarginPercent
+ ? 'text-[var(--warn-fg)]'
+ : 'text-[var(--ok-fg)]'
+ }`}
             >
               {formatMoney(profit, businessCurrency)} ({margin.toFixed(1)}%)
             </span>
@@ -3768,7 +3768,6 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
               <h3 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2 min-w-0 truncate">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Receipt size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 Justificatif Fiscal de Paiement
               </h3>
               <button
@@ -3828,7 +3827,6 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
         >
           <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
             <h3 className="t-label font-semibold text-red-600 flex items-center gap-2 min-w-0 truncate">
-              <Ban size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
               Motif du Rejet de la Dépense
             </h3>
             <button
@@ -3890,7 +3888,6 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
         >
           <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
             <h3 className="t-label font-semibold text-amber-700 dark:text-amber-300 flex items-center gap-2 min-w-0 truncate">
-              <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
               {t('pm_depth_override_modal_title')}
             </h3>
             <button

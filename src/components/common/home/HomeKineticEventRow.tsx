@@ -165,10 +165,10 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
         data-testid={`historique-row-${event.id}`}
         data-expanded={isExpanded ? 'true' : undefined}
         className={`group/hrow relative transition-colors duration-150 overflow-hidden ${
-          isExpanded
-            ? 'bg-[var(--hover)]'
-            : 'hover:bg-[var(--hover)]'
-        }`}
+ isExpanded
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
+ }`}
       >
         <div
           onClick={() => onToggleExpand(event.id)}
@@ -185,11 +185,11 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
             </span>
             <div className="min-w-0 flex-1 flex flex-col gap-[var(--title-cap-gap,2px)]">
               <div className="flex items-center gap-[var(--s2,8px)] min-w-0">
-                <span className="text-[14.5px] leading-[1.35] font-medium tracking-[-0.01em] text-[var(--ink)] truncate">
+                <span className="t-row text-[var(--ink)] truncate">
                   {event.title}
                 </span>
               </div>
-              <p className="text-[13px] leading-[1.35] text-[var(--muted)] truncate tabular-nums">
+              <p className="t-label font-normal text-[var(--muted)] truncate tabular-nums">
                 {event.categoryBadge}
                 {event.subtitle ? (
                   <>
@@ -204,28 +204,28 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
           {/* Right Meta: Status + Metric + Time + Hover Fan + Expand */}
           <div className="flex items-center justify-between sm:justify-end gap-[var(--s3,12px)] shrink-0">
             <span
-              className={`inline-flex items-center gap-[6px] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full whitespace-nowrap text-[13px] font-medium ${STATUS_BADGE_CLASSES[event.statusTone]}`}
+              className={`inline-flex items-center gap-[6px] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full whitespace-nowrap t-label ${STATUS_BADGE_CLASSES[event.statusTone]}`}
             >
               <StatusDot className="w-[6px] h-[6px] shrink-0" />
               {event.statusLabel}
             </span>
 
             <div className="text-end min-w-[84px] hidden md:block">
-              <div className="text-[14px] leading-[1.3] font-medium tabular-nums text-[var(--ink)] whitespace-nowrap">
+              <div className="t-btn tabular-nums text-[var(--ink)] whitespace-nowrap">
                 {event.metricPrimary}
               </div>
               {event.metricSecondary && (
-                <div className="text-[13px] leading-[1.3] tabular-nums text-[var(--muted)] whitespace-nowrap">
+                <div className="t-label font-normal tabular-nums text-[var(--muted)] whitespace-nowrap">
                   {event.metricSecondary}
                 </div>
               )}
             </div>
 
             <div className="hidden lg:flex flex-col items-end min-w-[80px]">
-              <span className="text-[13px] leading-[1.3] font-medium tabular-nums text-[var(--ink)] whitespace-nowrap">
+              <span className="t-label tabular-nums text-[var(--ink)] whitespace-nowrap">
                 {event.timeLabel}
               </span>
-              <span className="text-[13px] leading-[1.3] text-[var(--muted)] truncate max-w-[120px]">
+              <span className="t-label font-normal text-[var(--muted)] truncate max-w-[120px]">
                 {event.actorOrBranch}
               </span>
             </div>
@@ -248,8 +248,8 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
                         transitionDelay: `${staggerIdx * 28}ms`,
                       }}
                       className={`h-[28px] px-2.5 rounded-full t-small font-medium bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--ink)] cursor-pointer transition-all duration-150 opacity-0 translate-x-2 rtl:-translate-x-2 group-hover/hrow:opacity-100 group-hover/hrow:translate-x-0 focus-visible:opacity-100 focus-visible:translate-x-0 motion-reduce:opacity-100 motion-reduce:translate-x-0 ${
-                        act.isDanger ? '!text-[var(--danger-fg)]' : ''
-                      }`}
+ act.isDanger ? '!text-[var(--danger-fg)]' : ''
+ }`}
                     >
                       {act.label}
                     </button>
@@ -293,10 +293,10 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
                   { label: event.timeLabel, value: event.metricSecondary || event.subtitle },
                 ]).map((col, cIdx) => (
                   <div key={`${event.id}-det-${cIdx}`} className="min-w-0">
-                    <div className="text-[13px] leading-[1.3] text-[var(--muted)] truncate">
+                    <div className="t-label leading-[1.3] text-[var(--muted)] truncate">
                       {col.label}
                     </div>
-                    <div className="text-[14px] leading-[1.35] font-medium text-[var(--ink)] truncate tabular-nums">
+                    <div className="t-body leading-[1.35] font-medium text-[var(--ink)] truncate tabular-nums">
                       {col.value || '—'}
                     </div>
                   </div>
@@ -305,7 +305,7 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
 
               <div className="flex items-center justify-between lg:justify-end gap-[var(--s3,12px)] shrink-0">
                 {event.notes && (
-                  <p className="text-[13px] leading-[1.35] text-[var(--muted)] max-w-xs truncate">
+                  <p className="t-label leading-[1.35] text-[var(--muted)] max-w-xs truncate">
                     {event.notes}
                   </p>
                 )}

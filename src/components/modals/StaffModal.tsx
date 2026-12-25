@@ -7,7 +7,6 @@ import {
   CreditCard,
   HeartPulse,
   KeyRound,
-  FileText,
   Sparkles,
   QrCode,
   Building,
@@ -1023,7 +1022,7 @@ export const StaffModal: React.FC<StaffModalProps> = ({
         </div>
 
         {canonicalCategory === 'appointment_service' && (
-          <div className=" pt-[var(--s4)] grid grid-cols-1 md:grid-cols-3 gap-[var(--s4)]">
+          <div className="pt-[var(--s4)] grid grid-cols-1 md:grid-cols-3 gap-[var(--s4)]">
             <LabelInput
               field={isAr ? 'الكرسي / المقصورة' : isEn ? 'Chair / Cabin' : 'Fauteuil / Cabine'}
               value={chairOrStudio}
@@ -1053,7 +1052,7 @@ export const StaffModal: React.FC<StaffModalProps> = ({
         )}
 
         {/* Collapsible Advanced Settings & Contractual Dossier */}
-        <div className=" pt-[var(--s4)] flex flex-col gap-[var(--s4)]">
+        <div className="pt-[var(--s4)] flex flex-col gap-[var(--s4)]">
           <button
             type="button"
             data-sq="ctl"
@@ -1064,7 +1063,6 @@ export const StaffModal: React.FC<StaffModalProps> = ({
             className="w-full flex items-center justify-between gap-[var(--s3)] p-[var(--s3)] bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-[var(--s3)] min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><FileText size={16} strokeWidth={2} aria-hidden="true" /></span>
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="t-small font-semibold text-[var(--ink)]">
                   {isAr ? 'خيارات إضافية (العقد، الدفع، الدخول والطوارئ)' : isEn ? 'Contract, Pay, PIN & Emergency' : 'Contrat, Paie, PIN & Urgences'}

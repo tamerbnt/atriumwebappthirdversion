@@ -303,8 +303,8 @@ const WhiteKpiCard: React.FC<{
         data-active={card.isActive ? 'true' : 'false'}
         onPointerMove={applySpotlightCoords}
         className={`kpi-acc-spot relative overflow-hidden p-[var(--card-pad,20px)] card-opt rounded-[var(--r-card,16px)] bg-[var(--pod)] hover:bg-[var(--hover)] transition-colors duration-200 text-start flex flex-col justify-between gap-3 min-h-[156px] h-full w-full select-none ${
-          card.isActive ? activeStrokeVars : inactiveStrokeVars
-        }`}
+ card.isActive ? activeStrokeVars : inactiveStrokeVars
+ }`}
       >
         {isInteractive ? (
           <button
@@ -318,16 +318,16 @@ const WhiteKpiCard: React.FC<{
           >
             <div className="w-full flex flex-col gap-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[13px] font-medium leading-[1.35] text-[var(--muted)] truncate">
+                <span className="t-label font-medium leading-[1.35] text-[var(--muted)] truncate">
                   {card.label}
                 </span>
                 {card.isActive && (
-                  <span className="text-[13px] font-semibold leading-[1.3] text-[var(--ink)] whitespace-nowrap shrink-0">
+                  <span className="t-label font-semibold leading-[1.3] text-[var(--ink)] whitespace-nowrap shrink-0">
                     {filteredText}
                   </span>
                 )}
               </div>
-              <span className={`text-[13px] font-medium leading-[1.35] tabular-nums truncate ${metaToneClass}`}>
+              <span className={`t-label font-medium leading-[1.35] tabular-nums truncate ${metaToneClass}`}>
                 {isEmerald ? (
                   card.badgeText
                 ) : (
@@ -343,13 +343,13 @@ const WhiteKpiCard: React.FC<{
 
             <div className="mt-auto flex flex-col gap-1">
               <div
-                className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[26px] sm:text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink)] tabular-nums"
+                className="t-kpi text-[var(--ink)] tabular-nums"
                 ref={countRef}
               >
                 {formatMetricValue(card.count, card.formatValue)}
               </div>
               {filterHint && (
-                <span className="text-[13px] leading-[1.35] text-[var(--muted)] truncate">
+                <span className="t-label leading-[1.35] text-[var(--muted)] truncate">
                   {filterHint}
                 </span>
               )}
@@ -358,10 +358,10 @@ const WhiteKpiCard: React.FC<{
         ) : (
           <div className="relative z-10 w-full h-full flex flex-col justify-between gap-3 text-start">
             <div className="w-full flex flex-col gap-1">
-              <span className="text-[13px] font-medium leading-[1.35] text-[var(--muted)] truncate" title={card.title || card.label}>
+              <span className="t-label font-medium leading-[1.35] text-[var(--muted)] truncate" title={card.title || card.label}>
                 {card.label}
               </span>
-              <span className={`text-[13px] font-medium leading-[1.35] tabular-nums truncate ${metaToneClass}`}>
+              <span className={`t-label font-medium leading-[1.35] tabular-nums truncate ${metaToneClass}`}>
                 {isEmerald ? (
                   card.badgeText
                 ) : (
@@ -376,7 +376,7 @@ const WhiteKpiCard: React.FC<{
             </div>
 
             <div
-              className="mt-auto [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[26px] sm:text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--ink)] tabular-nums"
+              className="mt-auto t-kpi text-[var(--ink)] tabular-nums"
               ref={countRef}
             >
               {formatMetricValue(card.count, card.formatValue)}
@@ -548,7 +548,7 @@ export const ScreenKpiBanner: React.FC<ScreenKpiBannerProps> = React.memo(({
     >
       {/* Borderless header row matching HomeHealthCard */}
       <div className="flex items-center justify-between gap-3 min-h-[32px]">
-        <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate min-w-0">
+        <h2 className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate min-w-0">
           {heading}
         </h2>
 
@@ -558,14 +558,14 @@ export const ScreenKpiBanner: React.FC<ScreenKpiBannerProps> = React.memo(({
           onClick={toggleExpanded}
           aria-expanded={drawerOpen}
           title={detailsLabel}
-          className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer shrink-0 h-[32px] px-3 text-[13px] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+          className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer shrink-0 h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
         >
           <span>{detailsLabel}</span>
           <span
             aria-hidden="true"
             className={`inline-block w-1.5 h-1.5 border-e border-b border-current transition-transform duration-150 ${
-              drawerOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
-            }`}
+ drawerOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
+ }`}
           />
         </button>
       </div>
@@ -603,10 +603,10 @@ export const ScreenKpiBanner: React.FC<ScreenKpiBannerProps> = React.memo(({
                 className="kpi-acc-spot relative overflow-hidden p-[var(--card-pad,20px)] card-opt rounded-[var(--r-card,16px)] bg-[var(--hero)] [--sq-stroke:var(--hero-line)] text-[var(--hero-t)] flex flex-col justify-between gap-3 min-h-[156px] h-full"
               >
                 <div className="relative z-10 flex flex-col gap-1">
-                  <span className="text-[13px] font-medium leading-[1.35] text-[var(--hero-m)] truncate">
+                  <span className="t-label font-medium leading-[1.35] text-[var(--hero-m)] truncate">
                     {darkCard.label}
                   </span>
-                  <span className="text-[13px] font-medium leading-[1.35] text-[var(--brand-on-dark,var(--logo))] tabular-nums truncate">
+                  <span className="t-label font-medium leading-[1.35] text-[var(--brand-on-dark,var(--logo))] tabular-nums truncate">
                     <span ref={darkChipCountRef}>
                       {darkCard.formatBadgeValue
                         ? darkCard.formatBadgeValue(darkCard.badgeCount)
@@ -617,12 +617,12 @@ export const ScreenKpiBanner: React.FC<ScreenKpiBannerProps> = React.memo(({
                 </div>
                 <div className="relative z-10 mt-auto flex flex-col gap-1">
                   <div
-                    className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[26px] sm:text-[28px] font-semibold leading-[1.1] tracking-[-0.025em] text-[var(--brand-on-dark,var(--logo))] tabular-nums"
+                    className="t-kpi text-[var(--brand-on-dark,var(--logo))] tabular-nums"
                     ref={darkBigCountRef}
                   >
                     {formatDarkValue(darkCard)}
                   </div>
-                  <p className="text-[13px] leading-[1.35] text-[var(--hero-m)] truncate" title={formatDarkBadge(darkCard)}>
+                  <p className="t-label leading-[1.35] text-[var(--hero-m)] truncate" title={formatDarkBadge(darkCard)}>
                     {darkCard.caption}
                   </p>
                 </div>

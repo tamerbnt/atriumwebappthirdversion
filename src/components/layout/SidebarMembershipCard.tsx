@@ -99,20 +99,20 @@ export const SidebarMembershipCard: React.FC<SidebarMembershipCardProps> = React
 
           {/* Bottom foreground copy resting on the hero dissolve */}
           <span className="relative z-10 w-full flex items-end justify-between gap-2">
-            <span className="min-w-0 flex-1 flex flex-col gap-[2px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]">
+            <span className="min-w-0 flex-1 flex flex-col gap-[2px]">
               <span
-                className="text-[11px] font-medium leading-[14px] tracking-normal normal-case truncate"
+                className="t-small font-medium leading-[14px] tracking-normal normal-case truncate"
                 style={{ color: ctx.accentHex }}
               >
                 {ctx.sidebarKicker}
               </span>
               <span
-                className="text-[16px] font-semibold leading-[20px] tracking-[-0.02em] rtl:tracking-normal normal-case truncate text-[var(--hero-t)]"
+                className="t-pod font-semibold leading-[20px] tracking-[-0.02em] rtl:tracking-normal normal-case truncate text-[var(--hero-t)]"
               >
                 <span>{ctx.headlinePrefix} </span>
                 <span style={{ color: ctx.accentHex }}>{ctx.headlineAccentWord}</span>
               </span>
-              <span className="text-[12px] font-normal leading-[16px] text-[var(--hero-m)] tabular-nums truncate">
+              <span className="t-cap font-normal leading-[16px] text-[var(--hero-m)] tabular-nums truncate">
                 {ctx.sidebarSubtitle}
               </span>
             </span>

@@ -1,6 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  Coins,
   ChevronDown,
   ChevronUp,
   FileText,
@@ -158,8 +157,7 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
           className="p-[var(--card-pad,20px)] bg-[var(--card)] flex flex-col gap-[var(--s4,16px)]"
         >
           <div className="flex items-center justify-between pb-[var(--s3,12px)]">
-            <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Coins size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+            <span className="t-pod text-[var(--ink)]">
               {isAr ? 'عد الأوراق' : isEn ? 'Cash Count' : 'Comptage Billets'}
             </span>
             <span className={`t-small font-semibold tabular-nums ${isBalanced ? 'text-[var(--ok-fg)]' : 'text-[var(--atr-danger)]'}`}>
@@ -207,7 +205,7 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
         </div>
 
         {/* Progressive Closing Notes (Auto-opens on variance > 500 DA) */}
-        <div className=" pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
+        <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
           <button
             type="button"
             data-sq="ctl"

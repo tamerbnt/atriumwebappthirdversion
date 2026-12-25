@@ -1,5 +1,5 @@
 import React from 'react';
-import { Building2, Home, Key, UserCheck } from 'lucide-react';
+import { Home, Key, UserCheck } from 'lucide-react';
 import { showToast } from '../../../services/store';
 import { useRealEstateData } from './realEstateData';
 import { VerticalClientsWorkspace } from '../../common/clients/VerticalClientsWorkspace';
@@ -25,7 +25,6 @@ export const RealEstateClientsView: React.FC = () => {
       tableName="re_clients"
       sourceVertical="real_estate"
       entityType="member"
-      headerIcon={<Building2 size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={resolveScreenTitle('real_estate', 'clients', language)}
       singularLabel="Contact Immo"
       pluralLabel="Clients Immobiliers"

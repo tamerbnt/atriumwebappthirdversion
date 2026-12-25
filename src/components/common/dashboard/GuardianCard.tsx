@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shield, Sparkles } from 'lucide-react';
+
 
 export interface GuardianCardProps {
   title: string;
@@ -58,13 +58,6 @@ export const GuardianCard: React.FC<GuardianCardProps> = ({
         {/* Top row: Title and Toggle */}
         <div className="flex items-center justify-between gap-[var(--card-head-gap,12px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-[var(--tile-sm,32px)] h-[var(--tile-sm,32px)] rounded-[var(--r-tile,12px)] bg-white/[0.08] text-[var(--brand-on-dark,var(--logo))] flex items-center justify-center shrink-0"
-            >
-              <Shield size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h4 className="t-card text-[var(--hero-t)]">
               {title}
             </h4>
@@ -75,19 +68,19 @@ export const GuardianCard: React.FC<GuardianCardProps> = ({
             type="button"
             onClick={handleToggle}
             className={`w-12 h-6 rounded-full transition-colors p-1 relative cursor-pointer flex items-center ${
-              isEnabled ? 'bg-white/20' : 'bg-white/10'
-            }`}
+ isEnabled ? 'bg-white/20' : 'bg-white/10'
+ }`}
             title={isEnabled ? 'Active' : 'Disabled'}
           >
             <div
               className={`w-4 h-4 rounded-full bg-white shadow-xs transition-transform flex items-center justify-center ${
-                isEnabled ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-0'
-              }`}
+ isEnabled ? 'translate-x-6 rtl:-translate-x-6' : 'translate-x-0'
+ }`}
             >
               <div
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isEnabled ? 'bg-[var(--brand-on-dark,var(--logo))]' : 'bg-black/40'
-                }`}
+ isEnabled ? 'bg-[var(--brand-on-dark,var(--logo))]' : 'bg-black/40'
+ }`}
               />
             </div>
           </button>

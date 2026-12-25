@@ -307,8 +307,8 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
           {currentPeriod?.deltaPercent !== undefined && !activeBucket && (
             <span
               className={`ax-chip ${
-                currentPeriod.deltaPercent >= 0 ? 'ax-chip-ok' : 'ax-chip-bad'
-              }`}
+ currentPeriod.deltaPercent >= 0 ? 'ax-chip-ok' : 'ax-chip-bad'
+ }`}
             >
               <span aria-hidden="true">{currentPeriod.deltaPercent >= 0 ? '▲' : '▼'}</span>
               <span dir="ltr">
@@ -446,10 +446,10 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
                     <div
                       key={idx}
                       className={`absolute inset-x-0 pointer-events-none ${
-                        tick === 0
-                          ? 'border-t border-[var(--ax-on)]/25'
-                          : 'border-t border-dashed border-[var(--ax-bdr)] opacity-75'
-                      }`}
+ tick === 0
+ ? 'border-t border-[var(--ax-on)]/25'
+ : 'border-t border-dashed border-[var(--ax-bdr)] opacity-75'
+ }`}
                       style={{ bottom: `${pct}%` }}
                     />
                   );
@@ -577,8 +577,8 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
                 <span
                   key={idx}
                   className={`truncate transition-colors duration-150 ${
-                    activeIdx === idx ? 'text-[var(--ax-acc)] font-semibold' : ''
-                  }`}
+ activeIdx === idx ? 'text-[var(--ax-acc)] font-semibold' : ''
+ }`}
                 >
                   {b.shortLabel || b.label}
                 </span>

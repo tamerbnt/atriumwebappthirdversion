@@ -61,8 +61,8 @@ export const CreatePasswordScreen: React.FC = () => {
       <div className="relative z-10 flex-1 min-h-0 w-full flex flex-col">
         <main
           className={`relative w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,44px)] pt-[clamp(8px,1.5dvh,20px)] ${
-            !isTightHeight ? 'pb-[clamp(8px,1.5dvh,20px)] overflow-visible' : 'pb-[32px] overflow-y-auto'
-          } flex-1 min-h-0 flex flex-col items-center`}
+ !isTightHeight ? 'pb-[clamp(8px,1.5dvh,20px)] overflow-visible' : 'pb-[32px] overflow-y-auto'
+ } flex-1 min-h-0 flex flex-col items-center`}
         >
           <div className="relative w-full min-h-0 flex-1 flex flex-col max-h-[860px] my-auto">
             <div

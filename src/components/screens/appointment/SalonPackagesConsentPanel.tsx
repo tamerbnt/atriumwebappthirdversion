@@ -422,7 +422,6 @@ export const SalonPackagesConsentPanel: React.FC<SalonPackagesConsentPanelProps>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
           <div data-sq="card" className="p-4 bg-[var(--card)] space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-[var(--atr-divider)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Package size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="t-label font-semibold text-[var(--ink)]">
                 {L('Prepaid Treatment Packages', 'Forfaits & Cures Prépayées', 'الباقات المدفوعة مسبقاً')}
               </h3>
@@ -589,7 +588,6 @@ export const SalonPackagesConsentPanel: React.FC<SalonPackagesConsentPanelProps>
 
           <div data-sq="card" className="p-4 bg-[var(--card)] space-y-4">
             <div className="flex items-center gap-2 pb-2 border-b border-[var(--atr-divider)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Gift size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="t-label font-semibold text-[var(--ink)]">
                 {L('Gift Cards & Vouchers', 'Cartes Cadeaux Salon', 'بطاقات الهدايا والقسائم')}
               </h3>
@@ -969,7 +967,6 @@ export const SalonPackagesConsentPanel: React.FC<SalonPackagesConsentPanelProps>
           className="p-4 bg-[var(--card)] space-y-3"
         >
           <div className="flex items-center gap-2 pb-2 border-b border-[var(--atr-divider)]">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><FileCheck2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h3 className="t-label font-semibold text-[var(--ink)]">
               {L('Tattoo, Laser & Chemical Consent', 'Consentement Tatouage, Laser & Protocole', 'موافقة التجميل بالليزر والوشم')}
             </h3>
@@ -1119,8 +1116,8 @@ export const SalonPackagesConsentPanel: React.FC<SalonPackagesConsentPanelProps>
               onPointerUp={() => setIsDrawing(false)}
               onPointerLeave={() => setIsDrawing(false)}
               className={`w-full h-[110px] rounded-xl border border-dashed border-black/20 dark:border-white/20 bg-white touch-none ${
-                isReadOnlyAuditor ? 'pointer-events-none opacity-60' : 'cursor-crosshair'
-              }`}
+ isReadOnlyAuditor ? 'pointer-events-none opacity-60' : 'cursor-crosshair'
+ }`}
             />
             <LabelInput
               field="TypedSignature"

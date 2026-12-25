@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, MapPin, CheckCircle, RotateCcw, Shield, Download, FileCode2, Share2, Printer, ChevronDown } from 'lucide-react';
+import { X, MapPin, CheckCircle, RotateCcw, Download, FileCode2, Share2, Printer, ChevronDown } from 'lucide-react';
 import { formatDisclosureSummary } from '../../../utils/modalDisclosure';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
@@ -275,7 +275,6 @@ export const BonDeVisiteModal: React.FC<BonDeVisiteModalProps> = ({ isOpen, onCl
       <div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="printable-document relative w-full max-h-[92dvh] overflow-hidden flex flex-col print:max-h-none print:overflow-visible bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)]">
         <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-4 border-b border-[var(--atr-divider)] print:hidden">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"><Shield size={20} strokeWidth={1.8} aria-hidden="true" /></div>
             <div>
               <h2 className="t-dialog font-semibold">{isAr ? 'وصل زيارة رقمي موثق' : isEn ? 'Certified Digital Viewing Slip' : 'Bon de Visite Numérique Certifié'}</h2>
             </div>
@@ -324,7 +323,7 @@ export const BonDeVisiteModal: React.FC<BonDeVisiteModalProps> = ({ isOpen, onCl
             <LabelInput label={isAr ? 'رقم الهاتف' : isEn ? 'Mobile Phone' : 'Téléphone Portable'} value={clientPhone} onChange={setClientPhone} placeholder="Ex: 0550 49 11 22" required />
             <LabelInput label={isAr ? 'رقم بطاقة التعريف الوطنية (اختياري)' : isEn ? 'National ID (optional)' : 'N° CNI (Optionnel)'} value={clientNationalId} onChange={setClientNationalId} placeholder="Ex: 109823487192837461" />
           </div>
-          <div className="hidden print:block border-y border-neutral-300 py-2.5 text-xs space-y-1 text-neutral-900">
+          <div className="hidden print:block border-y border-neutral-300 py-2.5 t-small space-y-1 text-neutral-900">
             <p><strong>{isAr ? 'المشتري:' : isEn ? 'Buyer:' : 'Acquéreur :'}</strong> {clientFullName || '—'}</p>
             <p><strong>{isAr ? 'الهاتف:' : isEn ? 'Phone:' : 'Téléphone :'}</strong> {clientPhone || '—'}{clientNationalId ? ` · CNI: ${clientNationalId}` : ''}</p>
           </div>

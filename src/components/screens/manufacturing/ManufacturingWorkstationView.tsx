@@ -1,21 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import {
-  Play,
-  Pause,
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  ShieldCheck,
-  Wrench,
-  BellRing,
-  X,
-  Eye,
-  KeyRound,
-  CalendarClock,
-  Check,
-  ShieldAlert,
-  PackageX,
-} from 'lucide-react';
+import { Play, Pause, AlertTriangle, CheckCircle2, Clock, Wrench, BellRing, X, Eye, CalendarClock, Check, ShieldAlert, PackageX } from 'lucide-react';
 import {
   useAtriumSelector,
   showToast,
@@ -690,7 +674,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleCancelAndon}
-                className="px-4 py-2 bg-white text-red-700 t-small font-semibold hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                className="px-4 py-2 bg-[var(--card)] text-[var(--danger-fg)] t-small font-semibold border border-[var(--danger-bdr)] hover:bg-[var(--danger-bg)] transition-colors cursor-pointer shrink-0"
               >
                 {isAr ? 'إغلاق النداء' : isEn ? 'Close Alert' : 'Clôturer Andon'}
               </button>
@@ -732,12 +716,12 @@ export const ManufacturingWorkstationView: React.FC = () => {
                     </span>
                     <span
                       className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                        currentOrder.status === 'Completed'
-                          ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                          : currentOrder.status === 'InProduction'
-                          ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                      }`}
+ currentOrder.status === 'Completed'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : currentOrder.status === 'InProduction'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                     >
                       {currentOrder.status}
                     </span>
@@ -798,17 +782,16 @@ export const ManufacturingWorkstationView: React.FC = () => {
               <div data-sq="card" data-sq-border="none" className="bg-[var(--card)] p-3 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><KeyRound size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                     <h3 className="t-label font-semibold text-[var(--ink)]">
                       {isAr ? 'تعريف المشغل (PIN)' : isEn ? 'Operator PIN Login' : 'Authentification Opérateur (PIN)'}
                     </h3>
                   </div>
                   <span
                     className={`t-small font-semibold px-2.5 py-0.5 rounded-full ${
-                      startPrereq.pinValid
-                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                    }`}
+ startPrereq.pinValid
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                   >
                     {startPrereq.pinValid ? 'PIN OK ✓' : isAr ? 'مطلوب PIN' : 'PIN requis'}
                   </span>
@@ -866,7 +849,6 @@ export const ManufacturingWorkstationView: React.FC = () => {
               <div data-sq="card" data-sq-border="none" className="bg-[var(--card)] p-3 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                   <h3 className="t-label font-semibold text-[var(--ink)]">
                     {isAr
                       ? 'إجراءات السلامة والوقاية (قانون 88-07)'
@@ -877,10 +859,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                 </div>
                 <span
                   className={`t-small font-semibold px-2.5 py-1 rounded-full shrink-0 ${
-                    isSafetyChecklistComplete
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                      : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                  }`}
+ isSafetyChecklistComplete
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                 >
                   {isSafetyChecklistComplete
                     ? isAr
@@ -935,19 +917,19 @@ export const ManufacturingWorkstationView: React.FC = () => {
                     disabled={isReadOnlyAuditor}
                     onClick={isReadOnlyAuditor ? undefined : epi.toggle}
                     className={`p-4 text-left rtl:text-right flex items-center gap-3 transition-all ${
-                      isReadOnlyAuditor ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
-                    } ${
-                      epi.active
-                        ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] font-semibold ring-2 ring-emerald-500/40'
-                        : 'bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--atr-ink-2)]'
-                    }`}
+ isReadOnlyAuditor ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
+ } ${
+ epi.active
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] font-semibold ring-2 ring-emerald-500/40'
+ : 'bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--atr-ink-2)]'
+ }`}
                   >
                     <div
                       className={`w-6 h-6 rounded-[var(--r-check,6px)] flex items-center justify-center t-small font-semibold shrink-0 ${
-                        epi.active
-                          ? 'bg-emerald-600 text-white'
-                          : 'bg-[var(--chip)] text-[var(--muted)]'
-                      }`}
+ epi.active
+ ? 'bg-emerald-600 text-white'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
                     >
                       ✓
                     </div>
@@ -978,8 +960,8 @@ export const ManufacturingWorkstationView: React.FC = () => {
               <div className="flex items-center gap-3 t-cap text-[var(--muted)]">
                 <span
                   className={`w-3 h-3 rounded-full ${
-                    isRunning ? 'bg-emerald-500 animate-ping' : 'bg-neutral-300 dark:bg-neutral-600'
-                  }`}
+ isRunning ? 'bg-emerald-500 animate-ping' : 'bg-neutral-300 dark:bg-neutral-600'
+ }`}
                 />
                 <span className="font-medium">
                   {isRunning
@@ -1005,7 +987,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
                         data-sq="ctl"
                         data-sq-border="none"
                         onClick={handleStartTimer}
-                        className="w-full h-16 bg-[var(--pri)] hover:bg-[var(--pri-h)] active:scale-[0.98] text-[var(--on-pri)] font-semibold t-card flex items-center justify-center gap-3 transition-all cursor-pointer"
+                        className="w-full h-16 bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 active:scale-[0.98] font-semibold t-card flex items-center justify-center gap-3 transition-all cursor-pointer"
                       >
                         <Play size={16} strokeWidth={2} aria-hidden="true" />
                         <span>
@@ -1021,7 +1003,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
                         data-sq="ctl"
                         data-sq-border="none"
                         onClick={handlePauseTimer}
-                        className="w-full h-16 bg-amber-500 hover:bg-amber-600 active:scale-[0.98] text-white font-semibold t-card flex items-center justify-center gap-3 transition-all cursor-pointer"
+                        className="w-full h-16 bg-[var(--card)] hover:bg-[var(--card)] active:scale-[0.98] text-[var(--warn-fg)] border border-[var(--warn-bdr)] font-semibold t-card flex items-center justify-center gap-3 transition-all cursor-pointer"
                       >
                         <Pause size={16} strokeWidth={2} aria-hidden="true" />
                         <span>{isAr ? 'إيقاف مؤقت' : isEn ? 'Pause Cycle' : 'Mettre en Pause'}</span>
@@ -1037,10 +1019,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                       onClick={handleOpenFinishModal}
                       disabled={elapsedSeconds === 0 && !isRunning}
                       className={`w-full h-16 font-semibold t-card flex items-center justify-center gap-3 transition-all ${
-                        elapsedSeconds > 0 || isRunning
-                          ? 'bg-[var(--hero)] hover:opacity-90 text-[var(--hero-t)] active:scale-[0.98] cursor-pointer'
-                          : 'bg-[var(--chip)] text-black/45 dark:text-white/40 cursor-not-allowed'
-                      }`}
+ elapsedSeconds > 0 || isRunning
+ ? 'bg-[var(--hero)] hover:opacity-90 text-[var(--hero-t)] active:scale-[0.98] cursor-pointer'
+ : 'bg-[var(--chip)] text-black/45 dark:text-white/40 cursor-not-allowed'
+ }`}
                     >
                       <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
                       <span>
@@ -1110,7 +1092,6 @@ export const ManufacturingWorkstationView: React.FC = () => {
       <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <h2 className="t-pod text-[var(--text-1)] dark:text-white flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><CalendarClock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>
               {isAr ? 'الصيانة الوقائية للآلات GMAO' : isEn ? 'Preventive Machine Maintenance' : 'Maintenance Préventive Machines (GMAO)'}
             </span>
@@ -1167,12 +1148,12 @@ export const ManufacturingWorkstationView: React.FC = () => {
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-full t-small font-semibold shrink-0 ${
-                      evalRow?.isOverdue
-                        ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                        : evalRow?.isWarning
-                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                        : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                    }`}
+ evalRow?.isOverdue
+ ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+ : evalRow?.isWarning
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ }`}
                   >
                     {evalRow?.isOverdue ? 'PM Échue' : evalRow?.isWarning ? 'PM Proche' : 'OK'}
                   </span>
@@ -1266,9 +1247,6 @@ export const ManufacturingWorkstationView: React.FC = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-3">
-              <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 flex items-center justify-center font-semibold shrink-0">
-                <CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-pod font-semibold text-[var(--ink)]">
                 {isAr
                   ? 'تسجيل كميات الإنتاج والخردة'
@@ -1296,10 +1274,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                 data-sq-border="none"
                 onClick={() => setActiveNumpadField('good')}
                 className={`p-4 text-center transition-all cursor-pointer ${
-                  activeNumpadField === 'good'
-                    ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
-                    : 'bg-[var(--panel)] hover:bg-[var(--hover)]'
-                }`}
+ activeNumpadField === 'good'
+ ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
+ : 'bg-[var(--panel)] hover:bg-[var(--hover)]'
+ }`}
               >
                 <span className="t-small font-semibold text-emerald-700 dark:text-emerald-400 block mb-1">
                   {isAr
@@ -1320,10 +1298,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                 data-sq-border="none"
                 onClick={() => setActiveNumpadField('scrap')}
                 className={`p-4 text-center transition-all cursor-pointer ${
-                  activeNumpadField === 'scrap'
-                    ? 'bg-red-50 dark:bg-red-950/35 ring-2 ring-red-500/60'
-                    : 'bg-[var(--panel)] hover:bg-[var(--hover)]'
-                }`}
+ activeNumpadField === 'scrap'
+ ? 'bg-red-50 dark:bg-red-950/35 ring-2 ring-red-500/60'
+ : 'bg-[var(--panel)] hover:bg-[var(--hover)]'
+ }`}
               >
                 <span className="t-small font-semibold text-red-600 dark:text-red-400 block mb-1">
                   {isAr
@@ -1378,10 +1356,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                       data-sq-border="none"
                       onClick={() => setSelectedScrapReason(code.id)}
                       className={`p-3 t-cap text-start cursor-pointer transition-all ${
-                        selectedScrapReason === code.id
-                          ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-semibold ring-2 ring-red-500/60'
-                          : 'bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--atr-ink-2)]'
-                      }`}
+ selectedScrapReason === code.id
+ ? 'bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-semibold ring-2 ring-red-500/60'
+ : 'bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--atr-ink-2)]'
+ }`}
                     >
                       {isAr ? code.labelAr : isEn ? code.labelEn : code.labelFr}
                     </button>
@@ -1400,10 +1378,10 @@ export const ManufacturingWorkstationView: React.FC = () => {
                   data-sq-border="none"
                   onClick={() => handleNumpadPress(digit)}
                   className={`h-14 tabular-nums t-dialog font-semibold flex items-center justify-center transition-all active:scale-95 cursor-pointer ${
-                    digit === 'C'
-                      ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 hover:bg-red-200 dark:hover:bg-red-950/80'
-                      : 'bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)]'
-                  }`}
+ digit === 'C'
+ ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)] hover:opacity-90'
+ : 'bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
                 >
                   {digit}
                 </button>
@@ -1429,7 +1407,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
                 data-sq="ctl"
                 data-sq-border="none"
                 onClick={handleConfirmFinish}
-                className="w-full py-3.5 bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)] font-semibold t-label cursor-pointer transition-all"
+                className="w-full py-3.5 bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 font-semibold t-label cursor-pointer transition-all"
               >
                 {isAr
                   ? 'تأكيد التسجيل وتحديث أمر التصنيع'

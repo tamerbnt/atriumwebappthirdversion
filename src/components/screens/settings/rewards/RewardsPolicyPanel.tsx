@@ -86,10 +86,10 @@ export const RewardsPolicyPanel: React.FC<RewardsPolicyPanelProps> = ({
         <div
           data-sq="card"
           className={`p-[var(--s4,16px)] border ${
-            draft.regulatedVerticalUnlocked
-              ? 'bg-emerald-500/5 border-emerald-500/30'
-              : 'bg-amber-500/5 border-amber-500/30'
-          } flex flex-col gap-[var(--s3,12px)]`}
+ draft.regulatedVerticalUnlocked
+ ? 'bg-emerald-500/5 border-emerald-500/30'
+ : 'bg-amber-500/5 border-amber-500/30'
+ } flex flex-col gap-[var(--s3,12px)]`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s2,8px)]">
             <div className="flex items-start gap-[var(--s2,8px)]">

@@ -493,7 +493,7 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
                 )}
               </div>
               {isVoucherVisible && (
-                <span dir="ltr" className="t-cap text-[var(--muted)] font-mono">
+                <span dir="ltr" className="t-cap text-[var(--muted)] tabular-nums">
                   {subscription.activatedByVoucher}
                 </span>
               )}
@@ -555,12 +555,12 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
               </span>
               <span
                 className={`t-card font-bold tabular-nums ${
-                  isExpiredOrInactive
-                    ? 'text-[var(--err-fg)]'
-                    : isGracePeriod || (remainingDays !== null && remainingDays <= 7)
-                    ? 'text-[var(--warn-fg)]'
-                    : 'text-[var(--ink)]'
-                }`}
+ isExpiredOrInactive
+ ? 'text-[var(--err-fg)]'
+ : isGracePeriod || (remainingDays !== null && remainingDays <= 7)
+ ? 'text-[var(--warn-fg)]'
+ : 'text-[var(--ink)]'
+ }`}
               >
                 {timeRemainingHeadline}
               </span>
@@ -665,18 +665,9 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
         data-settings-plan-quotas="true"
         className="bg-[var(--panel)] p-[var(--s5,20px)] flex flex-col gap-[var(--s4,16px)]"
       >
-        <div className="flex flex-col gap-0.5">
-          <h3 className="t-label font-bold text-[var(--ink)]">
-            {isAr ? 'الاستخدام وحدود الباقة' : isFr ? 'Utilisation & Limites du forfait' : 'Usage & Plan Limitations'}
-          </h3>
-          <p className="t-cap text-[var(--muted)]">
-            {isAr
-              ? 'تابع عدد الفروع والمنشآت والمستخدمين والأجهزة المستخدمة مقارنة بالحد الأقصى لباقتك.'
-              : isFr
-              ? 'Suivez la consommation de vos succursales, commerces, utilisateurs et terminaux par rapport aux plafonds.'
-              : 'Live usage across branches, businesses, staff, and terminals compared to your active plan limits.'}
-          </p>
-        </div>
+        <h3 className="t-label font-bold text-[var(--ink)]">
+          {isAr ? 'الاستخدام وحدود الباقة' : isFr ? 'Utilisation & Limites du forfait' : 'Usage & Plan Limitations'}
+        </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)]">
           {coreQuotaMeters.map((item) => {
@@ -704,12 +695,12 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
                 data-sq="card"
                 data-sq-border="solid"
                 className={`p-[var(--s4,16px)] bg-[var(--card)] flex flex-col gap-[var(--s3,12px)] ${
-                  isAtLimit
-                    ? '[--sq-stroke:var(--err-fg)]'
-                    : isNearLimit
-                    ? '[--sq-stroke:var(--warn-fg)]'
-                    : '[--sq-stroke:var(--sq-stroke-card)]'
-                }`}
+ isAtLimit
+ ? '[--sq-stroke:var(--err-fg)]'
+ : isNearLimit
+ ? '[--sq-stroke:var(--warn-fg)]'
+ : '[--sq-stroke:var(--sq-stroke-card)]'
+ }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 t-small text-[var(--muted)] font-medium">
@@ -727,12 +718,12 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
                   </span>
                   <span
                     className={`t-cap font-semibold ${
-                      isAtLimit
-                        ? 'text-[var(--err-fg)]'
-                        : isNearLimit
-                        ? 'text-[var(--warn-fg)]'
-                        : 'text-[var(--ok-fg)]'
-                    }`}
+ isAtLimit
+ ? 'text-[var(--err-fg)]'
+ : isNearLimit
+ ? 'text-[var(--warn-fg)]'
+ : 'text-[var(--ok-fg)]'
+ }`}
                   >
                     {statusText}
                   </span>
@@ -775,18 +766,9 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
         data-settings-plan-limitations="true"
         className="bg-[var(--panel)] p-[var(--s5,20px)] flex flex-col gap-[var(--s4,16px)]"
       >
-        <div className="flex flex-col gap-0.5">
-          <h3 className="t-label font-bold text-[var(--ink)]">
-            {isAr ? 'مزايا وقيود الباقة الأخرى' : isFr ? 'Autres limites & fonctionnalités incluses' : 'Other Plan Limitations & Entitlements'}
-          </h3>
-          <p className="t-cap text-[var(--muted)]">
-            {isAr
-              ? 'ملخص الميزات المفعّلة والقيود التشغيلية الخاصة بباقتك الحالية.'
-              : isFr
-              ? 'Résumé des fonctionnalités actives et des restrictions de votre offre.'
-              : 'Included features and operational restrictions attached to your current subscription.'}
-          </p>
-        </div>
+        <h3 className="t-label font-bold text-[var(--ink)]">
+          {isAr ? 'مزايا وقيود الباقة الأخرى' : isFr ? 'Autres limites & fonctionnalités incluses' : 'Other Plan Limitations & Entitlements'}
+        </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)]">
           {entitlementRows.map((row) => (
@@ -800,8 +782,8 @@ export const SettingsPlanTab: React.FC<SettingsPlanTabProps> = ({
                 <span className="t-small text-[var(--muted)]">{row.label}</span>
                 <span
                   className={`t-card font-semibold ${
-                    row.included ? 'text-[var(--ink)]' : 'text-[var(--text-3)]'
-                  }`}
+ row.included ? 'text-[var(--ink)]' : 'text-[var(--text-3)]'
+ }`}
                 >
                   {row.detail}
                 </span>

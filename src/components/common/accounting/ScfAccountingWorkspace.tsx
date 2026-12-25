@@ -1,13 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowLeftRight,
-  BookOpen,
-  Download,
-  Plus,
-  Scale,
-  X,
-} from 'lucide-react';
+import { AlertTriangle, ArrowLeftRight, BookOpen, Download, Plus, X } from 'lucide-react';
 import type {
   ScfJournalCode,
   ScfJournalEntry,
@@ -310,7 +302,6 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scale size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <h2 className={compactHeader ? 't-label font-semibold text-[var(--ink)]' : 't-card font-semibold text-[var(--ink)]'}>
               {isAr
                 ? 'المحاسبة العامة المزدوجة (SCF 07-11)'
@@ -371,7 +362,7 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
             </div>
             <div className="t-card font-semibold text-[var(--ok-fg)] mt-0.5 flex items-center gap-1.5">
               <span>{formatMoney(centimesToDzd(ledgerTotals.debit), language)}</span>
-              <span className="t-cap font-mono text-[var(--ok-fg)]">
+              <span className="t-cap tabular-nums text-[var(--ok-fg)]">
                 {ledgerTotals.balanced ? 'Δ=0' : 'Δ≠0'}
               </span>
             </div>
@@ -386,10 +377,10 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
             </div>
             <div
               className={`t-card font-semibold mt-0.5 flex items-center gap-1.5 ${
-                pendingFailuresCount > 0
-                  ? 'text-amber-700 dark:text-amber-300'
-                  : 'text-[var(--ink)]'
-              }`}
+ pendingFailuresCount > 0
+ ? 'text-amber-700 dark:text-amber-300'
+ : 'text-[var(--ink)]'
+ }`}
             >
               {pendingFailuresCount > 0 && <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />}
               <span data-testid="scf-pending-queue-count">{pendingFailuresCount}</span>
@@ -497,17 +488,17 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
                     >
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono t-small font-semibold text-[var(--brand-text)]">
+                          <span className="tabular-nums t-small font-semibold text-[var(--brand-text)]">
                             {entry.entryNumber}
                           </span>
-                          <span className="font-mono t-cap px-1.5 py-0.5 rounded bg-[var(--chip)] text-[var(--ink)]">
+                          <span className="tabular-nums t-cap px-1.5 py-0.5 rounded bg-[var(--chip)] text-[var(--ink)]">
                             {entry.journalCode}
                           </span>
                           <span className="t-cap tabular-nums text-[var(--muted)]">
                             {entry.entryDate} · {entry.pieceRef}
                           </span>
                           {entry.currency !== 'DZD' && (
-                            <span className="font-mono t-cap text-[var(--brand-text)]">
+                            <span className="tabular-nums t-cap text-[var(--brand-text)]">
                               [{entry.currency} @ {entry.fxRate}]
                             </span>
                           )}
@@ -547,7 +538,7 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
                     {(isExpanded || filteredEntries.length <= 8) && (
                       <div className="px-3.5 pb-3 pt-1 bg-[var(--panel)] border-t border-[var(--line)]">
                         <div className="grid grid-cols-12 gap-2 t-cap font-semibold text-[var(--muted)] pb-1">
-                          <span className="col-span-2 font-mono">Compte</span>
+                          <span className="col-span-2 tabular-nums">Compte</span>
                           <span className="col-span-6">Intitulé / Tiers</span>
                           <span className="col-span-2 text-end">Débit</span>
                           <span className="col-span-2 text-end">Crédit</span>
@@ -557,7 +548,7 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
                             key={l.id}
                             className="grid grid-cols-12 gap-2 t-cap py-1 border-t border-[var(--line)] tabular-nums"
                           >
-                            <span className="col-span-2 font-mono font-semibold text-[var(--ink)]">
+                            <span className="col-span-2 tabular-nums font-semibold text-[var(--ink)]">
                               {l.accountCode}
                             </span>
                             <span className="col-span-6 text-[var(--ink)] truncate">
@@ -652,7 +643,7 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
             </div>
             <form id="scf-reversal-form" onSubmit={handleConfirmReversal} className="min-h-0 flex-1 overflow-y-auto px-6 py-5 space-y-4">
               <p className="t-cap text-[var(--muted)] pb-3 border-b border-[var(--atr-divider)]">
-                <span className="font-mono font-semibold text-[var(--ink)]">{reversalTarget.entryNumber}</span> ·{' '}
+                <span className="tabular-nums font-semibold text-[var(--ink)]">{reversalTarget.entryNumber}</span> ·{' '}
                 {reversalTarget.libelle}
               </p>
               <LabelInput

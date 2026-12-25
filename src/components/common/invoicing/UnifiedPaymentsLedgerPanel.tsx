@@ -1,5 +1,5 @@
 import React from 'react';
-import { Landmark, CheckCircle2, AlertTriangle, ArrowUpRight } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, ArrowUpRight } from 'lucide-react';
 import type { UnifiedPayment } from '../../../types/index';
 import { centimesToDzd } from '../../../utils/money';
 import { formatMoney } from '../../../utils/rules';
@@ -36,7 +36,6 @@ export const UnifiedPaymentsLedgerPanel: React.FC<UnifiedPaymentsLedgerPanelProp
     >
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Landmark size={20} strokeWidth={1.8} aria-hidden="true" /></span>
           <h3 className="t-label font-semibold">
             {title || (isAr ? 'سجل المدفوعات والشيكات' : isEn ? 'Unified Payments & Instruments Ledger' : 'Journal Unifié des Règlements & Effets')}
           </h3>

@@ -464,10 +464,10 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
         renderCell: (doc) => (
           <span
             className={`px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold ${
-              doc.status === 'Paid'
-                ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-            }`}
+ doc.status === 'Paid'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+ }`}
           >
             {doc.status === 'Paid'
               ? isAr
@@ -700,8 +700,8 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
             data-sq-border="solid"
             data-sq-stroke-w={agingBucketFilter === '0_30' ? '2' : '1'}
             className={`w-full h-full p-4 text-left rtl:text-right bg-[var(--card)] hover:bg-[var(--hover)] transition-all cursor-pointer ${
-              agingBucketFilter === '0_30' ? '[--sq-stroke:#10B981]' : '[--sq-stroke:var(--sq-stroke-card)]'
-            }`}
+ agingBucketFilter === '0_30' ? '[--sq-stroke:#10B981]' : '[--sq-stroke:var(--sq-stroke-card)]'
+ }`}
           >
             <span className="t-small font-semibold text-[var(--muted)] block mb-1">
               {t('trading_finance_aging_current', '0 à 30 jours (Courant)')}
@@ -724,8 +724,8 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
             data-sq-border="solid"
             data-sq-stroke-w={agingBucketFilter === '31_60' ? '2' : '1'}
             className={`w-full h-full p-4 text-left rtl:text-right bg-[var(--card)] hover:bg-[var(--hover)] transition-all cursor-pointer ${
-              agingBucketFilter === '31_60' ? '[--sq-stroke:#F59E0B]' : '[--sq-stroke:var(--sq-stroke-card)]'
-            }`}
+ agingBucketFilter === '31_60' ? '[--sq-stroke:#F59E0B]' : '[--sq-stroke:var(--sq-stroke-card)]'
+ }`}
           >
             <span className="t-small font-semibold text-[var(--muted)] block mb-1">
               {t('trading_finance_aging_31_60', '31 à 60 jours')}
@@ -748,8 +748,8 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
             data-sq-border="solid"
             data-sq-stroke-w={agingBucketFilter === '61_90' ? '2' : '1'}
             className={`w-full h-full p-4 text-left rtl:text-right bg-[var(--card)] hover:bg-[var(--hover)] transition-all cursor-pointer ${
-              agingBucketFilter === '61_90' ? '[--sq-stroke:#F97316]' : '[--sq-stroke:var(--sq-stroke-card)]'
-            }`}
+ agingBucketFilter === '61_90' ? '[--sq-stroke:#F97316]' : '[--sq-stroke:var(--sq-stroke-card)]'
+ }`}
           >
             <span className="t-small font-semibold text-[var(--muted)] block mb-1">
               {t('trading_finance_aging_61_90', '61 à 90 jours')}
@@ -772,8 +772,8 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
             data-sq-border="solid"
             data-sq-stroke-w={agingBucketFilter === '90_plus' ? '2' : '1'}
             className={`w-full h-full p-4 text-left rtl:text-right bg-rose-50/70 dark:bg-rose-950/25 transition-all cursor-pointer ${
-              agingBucketFilter === '90_plus' ? '[--sq-stroke:#F43F5E]' : '[--sq-stroke:rgba(244,63,94,0.3)]'
-            }`}
+ agingBucketFilter === '90_plus' ? '[--sq-stroke:#F43F5E]' : '[--sq-stroke:rgba(244,63,94,0.3)]'
+ }`}
           >
             <span className="t-small font-semibold text-rose-700 dark:text-rose-400 block mb-1">
               {t('trading_finance_aging_90_plus', '> 90 jours (Contentieux)')}
@@ -1123,7 +1123,6 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
           <div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
               <h2 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><CheckCircle size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Enregistrer le Règlement Client</span>
               </h2>
               <button

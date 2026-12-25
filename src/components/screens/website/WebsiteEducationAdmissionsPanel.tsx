@@ -691,12 +691,12 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
             <div className="flex items-center gap-2">
               <span
                 className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-                  isEnrolled
-                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                    : isAdmitted
-                    ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-                    : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-                }`}
+ isEnrolled
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : isAdmitted
+ ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
               >
                 {lead.stage}
               </span>
@@ -765,14 +765,9 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
     <div className="space-y-4" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Pipeline Summary Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <div className="flex items-center gap-2.5">
-          <span className="w-8 h-8 rounded-[10px] bg-[var(--atr-hl)] text-[var(--brand-text)] grid place-items-center shrink-0">
-            <ClipboardList size={20} strokeWidth={1.8} aria-hidden="true" />
-          </span>
-          <h3 className="t-small font-semibold text-[var(--ink)]">
-            {t('edu_admissions_title')}
-          </h3>
-        </div>
+        <h3 className="t-card font-semibold text-[var(--ink)]">
+          {t('edu_admissions_title')}
+        </h3>
         <Button
           type="button"
           tone="accent"
@@ -810,7 +805,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               data-sq="ctl-sm"
               data-sq-border="none"
               onClick={() => handleBatchSetStage('TrialClass')}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isAr ? 'حصة تجريبية' : 'Trial Class'}</span>
@@ -820,7 +815,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               data-sq="ctl-sm"
               data-sq-border="none"
               onClick={() => handleBatchSetStage('Admitted')}
-              className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isAr ? 'قبول الملف' : 'Admit'}</span>
@@ -830,7 +825,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               data-sq="ctl-sm"
               data-sq-border="none"
               onClick={handleBatchDelete}
-              className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
               <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isAr ? 'حذف المحدد' : isEn ? 'Delete' : 'Supprimer'}</span>
@@ -1212,10 +1207,10 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
                         data-sq-border="solid"
                         onClick={() => updateAdmissionStage(lead.id, st.id)}
                         className={`px-3 py-2 t-small font-semibold transition-colors cursor-pointer ${
-                          lead.stage === st.id
-                            ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:var(--pri)]'
-                            : 'bg-[var(--chip)] text-[var(--muted)] hover:text-[var(--ink)] hover:[--sq-stroke:var(--pri)]'
-                        }`}
+ lead.stage === st.id
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:var(--pri)]'
+ : 'bg-[var(--chip)] text-[var(--muted)] hover:text-[var(--ink)] hover:[--sq-stroke:var(--pri)]'
+ }`}
                       >
                         {st.title}
                       </button>

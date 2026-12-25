@@ -69,23 +69,23 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
         aria-label={`${strings.openModule} ${config.title}`}
         className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] ${styles.ring} ${className}`}
       >
-        <span className="text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
+        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
           {config.title}
         </span>
 
         <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
           {config.statusHint ? (
             typeof config.statusHint === 'string' ? (
-              <span className="text-[13px] font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
+              <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
                 {config.statusHint}
               </span>
             ) : (
               <span className="inline-flex items-baseline gap-1.5 leading-none border-b border-transparent pb-[1px] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap">
-                <span className="text-[13.5px] font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
+                <span className="t-label font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
                   {config.statusHint.value}
                 </span>
                 {config.statusHint.label ? (
-                  <span className="min-w-[72px] sm:min-w-[76px] text-start text-[13px] font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
+                  <span className="min-w-[72px] sm:min-w-[76px] text-start t-label font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
                     {config.statusHint.label}
                   </span>
                 ) : null}
@@ -125,7 +125,7 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
             onClick={navigate}
             className={`relative flex items-baseline gap-2.5 min-w-0 flex-1 text-start cursor-pointer ${styles.ring}`}
           >
-            <span className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+            <span className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
               {config.title}
             </span>
           </button>
@@ -135,7 +135,7 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
             data-no-liquid="true"
             onClick={navigate}
             aria-label={`${strings.openModule} ${config.title}`}
-            className={`text-[13px] font-medium text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${styles.ring} rounded-[var(--r-check,6px)]`}
+            className={`t-label font-medium text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${styles.ring} rounded-[var(--r-check,6px)]`}
           >
             {strings.openModule}
           </button>
@@ -161,18 +161,18 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
                   className={`relative w-full py-[var(--s2,8px)] flex items-baseline justify-between gap-[var(--s3,12px)] text-start transition-colors cursor-pointer ${styles.rowHover}`}
                 >
                   <div className="min-w-0 flex-1 flex flex-col gap-[2px]">
-                    <div className="text-[13.5px] font-medium text-[var(--ink)] truncate">
+                    <div className="t-label font-medium text-[var(--ink)] truncate">
                       {row.primary}
                     </div>
                     {row.secondary && (
-                      <div className="text-[13px] text-[var(--text-3)] truncate tabular-nums">
+                      <div className="t-label text-[var(--text-3)] truncate tabular-nums">
                         {row.secondary}
                       </div>
                     )}
                   </div>
 
                   {row.trailing && (
-                    <span className="text-[13px] font-semibold text-[var(--ink)] tabular-nums whitespace-nowrap shrink-0">
+                    <span className="t-label font-semibold text-[var(--ink)] tabular-nums whitespace-nowrap shrink-0">
                       {row.trailing}
                     </span>
                   )}
@@ -182,7 +182,7 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
           </ul>
         ) : (
           <div className="pt-[var(--s4,16px)] border-t border-[var(--line)] flex-1 flex flex-col items-start justify-center gap-2.5">
-            <p className="text-[13.5px] leading-[1.5] text-[var(--muted)]">
+            <p className="t-label leading-[1.5] text-[var(--muted)]">
               {config.emptyTitle}
             </p>
             {config.emptyCtaLabel && (
@@ -190,7 +190,7 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
                 type="button"
                 data-no-liquid="true"
                 onClick={config.onEmptyAction || navigate}
-                className="atr-setup-ghost h-[32px] px-3.5 rounded-full text-[13px] font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
+                className="atr-setup-ghost h-[32px] px-3.5 rounded-full t-label font-medium cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
               >
                 {config.emptyCtaLabel}
               </button>
@@ -208,7 +208,7 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
             type="button"
             data-no-liquid="true"
             onClick={navigate}
-            className={`inline-flex items-center text-[13px] font-semibold text-[var(--ink)] hover:underline cursor-pointer whitespace-nowrap shrink-0 ${styles.ring} rounded-[var(--r-check,6px)]`}
+            className={`inline-flex items-center t-label font-semibold text-[var(--ink)] hover:underline cursor-pointer whitespace-nowrap shrink-0 ${styles.ring} rounded-[var(--r-check,6px)]`}
           >
             {config.viewAllLabel || strings.viewAll}
           </button>
@@ -266,13 +266,13 @@ export const HomeCompactStrip: React.FC<HomeCompactStripProps> = ({
         aria-label={`${strings.openModule} ${config.title}`}
         className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] ${styles.ring} ${className}`}
       >
-        <span className="text-[15px] font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
+        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
           {config.title}
         </span>
 
         <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
           {config.statusText ? (
-            <span className="text-[13px] font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate min-w-[72px] sm:min-w-[76px] text-end">
+            <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate min-w-[72px] sm:min-w-[76px] text-end">
               {config.statusText}
             </span>
           ) : null}
@@ -302,18 +302,18 @@ export const HomeCompactStrip: React.FC<HomeCompactStripProps> = ({
       className={`group/card rounded-[var(--r-panel,24px)] sq-elev-card sq-elev-card-hover relative overflow-hidden w-full text-start px-[var(--card-pad,20px)] py-[var(--s3,12px)] flex items-baseline justify-between gap-3 transition-colors duration-200 cursor-pointer shrink-0 text-[var(--ink)] ${styles.card} ${styles.ring} ${className}`}
     >
       <div className="flex items-baseline gap-2.5 min-w-0 flex-1">
-        <span className="text-[15px] font-medium tracking-[-0.01em] normal-case text-[var(--ink)] truncate">
+        <span className="t-card font-medium tracking-[-0.01em] normal-case text-[var(--ink)] truncate">
           {config.title}
         </span>
       </div>
 
       <div className="flex items-baseline gap-3 shrink-0">
         {config.statusText && (
-          <span className="hidden sm:inline text-[13px] font-normal text-[var(--muted)] tabular-nums whitespace-nowrap border-b border-transparent pb-[1px] group-hover/card:text-[var(--ink)] group-hover/card:border-[var(--ink)]/45 transition-colors">
+          <span className="hidden sm:inline t-label font-normal text-[var(--muted)] tabular-nums whitespace-nowrap border-b border-transparent pb-[1px] group-hover/card:text-[var(--ink)] group-hover/card:border-[var(--ink)]/45 transition-colors">
             {config.statusText}
           </span>
         )}
-        <span className="text-[13px] font-medium text-[var(--muted)] group-hover/card:text-[var(--ink)] whitespace-nowrap transition-colors">
+        <span className="t-label font-medium text-[var(--muted)] group-hover/card:text-[var(--ink)] whitespace-nowrap transition-colors">
           {strings.openModule}
         </span>
       </div>

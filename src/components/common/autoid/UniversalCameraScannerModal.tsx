@@ -313,8 +313,8 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
               className="w-full h-full object-cover"
             />
             <div className="pointer-events-none absolute inset-6 border-2 border-dashed border-white/60 rounded-xl" />
-            <div className="absolute top-2 left-2 right-2 flex items-center justify-between text-[11px]">
-              <span className="px-2 py-0.5 rounded bg-black/70 text-white font-mono">
+            <div className="absolute top-2 left-2 right-2 flex items-center justify-between t-small">
+              <span className="px-2 py-0.5 rounded bg-black/70 text-white tabular-nums">
                 {engineLabel} · USB HID Ready
               </span>
               <div className="flex items-center gap-1.5">
@@ -336,8 +336,8 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
                   type="button"
                   onClick={() => void handleToggleTorch()}
                   className={`px-2 py-1 rounded flex items-center gap-1 cursor-pointer ${
-                    torchOn ? 'bg-amber-500 text-black' : 'bg-black/70 text-white'
-                  }`}
+ torchOn ? 'bg-amber-500 text-black' : 'bg-black/70 text-white'
+ }`}
                 >
                   <Flashlight size={16} strokeWidth={2} aria-hidden="true" />
                   {L('Torch', 'Flash', 'فلاش')}
@@ -345,7 +345,7 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
               </div>
             </div>
             {cameraError && (
-              <div className="absolute inset-0 bg-stone-950/90 flex flex-col items-center justify-center p-4 text-center text-white text-xs space-y-2">
+              <div className="absolute inset-0 bg-stone-950/90 flex flex-col items-center justify-center p-4 text-center text-white t-small space-y-2">
                 <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><Camera size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <p className="max-w-sm text-stone-200">{cameraError}</p>
               </div>
@@ -366,7 +366,7 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
                   : L('Tap NFC Card', 'Scanner NFC', 'مسح NFC')}
               </AtriumButton>
             </div>
-            <label className="flex items-center gap-1.5 text-xs text-[var(--muted)] cursor-pointer">
+            <label className="flex items-center gap-1.5 t-small text-[var(--muted)] cursor-pointer">
               <input
                 type="checkbox"
                 checked={continuousMode}
@@ -397,19 +397,19 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
 
           {recentScans.length > 0 && (
             <div className="border border-[var(--line)] rounded-lg p-2.5 space-y-1.5 bg-[var(--panel)]">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+              <div className="t-small font-semibold uppercase tracking-wider text-[var(--muted)]">
                 {L('Recent Captures', 'Derniers scans', 'أحدث عمليات المسح')}
               </div>
               {recentScans.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex items-center justify-between text-xs gap-2 py-1 last:border-b-0"
+                  className="flex items-center justify-between t-small gap-2 py-1 last:border-b-0"
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
-                    <span className="font-mono truncate">{ev.raw}</span>
+                    <span className="tabular-nums truncate">{ev.raw}</span>
                   </div>
-                  <span className="text-[11px] text-[var(--muted)] shrink-0">
+                  <span className="t-small text-[var(--muted)] shrink-0">
                     {ev.lookupHit ? ev.lookupHit.label : ev.parsed.format}
                   </span>
                 </div>

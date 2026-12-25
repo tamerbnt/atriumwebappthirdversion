@@ -1,20 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  FileText,
-  Plus,
-  Printer,
-  Edit,
-  Trash2,
-  Truck,
-  Download,
-  ArrowRight,
-  X,
-  CheckCircle,
-  Layers,
-  Mail,
-  ShoppingBag,
-  Wallet,
-} from 'lucide-react';
+import { FileText, Plus, Printer, Edit, Trash2, Truck, Download, ArrowRight, X, CheckCircle, Mail, ShoppingBag, Wallet } from 'lucide-react';
 import { SendEmailSidePanel } from '../../common/messaging/SendEmailSidePanel';
 import { ClickToWhatsAppButton } from '../../common/messaging/ClickToWhatsAppButton';
 import {
@@ -784,16 +769,16 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
           return (
             <span
               className={`inline-flex items-center px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                isPaid
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
-                  : isDelivered
-                  ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
-                  : isPartial
-                  ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300'
-                  : isValidated
-                  ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
-                  : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-              }`}
+ isPaid
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : isDelivered
+ ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300'
+ : isPartial
+ ? 'bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300'
+ : isValidated
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
             >
               {localizeStatus(doc.status, language)}
             </span>
@@ -1110,12 +1095,12 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
                         <td className="py-2.5 px-3">
                           <span
                             className={`px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                              round.status === 'completed'
-                                ? STATUS_PILL_OK
-                                : round.status === 'in_progress'
-                                ? STATUS_PILL_INFO
-                                : STATUS_PILL_WARN
-                            }`}
+ round.status === 'completed'
+ ? STATUS_PILL_OK
+ : round.status === 'in_progress'
+ ? STATUS_PILL_INFO
+ : STATUS_PILL_WARN
+ }`}
                           >
                             {round.status}
                           </span>
@@ -1639,7 +1624,7 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
                   <button
                     type="button"
                     onClick={() => setEmailCommercialDoc(doc)}
-                    className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-xs font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
+                    className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] t-small font-semibold text-[var(--ink)] inline-flex items-center gap-1.5 hover:bg-[var(--hover)] cursor-pointer"
                   >
                     <Mail size={16} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
                     <span>{isAr ? 'إرسال بريد' : isEn ? 'Send email' : 'Envoyer e-mail'}</span>
@@ -1734,7 +1719,6 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
           <div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
               <h2 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>Conversion Partielle · {partialSourceDoc.docNumber}</span>
               </h2>
               <button type="button" aria-label="Fermer" onClick={() => setPartialSourceDoc(null)} className="p-1 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">

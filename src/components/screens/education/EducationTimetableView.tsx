@@ -1010,10 +1010,10 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
                         setSelectedSession(s);
                       }}
                       className={`w-full text-left rtl:text-right p-3 transition-all cursor-pointer ${
-                        isSelected
-                          ? '[--sq-stroke:var(--pri)] bg-[var(--atr-hl)]'
-                          : 'hover:[--sq-stroke:var(--pri)] bg-[var(--panel)]'
-                      }`}
+ isSelected
+ ? '[--sq-stroke:var(--pri)] bg-[var(--atr-hl)]'
+ : 'hover:[--sq-stroke:var(--pri)] bg-[var(--panel)]'
+ }`}
                     >
                       <div className="flex items-center justify-between gap-1 mb-2">
                         <span className="tabular-nums t-small font-semibold text-[var(--brand-text)] flex items-center gap-1">
@@ -1359,7 +1359,7 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
                           </Button>
                           <Button
                             tone={log.examResult === 'failed' ? 'outline' : 'soft'}
-                            className={log.examResult === 'failed' ? 'text-rose-600 border-rose-300 dark:text-rose-400 dark:border-rose-500/40' : ''}
+                            className={log.examResult === 'failed' ? 'text-[var(--danger-fg)] border-[var(--danger-bdr)]' : ''}
                             size={32}
                             onClick={() => updateEduDrivingLog(log.id, { examResult: 'failed' })}
                           >
@@ -1379,19 +1379,19 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] p-4">
               <div className="t-cap text-[var(--muted)]">{isAr ? 'النقل المدرسي' : isEn ? 'Transport Plans' : 'Transport Scolaire'}</div>
-              <div className="text-xl font-bold text-[var(--ink)] tabular-nums">{k12Summary.activeTransportCount}</div>
+              <div className="t-dialog font-bold text-[var(--ink)] tabular-nums">{k12Summary.activeTransportCount}</div>
             </div>
             <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] p-4">
               <div className="t-cap text-[var(--muted)]">{isAr ? 'الإطعام المدرسي' : isEn ? 'Canteen Plans' : 'Cantine & Demi-pension'}</div>
-              <div className="text-xl font-bold text-[var(--ink)] tabular-nums">{k12Summary.activeCanteenCount}</div>
+              <div className="t-dialog font-bold text-[var(--ink)] tabular-nums">{k12Summary.activeCanteenCount}</div>
             </div>
             <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] p-4">
               <div className="t-cap text-[var(--muted)]">{isAr ? 'تسجيل الحضور اليوم' : isEn ? 'Checked In Today' : 'Pointages du Jour'}</div>
-              <div className="text-xl font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">{k12Summary.checkedInTodayCount}</div>
+              <div className="t-dialog font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">{k12Summary.checkedInTodayCount}</div>
             </div>
             <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] p-4">
               <div className="t-cap text-[var(--muted)]">{isAr ? 'العائد الشهري' : isEn ? 'Monthly Recurring' : 'Mensuel K-12'}</div>
-              <div className="text-xl font-bold text-[var(--brand-text)] tabular-nums">
+              <div className="t-dialog font-bold text-[var(--brand-text)] tabular-nums">
                 {formatMoney(k12Summary.monthlyRecurringDzd, businessCurrency)}
               </div>
             </div>
@@ -1931,9 +1931,6 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
         >
           <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
-                <CalendarIcon size={20} strokeWidth={1.8} aria-hidden="true" />
-              </span>
               <h3 className="font-semibold t-card text-[var(--ink)] truncate">{t('edu_btn_add_session')}</h3>
             </div>
             <button

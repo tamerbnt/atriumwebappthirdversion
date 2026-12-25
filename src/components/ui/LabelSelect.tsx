@@ -495,10 +495,10 @@ export const LabelSelect: React.FC<LabelSelectProps> = ({
             )}
             <span
               className={`t-label truncate ${
-                selectedOption
-                  ? 'text-[var(--ink)]'
-                  : 'text-[var(--muted)]'
-              }`}
+ selectedOption
+ ? 'text-[var(--ink)]'
+ : 'text-[var(--muted)]'
+ }`}
             >
               {selectedOption
                 ? selectedOption.label

@@ -1,30 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Calendar,
-  Plus,
-  Sun,
-  Users,
-  Truck,
-  AlertTriangle,
-  ShieldCheck,
-  CheckCircle2,
-  X,
-  Printer,
-  Copy,
-  Check,
-  Fuel,
-  Layers,
-  AlertOctagon,
-  Minus,
-  MapPin,
-  Pin,
-  Eye,
-  PackageCheck,
-  HardHat,
-  QrCode,
-  ChevronDown,
-  ChevronUp,
-} from 'lucide-react';
+import { Calendar, Plus, Sun, Users, ShieldCheck, CheckCircle2, X, Printer, Copy, Fuel, Layers, AlertOctagon, Minus, MapPin, Pin, Eye, PackageCheck, HardHat, QrCode, ChevronDown, ChevronUp } from 'lucide-react';
 import { formatDisclosureSummary, resolveInitialDisclosureState } from '../../../utils/modalDisclosure';
 import {
   useAtriumSelector,
@@ -1803,7 +1778,7 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
                           placeholder="MPa 28j"
                           value={draft28}
                           onChange={(e) => setStrength28Inputs((prev) => ({ ...prev, [pour.id]: e.target.value }))}
-                          className="w-24 px-2 py-1 text-xs rounded-lg border border-black/15 dark:border-white/15 bg-transparent text-[var(--ink)] tabular-nums"
+                          className="w-24 px-2 py-1 t-small rounded-lg border border-black/15 dark:border-white/15 bg-transparent text-[var(--ink)] tabular-nums"
                         />
                         <Button
                           size={28}
@@ -2143,17 +2118,17 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
                     <div className="flex items-center gap-2">
                       <span
                         className={`tabular-nums font-semibold t-small ${
-                          anomaly.isAnomaly ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--ink)]'
-                        }`}
+ anomaly.isAnomaly ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--ink)]'
+ }`}
                       >
                         {anomaly.actualRateLph} / {log.theoreticalHourlyBurnRate} L/h
                       </span>
                       <span
                         className={`px-2 py-1 rounded-full t-small font-semibold ${
-                          anomaly.isAnomaly
-                            ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-                            : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-                        }`}
+ anomaly.isAnomaly
+ ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+ : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+ }`}
                       >
                         {anomaly.isAnomaly ? `+${anomaly.variancePercent}%` : 'Conforme'}
                       </span>
@@ -2447,7 +2422,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Calendar size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'محضر ورشة يومي وتعداد المهن' : 'Nouveau Rapport Journalier & Pointage'}
               </h3>
@@ -2655,7 +2629,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr
                   ? 'تسجيل صبة خرسانة وعينات مخبرية CTC'
@@ -2859,7 +2832,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Fuel size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'تسجيل ساعات عمل الآلية والوقود' : 'Relevé Compteur Horaire & Plein Gasoil'}
               </h3>
@@ -3068,7 +3040,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
             >
               <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
                 <div className="flex items-center gap-2.5">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Fuel size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                   <h3 className="font-semibold t-label text-[var(--ink)]">
                     {isAr ? 'تدقيق استهلاك الوقود' : 'Contrôle Ratio Gasoil'}
                   </h3>
@@ -3114,10 +3085,10 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
                   data-sq="card"
                   data-sq-border="none"
                   className={`p-3.5 t-small font-semibold ${
-                    audit.isAnomaly
-                      ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-                      : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
-                  }`}
+ audit.isAnomaly
+ ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
+ : 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
+ }`}
                 >
                   {audit.isAnomaly
                     ? isAr
@@ -3153,7 +3124,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <h3 className="font-semibold t-label text-[var(--ink)]">
                 {isAr ? 'تسجيل حادث / مراقبة السلامة HSE' : 'Audit & Déclaration Incident HSE'}
               </h3>

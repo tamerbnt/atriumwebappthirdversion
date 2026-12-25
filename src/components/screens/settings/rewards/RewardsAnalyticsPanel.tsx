@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { BarChart3, Clock, BookOpen, BellRing } from 'lucide-react';
+import { BellRing } from 'lucide-react';
 import type {
   RewardLedgerEntry,
   RewardsPolicyConfig,
@@ -87,29 +87,29 @@ export const RewardsAnalyticsPanel: React.FC<RewardsAnalyticsPanelProps> = ({
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-[var(--s2,8px)]">
         <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
           <div className="t-cap text-[var(--muted)]">{L('Active Wallets', 'Portefeuilles actifs', 'المحافظ النشطة')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">{wallets.length}</div>
+          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{wallets.length}</div>
         </div>
         <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
           <div className="t-cap text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash Déposé', 'الرصيد المسبق الدفع')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">
+          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
             {formatMoney(centimesToDzd(metrics.totalPrepaidAvoirCentimes), currency)}
           </div>
         </div>
         <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
           <div className="t-cap text-[var(--muted)]">{L('Promo Liability (SCF)', 'Engagement Fidélité', 'الالتزام الترويجي')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--brand-text)]">
+          <div className="t-kpi-m font-bold tabular-nums text-[var(--brand-text)]">
             {formatMoney(centimesToDzd(metrics.outstandingLiabilityCentimes), currency)}
           </div>
         </div>
         <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
           <div className="t-cap text-[var(--muted)]">{L('Points / Vouchers', 'Points / Bons', 'النقاط / القسائم')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--ink)]">
+          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
             {metrics.totalPoints.toLocaleString('en-US')} pts · {metrics.activeVouchersCount}
           </div>
         </div>
         <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
           <div className="t-cap text-[var(--muted)]">{L('Total Redeemed', 'Total Utilisé', 'إجمالي المستبدل')}</div>
-          <div className="t-kpi-s font-bold tabular-nums text-[var(--ok-fg)]">
+          <div className="t-kpi-m font-bold tabular-nums text-[var(--ok-fg)]">
             {formatMoney(centimesToDzd(metrics.totalRedeemedCentimes), currency)}
           </div>
         </div>
@@ -119,7 +119,6 @@ export const RewardsAnalyticsPanel: React.FC<RewardsAnalyticsPanelProps> = ({
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('Expiring FIFO Lots & Notice Guard', 'Lots Proches d’Expiration & Préavis', 'الحصص القريبة من الانتهاء')}
           </h4>
           {canEdit && (
@@ -192,7 +191,6 @@ export const RewardsAnalyticsPanel: React.FC<RewardsAnalyticsPanelProps> = ({
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">
         <div className="flex items-center justify-between gap-2 pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
           <h4 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BookOpen size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             {L('Configured SCF Journal Mapping', 'Écritures Comptables SCF Configurées', 'التوجيه المحاسبي SCF')}
           </h4>
           <span className="t-cap text-[var(--muted)] tabular-nums">
@@ -205,7 +203,7 @@ export const RewardsAnalyticsPanel: React.FC<RewardsAnalyticsPanelProps> = ({
               key={`${line.accountCode}_${idx}`}
               className="px-3 py-2 rounded-lg bg-[var(--panel)] flex items-center justify-between t-small tabular-nums"
             >
-              <span className="font-mono font-semibold text-[var(--ink)]">
+              <span className="tabular-nums font-semibold text-[var(--ink)]">
                 {line.accountCode} · <span className="font-sans font-normal">{line.label}</span>
               </span>
               <span className="text-[var(--muted)]">

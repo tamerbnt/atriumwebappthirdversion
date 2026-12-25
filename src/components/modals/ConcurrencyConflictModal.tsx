@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { AlertTriangle, GitMerge, RotateCcw, Upload } from 'lucide-react';
+import { GitMerge, RotateCcw, Upload } from 'lucide-react';
 import { Modal } from '../ui/Modal';
 import { useRetainedModalValue } from '../ui/kinetic/KineticModalShell';
 import { AtriumButton } from '../ui/AtriumButton';
@@ -144,7 +144,6 @@ export const ConcurrencyConflictModal: React.FC = () => {
         {/* Inline conflict metadata */}
         <div className="flex flex-wrap items-center justify-between gap-[var(--s2,8px)] pb-[var(--s3,12px)] t-cap text-[var(--atr-ink-3)]">
           <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
             <span className="t-small font-semibold text-[var(--atr-ink)]">
               {activeConflict.entityLabel || activeConflict.entityType || activeConflict.table}
             </span>

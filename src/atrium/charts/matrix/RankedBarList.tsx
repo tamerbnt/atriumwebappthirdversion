@@ -129,8 +129,8 @@ export const RankedBarList: React.FC<RankedBarListProps> = React.memo(
                 onFocus={() => setHoveredId(item.id)}
                 onBlur={() => setHoveredId(null)}
                 className={`ax-plot-focus absolute inset-x-0 top-0 flex flex-col justify-center gap-[var(--s2,8px)] px-[var(--s2,8px)] rounded-[var(--r-ctl-sm,10px)] cursor-pointer ${
-                  isHovered ? 'bg-[var(--ax-soft)]' : ''
-                }`}
+ isHovered ? 'bg-[var(--ax-soft)]' : ''
+ }`}
                 style={{
                   height: ROW_HEIGHT - 2,
                   transform: `translate3d(0, ${rank * ROW_HEIGHT}px, 0)`,

@@ -196,12 +196,12 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
                     data-sq="ctl"
                     data-sq-border="solid"
                     className={`p-2.5 text-start cursor-pointer transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
-                      selected
-                        ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
-                        : isOut
-                        ? 'bg-[var(--chip)] text-[var(--muted)]'
-                        : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
-                    }`}
+ selected
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
+ : isOut
+ ? 'bg-[var(--chip)] text-[var(--muted)]'
+ : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
                   >
                     <div className="t-small font-semibold truncate">{v.label}</div>
                     <div className="flex items-center justify-between t-cap tabular-nums mt-0.5 opacity-90">
@@ -245,10 +245,10 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
                           data-sq="ctl-sm"
                           data-sq-border="solid"
                           className={`px-3 py-1.5 t-small font-semibold flex items-center gap-1.5 cursor-pointer transition-colors ${
-                            active
-                              ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
-                              : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
-                          }`}
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
+ : 'bg-[var(--card)] text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
                         >
                           {active && <Check size={16} strokeWidth={2} aria-hidden="true" />}
                           <span>{opt.name}</span>

@@ -1,25 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Check,
-  CheckCircle2,
-  ClipboardPaste,
-  ExternalLink,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Loader2,
-  Mail,
-  RefreshCw,
-  Send,
-  ShieldCheck,
-  ShieldAlert,
-  Trash2,
-  WifiOff,
-} from 'lucide-react';
+import { AlertTriangle, ArrowLeft, ArrowRight, Building2, Check, CheckCircle2, ClipboardPaste, ExternalLink, Eye, EyeOff, KeyRound, Loader2, RefreshCw, Send, ShieldCheck, Trash2, WifiOff } from 'lucide-react';
 import {
   selectCurrentBusinessFromState,
   shallowEqualObjects,
@@ -730,9 +710,6 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
           data-sq="panel"
           className="bg-[var(--panel)] p-[var(--pod-pad,20px)] flex items-start gap-3"
         >
-          <div className="w-10 h-10 rounded-xl bg-[var(--warn-bg)] text-[var(--warn-fg)] flex items-center justify-center shrink-0">
-            <ShieldAlert size={20} strokeWidth={2} aria-hidden="true" />
-          </div>
           <div className="flex flex-col gap-1">
             <h2 className="t-pod text-[var(--ink)]">
               {L('Owner-only Email Integration', 'Intégration e-mail réservée au propriétaire', 'إعدادات البريد الإلكتروني للمالك فقط')}
@@ -770,35 +747,17 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
           className="bg-[var(--panel)] p-[var(--pod-pad,16px)] flex flex-col gap-[var(--s4,16px)]"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
-              <div
-                data-sq="tile"
-                style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-                className="w-11 h-11 flex items-center justify-center shrink-0"
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              <h2 className="t-pod text-[var(--ink)]">
+                {L('Email with Brevo', 'E-mail avec Brevo', 'البريد الإلكتروني عبر Brevo')}
+              </h2>
+              <span
+                data-testid="email-integration-status-chip"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full t-cap font-semibold ${statusMeta.cls}`}
               >
-                <Mail size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="flex flex-col gap-0.5 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="t-pod text-[var(--ink)]">
-                    {L('Email with Brevo', 'E-mail avec Brevo', 'البريد الإلكتروني عبر Brevo')}
-                  </h2>
-                  <span
-                    data-testid="email-integration-status-chip"
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full t-cap font-semibold ${statusMeta.cls}`}
-                  >
-                    {statusMeta.icon}
-                    <span>{statusMeta.label}</span>
-                  </span>
-                </div>
-                <p className="t-cap text-[var(--muted)]">
-                  {L(
-                    'Send client receipts, payment reminders, and digital QR/PDF cards directly from your own sender address (up to 300 free emails/day across your workspace).',
-                    'Envoyez reçus, relances et cartes QR/PDF directement depuis votre propre adresse (jusqu’à 300 e-mails/jour gratuits).',
-                    'أرسل الإيصالات والتذكيرات وبطاقات QR/PDF مباشرة من عنوان بريدك الخاص (حتى 300 رسالة مجانية يومياً).'
-                  )}
-                </p>
-              </div>
+                {statusMeta.icon}
+                <span>{statusMeta.label}</span>
+              </span>
             </div>
 
             {!wizardOpen && activeConnection?.status !== 'connected' && !effectiveViewOnly && (
@@ -808,7 +767,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                   setWizardStep(activeConnection?.wizardStep || 1);
                   setWizardOpen(true);
                 }}
-                className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-btn font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)]"
+                className="min-h-[44px] px-4 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn font-semibold inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)]"
               >
                 <KeyRound size={16} aria-hidden="true" />
                 <span>{L('Connect Brevo', 'Connecter Brevo', 'ربط Brevo')}</span>
@@ -892,7 +851,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                 </div>
                 <div className="flex flex-col gap-0.5">
                   <span className="t-cap text-[var(--muted)]">{L('API Key (masked)', 'Clé API (masquée)', 'مفتاح API (مخفي)')}</span>
-                  <span className="t-small font-mono font-semibold text-[var(--ink)]">
+                  <span className="t-small tabular-nums font-semibold text-[var(--ink)]">
                     {activeConnection.keyHint || 'xkeysib-••••'}
                   </span>
                   <span className="t-cap text-[var(--muted)]">
@@ -1005,10 +964,10 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                 <div
                   aria-live="polite"
                   className={`p-3 rounded-xl t-small flex items-center gap-2 ${
-                    testEmailStatus.type === 'success'
-                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                      : 'bg-[var(--bad-bg)] text-[var(--bad-fg)]'
-                  }`}
+ testEmailStatus.type === 'success'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-[var(--bad-bg)] text-[var(--bad-fg)]'
+ }`}
                 >
                   {testEmailStatus.type === 'success' ? (
                     <CheckCircle2 size={16} aria-hidden="true" />
@@ -1077,10 +1036,10 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                             disabled={effectiveViewOnly}
                             onClick={() => void handleAssignBusiness(biz.id, null)}
                             className={`min-h-[44px] px-3 py-2 rounded-xl border text-start flex items-center justify-between gap-2 cursor-pointer disabled:opacity-60 ${
-                              assigned
-                                ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
-                                : 'border-[var(--line)] bg-[var(--panel)] text-[var(--muted)]'
-                            }`}
+ assigned
+ ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)]'
+ : 'border-[var(--line)] bg-[var(--panel)] text-[var(--muted)]'
+ }`}
                           >
                             <span className="t-small font-medium truncate">{biz.name}</span>
                             {assigned && <Check size={16} className="text-[var(--pri)] shrink-0" aria-hidden="true" />}
@@ -1102,11 +1061,11 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                                     type="button"
                                     disabled={effectiveViewOnly}
                                     onClick={() => void handleAssignBusiness(biz.id, br.id)}
-                                    className={`min-h-[36px] px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5 cursor-pointer ${
-                                      branchAssigned
-                                        ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)] font-semibold'
-                                        : 'border-[var(--line)] bg-[var(--panel)] text-[var(--muted)]'
-                                    }`}
+                                    className={`min-h-[36px] px-2.5 py-1 rounded-lg border t-small flex items-center gap-1.5 cursor-pointer ${
+ branchAssigned
+ ? 'border-[var(--pri)] bg-[var(--atr-hl)] text-[var(--ink)] font-semibold'
+ : 'border-[var(--line)] bg-[var(--panel)] text-[var(--muted)]'
+ }`}
                                   >
                                     <span>{br.name}</span>
                                     {branchAssigned && <Check size={13} className="text-[var(--pri)] shrink-0" aria-hidden="true" />}
@@ -1169,12 +1128,12 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                       </div>
                       <span
                         className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-semibold ${
-                          row.status === 'sent'
-                            ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                            : row.status === 'queued'
-                            ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
-                            : 'bg-[var(--bad-bg)] text-[var(--bad-fg)]'
-                        }`}
+ row.status === 'sent'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : row.status === 'queued'
+ ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+ : 'bg-[var(--bad-bg)] text-[var(--bad-fg)]'
+ }`}
                       >
                         {row.status === 'sent' ? (
                           <CheckCircle2 size={12} aria-hidden="true" />
@@ -1243,12 +1202,12 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                   <span
                     key={stepNum}
                     className={`h-2 rounded-full transition-all ${
-                      stepNum === wizardStep
-                        ? 'w-8 bg-[var(--pri)]'
-                        : stepNum < wizardStep
-                        ? 'w-4 bg-[var(--ok-fg)]'
-                        : 'w-4 bg-[var(--chip)]'
-                    }`}
+ stepNum === wizardStep
+ ? 'w-8 bg-[var(--pri)]'
+ : stepNum < wizardStep
+ ? 'w-4 bg-[var(--ok-fg)]'
+ : 'w-4 bg-[var(--chip)]'
+ }`}
                   />
                 ))}
               </div>
@@ -1289,7 +1248,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={handleOpenBrevoSignup}
-                      className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-btn font-semibold inline-flex items-center justify-center gap-2"
+                      className="min-h-[44px] px-4 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn font-semibold inline-flex items-center justify-center gap-2"
                     >
                       <span>{L('Open Brevo', 'Ouvrir Brevo', 'فتح موقع Brevo')}</span>
                       <ExternalLink size={15} aria-hidden="true" />
@@ -1412,7 +1371,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                     type="button"
                     disabled={!senderName.trim() || !senderEmail.includes('@')}
                     onClick={() => handleGoStep(3)}
-                    className="min-h-[44px] px-5 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-btn font-semibold inline-flex items-center justify-center cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] px-5 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn font-semibold inline-flex items-center justify-center cursor-pointer disabled:opacity-50"
                   >
                     {L('Continue to API key', 'Continuer vers la clé API', 'متابعة إلى مفتاح API')}
                   </button>
@@ -1443,7 +1402,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                         autoCapitalize="off"
                         spellCheck={false}
                         placeholder="xkeysib-..."
-                        className="min-h-[44px] w-full ps-3 pe-12 rounded-xl bg-[var(--card)] border border-[var(--line)] t-small font-mono text-[var(--ink)]"
+                        className="min-h-[44px] w-full ps-3 pe-12 rounded-xl bg-[var(--card)] border border-[var(--line)] t-small tabular-nums text-[var(--ink)]"
                       />
                       <button
                         type="button"
@@ -1546,7 +1505,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                     type="submit"
                     data-testid="brevo-test-connect-btn"
                     disabled={testingConnect || !apiKeyInput.trim() || effectiveViewOnly}
-                    className="min-h-[44px] px-5 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] t-btn font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="min-h-[44px] px-5 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-btn font-semibold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {testingConnect ? (
                       <>

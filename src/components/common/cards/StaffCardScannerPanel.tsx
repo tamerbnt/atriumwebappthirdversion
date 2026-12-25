@@ -504,8 +504,8 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
       dir={isAr ? 'rtl' : 'ltr'}
       data-testid="staff-card-scanner-panel"
       className={`rounded-2xl border border-[var(--line)] bg-[var(--card)] ${
-        compact ? 'p-4 space-y-3' : 'p-5 space-y-4'
-      }`}
+ compact ? 'p-4 space-y-3' : 'p-5 space-y-4'
+ }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--atr-divider)]">
         <div className="flex items-center gap-2 min-w-0">
@@ -558,7 +558,7 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
           value={scanValue}
           onChange={(e) => setScanValue(e.target.value)}
           placeholder="https://atrium.dz/c/... or 6130..."
-          className="min-h-[44px] px-3.5 rounded-xl border border-[var(--line)] bg-[var(--panel)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+          className="min-h-[44px] px-3.5 rounded-xl border border-[var(--line)] bg-[var(--panel)] t-body text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
         />
         <AtriumButton
           type="submit"
@@ -603,7 +603,7 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
               'Nom, téléphone ou n° de carte...',
               'ابحث بالاسم أو الهاتف أو رقم البطاقة...'
             )}
-            className="w-full min-h-[44px] ps-9 pe-3 rounded-xl border border-[var(--line)] bg-[var(--panel)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+            className="w-full min-h-[44px] ps-9 pe-3 rounded-xl border border-[var(--line)] bg-[var(--panel)] t-body text-[var(--ink)] placeholder:text-[var(--muted)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
           />
         </div>
 
@@ -632,7 +632,7 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
                     {entry.planName ? ` · ${entry.planName}` : ''}
                   </div>
                 </div>
-                <span className="t-cap font-mono text-[var(--muted)] shrink-0">
+                <span className="t-cap tabular-nums text-[var(--muted)] shrink-0">
                   {entry.activeCardTokenOrNumber
                     ? `#${entry.cardNumber || 'CARD'}`
                     : L('No card issued', 'Aucune carte', 'بدون بطاقة')}
@@ -694,7 +694,7 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
               )}
               <div className="min-w-0">
                 <h4 className="t-small font-semibold text-[var(--ink)] truncate">{memberName}</h4>
-                <div className="t-cap font-mono text-[var(--muted)] tabular-nums">
+                <div className="t-cap text-[var(--muted)] tabular-nums">
                   #{scanResult.card.cardNumber}
                   {scanResult.card.rotation ? ` · R${scanResult.card.rotation}` : ''}
                 </div>
@@ -743,12 +743,12 @@ export const StaffCardScannerPanel: React.FC<StaffCardScannerPanelProps> = ({
                   : 'staff-scanner-checkin-notice'
               }
               className={`p-3 rounded-xl border flex items-center gap-2 t-small font-medium ${
-                checkinNotice.kind === 'success'
-                  ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] border-[var(--line)]'
-                  : checkinNotice.kind === 'cooldown'
-                  ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)] border-[var(--line)]'
-                  : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-[var(--line)]'
-              }`}
+ checkinNotice.kind === 'success'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] border-[var(--line)]'
+ : checkinNotice.kind === 'cooldown'
+ ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)] border-[var(--line)]'
+ : 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300 border-[var(--line)]'
+ }`}
             >
               {checkinNotice.kind === 'success' ? (
                 <CheckCircle2 size={18} className="shrink-0" aria-hidden="true" />

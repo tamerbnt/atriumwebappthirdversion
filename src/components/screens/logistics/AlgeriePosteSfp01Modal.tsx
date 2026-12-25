@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo } from 'react';
-import { Copy, Download, Check, X, Building2, AlertTriangle } from 'lucide-react';
+import { Copy, Download, Check, X, AlertTriangle } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import { MerchantRemittanceBatch } from '../../../types';
 import { formatCcpSfp01Line } from '../../../utils/logisticsRules';
@@ -88,13 +88,6 @@ export const AlgeriePosteSfp01Modal: React.FC<AlgeriePosteSfp01ModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold"
-            >
-              <Building2 size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'تصدير ملف بريد الجزائر CCP SFP 01 / B1' : 'Export Fichier Algérie Poste CCP (SFP 01 / B1)'}
@@ -149,7 +142,7 @@ export const AlgeriePosteSfp01Modal: React.FC<AlgeriePosteSfp01ModalProps> = ({
                     : 'Export SFP 01 bloqué : erreur de contrôle Clé CCP 97'}
                 </span>
               </div>
-              <ul className="list-disc list-inside space-y-0.5 text-xs">
+              <ul className="list-disc list-inside space-y-0.5 t-small">
                 {validation.invalidIssues.map((iss) => (
                   <li key={iss.batchId}>
                     <strong>{iss.batchNumber}</strong> ({iss.merchantName}) — {iss.error}

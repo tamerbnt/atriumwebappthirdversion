@@ -894,15 +894,15 @@ const SidebarInner: React.FC<SidebarProps> = ({
             />
           </span>
           <span
-            className="flex-1 min-w-0 flex flex-col [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)]"
+            className="flex-1 min-w-0 flex flex-col"
             style={{
               opacity: 'clamp(0, (var(--open, 1) - 0.36) * 2.5, 1)',
             }}
           >
-            <span className="text-[13.5px] font-semibold leading-[17px] tracking-[-0.015em] rtl:tracking-normal text-[var(--rail-ict)] truncate">
+            <span className="t-label font-semibold leading-[17px] tracking-[-0.015em] rtl:tracking-normal text-[var(--rail-ict)] truncate">
               {clientBrandName}
             </span>
-            <span className="text-[12px] font-normal leading-[16px] tracking-normal normal-case text-[var(--rail-ic)] truncate">
+            <span className="t-cap font-normal leading-[16px] tracking-normal normal-case text-[var(--rail-ic)] truncate">
               {clientBranchLabel}
             </span>
           </span>
@@ -1045,7 +1045,7 @@ const SidebarInner: React.FC<SidebarProps> = ({
             : 'Your businesses & branches'
         }
       >
-        <div className="px-3 pt-1.5 pb-1 text-[12px] font-medium leading-[16px] tracking-[-0.01em] rtl:tracking-normal normal-case [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[var(--text-3)] dark:text-[var(--text-dark-2)]">
+        <div className="px-3 pt-1.5 pb-1 t-cap font-medium leading-[16px] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--text-3)] dark:text-[var(--text-dark-2)]">
           {language === 'ar' ? 'منشآتك وفروعك' : language === 'fr' ? 'Vos commerces' : 'Your businesses'}
         </div>
 
@@ -1095,8 +1095,8 @@ const SidebarInner: React.FC<SidebarProps> = ({
                     setClientMenuOpen(false);
                   }}
                   className={`${popoverClasses.item} flex-1 min-w-0 ${
-                    isBizActive ? 'bg-[var(--atr-hl)]' : ''
-                  }`}
+ isBizActive ? 'bg-[var(--atr-hl)]' : ''
+ }`}
                 >
                   <BusinessBrandTile
                     size="md"
@@ -1174,8 +1174,8 @@ const SidebarInner: React.FC<SidebarProps> = ({
                             setClientMenuOpen(false);
                           }}
                           className={`${popoverClasses.item} flex-1 min-w-0 !py-1.5 ${
-                            isBranchActive ? 'bg-[var(--atr-hl)]' : ''
-                          }`}
+ isBranchActive ? 'bg-[var(--atr-hl)]' : ''
+ }`}
                         >
                           <span
                             className={
@@ -1187,10 +1187,10 @@ const SidebarInner: React.FC<SidebarProps> = ({
                             <GitBranch size={16} strokeWidth={2} aria-hidden="true" />
                           </span>
                           <span className={popoverClasses.text}>
-                            <b className="truncate !text-[12.5px]">
+                            <b className="truncate !t-cap">
                               {br.name}
                               {br.code ? (
-                                <span className="ms-1.5 text-[11px] font-normal text-[var(--text-3)]">
+                                <span className="ms-1.5 t-small font-normal text-[var(--text-3)]">
                                   · {br.code}
                                 </span>
                               ) : null}
@@ -1266,7 +1266,7 @@ const SidebarInner: React.FC<SidebarProps> = ({
                       <Plus size={16} strokeWidth={2} aria-hidden="true" />
                     </span>
                     <span className={popoverClasses.text}>
-                      <b className="!text-[12px] font-medium">
+                      <b className="!t-cap font-medium">
                         {language === 'ar'
                           ? 'إضافة فرع'
                           : language === 'fr'

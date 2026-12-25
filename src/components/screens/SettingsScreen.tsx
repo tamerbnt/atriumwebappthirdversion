@@ -1,6 +1,5 @@
 import React, { useState, useRef, useCallback, useMemo } from 'react';
 import {
-  Settings,
   Building2,
   Monitor,
   ShieldCheck,
@@ -956,23 +955,12 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
 
       {/* Row 0: Clean Screen Header + Universal Seek Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s4,16px)]">
-        <div className="flex items-center gap-[var(--ph-gap,16px)]">
-          <div className="sq-elev-card shrink-0">
-            <div
-              data-sq="tile-lg"
-              data-sq-border="solid"
-              className="w-[var(--ph-tile,48px)] h-[var(--ph-tile,48px)] bg-[var(--tile)] flex items-center justify-center text-[var(--ink)]"
-            >
-              <Settings size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-[var(--ph-sub-gap,4px)]">
-            <h1 className="t-page text-[var(--ink)]">
-              {effectivePreferencesOnly
-                ? t('settings_preferences_only_title', language)
-                : t('settings_title', language)}
-            </h1>
-          </div>
+        <div className="min-w-0 flex-1 flex items-center text-start">
+          <h1 className="t-page text-[var(--ink)] truncate">
+            {effectivePreferencesOnly
+              ? t('settings_preferences_only_title', language)
+              : t('settings_title', language)}
+          </h1>
         </div>
 
         <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
@@ -1301,10 +1289,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                       setSystemDefaultLanguage();
                     }}
                     className={`w-full h-full p-[var(--card-pad,16px)] card-opt flex flex-col gap-[var(--s2,8px)] text-start transition-all cursor-pointer relative ${
-                      isLanguageAuto
-                        ? 'bg-[var(--card)]'
-                        : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                    }`}
+ isLanguageAuto
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <span className="t-unit">🌐</span>
@@ -1334,10 +1322,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                       setLanguage('en', false);
                     }}
                     className={`w-full h-full p-[var(--card-pad,16px)] card-opt flex flex-col gap-[var(--s2,8px)] text-start transition-all cursor-pointer relative ${
-                      !isLanguageAuto && language === 'en'
-                        ? 'bg-[var(--card)]'
-                        : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                    }`}
+ !isLanguageAuto && language === 'en'
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <span className="t-unit">🇺🇸</span>
@@ -1363,10 +1351,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                       setLanguage('fr', false);
                     }}
                     className={`w-full h-full p-[var(--card-pad,16px)] card-opt flex flex-col gap-[var(--s2,8px)] text-start transition-all cursor-pointer relative ${
-                      !isLanguageAuto && language === 'fr'
-                        ? 'bg-[var(--card)]'
-                        : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                    }`}
+ !isLanguageAuto && language === 'fr'
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <span className="t-unit">🇫🇷</span>
@@ -1392,10 +1380,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                       setLanguage('ar', false);
                     }}
                     className={`w-full h-full p-[var(--card-pad,16px)] card-opt flex flex-col gap-[var(--s2,8px)] text-start transition-all cursor-pointer relative ${
-                      !isLanguageAuto && language === 'ar'
-                        ? 'bg-[var(--card)]'
-                        : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                    }`}
+ !isLanguageAuto && language === 'ar'
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                   >
                     <div className="flex items-center justify-between w-full">
                       <span className="t-unit">🇩🇿</span>
@@ -1597,10 +1585,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                           })
                         }
                         className={`w-full h-full p-[var(--s4,16px)] text-start transition-all cursor-pointer relative flex flex-col gap-[var(--s2,8px)] card-opt ${
-                          isSelected
-                            ? 'bg-[var(--card)]'
-                            : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                        }`}
+ isSelected
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                       >
                         <div className="flex items-center justify-between w-full">
                           <div
@@ -1769,10 +1757,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                           })
                         }
                         className={`w-full h-full p-[var(--s4,16px)] text-start transition-all cursor-pointer relative flex flex-col gap-[var(--s3,12px)] card-opt ${
-                          isSelected
-                            ? 'bg-[var(--card)]'
-                            : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                        }`}
+ isSelected
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                       >
                         <div
                           data-pal={pal.id}
@@ -1936,10 +1924,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                             })
                           }
                           className={`w-full h-full p-[var(--s4,16px)] text-start transition-all cursor-pointer relative flex flex-col gap-[var(--s3,12px)] card-opt ${
-                            isSelected
-                              ? 'bg-[var(--card)]'
-                              : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
-                          }`}
+ isSelected
+ ? 'bg-[var(--card)]'
+ : 'bg-[var(--card)]/80 hover:bg-[var(--card)]'
+ }`}
                         >
                           <div
                             data-pal={pal.id}
@@ -2664,10 +2652,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   </span>
                   <span
                     className={`t-card ${
-                      isSupabaseConfigured && syncLedger.isOnline && supabaseStatus === 'connected'
-                        ? 'text-[var(--ok-fg)]'
-                        : 'text-[var(--ink)]'
-                    }`}
+ isSupabaseConfigured && syncLedger.isOnline && supabaseStatus === 'connected'
+ ? 'text-[var(--ok-fg)]'
+ : 'text-[var(--ink)]'
+ }`}
                   >
                     {!isSupabaseConfigured
                       ? language === 'ar'
@@ -2801,23 +2789,14 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                 className="p-[var(--s3,12px)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)]"
               >
                 <div className="flex items-center gap-[var(--s2,8px)]">
-                  <Shield size={18} strokeWidth={1.8} className="text-[var(--brand-text)] shrink-0" aria-hidden="true" />
-                  <div className="flex flex-col">
-                    <span className="t-small font-semibold text-[var(--ink)]">
-                      {language === 'ar'
-                        ? 'تشفير ملف النسخة بكلمة مرور (AES-256-GCM)'
-                        : language === 'fr'
-                        ? 'Chiffrer l’export par mot de passe (AES-256-GCM)'
-                        : 'Encrypt exported backup with passphrase (AES-256-GCM)'}
-                    </span>
-                    <span className="t-cap text-[var(--muted)]">
-                      {language === 'ar'
-                        ? 'يحمي ملف التصدير المحمول فقط ولا يغيّر التخزين المحلي'
-                        : language === 'fr'
-                        ? 'Protège uniquement le fichier exporté avec PBKDF2-SHA256'
-                        : 'Protects downloaded backup file using PBKDF2-SHA256 + AES-GCM'}
-                    </span>
-                  </div>
+                  <Shield size={18} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
+                  <span className="t-small font-semibold text-[var(--ink)]">
+                    {language === 'ar'
+                      ? 'تشفير ملف النسخة بكلمة مرور (AES-256-GCM)'
+                      : language === 'fr'
+                      ? 'Chiffrer l’export par mot de passe (AES-256-GCM)'
+                      : 'Encrypt exported backup with passphrase (AES-256-GCM)'}
+                  </span>
                 </div>
                 <div className="flex items-center gap-[var(--s2,8px)]">
                   {encryptExportEnabled && (
@@ -2932,7 +2911,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                     <div className="flex flex-col gap-[var(--s1,4px)]">
                       <div className="flex items-center gap-[var(--s2,8px)] flex-wrap">
                         <span className="t-card text-[var(--ink)]">{b.name}</span>
-                        <span className="tabular-nums t-cap text-[var(--muted)] font-mono">
+                        <span className="tabular-nums t-cap text-[var(--muted)]">
                           · {b.code}
                         </span>
                         {b.isMainBranch && (
@@ -3225,7 +3204,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               data-sq="card"
               className="p-[var(--s4,16px)] bg-[var(--panel)] flex items-start gap-[var(--s3,12px)]"
             >
-              <Shield size={20} strokeWidth={1.8} className="text-[var(--brand-text)] shrink-0" aria-hidden="true" />
+              <Shield size={20} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
               <div className="flex flex-col gap-[var(--s1,4px)]">
                 <p className="t-label font-semibold text-[var(--ink)]">
                   {language === 'ar'

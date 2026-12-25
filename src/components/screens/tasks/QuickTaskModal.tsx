@@ -649,7 +649,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
             </div>
 
             <div className="flex flex-wrap items-center gap-5 pt-0.5">
-              <label className="inline-flex items-center gap-2 text-[12.5px] text-[var(--ink)] cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 t-cap text-[var(--ink)] cursor-pointer select-none">
                 <Toggle
                   checked={routineSkipWeekends}
                   onCheckedChange={setRoutineSkipWeekends} size="sm"
@@ -657,7 +657,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
                 />
                 <span>{L('Skip weekends', 'Ignorer week-ends', 'تجاوز العطلة الأسبوعية')}</span>
               </label>
-              <label className="inline-flex items-center gap-2 text-[12.5px] text-[var(--ink)] cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 t-cap text-[var(--ink)] cursor-pointer select-none">
                 <Toggle
                   checked={routineSkipHolidays}
                   onCheckedChange={setRoutineSkipHolidays} size="sm"
@@ -803,18 +803,18 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
                       data-sq-border="solid"
                       onClick={() => toggleStaffSelection(member.id)}
                       className={`px-3 py-2 flex items-center justify-between gap-2 text-start transition-colors cursor-pointer ${
-                        isSelected
-                          ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
-                          : 'bg-[var(--card)]/70 [--sq-stroke:var(--line)] text-[var(--muted)] hover:text-[var(--ink)]'
-                      }`}
+ isSelected
+ ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] text-[var(--ink)]'
+ : 'bg-[var(--card)]/70 [--sq-stroke:var(--line)] text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
-                          className={`w-7 h-7 rounded-full text-[11px] font-bold grid place-items-center shrink-0 ${
-                            isSelected
-                              ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                              : 'bg-[var(--chip)] text-[var(--ink)]'
-                          }`}
+                          className={`w-7 h-7 rounded-full t-small font-bold grid place-items-center shrink-0 ${
+ isSelected
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                         >
                           {initials || 'S'}
                         </span>
@@ -828,10 +828,10 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
                       </div>
                       <span
                         className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border transition-colors ${
-                          isSelected
-                            ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
-                            : 'border-[var(--atr-divider)] bg-transparent text-transparent'
-                        }`}
+ isSelected
+ ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
+ : 'border-[var(--atr-divider)] bg-transparent text-transparent'
+ }`}
                       >
                         <Check size={16} strokeWidth={2.4} data-icon-role="checklist-check" aria-hidden="true" />
                       </span>
@@ -879,8 +879,8 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
               strokeWidth={2}
               aria-hidden="true"
               className={`shrink-0 text-[var(--muted)] transition-transform ${
-                showAdvancedOptions ? 'rotate-180' : ''
-              }`}
+ showAdvancedOptions ? 'rotate-180' : ''
+ }`}
             />
           </button>
 

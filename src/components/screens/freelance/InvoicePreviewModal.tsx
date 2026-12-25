@@ -178,14 +178,14 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             </span>
             <span
               className={`t-small font-semibold px-2 py-1 rounded-full shrink-0 ${
-                invoice.status === 'Paid'
-                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60'
-                  : invoice.status === 'Overdue'
-                  ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60'
-                  : invoice.status === 'Sent'
-                  ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60'
-                  : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-              }`}
+ invoice.status === 'Paid'
+ ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60'
+ : invoice.status === 'Overdue'
+ ? 'bg-rose-100 text-rose-700 dark:bg-rose-950/60'
+ : invoice.status === 'Sent'
+ ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/60'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
             >
               {invoice.status === 'Paid'
                 ? t('free_invoice_status_paid', language)
@@ -238,7 +238,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                 {businessEmail} · {businessAddress}
               </p>
               {legalIdLines.length > 0 && (
-                <p className="text-[11px] text-black/60 mt-1 tabular-nums">
+                <p className="t-small text-black/60 mt-1 tabular-nums">
                   {legalIdLines.map((l) => `${l.label}: ${l.value}`).join(' · ')}
                 </p>
               )}
@@ -370,7 +370,7 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
                   </div>
                 )}
                 {invoice.taxPercent === 0 && taxContext.isZeroTva && (
-                  <div className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
+                  <div className="t-small text-amber-800 bg-amber-50 border border-amber-200 rounded px-2 py-1">
                     {taxContext.legalNotice}
                   </div>
                 )}
@@ -433,9 +433,9 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             </div>
             {invoiceTemplate.showQr !== false && (
               <div className="flex items-center gap-2.5">
-                <div className="text-end text-[11px] text-black/60">
+                <div className="text-end t-small text-black/60">
                   <div className="font-semibold text-black">QR Verify</div>
-                  <div className="font-mono">{invoice.invoiceNumber}</div>
+                  <div className="tabular-nums">{invoice.invoiceNumber}</div>
                 </div>
                 <div className="p-1 rounded-lg border border-black/15 bg-white">
                   <IsoQrSvg value={verifyUrl} sizePx={60} className="w-[60px] h-[60px]" />
@@ -481,10 +481,8 @@ export const InvoicePreviewModal: React.FC<InvoicePreviewModalProps> = ({
             </Button>
             {invoice.status !== 'Paid' && onMarkPaid ? (
               <AtriumButton
-                variant="primary"
+                variant="success"
                 size="md"
-                glow
-                className="bg-emerald-600 hover:bg-emerald-700 shadow-[0_2px_8px_rgba(16,185,129,0.28)] hover:shadow-[0_4px_16px_rgba(16,185,129,0.40)]"
                 onClick={() => {
                   onMarkPaid(invoice.id);
                   onClose();

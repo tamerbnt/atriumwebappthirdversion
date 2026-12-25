@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { printActivePrintModal } from '../../../utils/printEngine';
-import { Cloud, Printer, X, CheckCircle2, AlertTriangle, Users, Share2 } from 'lucide-react';
+import { Printer, X, CheckCircle2, AlertTriangle, Users, Share2 } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import { requireActorStaffId } from '../../../lib/supabase/tenantContext';
 import { ContractorProject, ContractorDailyLog } from '../../../types';
@@ -158,7 +158,6 @@ export const CacobatphDossierModal: React.FC<CacobatphDossierModalProps> = ({ is
 <div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[90dvh] overflow-hidden print:max-h-none print:overflow-visible print:shadow-none">
 <div className="shrink-0 flex items-center justify-between gap-3 border-b border-[var(--atr-divider)] px-6 py-4 print:hidden">
 <div className="flex items-center gap-2.5 min-w-0">
-<div data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 bg-blue-500/15 text-blue-600 flex items-center justify-center font-semibold shrink-0"><Cloud size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <h3 className="font-semibold t-label text-[var(--ink)] truncate">
 {isAr ? "ملف التصريح بالتوقف عن العمل بسبب سوء الأحوال الجوية (CACOBATPH)" : "Dossier d'Arrêt Intempéries CACOBATPH (Délai Légal 48h)"}
 </h3>

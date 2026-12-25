@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Wallet, X, ChevronDown, ChevronUp, FileSpreadsheet } from 'lucide-react';
+import { CheckCircle2, X, ChevronDown, ChevronUp, FileSpreadsheet } from 'lucide-react';
 import type { UnifiedDocument, UnifiedPayment, UnifiedPaymentMethod } from '../../../types/index';
 import { centimesToDzd, dzdToCentimes } from '../../../utils/money';
 import { formatMoney } from '../../../utils/rules';
@@ -221,9 +221,6 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
         {/* Sticky Header */}
         <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)]">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0">
-              <Wallet size={18} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog text-[var(--ink)] truncate">
               {isAr ? 'تسجيل تحصيل مالي' : isEn ? 'Collect Payment' : 'Enregistrer un encaissement'}
             </h2>
@@ -322,7 +319,7 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
             )}
 
             {/* Collapsible Document Allocation & Reference Notes */}
-            <div className=" pt-3 space-y-3">
+            <div className="pt-3 space-y-3">
               <button
                 type="button"
                 data-sq="ctl"

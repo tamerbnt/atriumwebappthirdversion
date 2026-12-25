@@ -1352,17 +1352,17 @@ export const TasksWorkspace: React.FC = () => {
               >
                 <span
                   className={`w-4 h-4 rounded grid place-items-center shrink-0 border ${
-                    step.done
-                      ? 'bg-[var(--ok-bg)] border-[var(--ok-fg)]/40 text-[var(--ok-fg)]'
-                      : 'border-[var(--atr-divider)] text-transparent'
-                  }`}
+ step.done
+ ? 'bg-[var(--ok-bg)] border-[var(--ok-fg)]/40 text-[var(--ok-fg)]'
+ : 'border-[var(--atr-divider)] text-transparent'
+ }`}
                 >
                   <Check size={16} strokeWidth={2} aria-hidden="true" />
                 </span>
                 <span
                   className={`t-cap truncate ${
-                    step.done ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)]'
-                  }`}
+ step.done ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)]'
+ }`}
                 >
                   {step.label}
                 </span>
@@ -1863,7 +1863,7 @@ export const TasksWorkspace: React.FC = () => {
                 label: (
                   <span className="inline-flex items-center gap-1.5">
                     <span>{L('Active', 'En cours', 'النشطة')}</span>
-                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                    <span className="t-small opacity-60 tabular-nums">
                       {dispatchViewCounts.active}
                     </span>
                   </span>
@@ -1875,7 +1875,7 @@ export const TasksWorkspace: React.FC = () => {
                 label: (
                   <span className="inline-flex items-center gap-1.5">
                     <span>{L('Unassigned', 'Non assignées', 'غير معيّنة')}</span>
-                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                    <span className="t-small opacity-60 tabular-nums">
                       {dispatchViewCounts.unassigned}
                     </span>
                   </span>
@@ -1887,7 +1887,7 @@ export const TasksWorkspace: React.FC = () => {
                 label: (
                   <span className="inline-flex items-center gap-1.5">
                     <span>{L('Done', 'Terminées', 'المنجزة')}</span>
-                    <span className="text-[11.5px] opacity-60 tabular-nums">
+                    <span className="t-small opacity-60 tabular-nums">
                       {dispatchViewCounts.done}
                     </span>
                   </span>
@@ -2281,10 +2281,10 @@ export const TasksWorkspace: React.FC = () => {
                       )
                     }
                     className={`px-3 py-2 flex items-center justify-between gap-2 cursor-pointer ${
-                      selected
-                        ? 'bg-[var(--chip)] [--sq-stroke:var(--pri)]'
-                        : 'bg-[var(--card)]'
-                    }`}
+ selected
+ ? 'bg-[var(--chip)] [--sq-stroke:var(--pri)]'
+ : 'bg-[var(--card)]'
+ }`}
                   >
                     <div className="text-start min-w-0">
                       <div className="t-small font-semibold truncate">{member.fullName}</div>
@@ -2292,10 +2292,10 @@ export const TasksWorkspace: React.FC = () => {
                     </div>
                     <span
                       className={`w-5 h-5 rounded-md grid place-items-center border shrink-0 ${
-                        selected
-                          ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
-                          : 'border-[var(--atr-divider)] text-transparent'
-                      }`}
+ selected
+ ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+ : 'border-[var(--atr-divider)] text-transparent'
+ }`}
                     >
                       <Check size={16} strokeWidth={2} aria-hidden="true" />
                     </span>

@@ -179,7 +179,6 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>{L('Part Supplier Warranties & Expiration', 'Suivi Garanties Pièces Fournisseurs', 'ضمانات قطع الغيار')}</span>
             </h3>
           </div>
@@ -230,14 +229,14 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
                       <td className="py-2 px-3">
                         <span
                           className={`inline-flex px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                            evalStatus.status === 'active'
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : evalStatus.status === 'expiring_soon'
-                              ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                              : evalStatus.status === 'expired'
-                              ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
-                              : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
-                          }`}
+ evalStatus.status === 'active'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : evalStatus.status === 'expiring_soon'
+ ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ : evalStatus.status === 'expired'
+ ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300'
+ : 'bg-neutral-100 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300'
+ }`}
                         >
                           {evalStatus.status === 'active'
                             ? L(`Active (${evalStatus.daysRemaining}d)`, `Active (${evalStatus.daysRemaining} j)`, `ساري (${evalStatus.daysRemaining} ي)`)
@@ -266,7 +265,6 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Truck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>{L('Approved Parts Suppliers', 'Fournisseurs Pièces Agréés', 'موردو قطع الغيار المعتمدون')}</span>
               </h3>
             </div>
@@ -343,7 +341,6 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
       <ScreenPod variant="plain">
         <div className="space-y-4">
           <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><FileCheck2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>{L('Purchase Orders & BL Goods Receipts', 'Bons de Commande & Réceptions BL', 'طلبيات الشراء ووصلات الاستلام')}</span>
           </h3>
           {purchaseOrders.length === 0 ? (
@@ -405,10 +402,10 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
                       <td className="py-2 px-3">
                         <span
                           className={`inline-flex px-2 py-0.5 rounded-[var(--r-check,6px)] t-small font-semibold ${
-                            po.status === 'Received'
-                              ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                              : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
-                          }`}
+ po.status === 'Received'
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+ }`}
                         >
                           {po.status === 'Received'
                             ? `BL ${po.deliveryNoteNumber || 'OK'}`

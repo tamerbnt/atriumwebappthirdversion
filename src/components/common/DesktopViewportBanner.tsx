@@ -83,7 +83,7 @@ export const DesktopViewportBanner: React.FC<DesktopViewportBannerProps> = ({
       role="status"
       aria-live="polite"
       dir={isRtl ? 'rtl' : 'ltr'}
-      className="pointer-events-auto print:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-[min(94vw,640px)] flex items-center gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--warn-bg)] px-3.5 py-2 text-[12px] font-medium text-[var(--warn-fg)] shadow-lg backdrop-blur-md"
+      className="pointer-events-auto print:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-40 max-w-[min(94vw,640px)] flex items-center gap-2.5 rounded-2xl border border-[var(--line)] bg-[var(--warn-bg)] px-3.5 py-2 t-cap font-medium text-[var(--warn-fg)] shadow-lg backdrop-blur-md"
     >
       <Monitor className="h-4 w-4 shrink-0" aria-hidden="true" />
       <span className="leading-snug">{copy.message}</span>

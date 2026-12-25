@@ -144,7 +144,7 @@ const CopyableDetailLine: React.FC<CopyableDetailLineProps> = ({
     >
       <span className={`truncate ${className}`}>{value}</span>
       {copied ? (
-        <span className="inline-flex items-center gap-1 shrink-0 [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[11.5px] font-medium leading-none text-[var(--ok-fg)]">
+        <span className="inline-flex items-center gap-1 shrink-0 t-small font-medium leading-none text-[var(--ok-fg)]">
           <Check size={12} strokeWidth={2.4} aria-hidden="true" />
           <span>{copiedText}</span>
         </span>
@@ -168,11 +168,11 @@ const TERTIARY_TONE_CLASSES: Record<NonNullable<KineticDetailColumn['tertiaryTon
 };
 
 const HEADING_CLS =
-  "m-0 mb-2.5 [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[12px] font-medium tracking-[0.01em] leading-[1.3] text-[var(--muted)] truncate";
+  "m-0 mb-2.5 t-cap font-medium tracking-[0.01em] leading-[1.3] text-[var(--muted)] truncate";
 const PRIMARY_CLS =
-  "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] tabular-nums";
+  "t-body font-medium tracking-[-0.01em] leading-[1.35] text-[var(--ink)] tabular-nums";
 const SECONDARY_CLS =
-  "[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-normal leading-[1.4] text-[var(--ink)]/80 tabular-nums";
+  "t-label font-normal leading-[1.4] text-[var(--ink)]/80 tabular-nums";
 
 export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.memo(({
   eValue = 0,
@@ -286,7 +286,7 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
                     value={column1.tertiaryText}
                     copyValue={column1.copyValueTertiary}
                     language={language}
-                    className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] leading-[1.4] ${col1TertiaryTone}`}
+                    className={`t-label leading-[1.4] ${col1TertiaryTone}`}
                   />
                 )}
               </div>
@@ -317,7 +317,7 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
                     value={column2.tertiaryText}
                     copyValue={column2.copyValueTertiary}
                     language={language}
-                    className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] leading-[1.4] tabular-nums ${col2TertiaryTone}`}
+                    className={`t-label leading-[1.4] tabular-nums ${col2TertiaryTone}`}
                   />
                 )}
               </div>
@@ -348,7 +348,7 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
                     {overflowFields.slice(0, 3).map((ov, i) => (
                       <div
                         key={`${ov.label}_${i}`}
-                        className="flex items-baseline gap-2 min-w-0 [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] leading-[1.4]"
+                        className="flex items-baseline gap-2 min-w-0 t-label leading-[1.4]"
                       >
                         <span className="text-[var(--muted)] shrink-0">
                           {ov.label}
@@ -364,7 +364,7 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
                     {notes}
                   </p>
                 ) : (
-                  <p className="m-0 [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-normal leading-[1.4] text-[var(--muted)]/80">
+                  <p className="m-0 t-label font-normal leading-[1.4] text-[var(--muted)]/80">
                     {emptyNotesText}
                   </p>
                 )}
@@ -377,8 +377,8 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
               return (
                 <div
                   className={`db grid gap-[8px] self-center shrink-0 ${
-                    useThreeCols ? 'grid-cols-3' : 'grid-cols-2'
-                  }`}
+ useThreeCols ? 'grid-cols-3' : 'grid-cols-2'
+ }`}
                 >
                   {actions.slice(0, 9).map((btn) => {
                     const activeClass =
@@ -404,14 +404,14 @@ export const KineticDetailIsland: React.FC<KineticDetailIslandProps> = React.mem
                           if (!btn.disabled) btn.onClick();
                         }}
                         className={`relative h-[var(--btn-sm-h,32px)] ${
-                          useThreeCols ? 'px-[11px]' : 'px-[var(--btn-sm-px,12px)]'
-                        } [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-none flex items-center justify-start gap-[7px] transition-colors duration-140 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
-                          btn.disabled
-                            ? 'cursor-not-allowed [--sq-stroke:var(--sq-css-ctl)] bg-[var(--card)]/70 text-[var(--muted)]'
-                            : btn.isDanger
-                            ? 'cursor-pointer [--sq-stroke:var(--danger-bdr)] bg-[var(--danger-bg)] text-[var(--danger-fg)] hover:bg-[var(--danger-solid)] hover:text-[var(--on-danger)] hover:[--sq-stroke:var(--danger-solid)]'
-                            : activeClass
-                        }`}
+ useThreeCols ? 'px-[11px]' : 'px-[var(--btn-sm-px,12px)]'
+ } t-label font-medium leading-none flex items-center justify-start gap-[7px] transition-colors duration-140 whitespace-nowrap disabled:opacity-40 disabled:cursor-not-allowed ${
+ btn.disabled
+ ? 'cursor-not-allowed [--sq-stroke:var(--sq-css-ctl)] bg-[var(--card)]/70 text-[var(--muted)]'
+ : btn.isDanger
+ ? 'cursor-pointer [--sq-stroke:var(--danger-bdr)] bg-[var(--danger-bg)] text-[var(--danger-fg)] hover:bg-[var(--danger-solid)] hover:text-[var(--on-danger)] hover:[--sq-stroke:var(--danger-solid)]'
+ : activeClass
+ }`}
                       >
                         {btn.icon}
                         <span className="truncate">{btn.label}</span>

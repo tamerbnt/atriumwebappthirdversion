@@ -453,12 +453,12 @@
   z-index: 30;
 }
 
-/* ---------- Display Numbers (>= 40px, weight 700) & Tabular UI Figures ---------- */
+/* ---------- Display Numbers (Calm Allo 600) & Tabular UI Figures ---------- */
 .ax-disp {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--tr-display, 0.01em);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: var(--tr-kpi);
   font-variant-numeric: tabular-nums;
 }
 

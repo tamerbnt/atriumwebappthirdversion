@@ -798,8 +798,8 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
               <div className="w-full h-1.5 rounded-full bg-[var(--chip)] overflow-hidden">
                 <div
                   className={`h-full rounded-full ${
-                    percent >= 100 ? 'bg-emerald-500' : percent > 0 ? 'bg-amber-500' : 'bg-neutral-300'
-                  }`}
+ percent >= 100 ? 'bg-emerald-500' : percent > 0 ? 'bg-amber-500' : 'bg-neutral-300'
+ }`}
                   style={{ width: `${Math.min(100, percent)}%` }}
                 />
               </div>
@@ -816,12 +816,12 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
         renderCell: (enr) => (
           <span
             className={`px-2 py-1 rounded-full t-small font-semibold ${
-              enr.paymentStatus === 'Paid'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-                : enr.paymentStatus === 'Overdue'
-                ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
-                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
-            }`}
+ enr.paymentStatus === 'Paid'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ : enr.paymentStatus === 'Overdue'
+ ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
+ }`}
           >
             {enr.paymentStatus === 'Paid'
               ? t('edu_tuition_paid')
@@ -847,7 +847,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
                   e.stopPropagation();
                   handleOpenPayment(enr, 0);
                 }}
-                className="px-2.5 py-2 bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
+                className="px-2.5 py-2 bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-small font-semibold transition-opacity cursor-pointer whitespace-nowrap"
               >
                 {t('edu_btn_log_payment')}
               </button>
@@ -1081,7 +1081,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
           className="p-3 bg-[var(--atr-hl)] [--sq-stroke:var(--pri)] flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-top-2 duration-150"
         >
           <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-full bg-[var(--pri)] text-[var(--on-pri)] flex items-center justify-center t-small font-semibold">
+            <span className="w-6 h-6 rounded-full bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 flex items-center justify-center t-small font-semibold">
               {selectedEnrollmentIds.size}
             </span>
             <span className="t-small font-semibold text-[var(--ink)]">
@@ -1101,7 +1101,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
               data-sq="ctl-sm"
               data-sq-border="none"
               onClick={handleBatchMarkInstallmentPaid}
-              className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
               <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isAr ? 'تسجيل سداد القسط' : 'Encaisser Versement'}</span>
@@ -1111,7 +1111,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
               data-sq="ctl-sm"
               data-sq-border="none"
               onClick={handleBatchSendReminder}
-              className="px-4 py-2 bg-[var(--pri)] hover:opacity-90 text-[var(--on-pri)] t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="px-4 py-2 bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
               <Bell size={16} strokeWidth={2} aria-hidden="true" />
               <span>{isAr ? 'إرسال تذكير بالسداد' : isEn ? 'Send Payment Reminder' : 'Envoyer Relance Paiement'}</span>
@@ -1490,10 +1490,10 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
                           setPaymentAmount(inst.isPaid ? 0 : inst.amount);
                         }}
                         className={`p-2 text-start transition-colors cursor-pointer ${
-                          selectedInstallmentIndex === idx
-                            ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)] text-[var(--brand-text)] font-semibold'
-                            : 'bg-[var(--card)] text-[var(--atr-ink-2)]'
-                        }`}
+ selectedInstallmentIndex === idx
+ ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)] text-[var(--brand-text)] font-semibold'
+ : 'bg-[var(--card)] text-[var(--atr-ink-2)]'
+ }`}
                       >
                         <div className="t-cap text-[var(--muted)]">Échéance #{idx + 1}</div>
                         <div className="font-semibold tabular-nums">{formatMoney(inst.amount, businessCurrency)}</div>
@@ -1965,7 +1965,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
                 </button>
               </div>
               <div className="min-h-0 flex-1 overflow-y-auto p-6 space-y-4 t-cap">
-                <pre className="p-4 rounded-xl bg-[var(--panel)] text-xs whitespace-pre-wrap font-sans leading-relaxed text-[var(--ink)]">
+                <pre className="p-4 rounded-xl bg-[var(--panel)] t-small whitespace-pre-wrap font-sans leading-relaxed text-[var(--ink)]">
                   {contractText}
                 </pre>
                 <LabelInput

@@ -1,15 +1,5 @@
 import React, { useEffect, useId, useMemo, useState } from 'react';
-import {
-  AlertCircle,
-  ArrowLeft,
-  ArrowRight,
-  Building2,
-  Check,
-  GitBranch,
-  MapPin,
-  Search,
-  X,
-} from 'lucide-react';
+import { AlertCircle, ArrowLeft, ArrowRight, Building2, Check, MapPin, Search, X } from 'lucide-react';
 import type { SupportedLanguage } from '../../types/index';
 import type { LoginSpaceOption } from '../../lib/supabase/services/authService';
 import { KineticModalShell } from '../ui/kinetic/KineticModalShell';
@@ -204,13 +194,6 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="solid"
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--chip)] [--sq-stroke:var(--sq-css-ctl)] flex items-center justify-center text-[var(--ink)] shrink-0"
-            >
-              <GitBranch size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="flex flex-col gap-[var(--name-sub-gap,2px)] min-w-0">
               <h2 id={titleId} className="t-dialog text-[var(--ink)] truncate">
                 {mtxt(
@@ -330,10 +313,10 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
                     }}
                     onKeyDown={(e) => handleRadioKeyDown(e, idx)}
                     className={`w-full text-start p-[var(--s3,12px)] rounded-[var(--r-card,16px)] flex items-center gap-[var(--s3,12px)] transition-colors cursor-pointer disabled:opacity-50 ${
-                      isSelected
-                        ? 'bg-[var(--chip)] [--sq-stroke:var(--pri)]'
-                        : 'bg-[var(--card)] hover:bg-[var(--hover)] [--sq-stroke:var(--sq-css-card)]'
-                    }`}
+ isSelected
+ ? 'bg-[var(--chip)] [--sq-stroke:var(--pri)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)] [--sq-stroke:var(--sq-css-card)]'
+ }`}
                   >
                     <BusinessBrandTile
                       name={space.businessName}
@@ -382,10 +365,10 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
 
                     <div
                       className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center transition-colors border ${
-                        isSelected
-                          ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
-                          : 'border-[var(--atr-divider)] bg-transparent text-transparent'
-                      }`}
+ isSelected
+ ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
+ : 'border-[var(--atr-divider)] bg-transparent text-transparent'
+ }`}
                       aria-hidden="true"
                     >
                       <Check size={14} strokeWidth={2.5} />

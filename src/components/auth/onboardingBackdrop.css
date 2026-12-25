@@ -154,38 +154,38 @@
 }
 
 .onboarding-title {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-family: var(--font-ui);
+  font-weight: 600;
   font-size: var(--ob-title-size);
   line-height: var(--ob-title-lh);
-  letter-spacing: var(--tr-display, 0.01em);
-  text-transform: uppercase;
+  letter-spacing: var(--tr-hero);
+  text-transform: none;
   text-wrap: balance;
 }
 
 [dir="rtl"] .onboarding-title {
-  font-family: 'Cairo', var(--font-display);
-  font-weight: 700;
-  font-size: clamp(28px, min(5.8vw, 6dvh), 50px);
+  font-family: 'Cairo', var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(28px, min(5.8vw, 6dvh), 44px);
   letter-spacing: normal;
-  line-height: 1.24;
+  line-height: 1.25;
   text-transform: none;
 }
 
 .onboarding-auth-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(32px, min(3.8vw, 5.2dvh), 46px);
-  line-height: 1.06;
-  letter-spacing: 0.015em;
-  text-transform: uppercase;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(28px, min(3.4vw, 4.6dvh), 38px);
+  line-height: 1.12;
+  letter-spacing: var(--tr-display);
+  text-transform: none;
   text-wrap: balance;
 }
 
 [dir="rtl"] .onboarding-auth-title {
-  font-family: 'Cairo', var(--font-display);
-  font-weight: 700;
-  font-size: clamp(26px, min(3.4vw, 4.4dvh), 38px);
+  font-family: 'Cairo', var(--font-ui);
+  font-weight: 600;
+  font-size: clamp(26px, min(3.2vw, 4.2dvh), 36px);
   letter-spacing: normal;
   line-height: 1.26;
   text-transform: none;

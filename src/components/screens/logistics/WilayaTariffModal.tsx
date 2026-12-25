@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { MapPin, X, Save, RotateCcw } from 'lucide-react';
+import { X, Save, RotateCcw } from 'lucide-react';
 import { showToast, useAtriumSelector, selectCurrentBusinessConfigFromState } from '../../../services/store';
 import { DEFAULT_TARIFF_RULES, TariffRule, WilayaZone } from '../../../utils/logisticsRules';
 import { useBusinessCurrency, useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
@@ -257,13 +257,6 @@ export const WilayaTariffModal: React.FC<WilayaTariffModalProps> = ({ isOpen, on
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 shrink-0">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold"
-            >
-              <MapPin size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'شبكة تسعير التوصيل عبر الولايات' : 'Grille Tarifaire des Wilayas & Zones'}

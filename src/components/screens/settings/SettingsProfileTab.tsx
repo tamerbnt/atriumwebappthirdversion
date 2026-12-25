@@ -1,18 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Building2,
-  Check,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  KeyRound,
-  Lock,
-  Mail,
-  RotateCcw,
-  Save,
-  Shield,
-  User,
-} from 'lucide-react';
+import { Building2, Check, CheckCircle2, Eye, EyeOff, KeyRound, Lock, Mail, RotateCcw, Save, User } from 'lucide-react';
 import type { BusinessCategory, ScreenAccessMode } from '../../../types/index';
 import {
   selectCurrentBranchFromState,
@@ -39,7 +26,6 @@ import {
 import { getScreenGroupLabel, type CategoryScreenGroup } from '../../../utils/categoryScreens';
 import { getEffectiveUserRole, normalizeBusinessCategory } from '../../../utils/staffRules';
 import { GROUP_ORDER } from './SettingsRolesAccessTab';
-import { CategoryScreenIcon } from '../../common/CategoryScreenIcon';
 import { Avatar } from '../../ui/Avatar';
 import { AtriumAvatarSvg } from '../../ui/AtriumAvatarSvg';
 import {
@@ -610,7 +596,7 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
               />
             </div>
             <div className="flex flex-col gap-1 min-w-0">
-              <h2 className="t-title text-[var(--ink)] truncate">
+              <h2 className="t-card text-[var(--ink)] truncate">
                 {fullName.trim() || profile.fullName || L('Your Profile', 'Mon Profil', 'ملفي الشخصي')}
               </h2>
               <div className="flex flex-wrap items-center gap-2 t-small text-[var(--muted)]">
@@ -703,7 +689,7 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
                       setEmailChangeError(null);
                       setIsEmailModalOpen(true);
                     }}
-                    className="t-cap font-medium text-[var(--brand-text)] hover:underline cursor-pointer whitespace-nowrap"
+                    className="t-cap font-medium text-[var(--ink)] hover:underline cursor-pointer whitespace-nowrap"
                   >
                     {L('Change email', 'Modifier', 'تغيير البريد')}
                   </button>
@@ -729,7 +715,7 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
                 size={16}
                 strokeWidth={1.9}
                 aria-hidden="true"
-                className="text-[var(--brand-text)] mt-0.5 shrink-0"
+                className="text-[var(--muted)] mt-0.5 shrink-0"
               />
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="t-small font-semibold text-[var(--ink)]">
@@ -784,19 +770,9 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
         className="bg-[var(--panel)] p-[var(--pod-pad,20px)] flex flex-col gap-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex flex-col gap-1">
-            <h3 className="t-card text-[var(--ink)] flex items-center gap-2">
-              <User size={18} strokeWidth={1.9} aria-hidden="true" className="text-[var(--brand-text)]" />
-              <span>{L('Avatar Emblem', 'Emblème d’avatar', 'الرمز الشخصي')}</span>
-            </h3>
-            <p className="t-small text-[var(--muted)]">
-              {L(
-                'Pick a geometric emblem and palette. Updates your TopBar and profile everywhere.',
-                'Choisissez un emblème géométrique et une couleur. Visible dans la barre supérieure et votre fiche.',
-                'اختر رمزاً هندسياً ولوناً مميزاً ليظهر في الشريط العلوي وملفك الشخصي.'
-              )}
-            </p>
-          </div>
+          <h3 className="t-card text-[var(--ink)]">
+            {L('Avatar Emblem', 'Emblème d’avatar', 'الرمز الشخصي')}
+          </h3>
           <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
@@ -839,8 +815,8 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
                 title={cw.label[langKey]}
                 onClick={() => handleSelectColorway(cw.id)}
                 className={`w-9 h-9 rounded-full flex items-center justify-center transition-transform cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:opacity-45 ${
-                  active ? 'scale-105 ring-2 ring-offset-2 ring-[var(--ink)] ring-offset-[var(--panel)]' : 'hover:scale-105'
-                }`}
+ active ? 'scale-105 ring-2 ring-offset-2 ring-[var(--ink)] ring-offset-[var(--panel)]' : 'hover:scale-105'
+ }`}
                 style={{ backgroundColor: cw.primary }}
               >
                 {active && (
@@ -870,10 +846,10 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
                 onClick={() => handleSelectArchetype(preset.id)}
                 data-sq="card"
                 className={`p-3 flex flex-col items-center gap-2 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] disabled:opacity-45 ${
-                  selected
-                    ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--brand-text)]'
-                    : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                }`}
+ selected
+ ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--brand-text)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
               >
                 <AtriumAvatarSvg presetId={candidateId} size={56} />
                 <span className="t-cap font-medium text-[var(--ink)] truncate max-w-full">
@@ -892,19 +868,9 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
         className="bg-[var(--panel)] p-[var(--pod-pad,20px)] flex flex-col gap-5"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[var(--line)]">
-          <div className="flex flex-col gap-1">
-            <h3 className="t-card text-[var(--ink)] flex items-center gap-2">
-              <Shield size={18} strokeWidth={1.9} aria-hidden="true" className="text-[var(--brand-text)]" />
-              <span>{L('Role & Permissions', 'Rôle & Permissions', 'الدور والصلاحيات')}</span>
-            </h3>
-            <p className="t-small text-[var(--muted)]">
-              {L(
-                'Assigned permissions are read-only here and managed by your organization administrator.',
-                'Vos autorisations sont affichées en lecture seule et gérées par l’administrateur.',
-                'الصلاحيات الممنوحة للعرض فقط هنا وتتم إدارتها من قِبل مسؤول المؤسسة.'
-              )}
-            </p>
-          </div>
+          <h3 className="t-card text-[var(--ink)]">
+            {L('Role & Permissions', 'Rôle & Permissions', 'الدور والصلاحيات')}
+          </h3>
           <span className="inline-flex items-center gap-1.5 t-small text-[var(--muted)] whitespace-nowrap shrink-0">
             <Lock size={14} strokeWidth={2} aria-hidden="true" />
             {L('Managed by Administrator', 'Géré par l’administrateur', 'بإشراف المسؤول')}
@@ -966,33 +932,14 @@ export const SettingsProfileTab: React.FC<SettingsProfileTabProps> = ({
               <div className="flex flex-col divide-y divide-[var(--line)] bg-[var(--card)] rounded-[var(--r-card,16px)] border border-[var(--line)] overflow-hidden">
                 {section.items.map((row) => {
                   const title = row.screen.label[langKey] || row.screen.label.en;
-                  const desc = row.screen.description[langKey] || row.screen.description.en;
                   return (
                     <div
                       key={row.screen.id}
                       className="px-4 py-3 flex items-center justify-between gap-4"
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          data-sq="tile"
-                          data-sq-border="none"
-                          className="w-9 h-9 bg-[var(--tile)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-                        >
-                          <CategoryScreenIcon
-                            iconKey={row.screen.iconKey}
-                            screenId={row.screen.id}
-                            category={canonicalCategory}
-                            size={18}
-                            strokeWidth={1.8}
-                          />
-                        </div>
-                        <div className="flex flex-col gap-0.5 min-w-0">
-                          <span className="t-small font-semibold text-[var(--ink)] truncate">
-                            {title}
-                          </span>
-                          <span className="t-cap text-[var(--muted)] truncate">{desc}</span>
-                        </div>
-                      </div>
+                      <span className="t-small font-semibold text-[var(--ink)] truncate min-w-0">
+                        {title}
+                      </span>
                       {renderModeLabel(row.mode)}
                     </div>
                   );

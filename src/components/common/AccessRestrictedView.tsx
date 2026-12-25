@@ -1,5 +1,5 @@
 import React from 'react';
-import { ShieldAlert, Home, ArrowLeftRight } from 'lucide-react';
+import { Home, ArrowLeftRight } from 'lucide-react';
 import { useAtriumActions } from '../../services/store';
 import { useTranslation } from '../../utils/useTranslation';
 
@@ -24,14 +24,10 @@ export const AccessRestrictedView: React.FC<AccessRestrictedViewProps> = ({
       className="w-full min-h-[55dvh] flex items-center justify-center p-6 animate-in fade-in duration-200"
     >
       <div className="max-w-lg w-full rounded-[24px] bg-[var(--card)] border border-[var(--line)] shadow-sm p-8 text-center space-y-5">
-        <div className="w-14 h-14 mx-auto rounded-2xl bg-rose-500/12 text-[var(--atr-danger)] flex items-center justify-center">
-          <ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" />
-        </div>
-
         <div className="space-y-2">
           <h1
             data-testid="access-restricted-heading"
-            className="t-h2 font-semibold text-[var(--ink)]"
+            className="t-dialog font-semibold text-[var(--ink)]"
           >
             {t('access_restricted_title')}
           </h1>

@@ -197,13 +197,6 @@ export const MedicalPatientModal: React.FC<MedicalPatientModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="ctl-sm"
-              data-sq-border="none"
-              className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"
-            >
-              <UserPlus size={18} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="font-semibold t-label text-[var(--ink)]">
               {displayPatientToEdit
                 ? (language === 'ar' ? 'تعديل الملف الطبي' : 'Modifier le Dossier Patient')

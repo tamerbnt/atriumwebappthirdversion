@@ -36,29 +36,7 @@ import {
   PMExpense,
   PMProject,
 } from '../../../types/index';
-import {
-  FolderKanban,
-  ShoppingBag,
-  FileCheck2,
-  Plus,
-  Trash2,
-  Send,
-  AlertTriangle,
-  CheckCircle,
-  Eye,
-  MessageSquare,
-  Printer,
-  Pin,
-  X,
-  Receipt,
-  Package,
-  Truck,
-  Ban,
-  Calendar,
-  Clock,
-  QrCode,
-  Share2,
-} from 'lucide-react';
+import { FolderKanban, ShoppingBag, FileCheck2, Plus, Trash2, Send, AlertTriangle, CheckCircle, Eye, MessageSquare, Printer, Pin, X, Receipt, Truck, QrCode, Share2 } from 'lucide-react';
 import { IsoQrSvg, StandardBarcodeSvg } from '../../common/autoid/AutoIdSvg';
 import { UniversalCameraScannerModal } from '../../common/autoid/UniversalCameraScannerModal';
 import { ShareArtifactModal } from '../../modals/ShareArtifactModal';
@@ -1282,10 +1260,10 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
                 }}
                 data-sq="ctl-sm"
                 className={`p-1 transition-colors cursor-pointer ${
-                  isPinned
-                    ? 'text-[var(--brand-text)] bg-[var(--pri)]/10'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                }`}
+ isPinned
+ ? 'text-[var(--brand-text)] bg-[var(--pri)]/10'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
               >
                 <Pin size={16} strokeWidth={2} aria-hidden="true" />
               </button>
@@ -1826,10 +1804,10 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
                   data-sq="ctl"
                   data-sq-border="none"
                   className={`p-4 flex items-center justify-between gap-3 t-small font-semibold ${
-                    selectedProjectProfitability.alertLevel === 'overrun'
-                      ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
-                      : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
-                  }`}
+ selectedProjectProfitability.alertLevel === 'overrun'
+ ? 'bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300'
+ : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+ }`}
                 >
                   <div className="flex items-center gap-2">
                     <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
@@ -1911,8 +1889,8 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
                       </span>
                       <span
                         className={`tabular-nums ${
-                          isOverThreshold ? 'text-red-600 font-semibold' : 'text-[var(--ink)]'
-                        }`}
+ isOverThreshold ? 'text-red-600 font-semibold' : 'text-[var(--ink)]'
+ }`}
                       >
                         {formatMoney(totalExpensesSpent, businessCurrency)} ({burnRatePercent}%)
                       </span>
@@ -1920,8 +1898,8 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
                     <div className="w-full h-2.5 rounded-full bg-[var(--chip)] overflow-hidden">
                       <div
                         className={`h-full transition-all ${
-                          isOverThreshold ? 'bg-red-500' : 'bg-emerald-500'
-                        }`}
+ isOverThreshold ? 'bg-red-500' : 'bg-emerald-500'
+ }`}
                         style={{ width: `${burnRatePercent}%` }}
                       />
                     </div>
@@ -1945,10 +1923,10 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
                         data-sq="card"
                         data-sq-border="none"
                         className={`w-full p-5 text-left rtl:text-right transition-all cursor-pointer ${
-                          isSel
-                            ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
-                            : 'bg-[var(--card)] hover:bg-[var(--hover)]'
-                        }`}
+ isSel
+ ? 'bg-[var(--atr-hl)] ring-2 ring-[var(--pri)]/60'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ }`}
                       >
                         <div className="flex items-start justify-between gap-2 mb-2">
                           <span className="t-small font-semibold text-[var(--brand-text)] truncate">
@@ -3406,7 +3384,6 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           <div className="w-full max-w-md bg-[var(--atr-pop)] h-full flex flex-col overflow-hidden shadow-2xl border-s border-[var(--atr-divider)]">
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
               <h3 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2 min-w-0 truncate">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 {isAr ? 'أمر طلب الطباعة' : isEn ? 'Print Order Cart' : 'Bon de Commande Impression'}
               </h3>
               <button
@@ -3534,7 +3511,6 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
         >
           <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
             <h3 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2 min-w-0 truncate">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><MessageSquare size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               {isAr ? 'طلب تعديل على BAT' : 'Demande de Correction BAT'}
             </h3>
             <button
@@ -3594,7 +3570,6 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
               <h3 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2 min-w-0 truncate">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Receipt size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 {isAr ? 'وصل الشراء الميداني' : "Justificatif d'Achat Terrain"}
               </h3>
               <button

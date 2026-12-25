@@ -1,7 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import {
-  BookOpen,
-  Scale,
   FileCheck,
   ChevronDown,
 } from 'lucide-react';
@@ -184,12 +182,9 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
         {/* Deed Core & Valuation */}
         <div className="flex flex-col gap-[var(--s3,12px)]">
           <div className="flex items-center justify-between gap-[var(--s3,12px)] pb-[var(--s2,8px)]">
-            <div className="flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><BookOpen size={18} strokeWidth={1.8} aria-hidden="true" /></span>
-              <span className="t-small font-semibold text-[var(--ink)]">
-                {isAr ? 'معلومات العقد الأساسية' : isEn ? 'Deed Identity & Valuation' : 'Nature & Montant de l’Acte'}
-              </span>
-            </div>
+            <span className="t-pod text-[var(--ink)]">
+              {isAr ? 'معلومات العقد الأساسية' : isEn ? 'Deed Identity & Valuation' : 'Nature & Montant de l’Acte'}
+            </span>
             <span className="t-small font-semibold text-[var(--ink)] tabular-nums">
               {repertoireNumber}
             </span>
@@ -321,12 +316,9 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
         {/* Focal Fee Breakdown */}
         <div data-sq="panel" className="p-[var(--pod-pad,14px)] bg-[var(--pod)] flex flex-col gap-[var(--card-gap,12px)]">
           <div className="flex items-center justify-between pb-[var(--s2,8px)]">
-            <div className="flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Scale size={18} strokeWidth={1.8} aria-hidden="true" /></span>
-              <span className="t-small font-semibold text-[var(--ink)]">
-                {isAr ? 'التعريفة والرسوم' : isEn ? 'Fees & Taxes (Décret 08-243)' : 'Tarifs & Taxes'}
-              </span>
-            </div>
+            <span className="t-pod text-[var(--ink)]">
+              {isAr ? 'التعريفة والرسوم' : isEn ? 'Fees & Taxes (Décret 08-243)' : 'Tarifs & Taxes'}
+            </span>
             <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
               {isAr ? 'الإجمالي' : isEn ? 'Total' : 'Provision Total'}: {formatMoney(tariff.totalProvisionClientDzd, businessCurrency)}
             </span>

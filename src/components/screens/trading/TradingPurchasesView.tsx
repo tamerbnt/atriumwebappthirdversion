@@ -553,10 +553,10 @@ export const TradingPurchasesView: React.FC = () => {
           return (
             <span
               className={`px-2 py-1 rounded-[var(--r-check,6px)] t-small font-semibold inline-block ${
-                isOk
-                  ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
-                  : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
-              }`}
+ isOk
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300'
+ }`}
             >
               {doc.status === 'Paid'
                 ? isAr
@@ -1117,7 +1117,6 @@ export const TradingPurchasesView: React.FC = () => {
         >
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
               <h2 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Truck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>
                   {purchaseDocType === 'facture_fournisseur'
                     ? isAr
@@ -1330,7 +1329,6 @@ export const TradingPurchasesView: React.FC = () => {
           <div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
             <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
               <h2 className="t-card font-semibold text-[var(--ink)] flex items-center gap-2">
-                <Wallet size={20} strokeWidth={1.8} className="text-emerald-600" aria-hidden="true" />
                 <span>{isAr ? 'تسديد فاتورة المورد' : isEn ? 'Pay Supplier Bill' : 'Régler Facture Fournisseur'}</span>
               </h2>
               <button type="button" onClick={() => setSettlingBillDoc(null)} aria-label="Fermer" className="p-1 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer">

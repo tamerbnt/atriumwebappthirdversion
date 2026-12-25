@@ -115,35 +115,35 @@ const ProductTile = React.memo<ProductTileProps>(
           onClick={() => onAdd(id)}
           aria-pressed={inCartQty > 0}
           className={`w-full h-[128px] text-start p-3 rounded-[var(--r-card,16px)] border transition-colors flex flex-col justify-between gap-1.5 cursor-pointer select-none disabled:opacity-40 disabled:cursor-not-allowed bg-[var(--card)] ${
-            inCartQty > 0 || isSelected
-              ? 'border-[var(--pri)] ring-1 ring-[var(--pri)]'
-              : 'border-[var(--line)] hover:border-[var(--pri)]'
-          }`}
+ inCartQty > 0 || isSelected
+ ? 'border-[var(--pri)] ring-1 ring-[var(--pri)]'
+ : 'border-[var(--line)] hover:border-[var(--pri)]'
+ }`}
         >
           <div className="flex items-center justify-between gap-2 w-full">
             <span
               aria-hidden="true"
-              className={`w-[34px] h-[34px] rounded-[10px] grid place-items-center shrink-0 font-condensed font-semibold text-[15px] tracking-wider ${TONE_CLASSES[tone]}`}
+              className={`w-[34px] h-[34px] rounded-[10px] grid place-items-center shrink-0 font-semibold t-card tracking-wider ${TONE_CLASSES[tone]}`}
             >
               {mono}
             </span>
             <span
-              className={`inline-flex items-center h-[22px] px-2 rounded-[7px] text-[11px] font-semibold tabular-nums whitespace-nowrap ${stockColorClass}`}
+              className={`inline-flex items-center h-[22px] px-2 rounded-[7px] t-small font-semibold tabular-nums whitespace-nowrap ${stockColorClass}`}
             >
               {stockLabel}
             </span>
           </div>
 
-          <span className="text-[13.5px] font-semibold leading-[1.25] text-[var(--text-1)] line-clamp-2">
+          <span className="t-label font-semibold leading-[1.25] text-[var(--text-1)] line-clamp-2">
             {name}
           </span>
 
           <div className="flex items-baseline justify-between gap-2 w-full">
             <span className="tabular-nums">
-              <strong className="font-condensed font-bold text-[28px] leading-none text-[var(--text-1)]">
+              <strong className="font-bold t-kpi leading-none text-[var(--text-1)]">
                 {priceDzd.toLocaleString('fr-FR')}
               </strong>
-              <small className="ms-1 text-[11px] font-semibold text-[var(--text-2)]">{businessCurrency}</small>
+              <small className="ms-1 t-small font-semibold text-[var(--text-2)]">{businessCurrency}</small>
             </span>
           </div>
         </button>
@@ -151,7 +151,7 @@ const ProductTile = React.memo<ProductTileProps>(
         {inCartQty > 0 && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-2 -end-2 min-w-[28px] h-[26px] px-1.5 rounded-[8px] bg-[var(--pri)] text-[var(--on-pri)] text-[12.5px] font-semibold leading-[26px] text-center tabular-nums shadow-xs"
+            className="pointer-events-none absolute -top-2 -end-2 min-w-[28px] h-[26px] px-1.5 rounded-[8px] bg-[var(--pri)] text-[var(--on-pri)] t-cap font-semibold leading-[26px] text-center tabular-nums shadow-xs"
           >
             ×{inCartQty}
           </span>
@@ -408,7 +408,7 @@ export const ArticlesCatalogPanel: React.FC<ArticlesCatalogPanelProps> = React.m
               placeholder={strings.searchPlaceholder}
               aria-label={strings.searchPlaceholder}
               autoComplete="off"
-              className="flex-1 min-w-0 bg-transparent border-0 outline-none text-[14px] text-[var(--ink)] placeholder:text-[var(--muted)]"
+              className="flex-1 min-w-0 bg-transparent border-0 outline-none t-body text-[var(--ink)] placeholder:text-[var(--muted)]"
             />
             {searchQuery && (
               <button
@@ -450,17 +450,17 @@ export const ArticlesCatalogPanel: React.FC<ArticlesCatalogPanelProps> = React.m
                   : strings.filterBtn
               }
               className={`w-[44px] h-[44px] rounded-[12px] border flex items-center justify-center cursor-pointer transition-colors ${
-                activeFilterCount > 0
-                  ? 'bg-[var(--atr-hl)] border-[var(--pri)] text-[var(--brand-text)]'
-                  : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
-              }`}
+ activeFilterCount > 0
+ ? 'bg-[var(--atr-hl)] border-[var(--pri)] text-[var(--brand-text)]'
+ : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
+ }`}
             >
               <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" />
             </button>
             {activeFilterCount > 0 && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--pri)] text-[var(--on-pri)] text-[11px] font-semibold leading-[18px] text-center tabular-nums"
+                className="pointer-events-none absolute -top-1.5 -end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold leading-[18px] text-center tabular-nums"
               >
                 {activeFilterCount}
               </span>
@@ -474,7 +474,7 @@ export const ArticlesCatalogPanel: React.FC<ArticlesCatalogPanelProps> = React.m
               data-sq="ctl"
               data-sq-border="solid"
               onClick={onOpenCustomItem}
-              className="h-[44px] px-3 rounded-[12px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--pri)] text-[13px] font-medium text-[var(--ink)] flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="h-[44px] px-3 rounded-[12px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--pri)] t-label font-medium text-[var(--ink)] flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <Plus size={16} strokeWidth={2} aria-hidden="true" />
               <span>{customItemLabel || strings.addArticle}</span>
@@ -496,19 +496,19 @@ export const ArticlesCatalogPanel: React.FC<ArticlesCatalogPanelProps> = React.m
               data-no-liquid="true"
               aria-pressed={categoryFilter === 'All'}
               onClick={() => onCategoryFilterChange('All')}
-              className={`h-[38px] px-3.5 rounded-[10px] border inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                categoryFilter === 'All'
-                  ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
-                  : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
-              }`}
+              className={`h-[38px] px-3.5 rounded-[10px] border inline-flex items-center gap-2 t-label font-medium whitespace-nowrap cursor-pointer transition-colors ${
+ categoryFilter === 'All'
+ ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
+ }`}
             >
               <span>{strings.allCategories}</span>
               <span
-                className={`min-w-[20px] h-[20px] px-1.5 rounded-[6px] text-[11px] font-semibold leading-[20px] text-center tabular-nums ${
-                  categoryFilter === 'All'
-                    ? 'bg-[var(--on-pri)]/15 text-[var(--on-pri)]'
-                    : 'bg-[var(--chip)] text-[var(--muted)]'
-                }`}
+                className={`min-w-[20px] h-[20px] px-1.5 rounded-[6px] t-small font-semibold leading-[20px] text-center tabular-nums ${
+ categoryFilter === 'All'
+ ? 'bg-[var(--on-pri)]/15 text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
               >
                 {totalCatalogCount}
               </span>
@@ -523,19 +523,19 @@ export const ArticlesCatalogPanel: React.FC<ArticlesCatalogPanelProps> = React.m
                   data-no-liquid="true"
                   aria-pressed={isOn}
                   onClick={() => onCategoryFilterChange(isOn ? 'All' : cat.value)}
-                  className={`h-[38px] px-3.5 rounded-[10px] border inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                    isOn
-                      ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
-                  }`}
+                  className={`h-[38px] px-3.5 rounded-[10px] border inline-flex items-center gap-2 t-label font-medium whitespace-nowrap cursor-pointer transition-colors ${
+ isOn
+ ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
+ }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`min-w-[20px] h-[20px] px-1.5 rounded-[6px] text-[11px] font-semibold leading-[20px] text-center tabular-nums ${
-                      isOn
-                        ? 'bg-[var(--on-pri)]/15 text-[var(--on-pri)]'
-                        : 'bg-[var(--chip)] text-[var(--muted)]'
-                    }`}
+                    className={`min-w-[20px] h-[20px] px-1.5 rounded-[6px] t-small font-semibold leading-[20px] text-center tabular-nums ${
+ isOn
+ ? 'bg-[var(--on-pri)]/15 text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--muted)]'
+ }`}
                   >
                     {cat.count}
                   </span>

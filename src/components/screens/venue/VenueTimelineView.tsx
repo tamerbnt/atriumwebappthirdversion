@@ -748,14 +748,14 @@ export const VenueTimelineView: React.FC = () => {
                               data-sq="ctl"
                               data-sq-border="solid"
                               className={`absolute top-2 bottom-2 z-10 px-2.5 py-2 cursor-pointer transition-all flex flex-col justify-center overflow-hidden text-left ${
-                                isCheckedIn
-                                  ? 'bg-purple-600/95 hover:bg-purple-600 text-white [--sq-stroke:#a855f7]'
-                                  : isConfirmed
-                                  ? 'bg-[var(--pri)]/95 hover:bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:var(--pri-h)]'
-                                  : isTentative
-                                  ? 'bg-amber-500/95 hover:bg-amber-500 text-white [--sq-stroke:#fbbf24]'
-                                  : 'bg-[var(--hero)] hover:opacity-90 text-[var(--hero-t)] [--sq-stroke:var(--hero-line)]'
-                              }`}
+ isCheckedIn
+ ? 'bg-purple-600/95 hover:bg-purple-600 text-white [--sq-stroke:#a855f7]'
+ : isConfirmed
+ ? 'bg-[var(--pri)]/95 hover:bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:var(--pri-h)]'
+ : isTentative
+ ? 'bg-amber-500/95 hover:bg-amber-500 text-white [--sq-stroke:#fbbf24]'
+ : 'bg-[var(--hero)] hover:opacity-90 text-[var(--hero-t)] [--sq-stroke:var(--hero-line)]'
+ }`}
                             >
                               <div className="font-semibold t-small truncate leading-tight">
                                 {seg.continuesFromPriorDay ? '← ' : ''}

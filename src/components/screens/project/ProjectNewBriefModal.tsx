@@ -603,7 +603,7 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
         </div>
 
         {/* Section 4: Collapsible Governance & Currency Settings */}
-        <div className=" pt-[var(--s4)] flex flex-col gap-[var(--s3)]">
+        <div className="pt-[var(--s4)] flex flex-col gap-[var(--s3)]">
           <button
             type="button"
             data-sq="ctl"

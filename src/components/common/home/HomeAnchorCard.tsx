@@ -95,26 +95,26 @@ export const HomeAnchorCard: React.FC<HomeAnchorCardProps> = ({
       data-sq="panel"
       data-sq-border="solid"
       className={`h-full min-h-[220px] flex-1 rounded-[var(--r-panel,24px)] sq-elev-card ${
-        isInteractive ? 'sq-elev-card-hover hover:bg-[var(--hover)]' : ''
-      } bg-[var(--card)] p-4 sm:p-5 card-opt border-0 [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] text-start flex flex-col justify-between gap-3 relative overflow-hidden transition-all duration-150`}
+ isInteractive ? 'sq-elev-card-hover hover:bg-[var(--hover)]' : ''
+ } bg-[var(--card)] p-4 sm:p-5 card-opt border-0 [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] text-start flex flex-col justify-between gap-3 relative overflow-hidden transition-all duration-150`}
     >
       {/* Top metadata row: Eyebrow + Short Date */}
       <div className="relative z-10 flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-medium tracking-normal normal-case text-[var(--muted)] truncate">
+        <span className="t-label font-medium tracking-normal normal-case text-[var(--muted)] truncate">
           {resolvedEyebrow}
         </span>
-        <span className="text-[13px] font-normal tracking-normal normal-case text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
+        <span className="t-label font-normal tracking-normal normal-case text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
           {resolvedDate}
         </span>
       </div>
 
       {/* Main Condensed Headline + Narrative Summary */}
       <div className="relative z-10 flex flex-col items-start gap-1.5 my-auto py-1">
-        <h2 className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[clamp(1.375rem,1.9vw,1.625rem)] leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)] break-words">
+        <h2 className="t-kpi-m font-semibold normal-case text-[var(--ink)] break-words">
           {resolvedHeadline}
         </h2>
         {resolvedSummary && (
-          <p className="text-[14px] leading-[1.48] text-[var(--muted)] max-w-[44ch] line-clamp-2">
+          <p className="t-body leading-[1.48] text-[var(--muted)] max-w-[44ch] line-clamp-2">
             {resolvedSummary}
           </p>
         )}
@@ -125,10 +125,10 @@ export const HomeAnchorCard: React.FC<HomeAnchorCardProps> = ({
         <div className="relative z-10 pt-2.5 border-t border-[var(--line)] grid grid-cols-3 gap-2 items-end">
           {resolvedStats.map((stat, idx) => (
             <div key={idx} className="min-w-0 flex flex-col items-start gap-[2px]">
-              <span className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] font-semibold text-[22px] sm:text-[24px] leading-[1.15] tracking-[-0.02em] tabular-nums truncate text-[var(--ink)]">
+              <span className="t-kpi-m tabular-nums truncate text-[var(--ink)]">
                 {stat.value}
               </span>
-              <span className="text-[13px] leading-[1.3] text-[var(--muted)] truncate">
+              <span className="t-label leading-[1.3] text-[var(--muted)] truncate">
                 {stat.label}
               </span>
             </div>

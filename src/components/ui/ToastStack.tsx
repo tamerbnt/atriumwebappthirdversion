@@ -200,7 +200,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
         data-has-undo={isUndo ? "true" : "false"}
         data-open={isOpen ? "true" : "false"}
         data-animating={showWillChange ? "true" : undefined}
-        className={`atrium-toast-card ${isOpen ? "is-open" : ""} ${activeToast.isExiting ? "exiting" : ""}`}
+        className={`atrium-toast-card ${isOpen ?"is-open":""} ${activeToast.isExiting ?"exiting":""}`}
         onMouseEnter={() => pauseToast(activeToast.id)}
         onMouseLeave={() => resumeToast(activeToast.id)}
       >
@@ -291,7 +291,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
           isUndo && (
             <div className="atrium-fuse-track" aria-hidden="true">
               <div
-                className={`atrium-fuse-bar ${activeToast.isPaused ? "paused" : ""}`}
+                className={`atrium-fuse-bar ${activeToast.isPaused ?"paused":""}`}
                 style={{ animationDuration: `${durationMs}ms` }}
               />
             </div>

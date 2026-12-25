@@ -4,7 +4,6 @@ import {
   Coins,
   FileText,
   Hash,
-  Layers,
   Package,
   Search,
   ShoppingBag,
@@ -309,14 +308,6 @@ export const DocumentNumberingPod: React.FC<{ isViewOnly?: boolean }> = ({
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-[var(--s1,4px)] px-[var(--s3,12px)] pb-[var(--s2,8px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-            >
-              <Hash size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="t-pod text-[var(--ink)]">
               {L('Document Numbering', 'Numérotation des documents', 'ترقيم المستندات')}
             </h3>
@@ -379,10 +370,10 @@ export const DocumentNumberingPod: React.FC<{ isViewOnly?: boolean }> = ({
                   type="button"
                   onClick={() => setDomainFilter(tab.id)}
                   className={`px-2.5 py-1 rounded-[8px] t-cap font-medium transition-colors cursor-pointer ${
-                    domainFilter === tab.id
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--card)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]'
-                  }`}
+ domainFilter === tab.id
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]'
+ }`}
                 >
                   {tab.label}
                 </button>
@@ -437,29 +428,14 @@ export const DocumentNumberingPod: React.FC<{ isViewOnly?: boolean }> = ({
                           onClick={() => openEditor(series)}
                           className="w-full min-h-[60px] px-[var(--s4,16px)] py-[var(--s3,10px)] flex items-center justify-between gap-[var(--s3,12px)] text-start cursor-pointer select-none transition-colors duration-150 hover:bg-[var(--hover)]"
                         >
-                          <div className="flex items-center gap-[var(--s3,12px)] min-w-0 flex-1">
-                            <div
-                              data-sq="tile"
-                              data-sq-border="none"
-                              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-                              className="w-9 h-9 flex items-center justify-center shrink-0"
-                            >
-                              {meta.icon}
-                            </div>
-                            <div className="flex flex-col gap-[2px] min-w-0 flex-1">
-                              <div className="t-label font-bold text-[var(--ink)] truncate">
-                                {label}
-                              </div>
-                              <div className="t-cap text-[var(--muted)] truncate">
-                                <span className="font-mono">{series.pattern}</span>
-                                <span> · {cadenceLabel(series.resetCadence)}</span>
-                                <span className="tabular-nums"> · {usedText}</span>
-                              </div>
+                          <div className="flex items-center min-w-0 flex-1">
+                            <div className="t-label font-bold text-[var(--ink)] truncate">
+                              {label}
                             </div>
                           </div>
 
                           <div className="flex items-center gap-[var(--s3,10px)] shrink-0">
-                            <div className="t-cap font-mono font-semibold text-[var(--ink)] tabular-nums">
+                            <div className="t-cap font-semibold text-[var(--ink)] tabular-nums">
                               {preview}
                             </div>
                             <span
@@ -497,13 +473,10 @@ export const DocumentNumberingPod: React.FC<{ isViewOnly?: boolean }> = ({
         {editingSeries && (
           <form dir={isAr ? 'rtl' : 'ltr'} onSubmit={handleSaveSeries} className="flex flex-col gap-4">
             <div className="p-3.5 rounded-[12px] bg-[var(--panel)] border border-[var(--line)] flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Layers size={20} strokeWidth={1.8} aria-hidden="true" /></span>
-                <span className="t-cap text-[var(--muted)]">
-                  {L('Next reference preview', 'Aperçu prochaine référence', 'معاينة المرجع القادم')}
-                </span>
-              </div>
-              <span className="font-mono text-sm font-bold text-[var(--ink)] tabular-nums">
+              <span className="t-cap text-[var(--muted)]">
+                {L('Next reference preview', 'Aperçu prochaine référence', 'معاينة المرجع القادم')}
+              </span>
+              <span className="t-body font-bold text-[var(--ink)] tabular-nums">
                 {modalPreview}
               </span>
             </div>
@@ -548,7 +521,7 @@ export const DocumentNumberingPod: React.FC<{ isViewOnly?: boolean }> = ({
                         prev ? `${prev}${prev.endsWith('-') || prev.endsWith('/') ? '' : '-'}${tok.token}` : tok.token
                       )
                     }
-                    className="px-2 py-0.5 rounded-[6px] bg-[var(--chip)] border border-[var(--line)] t-cap font-mono text-[var(--ink)] hover:border-[var(--pri)] cursor-pointer"
+                    className="px-2 py-0.5 rounded-[6px] bg-[var(--chip)] border border-[var(--line)] t-cap tabular-nums text-[var(--ink)] hover:border-[var(--pri)] cursor-pointer"
                   >
                     {tok.token}{' '}
                     <span className="font-sans text-[var(--muted)]">

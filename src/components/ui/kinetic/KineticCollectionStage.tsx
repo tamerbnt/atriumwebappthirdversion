@@ -210,10 +210,10 @@ function KineticCollectionStageInner<T>({
         }
         onClick={onToggleSelectAll}
         className={`cb relative w-[var(--check,20px)] h-[var(--check,20px)] grid place-items-center p-0 cursor-pointer transition-opacity duration-150 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)] ${
-          hasSelection
-            ? 'opacity-100 bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
-            : 'opacity-55 hover:opacity-100 group-hover/th:opacity-90 bg-[var(--card)]/70 [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
-        }`}
+ hasSelection
+ ? 'opacity-100 bg-[var(--pri)] [--sq-stroke:var(--pri)] text-[var(--on-pri)]'
+ : 'opacity-55 hover:opacity-100 group-hover/th:opacity-90 bg-[var(--card)]/70 [--sq-stroke:var(--line)] hover:[--sq-stroke:var(--pri)] text-transparent'
+ }`}
       >
         <span className="inline-flex items-center justify-center shrink-0 text-[var(--on-pri)]">
           {isPartiallySelected ? (
@@ -263,15 +263,15 @@ function KineticCollectionStageInner<T>({
               aria-label={isSortable ? sortActionLabel : col.label}
               aria-sort={isOn ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
               onClick={() => isSortable && onToggleSort(col.key)}
-              className={`group/col h-[28px] -mx-2 px-2 rounded-[8px] max-w-[calc(100%+16px)] text-start [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[12px] leading-none tracking-[0.01em] flex items-center gap-1 bg-transparent border-0 whitespace-nowrap min-w-0 transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--pri)] disabled:cursor-default ${
-                isSortable
-                  ? 'cursor-pointer hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink)]'
-                  : ''
-              } ${
-                isOn
-                  ? 'text-[var(--ink)] font-semibold'
-                  : 'text-[var(--muted)] font-medium'
-              }`}
+              className={`group/col h-[28px] -mx-2 px-2 rounded-[8px] max-w-[calc(100%+16px)] text-start t-cap leading-none tracking-[0.01em] flex items-center gap-1 bg-transparent border-0 whitespace-nowrap min-w-0 transition-colors duration-140 focus-visible:outline-2 focus-visible:outline-[var(--pri)] disabled:cursor-default ${
+ isSortable
+ ? 'cursor-pointer hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[var(--ink)]'
+ : ''
+ } ${
+ isOn
+ ? 'text-[var(--ink)] font-semibold'
+ : 'text-[var(--muted)] font-medium'
+ }`}
             >
               <span className="truncate">{col.label}</span>
               {isSortable && (
@@ -319,8 +319,8 @@ function KineticCollectionStageInner<T>({
             ref={scrollContainerRef}
             data-no-rubber-band="true"
             className={`scr relative flex-1 min-h-0 pb-[70px] overscroll-auto ${
-              showRowsStage ? 'overflow-y-auto overflow-x-hidden' : 'overflow-hidden min-h-[350px]'
-            }`}
+ showRowsStage ? 'overflow-y-auto overflow-x-hidden' : 'overflow-hidden min-h-[350px]'
+ }`}
           >
             <div
               ref={rowsElRef}

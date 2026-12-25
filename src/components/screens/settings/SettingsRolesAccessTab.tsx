@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  CheckCircle2,
-  Eye,
-  Info,
-  Lock,
-  Mail,
-  RotateCcw,
-  Shield,
-  UserCog,
-  XCircle,
-} from 'lucide-react';
+import { CheckCircle2, Eye, Info, Lock, RotateCcw, Shield, XCircle } from 'lucide-react';
 import type { BusinessCategory, ScreenAccessMode } from '../../../types/index';
 import {
   selectCurrentBusinessConfigFromState,
@@ -41,7 +31,6 @@ import { useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
 import { LabelSelect, type SelectOption } from '../../ui/LabelSelect';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
 import { AtriumButton } from '../../ui/AtriumButton';
-import { CategoryScreenIcon } from '../../common/CategoryScreenIcon';
 
 interface SettingsRolesAccessTabProps {
   isViewOnly?: boolean;
@@ -385,25 +374,9 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
         >
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-[var(--s3,12px)]">
             <div className="flex items-center gap-[var(--s3,12px)]">
-              <div
-                data-sq="tile"
-                style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-                className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-              >
-                <UserCog size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <h2 className="t-pod text-[var(--ink)]">
-                  {L('Roles & Screen Access', 'Rôles & Accès Écrans', 'الأدوار وصلاحيات الشاشات')}
-                </h2>
-                <p className="t-cap text-[var(--muted)]">
-                  {L(
-                    'Choose which screens each role can access, view only, or cannot open.',
-                    'Définissez simplement les écrans accessibles, en lecture seule ou bloqués pour chaque rôle.',
-                    'حدّد ببساطة الشاشات المتاحة لكل دور: وصول كامل، للعرض فقط، أو بدون وصول.'
-                  )}
-                </p>
-              </div>
+              <h2 className="t-pod text-[var(--ink)]">
+                {L('Roles & Screen Access', 'Rôles & Accès Écrans', 'الأدوار وصلاحيات الشاشات')}
+              </h2>
             </div>
 
             {canEdit && (hasRoleOverrides || hasAnyWorkspaceOverrides) && (
@@ -518,30 +491,15 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
         <div
           data-testid="executive-role-protected-banner"
           data-sq="card"
-          className="p-[var(--s4,16px)] bg-[var(--panel)] border border-[var(--line)] flex items-start gap-3"
+          className="p-[var(--s4,16px)] bg-[var(--panel)] border border-[var(--line)] flex items-center gap-3"
         >
-          <div
-            data-sq="tile"
-            className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-          >
-            <Lock size={18} strokeWidth={1.9} aria-hidden="true" />
-          </div>
-          <div className="flex flex-col gap-1 min-w-0">
-            <span className="t-small font-semibold text-[var(--ink)]">
-              {L(
-                'Executive role is always protected',
-                'Le rôle dirigeant est toujours protégé',
-                'دور الإدارة محمي دائماً'
-              )}
-            </span>
-            <span className="t-cap text-[var(--muted)]">
-              {L(
-                'Owners and directors keep full access to all screens and settings to prevent lockouts.',
-                'La direction conserve un accès complet à tous les écrans afin d’éviter tout verrouillage.',
-                'يحتفظ المالك والإدارة بالوصول الكامل لجميع الشاشات لمنع فقدان الصلاحيات.'
-              )}
-            </span>
-          </div>
+          <span className="t-small font-semibold text-[var(--ink)]">
+            {L(
+              'Executive role is always protected',
+              'Le rôle dirigeant est toujours protégé',
+              'دور الإدارة محمي دائماً'
+            )}
+          </span>
         </div>
       )}
 
@@ -564,7 +522,6 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
             <div className="flex flex-col divide-y divide-[var(--line)] bg-[var(--card)] rounded-[var(--r-card,16px)] border border-[var(--line)] overflow-hidden">
               {section.items.map((row) => {
                 const screenTitle = row.screen.label[langKey] || row.screen.label.en;
-                const screenDesc = row.screen.description[langKey] || row.screen.description.en;
                 const disabled = !canEdit || row.lockedFull;
 
                 return (
@@ -573,43 +530,23 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
                     data-testid={`role-screen-row-${row.screen.id}`}
                     className="p-[var(--s3,12px)] sm:px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[var(--hover)]/50 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div
-                        data-sq="tile"
-                        data-sq-border="none"
-                        className="w-9 h-9 bg-[var(--tile)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-                      >
-                        <CategoryScreenIcon
-                          iconKey={row.screen.iconKey}
-                          screenId={row.screen.id}
-                          category={canonicalCategory}
-                          size={18}
-                          strokeWidth={1.8}
+                    <div className="flex items-center gap-2 min-w-0">
+                      <span className="t-small font-semibold text-[var(--ink)] truncate">
+                        {screenTitle}
+                      </span>
+                      {row.lockedFull && (
+                        <Lock
+                          size={13}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          className="text-[var(--muted)] shrink-0"
                         />
-                      </div>
-                      <div className="flex flex-col gap-0.5 min-w-0">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="t-small font-semibold text-[var(--ink)] truncate">
-                            {screenTitle}
-                          </span>
-                          {row.lockedFull && (
-                            <Lock
-                              size={13}
-                              strokeWidth={2}
-                              aria-hidden="true"
-                              className="text-[var(--brand-text)] shrink-0"
-                            />
-                          )}
-                          {row.isOverridden && (
-                            <span className="px-1.5 py-0.5 rounded bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap font-semibold shrink-0">
-                              {L('Custom', 'Modifié', 'معدّل')}
-                            </span>
-                          )}
-                        </div>
-                        <span className="t-cap text-[var(--muted)] truncate">
-                          {screenDesc}
+                      )}
+                      {row.isOverridden && (
+                        <span className="px-1.5 py-0.5 rounded bg-[var(--chip)] text-[var(--ink)] t-cap font-semibold shrink-0">
+                          {L('Custom', 'Modifié', 'معدّل')}
                         </span>
-                      </div>
+                      )}
                     </div>
 
                     <div className="shrink-0">
@@ -650,26 +587,10 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
             data-testid="role-feature-row-email_send"
             className="p-[var(--s3,12px)] sm:px-4 bg-[var(--card)] rounded-[var(--r-card,16px)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
-            <div className="flex items-center gap-3 min-w-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-9 h-9 bg-[var(--tile)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-              >
-                <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
-              </div>
-              <div className="flex flex-col gap-0.5 min-w-0">
-                <span className="t-small font-semibold text-[var(--ink)]">
-                  {L('Send client emails (email_send)', 'Envoyer des e-mails clients (email_send)', 'إرسال رسائل البريد للعملاء (email_send)')}
-                </span>
-                <span className="t-cap text-[var(--muted)]">
-                  {L(
-                    'Allow this role to send transactional emails and client cards through the owner Brevo connection. Setup remains owner-only.',
-                    'Autorise ce rôle à envoyer des e-mails et cartes via la connexion Brevo du propriétaire. La configuration reste réservée au propriétaire.',
-                    'يسمح لهذا الدور بإرسال رسائل البريد والبطاقات عبر اتصال Brevo للمالك. يظل الإعداد للمالك فقط.'
-                  )}
-                </span>
-              </div>
+            <div className="flex items-center min-w-0">
+              <span className="t-small font-semibold text-[var(--ink)]">
+                {L('Send client emails (email_send)', 'Envoyer des e-mails clients (email_send)', 'إرسال رسائل البريد للعملاء (email_send)')}
+              </span>
             </div>
             <div className="shrink-0">
               {(() => {

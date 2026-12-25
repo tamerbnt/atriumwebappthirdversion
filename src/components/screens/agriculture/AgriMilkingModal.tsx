@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, Milk, AlertTriangle, Check, Thermometer, ChevronDown } from 'lucide-react';
+import { X, AlertTriangle, Check, Thermometer, ChevronDown } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -230,13 +230,6 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
-            >
-              <Milk size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog font-semibold text-[var(--ink)] truncate">
               {isAr ? 'تسجيل جلسة حلب وتبريد الحليب' : 'Enregistrer une Session de Traite & Tank'}
             </h2>
@@ -345,10 +338,10 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
                       : 'rgba(245, 158, 11, 0.35)',
                   } as React.CSSProperties}
                   className={`p-3 flex items-center gap-2 t-cap ${
-                    isTempOutOfRange
-                      ? 'bg-red-500/10 text-red-800 dark:text-red-300'
-                      : 'bg-[var(--chip)] text-[var(--ink)]'
-                  }`}
+ isTempOutOfRange
+ ? 'bg-red-500/10 text-red-800 dark:text-red-300'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                 >
                   <span className={`inline-flex items-center justify-center shrink-0 ${isTempOutOfRange ? 'text-[var(--danger-fg)]' : 'text-[var(--warn-fg)]'}`}><Thermometer size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                   <div>

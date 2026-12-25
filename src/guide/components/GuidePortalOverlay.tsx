@@ -1031,8 +1031,8 @@ export const GuidePortalOverlay: React.FC<GuidePortalOverlayProps> = ({
         ref={blockRef}
         id="gd-block"
         className={`atrium-guide-block ${
-          isModalVisible && !hasHint ? 'is-blocking' : ''
-        }`}
+ isModalVisible && !hasHint ? 'is-blocking' : ''
+ }`}
         aria-hidden="true"
       />
 

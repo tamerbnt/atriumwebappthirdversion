@@ -280,10 +280,10 @@ export const EntityAttachmentsPod: React.FC<EntityAttachmentsPodProps> = ({
                         }
                         onClick={() => toggleAttachmentLegalHold(att.id)}
                         className={`p-1.5 rounded-[8px] transition-colors ${
-                          att.legalHold
-                            ? 'text-amber-600 dark:text-amber-400 bg-amber-500/12'
-                            : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
-                        }`}
+ att.legalHold
+ ? 'text-amber-600 dark:text-amber-400 bg-amber-500/12'
+ : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
                       >
                         {att.legalHold ? <Lock size={16} strokeWidth={2} aria-hidden="true" /> : <Unlock size={16} strokeWidth={2} aria-hidden="true" />}
                       </button>

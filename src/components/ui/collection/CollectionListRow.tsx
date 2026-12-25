@@ -239,14 +239,14 @@ export const CollectionListRow: React.FC<CollectionListRowProps> = ({
           data-sq="row"
           data-sq-border="solid"
           className={`absolute inset-0 z-0 pointer-events-none transition-colors duration-150 ${
-            isSelected
-              ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
-              : isHovered
-              ? 'bg-[var(--hover)]'
-              : isPinned
-              ? 'bg-[var(--card)] [--sq-stroke:var(--warn-bdr)]'
-              : 'bg-[var(--card)]'
-          }`}
+ isSelected
+ ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
+ : isHovered
+ ? 'bg-[var(--hover)]'
+ : isPinned
+ ? 'bg-[var(--card)] [--sq-stroke:var(--warn-bdr)]'
+ : 'bg-[var(--card)]'
+ }`}
         />
 
         {/* Dynamic Column Children */}
@@ -317,12 +317,12 @@ export const CollectionListRow: React.FC<CollectionListRowProps> = ({
                   transitionDelay: `${isHovered ? enterDelay : exitDelay}ms`,
                 }}
                 className={`w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] rounded-full bg-[var(--card)] border-0 shadow-[0_4px_14px_rgba(23,19,15,0.09)] dark:shadow-[0_6px_16px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.08)] flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                  action.disabled
-                    ? ''
-                    : action.isSpecialDelete
-                    ? 'hover:scale-105 active:scale-95 cursor-pointer hover:bg-red-500/10'
-                    : 'hover:scale-105 active:scale-95 cursor-pointer hover:bg-[var(--hover)]'
-                }`}
+ action.disabled
+ ? ''
+ : action.isSpecialDelete
+ ? 'hover:scale-105 active:scale-95 cursor-pointer hover:bg-red-500/10'
+ : 'hover:scale-105 active:scale-95 cursor-pointer hover:bg-[var(--hover)]'
+ }`}
               >
                 {action.icon}
               </button>

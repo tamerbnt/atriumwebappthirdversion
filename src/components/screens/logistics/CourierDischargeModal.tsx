@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2, AlertTriangle, Printer, X, ShieldCheck } from 'lucide-react';
+import { CheckCircle2, AlertTriangle, Printer, X } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -189,13 +189,6 @@ export const CourierDischargeModal: React.FC<CourierDischargeModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0 print:hidden">
           <div className="flex items-center gap-2.5">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-semibold"
-            >
-              <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {isAr ? 'تبرئة ذمة السائق ومطابقة الصندوق (Double-Lock)' : 'Clôture Tournée & Billet de Décharge'}
@@ -221,8 +214,8 @@ export const CourierDischargeModal: React.FC<CourierDischargeModalProps> = ({
             <FiscalDateWarningBanner dateIso={new Date().toISOString().slice(0, 10)} compact />
           </div>
           <div className="hidden print:block border-b-2 border-neutral-900 pb-2 text-neutral-900">
-            <h1 className="text-lg font-bold">{isAr ? 'محضر تبرئة ذمة السائق' : 'Billet de Décharge Chauffeur'}</h1>
-            <p className="text-xs">{manifest.manifestNumber} · {manifest.driverName} ({manifest.vehiclePlate})</p>
+            <h1 className="t-unit font-bold">{isAr ? 'محضر تبرئة ذمة السائق' : 'Billet de Décharge Chauffeur'}</h1>
+            <p className="t-small">{manifest.manifestNumber} · {manifest.driverName} ({manifest.vehiclePlate})</p>
           </div>
           {/* Summary Banner */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -248,12 +241,12 @@ export const CourierDischargeModal: React.FC<CourierDischargeModalProps> = ({
               data-sq="card"
               data-sq-border="none"
               className={`p-4 ${
-                balance.status === 'Clean'
-                  ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
-                  : balance.status === 'Shortage'
-                  ? 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300'
-                  : 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
-              }`}
+ balance.status === 'Clean'
+ ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300'
+ : balance.status === 'Shortage'
+ ? 'bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300'
+ : 'bg-blue-50 dark:bg-blue-950/30 text-blue-700 dark:text-blue-300'
+ }`}
             >
               <span className="t-small font-medium block">
                 {isAr ? 'الفارق / الفائض' : 'Écart de Caisse'}
@@ -303,7 +296,7 @@ export const CourierDischargeModal: React.FC<CourierDischargeModalProps> = ({
             </div>
           </div>
 
-          <div className="hidden print:block border border-neutral-300 rounded p-3 text-xs space-y-1 text-neutral-900">
+          <div className="hidden print:block border border-neutral-300 rounded p-3 t-small space-y-1 text-neutral-900">
             <p><strong>Billets :</strong> 2000×{n2000} · 1000×{n1000} · 500×{n500} · 200×{n200} · Pièces {formatMoney(coins, businessCurrency)}</p>
             <p><strong>Anomalies :</strong> Faux {formatMoney(counterfeitDzd, businessCurrency)} · Déchirés {formatMoney(damagedDzd, businessCurrency)}</p>
             <p><strong>Colis :</strong> {deliveredCount} livrés · {returnedCount} retournés</p>

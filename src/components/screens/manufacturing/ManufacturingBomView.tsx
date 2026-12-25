@@ -1,22 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  Layers,
-  Plus,
-  Clock,
-  ShieldCheck,
-  Edit,
-  Pin,
-  X,
-  Save,
-  Check,
-  MapPin,
-  Eye,
-  Trash2,
-  GitBranch,
-  Lock,
-  Scissors,
-  FileText,
-} from 'lucide-react';
+import { Layers, Plus, Clock, ShieldCheck, Edit, Pin, X, Save, Check, MapPin, Eye, Trash2, GitBranch, Lock, FileText } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -541,7 +524,7 @@ export const ManufacturingBomView: React.FC<any> = () => {
             <div className="min-w-0">
               <div className="tabular-nums font-semibold t-small text-[var(--ink)] flex items-center gap-1.5 flex-wrap">
                 <span>{b.bomCode}</span>
-                <span className="px-1.5 py-0.5 rounded bg-[var(--chip)] text-[11px] font-semibold">
+                <span className="px-1.5 py-0.5 rounded bg-[var(--chip)] t-small font-semibold">
                   v{b.version || 1}
                 </span>
                 {locked && (
@@ -614,10 +597,10 @@ export const ManufacturingBomView: React.FC<any> = () => {
         renderCell: (b) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-              b.isActive
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-            }`}
+ b.isActive
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
           >
             {b.isActive ? 'Active' : 'Inactif'}
           </span>
@@ -707,7 +690,6 @@ export const ManufacturingBomView: React.FC<any> = () => {
           <div className="space-y-4" data-testid="mfg-cutting-optimizer-pod">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scissors size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>
                   {isAr
                     ? 'محرك تحسين التقطيع والتسعير (خشب / ألمنيوم / رخام / نسيج)'
@@ -1172,10 +1154,10 @@ export const ManufacturingBomView: React.FC<any> = () => {
                 </span>
                 <span
                   className={`t-small font-semibold px-2 py-1 rounded-full ${
-                    b.isActive
-                      ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
-                      : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                  }`}
+ b.isActive
+ ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                 >
                   {b.isActive ? 'Active' : 'Inactif'}
                 </span>
@@ -1431,9 +1413,6 @@ export const ManufacturingBomView: React.FC<any> = () => {
         >
           <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2.5">
-              <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0">
-                <Layers size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h2 className="t-card font-semibold text-[var(--ink)]">
                 {bomToEdit
                   ? isAr ? 'تعديل جدول المكونات (BOM)' : 'Modifier la Nomenclature'

@@ -457,7 +457,7 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
                     textAnchor="end"
                     className="fill-[var(--ax-mut)]"
                     style={{
-                      fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                      fontFamily: 'var(--font-ui)',
                       fontSize: '12px',
                       fontVariantNumeric: 'tabular-nums',
                     }}
@@ -487,7 +487,7 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
                   textAnchor="end"
                   className="fill-[var(--ax-acc)]"
                   style={{
-                    fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                    fontFamily: 'var(--font-ui)',
                     fontSize: '12px',
                     fontWeight: 600,
                     fontVariantNumeric: 'tabular-nums',
@@ -577,7 +577,7 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
                         textAnchor="middle"
                         fill="var(--ax-tip-on)"
                         style={{
-                          fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                          fontFamily: 'var(--font-ui)',
                           fontSize: '12px',
                           fontWeight: 600,
                           fontVariantNumeric: 'tabular-nums',
@@ -604,7 +604,7 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
                     activeIdx === idx ? 'fill-[var(--ax-on)] font-semibold' : 'fill-[var(--ax-mut)]'
                   }
                   style={{
-                    fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                    fontFamily: 'var(--font-ui)',
                     fontSize: '12px',
                     fontVariantNumeric: 'tabular-nums',
                   }}

@@ -73,7 +73,7 @@ export const ScreenHeaderBar: React.FC<ScreenHeaderBarProps> = React.memo(({
   return (
     <header className={`flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s4,16px)] min-w-0 max-w-full ${className}`}>
       <div className="min-w-0 flex-1 flex items-center text-start">
-        <h1 className="[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[clamp(1.75rem,2.3vw,2rem)] font-semibold leading-[1.15] rtl:leading-[1.25] tracking-[-0.025em] normal-case text-[var(--ink)] truncate">
+        <h1 className="t-page text-[var(--ink)] truncate">
           {title}
         </h1>
       </div>

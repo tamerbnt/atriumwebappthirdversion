@@ -487,10 +487,10 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
           return (
             <span
               className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold tabular-nums ${
-                isFull
-                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
-                  : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-              }`}
+ isFull
+ ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
+ : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${isFull ? 'bg-rose-500' : 'bg-emerald-500'}`} />
               {event.enrolledCount}/{event.capacity} {isFull ? (isAr ? 'مكتمل' : 'Complet') : isAr ? 'متاح' : 'Ouvert'}
@@ -829,8 +829,8 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
                     <div className="w-full h-1.5 bg-[var(--chip)] rounded-full overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all ${
-                          isFull ? 'bg-rose-500' : fillRatio > 80 ? 'bg-amber-500' : 'bg-emerald-500'
-                        }`}
+ isFull ? 'bg-rose-500' : fillRatio > 80 ? 'bg-amber-500' : 'bg-emerald-500'
+ }`}
                         style={{ width: `${Math.min(fillRatio, 100)}%` }}
                       />
                     </div>
@@ -1171,13 +1171,13 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
                         return (
                           <div
                             key={ce.id}
-                            className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-t border-[var(--atr-divider)] text-xs"
+                            className="px-3.5 py-2.5 flex items-center justify-between gap-2 border-t border-[var(--atr-divider)] t-small"
                           >
                             <div className="min-w-0">
                               <div className="font-semibold text-[var(--ink)] truncate">
                                 {mem ? mem.fullName : ce.memberName || ce.memberId}
                               </div>
-                              <div className="text-[11px] text-[var(--muted)]">
+                              <div className="t-small text-[var(--muted)]">
                                 {ce.status === 'waitlisted'
                                   ? isAr ? 'قائمة انتظار' : isEn ? 'Waitlisted' : 'Liste d’attente'
                                   : isAr ? 'مؤكد' : isEn ? 'Enrolled' : 'Inscrit'}
@@ -1367,13 +1367,13 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
       >
         <div dir={isAr ? 'rtl' : 'ltr'} className="space-y-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[var(--muted)]">
+            <label className="block t-small font-semibold text-[var(--muted)]">
               {isAr ? 'اليوم' : isEn ? 'Day of Week' : 'Jour de la semaine'}
             </label>
             <select
               value={newDayOfWeek}
               onChange={(e) => setNewDayOfWeek(Number(e.target.value))}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--ink)]"
+              className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] t-body text-[var(--ink)]"
             >
               {days.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -1476,7 +1476,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
       >
         {enrollModalEvent && (
           <div dir={isAr ? 'rtl' : 'ltr'} className="space-y-4">
-            <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] p-3.5 text-xs space-y-1">
+            <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] p-3.5 t-small space-y-1">
               <div className="font-semibold text-[var(--ink)]">
                 {enrollModalEvent.title} · {getDayName(enrollModalEvent.dayOfWeek)} {enrollModalEvent.startTime}-{enrollModalEvent.endTime}
               </div>
@@ -1487,7 +1487,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="block text-xs font-semibold text-[var(--ink)]">
+              <label className="block t-small font-semibold text-[var(--ink)]">
                 {isAr ? 'اختر المشترك' : isEn ? 'Select Member' : 'Choisir un adhérent'}
               </label>
               <select
@@ -1496,7 +1496,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
                   setEnrollMemberId(e.target.value);
                   setEnrollError(null);
                 }}
-                className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--ink)]"
+                className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] t-body text-[var(--ink)]"
               >
                 {members.length === 0 ? (
                   <option value="">{isAr ? 'لا يوجد مشتركين' : isEn ? 'No members available' : 'Aucun adhérent disponible'}</option>
@@ -1511,7 +1511,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
             </div>
 
             <label className="flex items-center justify-between gap-3 rounded-xl bg-[var(--panel)] px-3 py-2.5 cursor-pointer">
-              <span className="text-xs font-semibold text-[var(--ink)]">
+              <span className="t-small font-semibold text-[var(--ink)]">
                 {isAr
                   ? 'خصم حصة من رصيد العضو (للباقات المحدودة)'
                   : isEn
@@ -1530,7 +1530,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
               <div
                 role="alert"
                 data-testid="class-enroll-error"
-                className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-xs font-medium text-rose-700 dark:text-rose-300"
+                className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 t-small font-medium text-rose-700 dark:text-rose-300"
               >
                 {enrollError}
               </div>
@@ -1538,7 +1538,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
 
             {classEnrollments.filter((ce) => ce.eventId === enrollModalEvent.id && ce.status !== 'cancelled').length > 0 && (
               <div className="pt-4 border-t border-[var(--atr-divider)] space-y-1.5">
-                <span className="block text-xs font-semibold text-[var(--muted)]">
+                <span className="block t-small font-semibold text-[var(--muted)]">
                   {isAr ? 'المسجلون في هذه الحصة' : isEn ? 'Current Roster' : 'Liste des inscrits'}
                 </span>
                 <div className="max-h-36 overflow-y-auto divide-y divide-[var(--line)] rounded-xl border border-[var(--line)]">
@@ -1547,12 +1547,12 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
                     .map((ce) => {
                       const mem = members.find((m) => m.id === ce.memberId);
                       return (
-                        <div key={ce.id} className="px-3 py-2 flex items-center justify-between text-xs">
+                        <div key={ce.id} className="px-3 py-2 flex items-center justify-between t-small">
                           <span className="font-medium text-[var(--ink)] truncate">
                             {mem ? mem.fullName : ce.memberName || ce.memberId}
                           </span>
                           <div className="flex items-center gap-2 shrink-0">
-                            <span className={`px-2 py-0.5 rounded-full text-[11px] font-semibold ${ce.status === 'waitlisted' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'}`}>
+                            <span className={`px-2 py-0.5 rounded-full t-small font-semibold ${ce.status === 'waitlisted' ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300' : 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'}`}>
                               {ce.status === 'waitlisted'
                                 ? isAr ? 'قائمة انتظار' : isEn ? 'Waitlist' : 'Liste d’attente'
                                 : isAr ? 'مؤكد' : isEn ? 'Enrolled' : 'Inscrit'}
@@ -1634,7 +1634,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
       >
         {commissionPromptEvent && (
           <div dir={isAr ? 'rtl' : 'ltr'} className="space-y-4">
-            <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] p-3.5 text-xs space-y-1">
+            <div data-sq="card" data-sq-border="none" className="bg-[var(--panel)] p-3.5 t-small space-y-1">
               <div className="font-semibold text-[var(--ink)]">{commissionPromptEvent.title}</div>
               <div className="text-[var(--muted)]">{commissionPromptEvent.trainerOrStaff}</div>
             </div>
@@ -1701,7 +1701,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
         title={t('step5_duplicate_week_title', language)}
       >
         <div dir={isAr ? 'rtl' : 'ltr'} className="space-y-4">
-          <p className="text-xs text-[var(--muted)]">
+          <p className="t-small text-[var(--muted)]">
             {duplicateTargetIds.length > 0
               ? isAr
                 ? `سيتم نسخ ${duplicateTargetIds.length} حصص محددة إلى الجدول الجديد مع التحقق من التعارضات.`
@@ -1716,13 +1716,13 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
           </p>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-semibold text-[var(--ink)]">
+            <label className="block t-small font-semibold text-[var(--ink)]">
               {isAr ? 'إزاحة اليوم' : isEn ? 'Day Offset' : 'Décalage de jour'}
             </label>
             <select
               value={duplicateDayOffset}
               onChange={(e) => setDuplicateDayOffset(Number(e.target.value))}
-              className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] text-sm text-[var(--ink)]"
+              className="w-full h-10 px-3 rounded-xl bg-[var(--card)] border border-[var(--line)] t-body text-[var(--ink)]"
             >
               <option value={0}>{isAr ? 'نفس الأيام (تحديث أسبوعي)' : isEn ? 'Same week days (+7d copy)' : 'Mêmes jours (copie semaine suivante)'}</option>
               <option value={1}>{isAr ? '+1 يوم (إزاحة يوم واحد)' : isEn ? '+1 day shift' : '+1 jour (décalage)'}</option>

@@ -70,7 +70,7 @@ export const HomeOperationalRow: React.FC<HomeOperationalRowProps> = ({
     >
       <div className="px-4 sm:px-5 pt-5 pb-2 flex items-baseline justify-between gap-3">
         <div className="flex items-baseline gap-2.5 min-w-0">
-          <h2 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+          <h2 className="t-pod text-[var(--ink)] truncate">
             {title || strings.operationalModulesTitle}
           </h2>
           {badge}

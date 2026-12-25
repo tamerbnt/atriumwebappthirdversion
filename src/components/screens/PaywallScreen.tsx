@@ -778,12 +778,12 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                   onMouseEnter={() => setHoveredTier(tierKey)}
                   onMouseLeave={() => setHoveredTier((prev) => (prev === tierKey ? null : prev))}
                   className={`rounded-[var(--r-card,16px)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--card-body-gap,20px)] transition-shadow duration-200 ${
-                    isCurrentExact
-                      ? 'bg-[color-mix(in_srgb,var(--ok-bg)_32%,var(--card))] [--sq-stroke:var(--ok-fg)] ring-2 ring-[var(--ok-fg)]/35 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--ok-fg)_28%,transparent)]'
-                      : isCardFeatured
-                      ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] ring-1 ring-[var(--pri)]/25'
-                      : 'bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)]'
-                  }`}
+ isCurrentExact
+ ? 'bg-[color-mix(in_srgb,var(--ok-bg)_32%,var(--card))] [--sq-stroke:var(--ok-fg)] ring-2 ring-[var(--ok-fg)]/35 shadow-[0_12px_32px_-12px_color-mix(in_srgb,var(--ok-fg)_28%,transparent)]'
+ : isCardFeatured
+ ? 'bg-[var(--card)] [--sq-stroke:var(--pri)] ring-1 ring-[var(--pri)]/25'
+ : 'bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)]'
+ }`}
                 >
                   {/* Header: V7 Emblem + Tier Name */}
                   <div className="flex items-start justify-between gap-[var(--s3,12px)]">
@@ -1007,8 +1007,8 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                           strokeWidth={2.2}
                           aria-hidden="true"
                           className={`transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isDropdownOpen ? 'rotate-180' : 'rotate-0'
-                          }`}
+ isDropdownOpen ? 'rotate-180' : 'rotate-0'
+ }`}
                         />
                       }
                       className="w-full"
@@ -1077,10 +1077,10 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                             data-sq="card"
                             data-sq-border="solid"
                             className={`p-[var(--s3,12px)] rounded-[var(--r-row,12px)] t-cap flex items-start gap-[var(--s2,8px)] ${
-                              voucherStatus.success
-                                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] [--sq-stroke:var(--ok-fg)]'
-                                : 'bg-[var(--danger-bg)] text-[var(--danger-fg)] [--sq-stroke:var(--danger-bdr)]'
-                            }`}
+ voucherStatus.success
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] [--sq-stroke:var(--ok-fg)]'
+ : 'bg-[var(--danger-bg)] text-[var(--danger-fg)] [--sq-stroke:var(--danger-bdr)]'
+ }`}
                           >
                             {voucherStatus.success ? (
                               <CheckCircle2
@@ -1176,10 +1176,10 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
 
                               <div
                                 className={`grid gap-[var(--s2,8px)] ${
-                                  supportContact.phoneHref || supportContact.email
-                                    ? 'grid-cols-2'
-                                    : 'grid-cols-1'
-                                }`}
+ supportContact.phoneHref || supportContact.email
+ ? 'grid-cols-2'
+ : 'grid-cols-1'
+ }`}
                               >
                                 {supportContact.phoneHref && (
                                   <a
@@ -1365,10 +1365,10 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                           data-paywall-matrix-col={tierKey}
                           data-paywall-matrix-current={isColCurrent ? 'true' : undefined}
                           className={`py-[var(--s3,12px)] px-[var(--s4,16px)] text-start font-bold whitespace-nowrap min-w-[130px] ${
-                            isColCurrent
-                              ? 'bg-[color-mix(in_srgb,var(--ok-bg)_45%,transparent)] text-[var(--ok-fg)]'
-                              : 'text-[var(--ink)]'
-                          }`}
+ isColCurrent
+ ? 'bg-[color-mix(in_srgb,var(--ok-bg)_45%,transparent)] text-[var(--ok-fg)]'
+ : 'text-[var(--ink)]'
+ }`}
                         >
                           <span className="inline-flex items-center gap-1.5">
                             <span>{spec.name}</span>
@@ -1405,14 +1405,14 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                           <td
                             key={tierKey}
                             className={`py-[var(--s3,12px)] px-[var(--s4,16px)] ${
-                              isColCurrent ? 'bg-[color-mix(in_srgb,var(--ok-bg)_28%,transparent)] ' : ''
-                            }${
-                              isDash
-                                ? 'text-[var(--text-3)]'
-                                : isScaleHighlight
-                                ? 'font-bold text-[var(--brand-text)]'
-                                : 'font-semibold text-[var(--ink)]'
-                            }`}
+ isColCurrent ? 'bg-[color-mix(in_srgb,var(--ok-bg)_28%,transparent)] ' : ''
+ }${
+ isDash
+ ? 'text-[var(--text-3)]'
+ : isScaleHighlight
+ ? 'font-bold text-[var(--brand-text)]'
+ : 'font-semibold text-[var(--ink)]'
+ }`}
                           >
                             {isDash ? (
                               <span
@@ -1481,10 +1481,10 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                         setOpenFaqId((prev) => (prev === faq.id ? null : faq.id))
                       }
                       className={`w-full min-h-[56px] px-[var(--s5,20px)] py-[var(--s3,12px)] text-start flex items-center justify-between gap-[var(--s3,12px)] cursor-pointer transition-colors ${
-                        isOpen
-                          ? 'bg-[var(--atr-hl)]/55 hover:bg-[var(--atr-hl)]/75'
-                          : 'hover:bg-[var(--hover)]'
-                      }`}
+ isOpen
+ ? 'bg-[var(--atr-hl)]/55 hover:bg-[var(--atr-hl)]/75'
+ : 'hover:bg-[var(--hover)]'
+ }`}
                     >
                       <span className="t-label font-semibold text-[var(--ink)] leading-[1.4]">
                         {faq.question[language] || faq.question.en}
@@ -1494,18 +1494,18 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                         data-sq="ctl-sm"
                         data-sq-border="none"
                         className={`w-8 h-8 rounded-[var(--r-ctl-sm,10px)] flex items-center justify-center shrink-0 transition-colors duration-150 ${
-                          isOpen
-                            ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                            : 'bg-[var(--chip)] text-[var(--ink)]'
-                        }`}
+ isOpen
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                       >
                         <ChevronDown
                           size={16}
                           strokeWidth={2}
                           aria-hidden="true"
                           className={`transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                            isOpen ? 'rotate-180' : 'rotate-0'
-                          }`}
+ isOpen ? 'rotate-180' : 'rotate-0'
+ }`}
                         />
                       </span>
                     </button>
@@ -1514,10 +1514,10 @@ export const PaywallScreen: React.FC<PaywallScreenProps> = ({
                       id={`paywall-faq-panel-${faq.id}`}
                       aria-hidden={!isOpen}
                       className={`grid transition-[grid-template-rows,opacity] duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isOpen
-                          ? 'grid-rows-[1fr] opacity-100'
-                          : 'grid-rows-[0fr] opacity-0 pointer-events-none invisible'
-                      }`}
+ isOpen
+ ? 'grid-rows-[1fr] opacity-100'
+ : 'grid-rows-[0fr] opacity-0 pointer-events-none invisible'
+ }`}
                     >
                       <div className="overflow-hidden min-h-0">
                         <div className="px-[var(--s5,20px)] py-[var(--s4,16px)] t-body leading-[1.6] text-[var(--text-2)] border-t border-[var(--atr-divider)] bg-[var(--pod)]/55">

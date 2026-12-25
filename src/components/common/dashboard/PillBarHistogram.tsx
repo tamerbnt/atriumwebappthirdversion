@@ -117,10 +117,10 @@ export const PillBarHistogram: React.FC<PillBarHistogramProps> = ({
                     type="button"
                     onClick={() => handlePeriodChange(opt.id)}
                     className={`px-[var(--seg-px,12px)] h-[calc(var(--seg-m-h,32px)-4px)] rounded-[var(--r-thumb,9px)] t-small transition-all duration-150 cursor-pointer select-none ${
-                      isSelected
-                        ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-[0_1px_3px_rgba(23,19,15,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                    }`}
+ isSelected
+ ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-[0_1px_3px_rgba(23,19,15,0.08)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
                   >
                     {opt.label}
                   </button>
@@ -173,12 +173,12 @@ export const PillBarHistogram: React.FC<PillBarHistogramProps> = ({
                       background: isHighlighted ? primaryColor : undefined,
                     }}
                     className={`w-full rounded-full transition-all duration-200 transform ${
-                      isHovered ? 'scale-x-110 shadow-md brightness-110' : ''
-                    } ${
-                      isHighlighted
-                        ? 'opacity-95 shadow-xs'
-                        : 'bg-[var(--chip)] hover:bg-[var(--hover)]'
-                    }`}
+ isHovered ? 'scale-x-110 shadow-md brightness-110' : ''
+ } ${
+ isHighlighted
+ ? 'opacity-95 shadow-xs'
+ : 'bg-[var(--chip)] hover:bg-[var(--hover)]'
+ }`}
                   />
                 </div>
               );
@@ -221,8 +221,8 @@ export const PillBarHistogram: React.FC<PillBarHistogramProps> = ({
               <span
                 key={idx}
                 className={`truncate text-center transition-colors ${
-                  hoveredIdx === idx ? 'text-[var(--brand-text)] font-semibold' : ''
-                }`}
+ hoveredIdx === idx ? 'text-[var(--brand-text)] font-semibold' : ''
+ }`}
               >
                 {bar.label}
               </span>

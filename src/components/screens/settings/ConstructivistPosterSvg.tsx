@@ -641,8 +641,8 @@ export const ConstructivistPosterSvg: React.FC<ConstructivistPosterSvgProps> = R
         data-poster-ground={ground}
         data-poster-motif={motif}
         className={`w-full h-full block select-none transition-[filter,opacity] duration-200 ${
-          active ? '' : 'grayscale contrast-90 brightness-75 opacity-75 dark:brightness-55'
-        } ${className}`}
+ active ? '' : 'grayscale contrast-90 brightness-75 opacity-75 dark:brightness-55'
+ } ${className}`}
       >
         <rect x="0" y="0" width={W} height={H} fill={bgFill} />
         {renderPosterComposition()}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Car, Key, ShieldCheck, Wrench } from 'lucide-react';
+import { Key, Wrench } from 'lucide-react';
 import { showToast, useAtriumSelector } from '../../../services/store';
 import {
   useGarageData,
@@ -30,7 +30,6 @@ export const AutoGarageClientsView: React.FC = () => {
       tableName="garage_clients"
       sourceVertical="auto_garage"
       entityType="member"
-      headerIcon={<Car size={20} strokeWidth={1.8} aria-hidden="true" />}
       title={L('Clients', 'Clients', 'العملاء')}
       subtitle={L(
         'Owners, corporate fleets, insurers, linked vehicles & NFC keyfob badges',

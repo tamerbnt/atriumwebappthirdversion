@@ -550,12 +550,12 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
         renderCell: (d) => (
           <span
             className={`inline-block px-2.5 py-1 rounded-full t-small font-semibold ${
-              d.status === 'Held'
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                : d.status === 'Released'
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'
-                : 'bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-300'
-            }`}
+ d.status === 'Held'
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+ : d.status === 'Released'
+ ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300'
+ : 'bg-red-50 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+ }`}
           >
             {d.status === 'Held'
               ? t('venue_held_status')
@@ -1137,7 +1137,6 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--danger-fg)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h3 className="font-semibold t-card text-[var(--ink)] text-start">
                   {t('venue_deduct_modal_title')}
                 </h3>

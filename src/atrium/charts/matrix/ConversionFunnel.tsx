@@ -216,7 +216,7 @@ export const ConversionFunnel: React.FC<ConversionFunnelProps> = React.memo(
                     textAnchor="start"
                     className="fill-[var(--ax-on)]"
                     style={{
-                      fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                      fontFamily: 'var(--font-ui)',
                       fontSize: '12px',
                       fontWeight: isActive ? 600 : 500,
                       unicodeBidi: 'plaintext',
@@ -244,7 +244,7 @@ export const ConversionFunnel: React.FC<ConversionFunnelProps> = React.memo(
                     textAnchor="end"
                     className="fill-[var(--ax-on)]"
                     style={{
-                      fontFamily: "var(--font-ui, 'Allo', sans-serif)",
+                      fontFamily: 'var(--font-ui)',
                       fontSize: '12px',
                       fontWeight: 600,
                       fontVariantNumeric: 'tabular-nums',

@@ -187,10 +187,10 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
                 <div
                   key={idx}
                   className={`absolute inset-x-0 pointer-events-none ${
-                    tick === 0
-                      ? 'border-t border-[var(--ax-bdr)]'
-                      : 'border-t border-dashed border-[var(--ax-bdr)] opacity-65'
-                  }`}
+ tick === 0
+ ? 'border-t border-[var(--ax-bdr)]'
+ : 'border-t border-dashed border-[var(--ax-bdr)] opacity-65'
+ }`}
                   style={{ bottom: `${yPct(tick)}%` }}
                 />
               ))}
@@ -261,8 +261,8 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
 
                       <div
                         className={`ax-abs left-0 right-0 w-full ${
-                          isNegOnly ? 'ax-col-neg-enter' : 'ax-col-enter'
-                        }`}
+ isNegOnly ? 'ax-col-neg-enter' : 'ax-col-enter'
+ }`}
                         style={{
                           ...delayStyle,
                           bottom: `${Math.max(0, bottomPct)}%`,
@@ -310,8 +310,8 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
                 <span
                   key={bar.id}
                   className={`truncate ${
-                    activeIdx === idx ? 'text-[var(--ax-on)] font-semibold' : ''
-                  }`}
+ activeIdx === idx ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
                 >
                   {bar.label}
                 </span>

@@ -738,7 +738,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
       >
         {/* Top bar */}
         <div className="flex items-center justify-between mb-5">
-          <div className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
+          <div className="flex items-center gap-2 t-small font-medium text-[var(--muted)]">
             <Lock className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>{isSessionLocked ? copy.lockedTitle : copy.switchTitle}</span>
           </div>
@@ -750,7 +750,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                   setShowRoster((v) => !v);
                   setError(null);
                 }}
-                className="h-8 px-2.5 rounded-xl flex items-center gap-1.5 text-xs font-medium text-[var(--ink)] bg-[var(--chip)] hover:bg-[var(--line)]/60 transition-colors cursor-pointer"
+                className="h-8 px-2.5 rounded-xl flex items-center gap-1.5 t-small font-medium text-[var(--ink)] bg-[var(--chip)] hover:bg-[var(--line)]/60 transition-colors cursor-pointer"
               >
                 <Users className="w-3.5 h-3.5" />
                 <span>{copy.teamBtn}</span>
@@ -777,11 +777,11 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
             name={displayName}
             size={64}
           />
-          <h2 className="mt-3 text-lg font-semibold tracking-tight text-[var(--ink)]">
+          <h2 className="mt-3 t-unit font-semibold tracking-tight text-[var(--ink)]">
             {requires2faStep ? pending2faName || displayName : displayName}
           </h2>
-          <p className="mt-0.5 text-xs text-[var(--muted)]">{metaParts || subtitle}</p>
-          <p className="mt-1 text-xs text-[var(--muted)]/85">
+          <p className="mt-0.5 t-small text-[var(--muted)]">{metaParts || subtitle}</p>
+          <p className="mt-1 t-small text-[var(--muted)]/85">
             {requires2faStep ? copy.twoFaSub : subtitle}
           </p>
         </div>
@@ -790,7 +790,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
         {(error || isLockedOut) && (
           <div
             key={shakeTick}
-            className="mb-4 flex items-center gap-2 rounded-2xl px-3.5 py-2.5 text-xs font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)] motion-safe:animate-[atriumLockShake_200ms_ease-in-out]"
+            className="mb-4 flex items-center gap-2 rounded-2xl px-3.5 py-2.5 t-small font-medium bg-[var(--danger-bg)] text-[var(--danger-fg)] motion-safe:animate-[atriumLockShake_200ms_ease-in-out]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{isLockedOut ? copy.lockedOut(effectiveRemainingSeconds) : error}</span>
@@ -808,10 +808,10 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                   type="button"
                   onClick={() => handleSelectStaff(member)}
                   className={`w-full flex items-center gap-3 p-2.5 rounded-2xl text-left transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[var(--pri)]/12 text-[var(--ink)]'
-                      : 'hover:bg-[var(--chip)] text-[var(--ink)]'
-                  }`}
+ isSelected
+ ? 'bg-[var(--pri)]/12 text-[var(--ink)]'
+ : 'hover:bg-[var(--chip)] text-[var(--ink)]'
+ }`}
                 >
                   <Avatar
                     imageUrl={member.avatarUrl}
@@ -820,8 +820,8 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                     size={34}
                   />
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-medium truncate">{member.fullName}</div>
-                    <div className="text-xs text-[var(--muted)] truncate">{member.role}</div>
+                    <div className="t-body font-medium truncate">{member.fullName}</div>
+                    <div className="t-small text-[var(--muted)] truncate">{member.role}</div>
                   </div>
                 </button>
               );
@@ -830,11 +830,11 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
         ) : requires2faStep && mfaRecoveryRequired ? (
           /* Halt 6-digit retry loop on server encryption key mismatch */
           <div className="space-y-3">
-            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--danger-fg)]">
+            <div className="flex items-center gap-2 t-small font-semibold text-[var(--danger-fg)]">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{copy.recoveryTitle}</span>
             </div>
-            <p className="text-xs leading-relaxed text-[var(--muted)]">{copy.recoveryBody}</p>
+            <p className="t-small leading-relaxed text-[var(--muted)]">{copy.recoveryBody}</p>
             <button
               type="button"
               onClick={() => {
@@ -845,7 +845,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                 setPinInput('');
                 setError(null);
               }}
-              className="w-full h-9 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full h-9 rounded-xl t-small font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{copy.back}</span>
@@ -867,7 +867,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
             }}
             className="space-y-3"
           >
-            <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink)] mb-1">
+            <div className="flex items-center gap-2 t-small font-medium text-[var(--ink)] mb-1">
               <Shield className="w-3.5 h-3.5" />
               <span>{copy.twoFaTitle}</span>
             </div>
@@ -883,12 +883,12 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
               }}
               placeholder={copy.twoFaPlaceholder}
               disabled={busy || isLockedOut}
-              className="w-full h-12 rounded-2xl px-4 text-center text-base font-mono tracking-[0.2em] tabular-nums bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
+              className="w-full h-12 rounded-2xl px-4 text-center t-card tracking-[0.2em] tabular-nums bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
             />
             <button
               type="submit"
               disabled={busy || isLockedOut || !totpCode.trim()}
-              className="w-full h-11 rounded-2xl bg-[var(--pri)] text-[var(--on-pri)] font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-92 active:scale-[0.99] transition disabled:opacity-50 cursor-pointer"
+              className="w-full h-11 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 font-semibold t-body flex items-center justify-center gap-2 hover:opacity-92 active:scale-[0.99] transition disabled:opacity-50 cursor-pointer"
             >
               {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
               <span>{busy ? copy.verifying : copy.verifyUnlock}</span>
@@ -903,7 +903,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                 setPinInput('');
                 setError(null);
               }}
-              className="w-full h-9 rounded-xl text-xs font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="w-full h-9 rounded-xl t-small font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>{copy.back}</span>
@@ -919,11 +919,11 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                   setTab('pin');
                   setError(null);
                 }}
-                className={`h-9 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  tab === 'pin'
-                    ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                }`}
+                className={`h-9 rounded-xl t-small font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+ tab === 'pin'
+ ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>{copy.pinTab}</span>
@@ -934,11 +934,11 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                   setTab('password');
                   setError(null);
                 }}
-                className={`h-9 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
-                  tab === 'password'
-                    ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
-                    : 'text-[var(--muted)] hover:text-[var(--ink)]'
-                }`}
+                className={`h-9 rounded-xl t-small font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+ tab === 'password'
+ ? 'bg-[var(--card)] text-[var(--ink)] shadow-sm'
+ : 'text-[var(--muted)] hover:text-[var(--ink)]'
+ }`}
               >
                 <Lock className="w-3.5 h-3.5" />
                 <span>{copy.passwordTab}</span>
@@ -951,8 +951,8 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                 <div
                   key={`dots-${shakeTick}`}
                   className={`flex items-center justify-center gap-4 mb-5 ${
-                    error ? 'motion-safe:animate-[atriumLockShake_200ms_ease-in-out]' : ''
-                  }`}
+ error ? 'motion-safe:animate-[atriumLockShake_200ms_ease-in-out]' : ''
+ }`}
                 >
                   {[0, 1, 2, 3].map((idx) => {
                     const filled = idx < pinInput.length;
@@ -960,10 +960,10 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                       <div
                         key={idx}
                         className={`w-3.5 h-3.5 rounded-full transition-transform duration-100 ${
-                          filled
-                            ? 'bg-[var(--pri)] scale-110'
-                            : 'bg-[var(--line)]'
-                        }`}
+ filled
+ ? 'bg-[var(--pri)] scale-110'
+ : 'bg-[var(--line)]'
+ }`}
                       />
                     );
                   })}
@@ -982,7 +982,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                             setPinInput('');
                             setError(null);
                           }}
-                          className="h-13 rounded-2xl text-xs font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] active:scale-95 transition-[transform,background-color] duration-75 disabled:opacity-40 cursor-pointer"
+                          className="h-13 rounded-2xl t-small font-semibold text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--chip)] active:scale-95 transition-[transform,background-color] duration-75 disabled:opacity-40 cursor-pointer"
                         >
                           {copy.clear}
                         </button>
@@ -1008,7 +1008,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                         type="button"
                         disabled={busy || isLockedOut}
                         onClick={() => handleDigit(key)}
-                        className="h-13 rounded-2xl bg-[var(--chip)] hover:bg-[var(--line)]/70 active:scale-95 text-lg font-semibold tabular-nums text-[var(--ink)] transition-[transform,background-color] duration-75 disabled:opacity-40 cursor-pointer select-none"
+                        className="h-13 rounded-2xl bg-[var(--chip)] hover:bg-[var(--line)]/70 active:scale-95 t-unit font-semibold tabular-nums text-[var(--ink)] transition-[transform,background-color] duration-75 disabled:opacity-40 cursor-pointer select-none"
                       >
                         {key}
                       </button>
@@ -1016,7 +1016,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                   })}
                 </div>
                 {busy && (
-                  <div className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[var(--muted)]">
+                  <div className="mt-3 flex items-center justify-center gap-1.5 t-small text-[var(--muted)]">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     <span>{copy.verifying}</span>
                   </div>
@@ -1032,7 +1032,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                 className="space-y-3"
               >
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-[var(--muted)]">
+                  <label className="t-small font-medium text-[var(--muted)]">
                     {copy.emailLabel}
                   </label>
                   <input
@@ -1044,11 +1044,11 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                       setError(null);
                     }}
                     disabled={busy || isLockedOut}
-                    className="w-full h-11 rounded-2xl px-3.5 text-sm bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
+                    className="w-full h-11 rounded-2xl px-3.5 t-body bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-medium text-[var(--muted)]">
+                  <label className="t-small font-medium text-[var(--muted)]">
                     {copy.passwordLabel}
                   </label>
                   <div className="relative">
@@ -1062,7 +1062,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                         setError(null);
                       }}
                       disabled={busy || isLockedOut}
-                      className="w-full h-11 rounded-2xl px-3.5 pr-10 text-sm bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
+                      className="w-full h-11 rounded-2xl px-3.5 pr-10 t-body bg-[var(--chip)] border border-[var(--line)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
                     />
                     <button
                       type="button"
@@ -1077,7 +1077,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
                 <button
                   type="submit"
                   disabled={busy || isLockedOut || !emailInput.trim() || !passwordInput}
-                  className="w-full h-11 rounded-2xl bg-[var(--pri)] text-[var(--on-pri)] font-semibold text-sm flex items-center justify-center gap-2 hover:opacity-92 active:scale-[0.99] transition disabled:opacity-50 cursor-pointer"
+                  className="w-full h-11 rounded-[var(--r-ctl,12px)] bg-[var(--card)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[var(--hover)] dark:bg-white dark:text-[#0F0F0F] dark:border-transparent dark:hover:bg-white/90 font-semibold t-body flex items-center justify-center gap-2 hover:opacity-92 active:scale-[0.99] transition disabled:opacity-50 cursor-pointer"
                 >
                   {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : null}
                   <span>{busy ? copy.verifying : copy.unlockBtn}</span>
@@ -1095,7 +1095,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
               logout();
               onClose();
             }}
-            className="flex items-center gap-1.5 text-xs font-medium text-[var(--muted)] hover:text-[var(--danger-fg)] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 t-small font-medium text-[var(--muted)] hover:text-[var(--danger-fg)] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>{copy.signOut}</span>

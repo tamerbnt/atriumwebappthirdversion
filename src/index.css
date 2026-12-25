@@ -77,8 +77,9 @@ html[data-atr-motion='off']::view-transition-new(*) {
   --color-main-panel: var(--panel);
   --color-page-bg: var(--app);
   --font-sans: 'Allo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-barlow: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
-  --font-display: 'Barlow Condensed', 'Barlow Condensed Fallback', sans-serif;
+  --font-barlow: var(--font-sans);
+  --font-display: var(--font-sans);
+  --font-mono: var(--font-sans);
 }
 
 @property --zoom {
@@ -628,48 +629,6 @@ html[data-atr-motion='off']::view-transition-new(*) {
   src: url('/fonts/Cairo-arabic.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
 }
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/BarlowCondensed-Medium.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/BarlowCondensed-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/cards/barlow-condensed-600-normal-0.woff2') format('woff2');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed';
-  src: url('/fonts/BarlowCondensed-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed Fallback';
-  src: url('/fonts/BarlowCondensed-Medium.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Barlow Condensed Fallback';
-  src: url('/fonts/BarlowCondensed-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @layer base {
   :root {
@@ -832,14 +791,14 @@ html[data-atr-motion='off']::view-transition-new(*) {
     line-height: 1.6;
   }
 
-  /* Page & Screen Display Titles — 700 bold, >= 40px */
+  /* Page & Screen Display Titles — Calm Allo 600, normal-case */
   h1,
   .screen-title,
   .screen-header-title,
   [data-screen-title="true"] {
     font: var(--t-page);
-    letter-spacing: var(--tr-display, 0.01em);
-    text-transform: uppercase;
+    letter-spacing: var(--tr-display);
+    text-transform: none;
     text-wrap: balance;
   }
 
@@ -873,10 +832,10 @@ html[data-atr-motion='off']::view-transition-new(*) {
   [dir="rtl"] .screen-header-title,
   [dir="rtl"] [data-screen-title="true"],
   :is([dir="rtl"], [dir="rtl"] *) h1 {
-    font-family: 'Cairo', var(--font-display);
-    font-weight: 700;
+    font-family: 'Cairo', var(--font-ui);
+    font-weight: 600;
     letter-spacing: normal;
-    line-height: 1.24;
+    line-height: 1.25;
     text-transform: none;
   }
 
@@ -887,18 +846,20 @@ html[data-atr-motion='off']::view-transition-new(*) {
   }
 }
 
-/* Strict Typography Role Utilities */
-.t-hero { font: var(--t-hero); letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; }
-.t-kpi { font: var(--t-kpi); letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; }
-.t-kpi-m { font: var(--t-kpi-m); letter-spacing: var(--tr-display); font-variant-numeric: tabular-nums; }
-.t-page { font: var(--t-page); letter-spacing: var(--tr-display); text-transform: uppercase; text-wrap: balance; }
+/* Strict Closed Typography Role Utilities (Allo everywhere; Cairo for RTL) */
+@layer components {
+.t-hero { font: var(--t-hero); letter-spacing: var(--tr-hero); font-variant-numeric: tabular-nums; text-wrap: balance; }
+.t-kpi { font: var(--t-kpi); letter-spacing: var(--tr-kpi); font-variant-numeric: tabular-nums; }
+.t-kpi-m { font: var(--t-kpi-m); letter-spacing: var(--tr-20); font-variant-numeric: tabular-nums; }
+.t-page { font: var(--t-page); letter-spacing: var(--tr-display); text-transform: none; text-wrap: balance; }
 .t-dialog { font: var(--t-dialog); letter-spacing: var(--tr-20); text-wrap: balance; }
 .t-pod { font: var(--t-pod); letter-spacing: var(--tr-17); text-wrap: balance; }
 .t-card { font: var(--t-card); letter-spacing: var(--tr-15); text-wrap: balance; }
+.t-row { font: var(--t-row); letter-spacing: var(--tr-row); }
 .t-unit { font: var(--t-unit); letter-spacing: var(--tr-18); font-variant-numeric: tabular-nums; }
 .t-body { font: var(--t-body); letter-spacing: var(--tr-13); }
 .t-label { font: var(--t-label); letter-spacing: var(--tr-13); }
-.t-btn { font: var(--t-btn); letter-spacing: var(--tr-13); }
+.t-btn { font: var(--t-btn); letter-spacing: var(--tr-btn); }
 .t-small { font: var(--t-small); letter-spacing: var(--tr-12); }
 .t-cap { font: var(--t-cap); letter-spacing: var(--tr-12); }
 
@@ -909,10 +870,8 @@ html[data-atr-motion='off']::view-transition-new(*) {
 .row .who .min-w-0 > .font-medium:first-child,
 .row .who .min-w-0 > :first-child > .font-semibold:first-child,
 .row .who .min-w-0 > :first-child > .font-bold:first-child {
-  font-weight: 500;
-  font-size: 14.5px;
-  line-height: 1.35;
-  letter-spacing: -0.01em;
+  font: var(--t-row);
+  letter-spacing: var(--tr-row);
 }
 
 /* Dark cards use weight 500 instead of 600 */
@@ -930,15 +889,18 @@ html[data-atr-motion='off']::view-transition-new(*) {
 
 [dir="rtl"] .t-page {
   font-family: 'Cairo', var(--font-ui);
-  font-weight: 700;
-  font-size: 32px;
-  line-height: 40px;
+  font-weight: 600;
+  line-height: 1.25;
   letter-spacing: normal;
   text-transform: none;
 }
+[dir="rtl"] .t-hero,
+[dir="rtl"] .t-kpi,
+[dir="rtl"] .t-kpi-m,
 [dir="rtl"] .t-dialog,
 [dir="rtl"] .t-pod,
 [dir="rtl"] .t-card,
+[dir="rtl"] .t-row,
 [dir="rtl"] .t-unit,
 [dir="rtl"] .t-body,
 [dir="rtl"] .t-label,
@@ -947,6 +909,7 @@ html[data-atr-motion='off']::view-transition-new(*) {
 [dir="rtl"] .t-cap {
   font-family: 'Cairo', var(--font-ui);
   letter-spacing: 0;
+}
 }
 
 .ink-1 { color: var(--text-1); }
@@ -3079,10 +3042,8 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
 }
 
 .atrium-toast-msg {
-  font: var(--t-small);
-  font-size: 13.5px;
-  font-weight: 500;
-  line-height: 20px;
+  font: var(--t-label);
+  letter-spacing: var(--tr-13);
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
@@ -3098,9 +3059,8 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   gap: 5px;
   padding: 0;
   border-radius: 0;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
+  font: var(--t-small);
+  letter-spacing: var(--tr-12);
   white-space: nowrap;
   flex-shrink: 0;
   color: var(--muted);
@@ -3135,9 +3095,9 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   border: none;
   cursor: pointer;
   color: var(--ink);
-  font-size: 13px;
+  font: var(--t-btn);
   font-weight: 600;
-  line-height: 1;
+  letter-spacing: var(--tr-btn);
   white-space: nowrap;
   flex-shrink: 0;
   transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
@@ -3618,22 +3578,18 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
 
   /* Contextual tone mapping */
   [data-atr-tone="accent"],
-  .btn-primary,
-  button[class*="bg-[#d4522f]"],
-  button[class*="bg-accent"] {
-    --q: var(--pri-h);
+  .btn-primary {
+    --q: var(--hover);
   }
 
-  [data-atr-tone="success"],
-  button[class*="bg-emerald-"],
-  button[class*="bg-green-"] {
+  [data-atr-tone="success"] {
     --q: var(--atr-okq);
   }
 
   [data-atr-tone="soft"],
   [data-atr-tone="secondary"],
   .btn-secondary {
-    --q: var(--atr-hl);
+    --q: var(--hover);
   }
 
   [data-atr-tone="ghost"] {
@@ -3729,10 +3685,10 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 4px;
-  font-size: 10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -6361,45 +6317,7 @@ svg[data-icon-role='logo'],
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 
-/* Content-area neutral buttons (scoped strictly to #main-content-scroll) */
-#main-content-scroll button[data-atr-tone='accent'] {
-  --b: var(--card);
-  --ob: var(--ink);
-  --q: var(--hover);
-  border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
-}
-
-#main-content-scroll button[data-atr-tone='outline']:not([class*='atr-danger']),
-#main-content-scroll button[data-atr-tone='soft'] {
-  --b: var(--card);
-  --ob: var(--ink);
-  --q: var(--hover);
-  border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 12%, transparent);
-}
-
-#main-content-scroll [data-atrium-theme='dark'] button[data-atr-tone='accent'],
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) #main-content-scroll button[data-atr-tone='accent'] {
-  --b: #FFFFFF;
-  --ob: #0F0F0F;
-  --q: rgba(255, 255, 255, 0.86);
-  border-color: transparent;
-  --sq-stroke: transparent;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
-}
-
-#main-content-scroll [data-atrium-theme='dark'] button[data-atr-tone='outline']:not([class*='atr-danger']),
-#main-content-scroll [data-atrium-theme='dark'] button[data-atr-tone='soft'],
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) #main-content-scroll button[data-atr-tone='outline']:not([class*='atr-danger']),
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) #main-content-scroll button[data-atr-tone='soft'] {
-  --b: color-mix(in srgb, var(--ink) 7%, var(--card));
-  --ob: var(--ink);
-  --q: color-mix(in srgb, var(--ink) 14%, var(--card));
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
-}
+/* Calm neutral button styling now lives globally in Button.module.css (covers screens, modals, drawers, popovers & portals). */
 
 /* Neutral floating Jump-to-Bottom / Top pill & Horizontal Edge Nav (light + dark mode polish) */
 button.atr-jump-fab,
@@ -7189,7 +7107,7 @@ html[data-atr-motion='off'] [data-toolbar-tools="true"] button[data-no-liquid="t
   padding: 0 5px;
   border-radius: 5px;
   font-family: var(--font-ui, inherit);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;

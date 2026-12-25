@@ -936,7 +936,6 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
       {kioskTransition.settledTab === 'boutique' ? (
         <BoutiqueWorkspace
           category="appointment_service"
-          headerIcon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
           headerTitle={isRtl ? 'المتجر والصندوق' : language === 'en' ? 'Boutique & POS' : 'Boutique & Caisse'}
           headerSubtitle={currentBranch?.name}
           catalogItems={boutiqueCatalogItems}
@@ -1057,14 +1056,14 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                     : undefined
                 }
                 className={`border-0 transition-colors duration-200 p-5 flex flex-col justify-between min-h-[290px] ${
-                  !isOccupied
-                    ? 'bg-[var(--panel)]'
-                    : active.stage === 'in_progress'
-                    ? 'bg-[var(--card)] hover:bg-[var(--hover)] sq-elev-card sq-elev-card-hover'
-                    : active.stage === 'completed'
-                    ? 'bg-emerald-50/40 dark:bg-emerald-950/20 sq-elev-card sq-elev-card-hover'
-                    : 'bg-[var(--card)] hover:bg-[var(--hover)] sq-elev-card sq-elev-card-hover'
-                }`}
+ !isOccupied
+ ? 'bg-[var(--panel)]'
+ : active.stage === 'in_progress'
+ ? 'bg-[var(--card)] hover:bg-[var(--hover)] sq-elev-card sq-elev-card-hover'
+ : active.stage === 'completed'
+ ? 'bg-emerald-50/40 dark:bg-emerald-950/20 sq-elev-card sq-elev-card-hover'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)] sq-elev-card sq-elev-card-hover'
+ }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
@@ -1074,12 +1073,12 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                     {isOccupied ? (
                       <span
                         className={`t-small font-semibold px-2.5 py-1 rounded-full ${
-                          active.stage === 'waiting'
-                            ? 'bg-[var(--chip)] text-[var(--ink)]'
-                            : active.stage === 'in_progress'
-                            ? 'bg-[var(--hover)] text-[var(--ink)]'
-                            : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
-                        }`}
+ active.stage === 'waiting'
+ ? 'bg-[var(--chip)] text-[var(--ink)]'
+ : active.stage === 'in_progress'
+ ? 'bg-[var(--hover)] text-[var(--ink)]'
+ : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
+ }`}
                       >
                         {active.stage === 'waiting'
                           ? isRtl ? 'في الانتظار' : 'En Attente'
@@ -1169,12 +1168,12 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                         data-sq="ctl"
                         data-sq-border="none"
                         className={`flex-1 py-2 px-3 t-small font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
-                          active.stage === 'waiting'
-                            ? 'bg-[var(--ink)] hover:opacity-85 text-[var(--atr-pop)]'
-                            : active.stage === 'in_progress'
-                            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
-                            : 'bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)]'
-                        }`}
+ active.stage === 'waiting'
+ ? 'bg-[var(--ink)] hover:opacity-85 text-[var(--atr-pop)]'
+ : active.stage === 'in_progress'
+ ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+ : 'bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)]'
+ }`}
                       >
                         {active.stage === 'waiting' ? (
                           <>
@@ -1557,7 +1556,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                   />
 
                   {matchedParty && walletDzd > 0 && (
-                    <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold tabular-nums">
+                    <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 t-small font-semibold tabular-nums">
                       <span>{isRtl ? 'رصيد Avoir متاح' : 'Solde Avoir disponible'}</span>
                       <span>{formatMoney(walletDzd, businessCurrency)}</span>
                     </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, Calendar, Lock, Save, ShieldAlert } from 'lucide-react';
+import { AlertTriangle, Calendar, Save } from 'lucide-react';
 import {
   selectCurrentBusinessConfigFromState,
   selectCurrentBusinessFromState,
@@ -180,19 +180,11 @@ export const FiscalCalendarClosurePod: React.FC<{
       <div
         data-sq="panel"
         className={`bg-[var(--panel)] p-[var(--pod-pad,12px)] flex flex-col gap-[var(--card-gap,12px)] transition-all ${
-          highlighted ? 'ring-2 ring-[var(--pri)]' : ''
-        }`}
+ highlighted ? 'ring-2 ring-[var(--pri)]' : ''
+ }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)] pt-[var(--s1,4px)] px-[var(--s3,12px)] pb-[var(--s2,8px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-            >
-              <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="t-pod text-[var(--ink)]">
                 {orgContext.showFiscalClosureLocks
@@ -284,7 +276,7 @@ export const FiscalCalendarClosurePod: React.FC<{
               </div>
             ) : (
               <div className="p-3 rounded-[12px] bg-[var(--panel)] border border-[var(--line)] flex items-center gap-3">
-                <Calendar size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-[var(--brand-text)]" />
+                <Calendar size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-[var(--muted)]" />
                 <p className="t-cap text-[var(--muted)] m-0 leading-relaxed">
                   {L(
                     'Simplified IFU / Solo calendar active. Full accounting period locks unlock automatically if you switch to Régime Réel.',
@@ -364,7 +356,6 @@ export const FiscalCalendarClosurePod: React.FC<{
             className="p-4 rounded-[14px] border border-rose-300/70 dark:border-rose-800/60 bg-rose-50/70 dark:bg-rose-950/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
           >
             <div className="flex items-start gap-2.5">
-              <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--danger-fg)] dark:text-[var(--danger-fg)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" /></span>
               <div className="flex flex-col gap-0.5">
                 <h4 className="t-small font-semibold text-rose-800 dark:text-rose-200">
                   {L('Definitive Closure', 'Clôture définitive', 'الإغلاق المحاسبي النهائي')}

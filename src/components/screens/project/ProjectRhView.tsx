@@ -23,21 +23,7 @@ import { EmptyState } from '../../../atrium/components/EmptyState';
 import { KineticEmptyStateMotion } from '../../ui/kinetic';
 import { useTranslation } from '../../../utils/useTranslation';
 import { useCanAccessScreen, useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
-import {
-  Users,
-  Star,
-  CheckCircle,
-  Car,
-  FileText,
-  CreditCard,
-  Plus,
-  Download,
-  Pin,
-  Phone,
-  MapPin,
-  ShieldCheck,
-  PauseCircle,
-} from 'lucide-react';
+import { Users, Star, CheckCircle, Car, FileText, Plus, Download, Pin, Phone, MapPin, ShieldCheck, PauseCircle } from 'lucide-react';
 import { useSkeletonLoading } from '../../../hooks/useSkeletonLoading';
 import { SkeletonCollectionScreen } from '../../ui/skeleton/StructuralSkeletons';
 import { useTabTransition, COLLECTION_MORPH_MODES } from '../../../hooks/useTabTransition';
@@ -1172,7 +1158,6 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
                       className="p-4 bg-[var(--pod)] space-y-2"
                     >
                       <h3 className="t-small font-semibold text-[var(--ink)] tracking-wide flex items-center gap-2">
-                        <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                         {t('pm_rh_pillar1_title')}
                       </h3>
                       <div className="t-cap space-y-1 text-[var(--atr-ink-2)]">
@@ -1197,7 +1182,6 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
                       className="p-4 bg-[var(--pod)] space-y-2"
                     >
                       <h3 className="t-small font-semibold text-[var(--ink)] tracking-wide flex items-center gap-2">
-                        <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><CreditCard size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                         {t('pm_rh_pillar2_title')}
                       </h3>
                       <div className="t-cap space-y-1 tabular-nums text-[var(--ink)]">
@@ -1218,7 +1202,6 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
                       className="p-4 bg-[var(--pod)] space-y-2"
                     >
                       <h3 className="t-small font-semibold text-[var(--ink)] tracking-wide flex items-center gap-2">
-                        <span className="inline-flex items-center justify-center shrink-0 text-[var(--info-fg)]"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                         {t('pm_rh_pillar3_title')}
                       </h3>
                       <div className="t-cap space-y-2">
@@ -1250,7 +1233,6 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
                       className="p-4 bg-[var(--pod)] space-y-2"
                     >
                       <h3 className="t-small font-semibold text-[var(--ink)] tracking-wide flex items-center gap-2">
-                        <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><Star size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                         {t('pm_rh_pillar4_title')}
                       </h3>
                       <div className="t-cap text-[var(--atr-ink-2)] space-y-1">
@@ -1422,10 +1404,10 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
                             onClick={() => handleToggleDesiredRole(roleOpt.id)}
                             data-sq="ctl-sm"
                             className={`px-3 py-1.5 t-cap font-semibold transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                                : 'bg-[var(--panel)] text-[var(--atr-ink-2)]'
-                            }`}
+ active
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--panel)] text-[var(--atr-ink-2)]'
+ }`}
                           >
                             {roleOpt.label}
                           </button>

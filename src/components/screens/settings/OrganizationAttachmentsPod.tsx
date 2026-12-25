@@ -1,15 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ExternalLink,
-  FileText,
-  Image as ImageIcon,
-  Lock,
-  Paperclip,
-  Plus,
-  Search,
-  Trash2,
-  Unlock,
-} from 'lucide-react';
+import { ExternalLink, FileText, Image as ImageIcon, Lock, Plus, Search, Trash2, Unlock } from 'lucide-react';
 import {
   selectCurrentBusinessConfigFromState,
   selectCurrentBusinessFromState,
@@ -215,14 +205,6 @@ export const OrganizationAttachmentsPod: React.FC<{ isViewOnly?: boolean }> = ({
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-[var(--s1,4px)] px-[var(--s3,12px)] pb-[var(--s2,8px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              style={{ backgroundColor: 'var(--atr-hl)', color: 'var(--brand-text)' }}
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] flex items-center justify-center shrink-0"
-            >
-              <Paperclip size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h3 className="t-pod text-[var(--ink)]">
               {L('Document Attachments Vault', 'Pièces jointes & Justificatifs', 'خزينة المرفقات والوثائق')}
             </h3>
@@ -338,7 +320,7 @@ export const OrganizationAttachmentsPod: React.FC<{ isViewOnly?: boolean }> = ({
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     {isImg ? (
-                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--muted)]"><ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                     ) : (
                       <span className="inline-flex items-center justify-center shrink-0 text-[var(--muted)]"><FileText size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                     )}
@@ -380,10 +362,10 @@ export const OrganizationAttachmentsPod: React.FC<{ isViewOnly?: boolean }> = ({
                           type="button"
                           onClick={() => toggleAttachmentLegalHold(att.id)}
                           className={`p-1.5 rounded-[8px] ${
-                            att.legalHold
-                              ? 'text-amber-600 bg-amber-500/10'
-                              : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
-                          }`}
+ att.legalHold
+ ? 'text-amber-600 bg-amber-500/10'
+ : 'text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)]'
+ }`}
                           title={L('Toggle Legal Hold', 'Gel légal', 'الحفظ القانوني')}
                         >
                           {att.legalHold ? <Lock size={16} strokeWidth={2} aria-hidden="true" /> : <Unlock size={16} strokeWidth={2} aria-hidden="true" />}

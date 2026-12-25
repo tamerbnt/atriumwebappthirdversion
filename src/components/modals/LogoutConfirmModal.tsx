@@ -72,13 +72,6 @@ export const LogoutConfirmModal: React.FC<LogoutConfirmModalProps> = ({
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between gap-[var(--s3)] px-[var(--modal-pad)] py-[var(--s4)]">
           <div className="flex items-center gap-[var(--s3)] min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="solid"
-              className="w-[var(--tile)] h-[var(--tile)] bg-[var(--danger-bg)] [--sq-stroke:var(--danger-bdr)] flex items-center justify-center text-[var(--danger-fg)] shrink-0"
-            >
-              <LogOut size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="flex flex-col gap-[var(--name-sub-gap)] min-w-0">
               <h2 id={titleId} className="t-dialog text-[var(--ink)] truncate">
                 {t('topbar_logout_confirm_title', language)}

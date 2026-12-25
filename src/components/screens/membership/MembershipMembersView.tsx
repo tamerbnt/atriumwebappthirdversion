@@ -693,7 +693,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
         statusVariant: isBlocked ? 'blocked' : isFrozen ? 'info' : isExpired ? 'expired' : 'active',
         statusNode: (
           <span
-            className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] whitespace-nowrap ${statusTextClass}`}
+            className={`t-label font-medium leading-[1.3] whitespace-nowrap ${statusTextClass}`}
           >
             {statusLabel}
           </span>
@@ -1716,7 +1716,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
           statusLabel: fallbackStatusLabel,
           statusNode: (
             <span
-              className={`[font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13px] font-medium leading-[1.3] whitespace-nowrap ${fallbackStatusColor}`}
+              className={`t-label font-medium leading-[1.3] whitespace-nowrap ${fallbackStatusColor}`}
             >
               {fallbackStatusLabel}
             </span>
@@ -2662,7 +2662,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
           className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[88dvh] flex flex-col overflow-hidden"
         >
           <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
-            <h3 className="text-[16px] font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
+            <h3 className="t-pod font-semibold tracking-[-0.02em] leading-[1.25] normal-case text-[var(--ink)] truncate">
               {language === 'ar'
                 ? 'التجديد التلقائي وتذكيرات الانتهاء'
                 : language === 'fr'
@@ -2685,7 +2685,7 @@ export const MembershipMembersView: React.FC<any> = React.memo(({ onAddMember, o
                 {autoRenewalCandidates.map((c) => (
                   <div
                     key={c.member.id}
-                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-[13px]"
+                    className="px-3.5 py-2.5 flex items-center justify-between gap-2 t-label"
                   >
                     <div className="min-w-0">
                       <div className="font-medium text-[var(--ink)] truncate">

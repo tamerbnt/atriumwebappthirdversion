@@ -1,19 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback } from 'react';
-import {
-  FileText,
-  Plus,
-  CheckCircle,
-  Calendar,
-  X,
-  Edit2,
-  Trash2,
-  AlertTriangle,
-  XCircle,
-  Eye,
-  FileSignature,
-  ShieldCheck,
-  Lock,
-} from 'lucide-react';
+import { FileText, Plus, CheckCircle, Calendar, X, Edit2, Trash2, XCircle, Eye, FileSignature, Lock } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -670,12 +656,12 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
         renderCell: (proposal) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-              proposal.status === 'Accepted'
-                ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400'
-                : proposal.status === 'Declined'
-                ? 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400'
-                : 'text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-400'
-            }`}
+ proposal.status === 'Accepted'
+ ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400'
+ : proposal.status === 'Declined'
+ ? 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400'
+ : 'text-amber-700 bg-amber-50 dark:bg-amber-950/60 dark:text-amber-400'
+ }`}
           >
             {proposal.status === 'Accepted'
               ? isAr
@@ -1054,7 +1040,6 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <h3 className="t-label font-semibold text-[var(--ink)]">
                   {t('free_depth_tab_contracts', language)} ({clientContracts.length})
                 </h3>
@@ -1116,15 +1101,15 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-mono t-small font-semibold text-[var(--muted)]">
+                            <span className="tabular-nums t-small font-semibold text-[var(--muted)]">
                               {ctr.contractNumber}
                             </span>
                             <span
                               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-small font-semibold ${
-                                isSigned
-                                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
-                                  : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
-                              }`}
+ isSigned
+ ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--atr-ink-2)]'
+ }`}
                             >
                               {isSigned && <Lock size={20} strokeWidth={1.8} aria-hidden="true" />}
                               <span>
@@ -1182,7 +1167,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
                             {t('free_depth_ctr_signer_name', language)}:{' '}
                             <strong className="text-[var(--ink)]">{ctr.signerName}</strong>
                           </span>
-                          <span className="font-mono">
+                          <span className="tabular-nums">
                             {t('free_depth_ctr_hash', language)}: {ctr.signatureHash}
                           </span>
                         </div>
@@ -1317,7 +1302,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchAccept}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <CheckCircle size={16} strokeWidth={2} aria-hidden="true" />
                 <span>
@@ -1330,7 +1315,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchDecline}
-                className="px-4 py-2 bg-amber-600 hover:bg-amber-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--warn-fg)] border border-[var(--warn-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <XCircle size={16} strokeWidth={2} aria-hidden="true" />
                 <span>
@@ -1343,7 +1328,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchDelete}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{isAr ? 'حذف المحدد' : isFr ? 'Supprimer' : 'Delete'}</span>
@@ -2138,13 +2123,6 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center gap-3 text-rose-600 dark:text-rose-400 shrink-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-10 h-10 bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center shrink-0"
-              >
-                <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {isAr ? 'حذف عرض السعر' : isFr ? 'Supprimer le Devis' : 'Delete Proposal'}
               </h3>

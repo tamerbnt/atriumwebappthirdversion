@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Building2, X, ShieldCheck, CheckCircle, Globe, ImagePlus, Trash2, Star, ChevronDown } from 'lucide-react';
+import { X, ShieldCheck, CheckCircle, Globe, ImagePlus, Trash2, Star, ChevronDown } from 'lucide-react';
 import { formatDisclosureSummary, resolveInitialDisclosureState } from '../../../utils/modalDisclosure';
 import {
   showToast,
@@ -251,7 +251,6 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
         <div className="shrink-0 px-6 md:px-8 pt-6 pb-3 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></div>
               <h3 className="font-semibold t-pod text-[var(--ink)]">
                 {propertyToEdit ? 'Modifier le Bien & Passeport Foncier' : 'Nouveau Bien Immobilier & Passeport Cadastral'}
               </h3>

@@ -176,7 +176,7 @@ export const DesktopUpgradeModal: React.FC<DesktopUpgradeModalProps> = ({
                 {/* Small Category-Specific Motivational Tagline */}
                 <p
                   data-upgrade-motivation="true"
-                  className="mb-2.5 text-[12px] font-medium tracking-[0.015em] text-[#B9AFA4] max-w-[36ch]"
+                  className="mb-2.5 t-small text-[#B9AFA4] max-w-[36ch]"
                 >
                   {ctx.motivationalTagline}
                 </p>
@@ -184,20 +184,14 @@ export const DesktopUpgradeModal: React.FC<DesktopUpgradeModalProps> = ({
                 {/* One Accent Word Outcome Headline */}
                 <h2
                   id={titleId}
-                  style={{
-                    fontFamily: isRtl
-                      ? "'Cairo', 'Barlow Condensed', sans-serif"
-                      : "'Barlow Condensed', 'Inter', sans-serif",
-                    textWrap: 'balance',
-                  }}
-                  className="text-[34px] sm:text-[42px] font-bold leading-[1.04] tracking-[0.025em] uppercase text-[#FBF8F5]"
+                  className="t-hero text-[#FBF8F5]"
                 >
                   <span>{ctx.headlinePrefix} </span>
                   <span style={{ color: ctx.accentHex }}>{ctx.headlineAccentWord}</span>
                 </h2>
 
                 {/* Outcome / Bottleneck Sentence */}
-                <p className="mt-3 text-[15px] leading-[1.55] text-[#B9AFA4] max-w-[38ch]">
+                <p className="mt-3 t-body text-[#B9AFA4] max-w-[38ch]">
                   {ctx.sentence}
                 </p>
 
@@ -214,7 +208,7 @@ export const DesktopUpgradeModal: React.FC<DesktopUpgradeModalProps> = ({
                       color: '#100D0B',
                       boxShadow: `0 0 38px -4px ${ctx.accentHex}90, 0 14px 30px -10px rgba(0, 0, 0, 0.88)`,
                     }}
-                    className="w-full min-h-[56px] px-6 py-3.5 rounded-[14px] text-[15px] font-bold tracking-[0.01em] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-transform duration-150 hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#FBF8F5] focus-visible:outline-offset-2"
+                    className="w-full min-h-[56px] px-6 py-3.5 rounded-[14px] t-card font-bold tracking-[0.01em] inline-flex items-center justify-center gap-2.5 cursor-pointer transition-transform duration-150 hover:scale-[1.015] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-[#FBF8F5] focus-visible:outline-offset-2"
                   >
                     <Sparkles style={{ color: '#100D0B' }} size={18} strokeWidth={2} aria-hidden="true" className="shrink-0" />
                     <span>{ctx.primaryCtaLabel}</span>
@@ -232,7 +226,7 @@ export const DesktopUpgradeModal: React.FC<DesktopUpgradeModalProps> = ({
                     data-no-liquid="true"
                     data-upgrade-license-shortcut="true"
                     onClick={handleLicenseKeyJump}
-                    className="w-full min-h-[44px] px-3 inline-flex items-center justify-center gap-2 text-[13px] font-medium text-[#B9AFA4] hover:text-[#FBF8F5] transition-colors cursor-pointer rounded-[10px]"
+                    className="w-full min-h-[44px] px-3 inline-flex items-center justify-center gap-2 t-label font-medium text-[#B9AFA4] hover:text-[#FBF8F5] transition-colors cursor-pointer rounded-[10px]"
                   >
                     <KeyRound size={15} strokeWidth={2} aria-hidden="true" style={{ color: ctx.tierHex }} />
                     <span>{ctx.secondaryLinkLabel}</span>

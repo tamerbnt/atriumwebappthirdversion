@@ -216,10 +216,10 @@ export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
                   <div
                     key={idx}
                     className={`absolute inset-x-0 pointer-events-none ${
-                      idx === 0
-                        ? 'border-t border-[var(--ax-on)]/25'
-                        : 'border-t border-dashed border-[var(--ax-bdr)]'
-                    }`}
+ idx === 0
+ ? 'border-t border-[var(--ax-on)]/25'
+ : 'border-t border-dashed border-[var(--ax-bdr)]'
+ }`}
                     style={{ bottom: `${pct}%` }}
                   />
                 );
@@ -267,8 +267,8 @@ export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
                         <span
                           dir="ltr"
                           className={`ax-nv absolute font-semibold whitespace-nowrap pointer-events-none z-20 ${
-                            isMedian || isActive ? 'text-[var(--ax-on)]' : 'text-[var(--ax-sub)]'
-                          }`}
+ isMedian || isActive ? 'text-[var(--ax-on)]' : 'text-[var(--ax-sub)]'
+ }`}
                           style={{
                             bottom: `calc(${Math.max(4, heightPct)}% + 4px)`,
                           }}
@@ -316,8 +316,8 @@ export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
                   <div key={bin.id} className="flex flex-col items-center min-w-0">
                     <span
                       className={`ax-tk truncate w-full ${
-                        isEmph ? 'text-[var(--ax-on)] font-semibold' : ''
-                      }`}
+ isEmph ? 'text-[var(--ax-on)] font-semibold' : ''
+ }`}
                     >
                       {bin.label}
                     </span>

@@ -540,7 +540,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
               <h2 className="t-label font-semibold truncate">
                 {L('Send email', 'Envoyer un e-mail', 'إرسال بريد إلكتروني')}
               </h2>
-              <p className="text-xs text-[var(--hero-m)] truncate">{resolvedName}</p>
+              <p className="t-small text-[var(--hero-m)] truncate">{resolvedName}</p>
             </div>
           </div>
           <button
@@ -556,17 +556,17 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
         {/* Body */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
           {loadingAvailability ? (
-            <div className="flex items-center gap-2 p-4 rounded-xl bg-[var(--panel)] text-sm text-[var(--muted)]">
+            <div className="flex items-center gap-2 p-4 rounded-xl bg-[var(--panel)] t-body text-[var(--muted)]">
               <Loader2 size={18} className="animate-spin shrink-0" aria-hidden="true" />
               <span>{L('Checking email connection…', 'Vérification de la connexion e-mail…', 'جاري التحقق من اتصال البريد…')}</span>
             </div>
           ) : !canSendByRbac ? (
             <div className="p-4 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] space-y-2">
-              <div className="flex items-center gap-2 font-semibold text-sm text-[var(--warn-fg)]">
+              <div className="flex items-center gap-2 font-semibold t-body text-[var(--warn-fg)]">
                 <ShieldAlert size={20} aria-hidden="true" className="shrink-0" />
                 <span>{L('Email sending restricted', 'Envoi d’e-mail restreint', 'إرسال البريد مقيد')}</span>
               </div>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="t-small text-[var(--muted)]">
                 {L(
                   'Your current role does not have permission to send client emails. Ask the business owner to enable "Send client emails" in Settings → Roles & Access.',
                   'Votre rôle actuel ne dispose pas du droit d’envoi d’e-mails. Demandez au propriétaire de l’activer dans Paramètres → Rôles & Accès.',
@@ -576,7 +576,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
             </div>
           ) : availability && !availability.connected ? (
             <div className="p-4 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] space-y-3">
-              <div className="flex items-center gap-2 font-semibold text-sm text-[var(--warn-fg)]">
+              <div className="flex items-center gap-2 font-semibold t-body text-[var(--warn-fg)]">
                 <AlertTriangle size={20} aria-hidden="true" className="shrink-0" />
                 <span>
                   {availability.needsAttention
@@ -586,7 +586,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                     : L('Email is not connected', 'E-mail non connecté', 'البريد غير متصل')}
                 </span>
               </div>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="t-small text-[var(--muted)]">
                 {isOwner
                   ? L(
                       'Connect your free Brevo account (up to 300 emails/day from your own address) to send emails directly to clients.',
@@ -606,7 +606,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                     onClose();
                     openSettingsTab('integrations', 'brevo_email');
                   }}
-                  className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] font-semibold text-sm inline-flex items-center gap-2 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)] cursor-pointer"
+                  className="min-h-[44px] px-4 rounded-xl bg-[var(--pri)] text-[var(--on-pri)] font-semibold t-body inline-flex items-center gap-2 hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--pri)] cursor-pointer"
                 >
                   <Mail size={18} aria-hidden="true" />
                   <span>{L('Connect now', 'Connecter maintenant', 'ربط الآن')}</span>
@@ -617,7 +617,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
             <>
               {/* Sender & Quota Badge */}
               {availability && (
-                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--panel)] border border-[var(--line)] t-small">
                   <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ok-fg)]">
                     <CheckCircle2 size={16} aria-hidden="true" />
                     {availability.senderName} &lt;{availability.senderEmail}&gt;
@@ -636,7 +636,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
               {hasConsentIssue && (
                 <div
                   role="alert"
-                  className="p-3 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] space-y-2 text-xs"
+                  className="p-3 rounded-xl border border-[var(--warn-bdr)] bg-[var(--warn-bg)] space-y-2 t-small"
                 >
                   <div className="flex items-center gap-2 font-semibold text-[var(--warn-fg)]">
                     <AlertTriangle size={18} aria-hidden="true" className="shrink-0" />
@@ -676,7 +676,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
 
               {/* To field */}
               <div className="space-y-1">
-                <label htmlFor="send-email-to" className="block text-xs font-semibold text-[var(--muted)]">
+                <label htmlFor="send-email-to" className="block t-small font-semibold text-[var(--muted)]">
                   {L('To', 'Destinataire', 'إلى')}
                 </label>
                 <input
@@ -685,21 +685,21 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                   value={toEmail}
                   onChange={(e) => setToEmail(e.target.value)}
                   placeholder="client@entreprise.dz"
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
                 />
               </div>
 
               {/* Template picker */}
               {emailTemplates.length > 0 && (
                 <div className="space-y-1">
-                  <label htmlFor="send-email-tpl" className="block text-xs font-semibold text-[var(--muted)]">
+                  <label htmlFor="send-email-tpl" className="block t-small font-semibold text-[var(--muted)]">
                     {L('Template', 'Modèle', 'القالب')}
                   </label>
                   <select
                     id="send-email-tpl"
                     value={selectedTemplateId}
                     onChange={(e) => handleTemplateSelect(e.target.value)}
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
                   >
                     <option value="">{L('Custom message', 'Message personnalisé', 'رسالة مخصصة')}</option>
                     {emailTemplates.map((tpl) => (
@@ -713,7 +713,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
 
               {/* Subject */}
               <div className="space-y-1">
-                <label htmlFor="send-email-subject" className="block text-xs font-semibold text-[var(--muted)]">
+                <label htmlFor="send-email-subject" className="block t-small font-semibold text-[var(--muted)]">
                   {L('Subject', 'Objet', 'الموضوع')}
                 </label>
                 <input
@@ -721,14 +721,14 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+                  className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
                 />
               </div>
 
               {/* Placeholder chips & variables */}
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-1">
-                  <label htmlFor="send-email-amount" className="block text-[11px] font-medium text-[var(--muted)]">
+                  <label htmlFor="send-email-amount" className="block t-small font-medium text-[var(--muted)]">
                     {'{amount}'}
                   </label>
                   <input
@@ -737,11 +737,11 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                     value={amountVar}
                     onChange={(e) => setAmountVar(e.target.value)}
                     placeholder="12 500 DA"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-xs text-[var(--ink)]"
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-small text-[var(--ink)]"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="send-email-due" className="block text-[11px] font-medium text-[var(--muted)]">
+                  <label htmlFor="send-email-due" className="block t-small font-medium text-[var(--muted)]">
                     {'{due_date}'}
                   </label>
                   <input
@@ -750,7 +750,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                     value={dueDateVar}
                     onChange={(e) => setDueDateVar(e.target.value)}
                     placeholder="2026-12-31"
-                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-xs text-[var(--ink)]"
+                    className="w-full min-h-[44px] px-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-small text-[var(--ink)]"
                   />
                 </div>
               </div>
@@ -758,7 +758,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
               {/* Message editor */}
               <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
-                  <label htmlFor="send-email-body" className="text-xs font-semibold text-[var(--muted)]">
+                  <label htmlFor="send-email-body" className="t-small font-semibold text-[var(--muted)]">
                     {L('Message', 'Message', 'نص الرسالة')}
                   </label>
                   <div className="flex flex-wrap gap-1">
@@ -768,7 +768,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                           key={ph}
                           type="button"
                           onClick={() => insertPlaceholder(ph)}
-                          className="min-h-[32px] px-2 rounded-lg bg-[var(--panel)] border border-[var(--line)] text-[11px] font-mono text-[var(--ink)] hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer"
+                          className="min-h-[32px] px-2 rounded-lg bg-[var(--panel)] border border-[var(--line)] t-small tabular-nums text-[var(--ink)] hover:bg-[var(--hover)] focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer"
                         >
                           +{ph}
                         </button>
@@ -782,14 +782,14 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                   rows={5}
                   value={bodyText}
                   onChange={(e) => setBodyText(e.target.value)}
-                  className="w-full p-3 rounded-xl border border-[var(--line)] bg-[var(--card)] text-sm text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
+                  className="w-full p-3 rounded-xl border border-[var(--line)] bg-[var(--card)] t-body text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--pri)]"
                 />
               </div>
 
               {/* Optional QR Card + PDF Share */}
               {cardToken && (
                 <div className="p-3 rounded-xl border border-[var(--line)] bg-[var(--panel)] space-y-2">
-                  <label className="flex items-center justify-between gap-2 cursor-pointer text-xs font-semibold">
+                  <label className="flex items-center justify-between gap-2 cursor-pointer t-small font-semibold">
                     <span className="inline-flex items-center gap-2">
                       <QrCode size={18} aria-hidden="true" className="text-[var(--pri)] shrink-0" />
                       <span>
@@ -808,7 +808,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                     />
                   </label>
                   {includeCardShare && cardRenderInputs && (
-                    <label className="flex items-center justify-between gap-2 cursor-pointer text-xs text-[var(--muted)] pt-1 border-t border-[var(--line)]">
+                    <label className="flex items-center justify-between gap-2 cursor-pointer t-small text-[var(--muted)] pt-1 border-t border-[var(--line)]">
                       <span className="inline-flex items-center gap-2">
                         <FileText size={16} aria-hidden="true" className="shrink-0" />
                         <span>
@@ -832,14 +832,14 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
 
               {/* Live Preview */}
               <div className="p-3.5 rounded-xl border border-[var(--line)] bg-[var(--panel)] space-y-2">
-                <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+                <div className="flex items-center gap-1.5 t-small font-semibold uppercase tracking-wide text-[var(--muted)]">
                   <Sparkles size={14} aria-hidden="true" />
                   <span>{L('Live email preview', 'Aperçu en direct', 'معاينة حية للبريد')}</span>
                 </div>
-                <div className="text-xs font-semibold text-[var(--ink)]">
+                <div className="t-small font-semibold text-[var(--ink)]">
                   {renderedSubject || '—'}
                 </div>
-                <div className="text-xs text-[var(--ink)] whitespace-pre-wrap leading-relaxed bg-[var(--card)] p-3 rounded-lg border border-[var(--line)]">
+                <div className="t-small text-[var(--ink)] whitespace-pre-wrap leading-relaxed bg-[var(--card)] p-3 rounded-lg border border-[var(--line)]">
                   {renderedBody}
                   {includeCardShare && cardToken && (
                     <div className="mt-3 pt-3 border-t border-[var(--line)] flex flex-col items-center gap-1.5 text-center">
@@ -853,11 +853,11 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
                         />
                       </div>
                       {cardCodeText && (
-                        <div className="text-[11px] font-mono text-[var(--muted)]">
+                        <div className="t-small tabular-nums text-[var(--muted)]">
                           {cardCodeText}
                         </div>
                       )}
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-stone-900 text-white text-[11px] font-semibold">
+                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-stone-900 text-white t-small font-semibold">
                         <CreditCard size={13} aria-hidden="true" />
                         {L('Open your card', 'Ouvrir votre carte', 'افتح بطاقتك')}
                         <ExternalLink size={11} aria-hidden="true" />
@@ -873,11 +873,11 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
           <div aria-live="polite">
             {statusMessage && (
               <div
-                className={`p-3 rounded-xl border text-xs flex flex-wrap items-center justify-between gap-2 ${
-                  statusMessage.tone === 'success'
-                    ? 'border-[var(--ok-fg)]/40 bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                    : 'border-[var(--danger-bdr)] bg-[var(--danger-bg)] text-[var(--danger-fg)]'
-                }`}
+                className={`p-3 rounded-xl border t-small flex flex-wrap items-center justify-between gap-2 ${
+ statusMessage.tone === 'success'
+ ? 'border-[var(--ok-fg)]/40 bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'border-[var(--danger-bdr)] bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+ }`}
               >
                 <span className="inline-flex items-center gap-2 font-medium">
                   {statusMessage.tone === 'success' ? (
@@ -910,7 +910,7 @@ export const SendEmailSidePanel: React.FC<SendEmailSidePanelProps> = ({
               type="button"
               disabled={sendingTest || sending}
               onClick={() => void handleDispatchEmail({ isTestToSelf: true })}
-              className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] text-xs font-semibold inline-flex items-center gap-2 hover:bg-[var(--hover)] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer"
+              className="min-h-[44px] px-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] t-small font-semibold inline-flex items-center gap-2 hover:bg-[var(--hover)] disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-[var(--pri)] cursor-pointer"
             >
               {sendingTest ? (
                 <Loader2 size={16} className="animate-spin" aria-hidden="true" />

@@ -322,17 +322,17 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
                       key={item.id}
                       data-testid={item.id}
                       className={`group grid grid-cols-12 gap-3 items-center py-2 px-2 rounded-[var(--r-ctl-sm,10px)] ${
-                        isProject
-                          ? 'bg-[var(--chip)] font-semibold'
-                          : 'hover:bg-[var(--hover)]'
-                      }`}
+ isProject
+ ? 'bg-[var(--chip)] font-semibold'
+ : 'hover:bg-[var(--hover)]'
+ }`}
                     >
                       <div
                         className={`col-span-4 min-w-0 sticky start-0 z-10 pe-2 ${
-                          isProject
-                            ? 'bg-[var(--chip)]'
-                            : 'bg-[var(--card)] group-hover:bg-[var(--hover)]'
-                        }`}
+ isProject
+ ? 'bg-[var(--chip)]'
+ : 'bg-[var(--card)] group-hover:bg-[var(--hover)]'
+ }`}
                       >
                         <div className="flex items-center gap-2">
                           {isProject ? (
@@ -374,10 +374,10 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
                           <div className="min-w-0">
                             <div
                               className={`truncate t-small ${
-                                isProject
-                                  ? 'font-semibold text-[var(--ink)]'
-                                  : 'font-medium text-black/85 dark:text-white/90 pl-2'
-                              }`}
+ isProject
+ ? 'font-semibold text-[var(--ink)]'
+ : 'font-medium text-black/85 dark:text-white/90 pl-2'
+ }`}
                             >
                               {item.title}
                             </div>
@@ -401,7 +401,7 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
 
                       <div className="col-span-2 text-center t-cap tabular-nums text-[var(--muted)]">
                         <div>{item.startDate}</div>
-                        <div className="text-[11px] opacity-75">
+                        <div className="t-small opacity-75">
                           → {item.endDate} ({item.durationDays}d)
                         </div>
                       </div>
@@ -409,14 +409,14 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
                       <div className="col-span-5 relative h-7 bg-[var(--pod)] rounded-[var(--r-check,6px)] overflow-hidden">
                         <div
                           className={`absolute top-1 bottom-1 rounded-[var(--r-check,6px)] transition-all flex items-center px-1.5 ${
-                            item.isOverdue
-                              ? 'bg-red-600/90 text-white'
-                              : item.isCompleted
-                              ? 'bg-emerald-600/90 text-white'
-                              : isProject
-                              ? 'bg-[var(--pri)]/85 text-[var(--on-pri)]'
-                              : 'bg-blue-600/85 text-white'
-                          }`}
+ item.isOverdue
+ ? 'bg-red-600/90 text-white'
+ : item.isCompleted
+ ? 'bg-emerald-600/90 text-white'
+ : isProject
+ ? 'bg-[var(--pri)]/85 text-[var(--on-pri)]'
+ : 'bg-blue-600/85 text-white'
+ }`}
                           style={{
                             left: `${item.leftPct}%`,
                             width: `${item.widthPct}%`,
@@ -424,7 +424,7 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
                           title={`${item.title}: ${item.startDate} → ${item.endDate}`}
                         >
                           {item.isOverdue && <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mr-1" />}
-                          <span className="text-[10px] font-semibold truncate">
+                          <span className="t-small font-semibold truncate">
                             {item.progressPct}%
                           </span>
                         </div>

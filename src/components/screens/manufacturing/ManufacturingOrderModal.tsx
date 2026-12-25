@@ -229,9 +229,6 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
       >
         <div className="shrink-0 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold">
-              <Factory size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div>
               <h3 className="font-semibold t-card text-[var(--ink)]">
                 {orderToEdit
@@ -295,10 +292,10 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
               data-sq="card"
               data-sq-border="none"
               className={`p-4 t-cap flex items-start gap-3 transition-all ${
-                stockCheck.canFulfill
-                  ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-[var(--chip)] text-[var(--ink)]'
-              }`}
+ stockCheck.canFulfill
+ ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
+ : 'bg-[var(--chip)] text-[var(--ink)]'
+ }`}
             >
               {stockCheck.canFulfill ? (
                 <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--ok-fg)] dark:text-[var(--ok-fg)]"><PackageCheck size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" /></span>

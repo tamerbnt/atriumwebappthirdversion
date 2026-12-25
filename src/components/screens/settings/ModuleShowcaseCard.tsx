@@ -65,8 +65,8 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
       data-sq="card"
       data-sq-border="none"
       className={`group/card relative flex flex-col overflow-hidden bg-[var(--card)] shadow-[0_1px_2px_rgba(23,19,15,0.04)] hover:shadow-[0_8px_20px_rgba(23,19,15,0.08)] dark:shadow-[0_1px_2px_rgba(0,0,0,0.28)] dark:hover:shadow-[0_8px_22px_rgba(0,0,0,0.45)] transition-[transform,opacity,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
-        !active && !locked ? 'opacity-90' : ''
-      }`}
+ !active && !locked ? 'opacity-90' : ''
+ }`}
     >
       {/* Compact 16:9 Yusaku Kamekura Constructivist Poster Artwork Frame */}
       <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0A09] border-b border-[var(--atr-divider)]">
@@ -92,10 +92,10 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
           aria-expanded={infoOpen}
           aria-label={infoOpen ? infoCloseLabel : infoOpenLabel}
           className={`absolute top-2 end-2 z-20 w-8 h-8 rounded-[var(--r-ctl-sm,10px)] flex items-center justify-center transition-[opacity,background-color,color,transform] duration-150 cursor-pointer before:content-[''] before:absolute before:-inset-1.5 ${
-            infoOpen
-              ? 'bg-[#F2B632] text-[#0B0A09] hover:bg-[#F7C75C] opacity-100'
-              : 'bg-[#0B0A09]/65 backdrop-blur-md text-[#FBF8F5]/90 hover:bg-[#0B0A09]/90 hover:text-white border border-white/15 opacity-85 group-hover/card:opacity-100'
-          }`}
+ infoOpen
+ ? 'bg-[#F2B632] text-[#0B0A09] hover:bg-[#F7C75C] opacity-100'
+ : 'bg-[#0B0A09]/65 backdrop-blur-md text-[#FBF8F5]/90 hover:bg-[#0B0A09]/90 hover:text-white border border-white/15 opacity-85 group-hover/card:opacity-100'
+ }`}
         >
           {infoOpen ? (
             <X size={16} strokeWidth={2} aria-hidden="true" />
@@ -107,13 +107,13 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
         {/* Darkened Impact Overlay: revealed on desktop card hover OR explicit Info toggle */}
         <div
           className={`absolute inset-0 z-10 flex flex-col justify-between gap-1.5 p-2.5 sm:p-3 bg-[#0B0A09]/92 text-[#FBF8F5] transition-opacity duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
-            infoOpen
-              ? 'opacity-100 pointer-events-auto'
-              : 'opacity-0 pointer-events-none group-hover/card:opacity-100 group-hover/card:pointer-events-auto'
-          }`}
+ infoOpen
+ ? 'opacity-100 pointer-events-auto'
+ : 'opacity-0 pointer-events-none group-hover/card:opacity-100 group-hover/card:pointer-events-auto'
+ }`}
         >
           <div className="flex flex-col gap-1.5 min-w-0">
-            <span className="pe-9 text-[12px] leading-[15px] font-semibold uppercase tracking-[0.04em] text-[#F2B632] text-start truncate">
+            <span className="pe-9 t-cap leading-[15px] font-semibold uppercase tracking-[0.04em] text-[#F2B632] text-start truncate">
               {unlocksKicker}
             </span>
 
@@ -121,7 +121,7 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
               {context.whatYouGet.slice(0, 2).map((line, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-1.5 text-[12px] leading-[15px] text-[#FBF8F5]/95"
+                  className="flex items-start gap-1.5 t-cap leading-[15px] text-[#FBF8F5]/95"
                 >
                   <span
                     aria-hidden="true"
@@ -135,11 +135,11 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
 
           <div className="pt-1 border-t border-white/15 text-start">
             {affectedNames.length > 0 ? (
-              <p className="text-[12px] leading-[15px] font-medium text-[#FF9C70] truncate">
+              <p className="t-cap leading-[15px] font-medium text-[#FF9C70] truncate">
                 {affectsLabel}: {affectedNames.join(' · ')}
               </p>
             ) : (
-              <p className="text-[12px] leading-[15px] text-[#C8BFB4] line-clamp-1">
+              <p className="t-cap leading-[15px] text-[#C8BFB4] line-clamp-1">
                 {context.whenDisabled}
               </p>
             )}
@@ -151,14 +151,14 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
       <div className="p-3 flex-1 flex flex-col justify-between gap-2.5">
         <div className="min-w-0 text-start">
           <h3
-            className={`text-[13px] leading-[18px] font-semibold tracking-[-0.01em] line-clamp-1 transition-colors duration-150 ${
-              active || locked ? 'text-[var(--ink)]' : 'text-[var(--ink)]/75'
-            }`}
+            className={`t-label leading-[18px] font-semibold tracking-[-0.01em] line-clamp-1 transition-colors duration-150 ${
+ active || locked ? 'text-[var(--ink)]' : 'text-[var(--ink)]/75'
+ }`}
             title={context.title}
           >
             {context.title}
           </h3>
-          <p className="text-[12px] leading-[16px] text-[var(--muted)] line-clamp-2 mt-0.5">
+          <p className="t-cap leading-[16px] text-[var(--muted)] line-clamp-2 mt-0.5">
             {context.sectorSummary}
           </p>
         </div>
@@ -167,18 +167,18 @@ export const ModuleShowcaseCard: React.FC<ModuleShowcaseCardProps> = ({
         <div className="pt-2 border-t border-[var(--atr-divider)] flex items-center justify-between gap-2">
           <div className="flex items-center gap-1 min-w-0 flex-1 text-start">
             <span
-              className={`text-[12px] leading-[16px] font-semibold truncate ${
-                locked
-                  ? 'text-[var(--muted)]'
-                  : active
-                  ? 'text-[var(--ok-fg)]'
-                  : 'text-[var(--muted)]'
-              }`}
+              className={`t-cap leading-[16px] font-semibold truncate ${
+ locked
+ ? 'text-[var(--muted)]'
+ : active
+ ? 'text-[var(--ok-fg)]'
+ : 'text-[var(--muted)]'
+ }`}
             >
               {statusText}
             </span>
             {extraMeta && (
-              <span className="text-[12px] leading-[16px] text-[var(--muted)] truncate">
+              <span className="t-cap leading-[16px] text-[var(--muted)] truncate">
                 · {extraMeta}
               </span>
             )}

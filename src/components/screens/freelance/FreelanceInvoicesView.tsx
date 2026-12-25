@@ -1,24 +1,5 @@
 import React, { useState, useMemo, useRef, useCallback, useEffect } from 'react';
-import {
-  FileText,
-  Plus,
-  Printer,
-  CheckCircle,
-  Clock,
-  Send,
-  X,
-  Trash2,
-  AlertTriangle,
-  Eye,
-  Edit2,
-  RefreshCw,
-  BellRing,
-  Link2,
-  CreditCard,
-  Share2,
-  Lock,
-  Repeat,
-} from 'lucide-react';
+import { FileText, Plus, Printer, CheckCircle, Clock, Send, X, Trash2, Eye, Edit2, RefreshCw, BellRing, Link2, CreditCard, Share2, Lock, Repeat } from 'lucide-react';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -767,7 +748,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
                 <span>{inv.invoiceNumber}</span>
                 {inv.isRecurring && (
                   <span
-                    className="inline-flex items-center gap-0.5 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300"
+                    className="inline-flex items-center gap-0.5 t-small font-medium px-1.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300"
                     title={inv.recurrenceInterval}
                   >
                     <Repeat size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -776,7 +757,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
                 )}
                 {inv.unifiedDocumentId && (
                   <span
-                    className="inline-flex items-center gap-0.5 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
+                    className="inline-flex items-center gap-0.5 t-small font-medium px-1.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300"
                     title="SCF 6.1"
                   >
                     <Link2 size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -863,14 +844,14 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
         renderCell: (inv) => (
           <span
             className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
-              inv.status === 'Paid'
-                ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400'
-                : inv.status === 'Overdue'
-                ? 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400'
-                : inv.status === 'Sent'
-                ? 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-400'
-                : 'text-black/70 bg-[var(--chip)] dark:text-white/75'
-            }`}
+ inv.status === 'Paid'
+ ? 'text-emerald-700 bg-emerald-50 dark:bg-emerald-950/60 dark:text-emerald-400'
+ : inv.status === 'Overdue'
+ ? 'text-rose-700 bg-rose-50 dark:bg-rose-950/60 dark:text-rose-400'
+ : inv.status === 'Sent'
+ ? 'text-blue-700 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-400'
+ : 'text-black/70 bg-[var(--chip)] dark:text-white/75'
+ }`}
           >
             {inv.status === 'Paid'
               ? t('free_invoice_status_paid', language)
@@ -1347,7 +1328,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchMarkPaid}
-                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <CheckCircle size={16} strokeWidth={2} aria-hidden="true" />
                 <span>
@@ -1360,7 +1341,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchMarkSent}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <Send size={16} strokeWidth={2} aria-hidden="true" />
                 <span>
@@ -1373,7 +1354,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
                 data-sq="ctl-sm"
                 data-sq-border="none"
                 onClick={handleBatchDelete}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white t-small font-semibold flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{isAr ? 'حذف المحدد' : isFr ? 'Supprimer' : 'Delete'}</span>
@@ -1834,8 +1815,8 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
           </div>
           <form id="free-create-invoice-form" onSubmit={handleCreateInvoiceSubmit} className="min-h-0 flex-1 overflow-y-auto p-6 space-y-4 t-cap">
             <FiscalDateWarningBanner dateIso={new Date().toISOString().split('T')[0]} compact />
-            <div className="flex items-center justify-between text-xs text-[var(--muted)] bg-[var(--panel)] px-3 py-1.5 rounded-lg">
-              <span>{isFr ? 'Prochain N° :' : isAr ? 'الرقم التالي:' : 'Next Ref:'} <strong className="font-mono">{previewFor('free_fee_note') || `NH-${new Date().getFullYear()}-...`}</strong></span>
+            <div className="flex items-center justify-between t-small text-[var(--muted)] bg-[var(--panel)] px-3 py-1.5 rounded-lg">
+              <span>{isFr ? 'Prochain N° :' : isAr ? 'الرقم التالي:' : 'Next Ref:'} <strong className="tabular-nums">{previewFor('free_fee_note') || `NH-${new Date().getFullYear()}-...`}</strong></span>
               {taxContext.isZeroTva && (
                 <span className="text-amber-700 dark:text-amber-300 font-medium">{taxContext.shortBadge}</span>
               )}
@@ -2133,13 +2114,6 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
             <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center gap-3 text-rose-600 dark:text-rose-400 shrink-0">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-10 h-10 bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center shrink-0"
-              >
-                <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
                 {t('common_delete', language)}
               </h3>

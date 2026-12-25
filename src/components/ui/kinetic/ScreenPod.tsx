@@ -153,12 +153,12 @@ export const ScreenPod: React.FC<ScreenPodProps> = React.memo(
             data-sq={isPlain ? undefined : 'panel'}
             data-sq-border={isPlain ? undefined : 'solid'}
             className={`relative ${
-              isPlain
-                ? 'bg-transparent gap-3 sm:gap-4'
-                : 'bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 gap-[var(--s4,16px)]'
-            } flex flex-col ${
-              isExpandedActive ? 'flex-1 min-h-0' : ''
-            } ${className}`}
+ isPlain
+ ? 'bg-transparent gap-3 sm:gap-4'
+ : 'bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 gap-[var(--s4,16px)]'
+ } flex flex-col ${
+ isExpandedActive ? 'flex-1 min-h-0' : ''
+ } ${className}`}
           >
             {children}
           </div>

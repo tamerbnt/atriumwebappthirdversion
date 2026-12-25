@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, ShieldCheck, AlertTriangle, Check, Zap, ChevronDown } from 'lucide-react';
+import { X, AlertTriangle, Check, Zap, ChevronDown } from 'lucide-react';
 import { Button } from '@/atrium/core';
 import { LiveSwitch } from '../../ui/live/LiveSwitch';
 import { LabelInput } from '../../ui/LabelInput';
@@ -248,13 +248,6 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
       >
         <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div
-              data-sq="tile"
-              data-sq-border="none"
-              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
-            >
-              <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <h2 className="t-dialog font-semibold text-[var(--ink)] truncate">
               {logToEdit
                 ? (isAr ? 'تعديل المعالجة النباتية' : 'Modifier le Traitement Phytosanitaire')
@@ -295,10 +288,10 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
                   data-sq-border="solid"
                   style={productName === p.name ? ({ '--sq-stroke': 'var(--pri)' } as React.CSSProperties) : undefined}
                   className={`t-small px-2.5 py-1 transition font-medium cursor-pointer ${
-                    productName === p.name
-                      ? 'bg-[var(--pri)] text-[var(--on-pri)]'
-                      : 'bg-[var(--card)] text-[var(--ink)] hover:[--sq-stroke:var(--pri)]'
-                  }`}
+ productName === p.name
+ ? 'bg-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] text-[var(--ink)] hover:[--sq-stroke:var(--pri)]'
+ }`}
                 >
                   {p.name} <span className="opacity-70 t-cap">({p.darDays}j DAR)</span>
                 </button>

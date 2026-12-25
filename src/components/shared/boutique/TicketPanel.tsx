@@ -70,14 +70,14 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
       <div
         role="listitem"
         className={`grid grid-cols-[40px_minmax(0,1fr)_auto] gap-x-2.5 gap-y-1.5 items-center p-2.5 mb-1.5 rounded-[14px] border transition-colors ${
-          isSelected
-            ? 'bg-[var(--atr-bg)] border-[var(--brand-fill,#C9461F)]'
-            : 'border-transparent hover:bg-[var(--atr-bg)]'
-        }`}
+ isSelected
+ ? 'bg-[var(--atr-bg)] border-[var(--brand-fill,#C9461F)]'
+ : 'border-transparent hover:bg-[var(--atr-bg)]'
+ }`}
       >
         <span
           aria-hidden="true"
-          className="row-span-2 self-start w-[40px] h-[40px] rounded-[12px] grid place-items-center font-condensed font-semibold text-[16px] tracking-wider bg-[var(--pri)] text-[var(--on-pri)]"
+          className="row-span-2 self-start w-[40px] h-[40px] rounded-[12px] grid place-items-center font-semibold t-pod tracking-wider bg-[var(--pri)] text-[var(--on-pri)]"
         >
           {mono}
         </span>
@@ -89,26 +89,26 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
           onClick={() => onSelect(line.lineKey)}
           className="border-0 bg-transparent p-0 text-start cursor-pointer min-w-0 block"
         >
-          <strong className="block text-[14px] font-semibold leading-[1.25] text-[var(--text-1)] truncate">
+          <strong className="block t-body font-semibold leading-[1.25] text-[var(--text-1)] truncate">
             {line.item.name}
           </strong>
           {(line.variantLabel || line.notes) && (
-            <span className="block text-[12px] text-[var(--text-2)] truncate">
+            <span className="block t-cap text-[var(--text-2)] truncate">
               {[line.variantLabel, line.notes].filter(Boolean).join(' · ')}
             </span>
           )}
         </button>
 
-        <span className="text-[14px] font-semibold text-end tabular-nums text-[var(--text-1)]">
+        <span className="t-body font-semibold text-end tabular-nums text-[var(--text-1)]">
           {net.toLocaleString('fr-FR')}
         </span>
 
-        <span className="flex items-center gap-2 text-[12px] text-[var(--text-2)] min-w-0">
+        <span className="flex items-center gap-2 t-cap text-[var(--text-2)] min-w-0">
           <span className="tabular-nums">
             {unitPrice.toLocaleString('fr-FR')} × {line.quantity}
           </span>
           {hasTag && (
-            <span className="inline-flex items-center h-[22px] px-2 rounded-[6px] text-[12px] font-semibold bg-[var(--ok-bg)] text-[var(--ok-fg)] whitespace-nowrap">
+            <span className="inline-flex items-center h-[22px] px-2 rounded-[6px] t-cap font-semibold bg-[var(--ok-bg)] text-[var(--ok-fg)] whitespace-nowrap">
               {tagText}
             </span>
           )}
@@ -124,7 +124,7 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
           >
             <Minus size={16} strokeWidth={2} aria-hidden="true" />
           </button>
-          <span className="min-w-[26px] text-center text-[13px] font-medium tabular-nums text-[var(--ink)]">
+          <span className="min-w-[26px] text-center t-label font-medium tabular-nums text-[var(--ink)]">
             {line.quantity}
           </span>
           <button
@@ -144,11 +144,11 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
               type="button"
               data-no-liquid="true"
               onClick={() => onToggleDiscount10(line.lineKey)}
-              className={`flex-1 h-[36px] px-2 rounded-[10px] border text-[12.5px] font-medium cursor-pointer transition-colors ${
-                line.lineDiscountPct === 10
-                  ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
-                  : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
-              }`}
+              className={`flex-1 h-[36px] px-2 rounded-[10px] border t-cap font-medium cursor-pointer transition-colors ${
+ line.lineDiscountPct === 10
+ ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
+ }`}
             >
               {strings.discount10}
             </button>
@@ -156,11 +156,11 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
               type="button"
               data-no-liquid="true"
               onClick={() => onToggleFree(line.lineKey)}
-              className={`flex-1 h-[36px] px-2 rounded-[10px] border text-[12.5px] font-medium cursor-pointer transition-colors ${
-                isFree
-                  ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
-                  : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
-              }`}
+              className={`flex-1 h-[36px] px-2 rounded-[10px] border t-cap font-medium cursor-pointer transition-colors ${
+ isFree
+ ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] text-[var(--ink)] hover:border-[var(--pri)]'
+ }`}
             >
               {strings.freeItem}
             </button>
@@ -168,7 +168,7 @@ const TicketLineRow = React.memo<TicketLineRowProps>(
               type="button"
               data-no-liquid="true"
               onClick={() => onRemove(line.lineKey)}
-              className="flex-1 h-[36px] px-2 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--atr-danger)] text-[var(--atr-danger)] text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="flex-1 h-[36px] px-2 rounded-[10px] border border-[var(--line)] bg-[var(--card)] hover:border-[var(--atr-danger)] text-[var(--atr-danger)] t-cap font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <X size={16} strokeWidth={2} aria-hidden="true" />
               <span>{strings.removeLine}</span>
@@ -275,12 +275,12 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
       >
         {/* Header */}
         <div className="shrink-0 flex items-center justify-between px-4 pt-3.5 pb-2.5 gap-2">
-          <h2 className="m-0 text-[17px] font-semibold flex items-center gap-2 text-[var(--text-1)]">
+          <h2 className="m-0 t-pod font-semibold flex items-center gap-2 text-[var(--text-1)]">
             <span>{strings.ticketTitle}</span>
-            <span className="font-mono text-[12px] font-medium text-[var(--text-2)]">
+            <span className="tabular-nums t-cap font-medium text-[var(--text-2)]">
               {strings.ticketNumberPrefix} {ticketNo}
             </span>
-            <span className="inline-block min-w-[22px] h-[22px] px-1.5 rounded-[7px] bg-[var(--atr-soft)] text-[12px] font-semibold leading-[22px] text-center tabular-nums text-[var(--text-1)]">
+            <span className="inline-block min-w-[22px] h-[22px] px-1.5 rounded-[7px] bg-[var(--atr-soft)] t-cap font-semibold leading-[22px] text-center tabular-nums text-[var(--text-1)]">
               {itemCount}
             </span>
           </h2>
@@ -292,7 +292,7 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
               data-no-liquid="true"
               disabled={lines.length === 0}
               onClick={onClearCart}
-              className="h-[32px] px-2.5 rounded-[9px] bg-[var(--atr-soft)] border border-[var(--atr-line)] text-[12.5px] font-medium text-[var(--text-1)] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:border-[var(--brand-fill,#C9461F)]"
+              className="h-[32px] px-2.5 rounded-[9px] bg-[var(--atr-soft)] border border-[var(--atr-line)] t-cap font-medium text-[var(--text-1)] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed hover:border-[var(--brand-fill,#C9461F)]"
             >
               <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               <span>{strings.clearCart}</span>
@@ -311,21 +311,21 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
         >
           <span
             aria-hidden="true"
-            className={`w-[40px] h-[40px] rounded-[12px] grid place-items-center shrink-0 font-condensed font-semibold text-[16px] ${
-              boundCustomer ? TONE_CLASSES[boundCustomer.tone] : TONE_CLASSES.z
-            }`}
+            className={`w-[40px] h-[40px] rounded-[12px] grid place-items-center shrink-0 font-semibold t-pod ${
+ boundCustomer ? TONE_CLASSES[boundCustomer.tone] : TONE_CLASSES.z
+ }`}
           >
             {boundCustomer ? boundCustomer.mono : 'PL'}
           </span>
           <span className="flex-1 min-w-0 flex flex-col">
-            <strong className="text-[14px] font-semibold text-[var(--text-1)] truncate">
+            <strong className="t-body font-semibold text-[var(--text-1)] truncate">
               {boundCustomer ? boundCustomer.name : strings.walkInTitle}
             </strong>
-            <small className="text-[12px] text-[var(--text-2)] truncate">
+            <small className="t-cap text-[var(--text-2)] truncate">
               {boundCustomer ? boundCustomer.subtitle : strings.walkInSub}
             </small>
           </span>
-          <span className="text-[12px] font-semibold text-[var(--text-1)] inline-flex items-center gap-1 shrink-0">
+          <span className="t-cap font-semibold text-[var(--text-1)] inline-flex items-center gap-1 shrink-0">
             <span>{strings.changeCustomer}</span>
             <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
           </span>
@@ -335,7 +335,7 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
           <div className="shrink-0 mx-3 mb-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--atr-bg)] border border-[var(--atr-line)] flex items-center justify-between gap-2">
             <label
               htmlFor="ticket-stylist-select"
-              className="text-[12px] font-medium text-[var(--text-2)] shrink-0"
+              className="t-cap font-medium text-[var(--text-2)] shrink-0"
             >
               {stylistLabel}
             </label>
@@ -343,7 +343,7 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
               id="ticket-stylist-select"
               value={selectedStylistId}
               onChange={(e) => onSelectStylist(e.target.value)}
-              className="flex-1 min-w-0 bg-transparent border-0 outline-none text-[12.5px] font-semibold text-[var(--text-1)] text-end cursor-pointer"
+              className="flex-1 min-w-0 bg-transparent border-0 outline-none t-cap font-semibold text-[var(--text-1)] text-end cursor-pointer"
             >
               <option value="">{stylistPlaceholder}</option>
               {stylistOptions.map((st) => (
@@ -356,7 +356,7 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
         )}
 
         {ticketNote && ticketNote.trim() && (
-          <div className="mx-3 mb-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--atr-soft)] text-[12px] text-[var(--text-2)] truncate">
+          <div className="mx-3 mb-1.5 px-3 py-1.5 rounded-[10px] bg-[var(--atr-soft)] t-cap text-[var(--text-2)] truncate">
             {ticketNote}
           </div>
         )}
@@ -410,38 +410,38 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
 
         {/* Summary Footer */}
         <div className="shrink-0 px-4 pt-3 pb-4 border-t border-[var(--atr-line)] flex flex-col gap-1.5">
-          <div className="flex justify-between text-[13px] text-[var(--text-2)]">
+          <div className="flex justify-between t-label text-[var(--text-2)]">
             <span>{strings.subtotal}</span>
-            <span className="font-mono tabular-nums">
+            <span className="tabular-nums">
               {grossSubtotal.toLocaleString('fr-FR')} {businessCurrency}
             </span>
           </div>
 
           {allDiscountAmount > 0 && (
-            <div className="flex justify-between text-[13px] text-[var(--ok-fg)]">
+            <div className="flex justify-between t-label text-[var(--ok-fg)]">
               <span>{strings.discounts}</span>
-              <span className="font-mono tabular-nums">
+              <span className="tabular-nums">
                 −{allDiscountAmount.toLocaleString('fr-FR')} {businessCurrency}
               </span>
             </div>
           )}
 
           {taxAmount > 0 && (
-            <div className="flex justify-between text-[12px] text-[var(--text-2)]">
+            <div className="flex justify-between t-cap text-[var(--text-2)]">
               <span>{strings.taxLabel}</span>
-              <span className="font-mono tabular-nums">
+              <span className="tabular-nums">
                 {taxAmount.toLocaleString('fr-FR')} {businessCurrency}
               </span>
             </div>
           )}
 
           <div className="flex items-baseline justify-between mt-1 gap-2">
-            <span className="font-condensed font-semibold text-[13px] tracking-[0.14em] uppercase text-[var(--text-2)] shrink-0">
+            <span className="font-semibold t-label tracking-[0.04em] uppercase text-[var(--text-2)] shrink-0">
               {strings.totalToPay}
             </span>
-            <span className="font-condensed font-bold text-[clamp(32px,3.1vw,52px)] leading-none tabular-nums text-[var(--text-1)] truncate">
+            <span className="font-bold t-hero leading-none tabular-nums text-[var(--text-1)] truncate">
               {totalToPay.toLocaleString('fr-FR')}
-              <small className="ms-1.5 text-[clamp(14px,1.2vw,18px)] font-semibold text-[var(--text-2)]">
+              <small className="ms-1.5 t-unit font-semibold text-[var(--text-2)]">
                 {businessCurrency}
               </small>
             </span>
@@ -464,7 +464,7 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
                 onChange={(e) => setCustomerQuery(e.target.value)}
                 placeholder={strings.searchCustomerPlaceholder}
                 autoFocus
-                className="flex-1 bg-transparent border-0 outline-none text-[13.5px] text-[var(--text-1)]"
+                className="flex-1 bg-transparent border-0 outline-none t-label text-[var(--text-1)]"
               />
             </div>
 
@@ -477,19 +477,19 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
                   setCustomerModalOpen(false);
                 }}
                 className={`w-full p-2.5 rounded-[12px] border flex items-center gap-3 text-start cursor-pointer ${
-                  selectedCustomerId === ''
-                    ? 'bg-[var(--atr-hl)] border-[var(--pri)]'
-                    : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--pri)]'
-                }`}
+ selectedCustomerId === ''
+ ? 'bg-[var(--atr-hl)] border-[var(--pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--pri)]'
+ }`}
               >
-                <span className="w-9 h-9 rounded-[10px] grid place-items-center font-condensed font-semibold bg-[var(--chip)] text-[var(--ink)]">
+                <span className="w-9 h-9 rounded-[10px] grid place-items-center font-semibold bg-[var(--chip)] text-[var(--ink)]">
                   PL
                 </span>
                 <span className="flex-1 min-w-0">
-                  <strong className="block text-[14px] font-semibold text-[var(--ink)]">
+                  <strong className="block t-body font-semibold text-[var(--ink)]">
                     {strings.walkInTitle}
                   </strong>
-                  <small className="block text-[12px] text-[var(--muted)]">
+                  <small className="block t-cap text-[var(--muted)]">
                     {strings.walkInSub}
                   </small>
                 </span>
@@ -508,21 +508,21 @@ export const TicketPanel: React.FC<TicketPanelProps> = React.memo(
                     setCustomerModalOpen(false);
                   }}
                   className={`w-full p-2.5 rounded-[12px] border flex items-center gap-3 text-start cursor-pointer ${
-                    selectedCustomerId === c.id
-                      ? 'bg-[var(--atr-hl)] border-[var(--pri)]'
-                      : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--pri)]'
-                  }`}
+ selectedCustomerId === c.id
+ ? 'bg-[var(--atr-hl)] border-[var(--pri)]'
+ : 'bg-[var(--card)] border-[var(--line)] hover:border-[var(--pri)]'
+ }`}
                 >
                   <span
-                    className={`w-9 h-9 rounded-[10px] grid place-items-center font-condensed font-semibold ${TONE_CLASSES[c.tone]}`}
+                    className={`w-9 h-9 rounded-[10px] grid place-items-center font-semibold ${TONE_CLASSES[c.tone]}`}
                   >
                     {c.mono}
                   </span>
                   <span className="flex-1 min-w-0">
-                    <strong className="block text-[14px] font-semibold text-[var(--ink)] truncate">
+                    <strong className="block t-body font-semibold text-[var(--ink)] truncate">
                       {c.name}
                     </strong>
-                    <small className="block text-[12px] text-[var(--muted)] truncate">
+                    <small className="block t-cap text-[var(--muted)] truncate">
                       {c.subtitle}
                     </small>
                   </span>

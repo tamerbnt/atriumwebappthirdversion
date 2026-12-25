@@ -340,9 +340,6 @@ export const QuittanceModal: React.FC<QuittanceModalProps> = ({
       <div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full max-h-[92dvh] overflow-hidden print:max-h-none print:overflow-visible bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col text-[var(--ink)]">
         <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-[var(--atr-divider)] shrink-0 print:hidden">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0">
-              <Receipt size={20} strokeWidth={1.8} aria-hidden="true" />
-            </div>
             <div className="min-w-0">
               <h2 className="t-dialog font-semibold truncate">{isAr ? 'تحصيل وإصدار وصل الإيجار' : isEn ? 'Rent Collection & Receipt' : 'Encaissement & Quittance de Loyer'}</h2>
               <p className="t-cap text-[var(--muted)] tabular-nums truncate">
@@ -435,13 +432,13 @@ export const QuittanceModal: React.FC<QuittanceModalProps> = ({
 
           <div className="hidden print:block border-b-2 border-neutral-900 pb-3 mb-3 space-y-1 text-neutral-900">
             <div className="flex justify-between items-baseline gap-4">
-              <h1 className="text-lg font-bold">{isAr ? 'وصل إيجار' : isEn ? 'Rent Receipt' : 'Quittance de Loyer'}</h1>
-              <span className="text-xs font-mono font-semibold">{previewQuittanceCode}</span>
+              <h1 className="t-unit font-bold">{isAr ? 'وصل إيجار' : isEn ? 'Rent Receipt' : 'Quittance de Loyer'}</h1>
+              <span className="t-small tabular-nums font-semibold">{previewQuittanceCode}</span>
             </div>
-            <p className="text-xs"><strong>{isAr ? 'العقار:' : 'Bien :'}</strong> {activeLease?.propertyTitle || '—'}</p>
-            <p className="text-xs"><strong>{isAr ? 'المستأجر:' : 'Locataire :'}</strong> {activeLease?.tenantName || '—'}</p>
-            <p className="text-xs"><strong>{isAr ? 'الفترة:' : 'Période :'}</strong> {monthNames[Math.max(0, periodMonth - 1)] || periodMonth} {periodYear} · <strong>{isAr ? 'طريقة الدفع:' : 'Règlement :'}</strong> {paymentMethod}</p>
-            <p className="text-xs"><strong>{isAr ? 'الإيجار:' : 'Loyer :'}</strong> {formatMoney(rentAmountDzd, businessCurrency)} · <strong>{isAr ? 'المصاريف:' : 'Charges :'}</strong> {formatMoney(chargesDzd, businessCurrency)}</p>
+            <p className="t-small"><strong>{isAr ? 'العقار:' : 'Bien :'}</strong> {activeLease?.propertyTitle || '—'}</p>
+            <p className="t-small"><strong>{isAr ? 'المستأجر:' : 'Locataire :'}</strong> {activeLease?.tenantName || '—'}</p>
+            <p className="t-small"><strong>{isAr ? 'الفترة:' : 'Période :'}</strong> {monthNames[Math.max(0, periodMonth - 1)] || periodMonth} {periodYear} · <strong>{isAr ? 'طريقة الدفع:' : 'Règlement :'}</strong> {paymentMethod}</p>
+            <p className="t-small"><strong>{isAr ? 'الإيجار:' : 'Loyer :'}</strong> {formatMoney(rentAmountDzd, businessCurrency)} · <strong>{isAr ? 'المصاريف:' : 'Charges :'}</strong> {formatMoney(chargesDzd, businessCurrency)}</p>
           </div>
 
           <div className="print:hidden">
@@ -529,7 +526,7 @@ export const QuittanceModal: React.FC<QuittanceModalProps> = ({
               )}
             </div>
             {resolvedTemplate.footerNote && (
-              <p className="text-[11px] text-[var(--muted)] pt-1 text-center">
+              <p className="t-small text-[var(--muted)] pt-1 text-center">
                 {resolvedTemplate.footerNote}
               </p>
             )}

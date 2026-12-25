@@ -411,19 +411,19 @@ export const AppointmentFinanceView: React.FC<AppointmentFinanceViewProps> = Rea
           return (
             <span
               className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
-                isPaid
-                  ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                  : isApproved
-                  ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
-                  : isVoided
-                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
-                  : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
-              }`}
+ isPaid
+ ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+ : isApproved
+ ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300'
+ : isVoided
+ ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300'
+ : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+ }`}
             >
               <span
                 className={`w-1.5 h-1.5 rounded-full ${
-                  isPaid ? 'bg-emerald-500' : isApproved ? 'bg-blue-500' : isVoided ? 'bg-rose-500' : 'bg-amber-500'
-                }`}
+ isPaid ? 'bg-emerald-500' : isApproved ? 'bg-blue-500' : isVoided ? 'bg-rose-500' : 'bg-amber-500'
+ }`}
               />
               {localizeStatus(payout.status, language)}
             </span>

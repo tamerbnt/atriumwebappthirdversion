@@ -453,8 +453,8 @@ export const AgricultureDashboardView: React.FC = () => {
             </div>
             <div
               className={`t-pod font-semibold tabular-nums mt-1 ${
-                totalNetMargin >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
-              }`}
+ totalNetMargin >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+ }`}
             >
               {formatMoney(Math.round(totalNetMargin), businessCurrency)}
             </div>

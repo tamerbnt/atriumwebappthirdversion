@@ -991,8 +991,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
       <div className="relative z-10 flex-1 min-h-0 w-full flex flex-col">
         <main
           className={`relative w-full max-w-[1520px] mx-auto px-[clamp(16px,3vw,44px)] pt-[clamp(8px,1.5dvh,20px)] ${
-            !isTightHeight ? 'pb-[clamp(8px,1.5dvh,20px)] overflow-visible' : 'pb-[32px] overflow-y-auto'
-          } flex-1 min-h-0 flex flex-col items-center`}
+ !isTightHeight ? 'pb-[clamp(8px,1.5dvh,20px)] overflow-visible' : 'pb-[32px] overflow-y-auto'
+ } flex-1 min-h-0 flex flex-col items-center`}
         >
           <div className="relative w-full min-h-0 flex-1 flex flex-col max-h-[860px] my-auto">
             <div
@@ -1063,8 +1063,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                         onClick={handleGoogleLogin}
                         disabled={isGoogleLoading || isGoogleConnected}
                         className={`w-full h-[clamp(42px,5.2dvh,46px)] px-[var(--btn-px,16px)] rounded-[var(--r-ctl,12px)] t-btn font-semibold flex items-center justify-center gap-[var(--btn-icon-gap,8px)] cursor-pointer disabled:opacity-40 ${
-                          isGoogleConnected ? 'bg-emerald-500 text-white onb-force-white' : ''
-                        }`}
+ isGoogleConnected ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)] border border-[color-mix(in_srgb,var(--ok-fg)_22%,transparent)]' : ''
+ }`}
                       >
                         {isGoogleConnected ? (
                           <Check size={16} strokeWidth={2.6} className="shrink-0" aria-hidden="true" />
@@ -1395,7 +1395,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
                             }}
                             placeholder="ATR8K9M2"
                             maxLength={16}
-                            className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[var(--ob-text-heading,#FFF5EE)] placeholder:text-white/40 t-cap font-mono focus:outline-none focus:border-[var(--ob-amber,#FF8F63)]"
+                            className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[var(--ob-text-heading,#FFF5EE)] placeholder:text-white/40 t-cap tabular-nums focus:outline-none focus:border-[var(--ob-amber,#FF8F63)]"
                           />
                           <button
                             type="button"

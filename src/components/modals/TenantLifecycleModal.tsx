@@ -505,12 +505,12 @@ export const TenantLifecycleModal: React.FC = () => {
         className="flex items-center justify-between gap-3 px-3.5 py-2.5 bg-[var(--tile)] border border-[var(--line)]"
       >
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+          <p className="t-small font-semibold uppercase tracking-wider text-[var(--muted)]">
             {kind === 'businesses'
               ? txt(language, 'Active Businesses Allowance', 'Quota d’établissements actifs', 'حصة المنشآت النشطة')
               : txt(language, 'Active Branches Allowance', 'Quota de succursales actives', 'حصة الفروع النشطة')}
           </p>
-          <p className="text-xs font-semibold text-[var(--ink)] tabular-nums mt-0.5">{quotaText}</p>
+          <p className="t-small font-semibold text-[var(--ink)] tabular-nums mt-0.5">{quotaText}</p>
         </div>
         {!ent.allowed && (
           <AtriumButton
@@ -531,7 +531,7 @@ export const TenantLifecycleModal: React.FC = () => {
 
   const renderCredentialVerificationSection = (entityKind: 'business' | 'branch') => (
     <div className="pt-[var(--s3,12px)] flex flex-col gap-3">
-      <p className="text-xs text-[var(--muted)]">
+      <p className="t-small text-[var(--muted)]">
         {entityKind === 'business'
           ? txt(
               language,
@@ -622,7 +622,7 @@ export const TenantLifecycleModal: React.FC = () => {
 
           <div
             data-sq="tile"
-            className="p-3 bg-[var(--tile)] border border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted)]"
+            className="p-3 bg-[var(--tile)] border border-[var(--line)] flex flex-wrap items-center justify-between gap-2 t-small text-[var(--muted)]"
           >
             <span>
               {txt(language, 'Default Currency:', 'Devise par défaut :', 'العملة الافتراضية:')}{' '}
@@ -705,7 +705,7 @@ export const TenantLifecycleModal: React.FC = () => {
           {renderCredentialVerificationSection('business')}
 
           {formError && (
-            <p role="alert" className="text-xs font-medium text-[var(--atr-danger)] flex items-center gap-1.5">
+            <p role="alert" className="t-small font-medium text-[var(--atr-danger)] flex items-center gap-1.5">
               <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" /> {formError}
             </p>
           )}
@@ -753,7 +753,7 @@ export const TenantLifecycleModal: React.FC = () => {
               onChange={setBizPhone}
             />
           </div>
-          {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
+          {formError && <p role="alert" className="t-small text-[var(--atr-danger)]">{formError}</p>}
           <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
             <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
@@ -881,7 +881,7 @@ export const TenantLifecycleModal: React.FC = () => {
           {renderCredentialVerificationSection('branch')}
 
           {formError && (
-            <p role="alert" className="text-xs font-medium text-[var(--atr-danger)] flex items-center gap-1.5">
+            <p role="alert" className="t-small font-medium text-[var(--atr-danger)] flex items-center gap-1.5">
               <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" /> {formError}
             </p>
           )}
@@ -949,13 +949,13 @@ export const TenantLifecycleModal: React.FC = () => {
           />
           {!editBranch.isMainBranch && (
             <div className="flex items-center justify-between px-3 py-2.5 bg-[var(--tile)] border border-[var(--line)]" data-sq="tile">
-              <span className="text-xs font-medium text-[var(--ink)]">
+              <span className="t-small font-medium text-[var(--ink)]">
                 {txt(language, 'Promote as Main Branch', 'Définir comme succursale principale', 'تعيين كفرع رئيسي')}
               </span>
               <LiveSwitch checked={setMainBranch} onCheckedChange={setSetMainBranch} />
             </div>
           )}
-          {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
+          {formError && <p role="alert" className="t-small text-[var(--atr-danger)]">{formError}</p>}
           <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2.5">
             <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
@@ -970,8 +970,8 @@ export const TenantLifecycleModal: React.FC = () => {
           <div data-sq="tile" className="p-3.5 bg-[var(--tile)] border border-[var(--line)] flex items-start gap-3">
             <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--warn)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" /></span>
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-[var(--ink)]">{deletionTargetName}</p>
-              <p className="text-xs text-[var(--muted)] mt-0.5">
+              <p className="t-body font-semibold text-[var(--ink)]">{deletionTargetName}</p>
+              <p className="t-small text-[var(--muted)] mt-0.5">
                 {deletionEntityType === 'branch'
                   ? txt(language, 'Pre-flight branch safety inspection', 'Inspection de sécurité avant archivage/suppression', 'فحص أمان الفرع قبل الأرشفة أو الحذف')
                   : txt(language, 'Pre-flight business safety inspection', 'Inspection de sécurité de l’établissement', 'فحص أمان المنشأة قبل الأرشفة أو الحذف')}
@@ -980,32 +980,32 @@ export const TenantLifecycleModal: React.FC = () => {
           </div>
 
           {impactLoading || !impact ? (
-            <p className="text-xs text-[var(--muted)] py-4 text-center">
+            <p className="t-small text-[var(--muted)] py-4 text-center">
               {txt(language, 'Checking operational records...', 'Vérification des enregistrements...', 'جاري فحص السجلات...')}
             </p>
           ) : (
             <>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
                 <div data-sq="tile" className="p-2.5 bg-[var(--tile)] border border-[var(--line)]">
-                  <div className="text-base font-bold text-[var(--ink)] tabular-nums">{impact.counts.documents}</div>
-                  <div className="text-[11px] text-[var(--muted)]">{txt(language, 'Invoices / Sales', 'Factures / Ventes', 'الفواتير والمبيعات')}</div>
+                  <div className="t-card font-bold text-[var(--ink)] tabular-nums">{impact.counts.documents}</div>
+                  <div className="t-small text-[var(--muted)]">{txt(language, 'Invoices / Sales', 'Factures / Ventes', 'الفواتير والمبيعات')}</div>
                 </div>
                 <div data-sq="tile" className="p-2.5 bg-[var(--tile)] border border-[var(--line)]">
-                  <div className="text-base font-bold text-[var(--ink)] tabular-nums">{impact.counts.customers}</div>
-                  <div className="text-[11px] text-[var(--muted)]">{txt(language, 'Customers', 'Clients', 'العملاء')}</div>
+                  <div className="t-card font-bold text-[var(--ink)] tabular-nums">{impact.counts.customers}</div>
+                  <div className="t-small text-[var(--muted)]">{txt(language, 'Customers', 'Clients', 'العملاء')}</div>
                 </div>
                 <div data-sq="tile" className="p-2.5 bg-[var(--tile)] border border-[var(--line)]">
-                  <div className="text-base font-bold text-[var(--ink)] tabular-nums">{impact.counts.staff}</div>
-                  <div className="text-[11px] text-[var(--muted)]">{txt(language, 'Staff', 'Équipe', 'الفريق')}</div>
+                  <div className="t-card font-bold text-[var(--ink)] tabular-nums">{impact.counts.staff}</div>
+                  <div className="t-small text-[var(--muted)]">{txt(language, 'Staff', 'Équipe', 'الفريق')}</div>
                 </div>
                 <div data-sq="tile" className="p-2.5 bg-[var(--tile)] border border-[var(--line)]">
-                  <div className="text-base font-bold text-[var(--ink)] tabular-nums">{impact.counts.stockLots}</div>
-                  <div className="text-[11px] text-[var(--muted)]">{txt(language, 'Stock Lots', 'Lots stock', 'دفعات المخزون')}</div>
+                  <div className="t-card font-bold text-[var(--ink)] tabular-nums">{impact.counts.stockLots}</div>
+                  <div className="t-small text-[var(--muted)]">{txt(language, 'Stock Lots', 'Lots stock', 'دفعات المخزون')}</div>
                 </div>
               </div>
 
               {(impact.isOnlyActiveBusiness || impact.isOnlyActiveBranch || impact.isMainBranchWithSiblings) && (
-                <div data-sq="tile" className="p-3 bg-[var(--tile)] border border-[var(--atr-danger)] text-xs text-[var(--atr-danger)] font-medium">
+                <div data-sq="tile" className="p-3 bg-[var(--tile)] border border-[var(--atr-danger)] t-small text-[var(--atr-danger)] font-medium">
                   {impact.isOnlyActiveBusiness &&
                     txt(language, 'Blocked: You cannot archive or delete your only active business.', 'Bloqué : impossible de supprimer ou archiver votre unique établissement actif.', 'محظور: لا يمكنك أرشفة أو حذف منشأتك النشطة الوحيدة.')}
                   {impact.isOnlyActiveBranch &&
@@ -1016,7 +1016,7 @@ export const TenantLifecycleModal: React.FC = () => {
               )}
 
               {impact.hasRecords && impact.canArchive && (
-                <div data-sq="tile" className="p-3 bg-[var(--tile)] border border-[var(--line)] text-xs text-[var(--ink-2)]">
+                <div data-sq="tile" className="p-3 bg-[var(--tile)] border border-[var(--line)] t-small text-[var(--ink-2)]">
                   {txt(
                     language,
                     'Permanent delete is locked because historical records exist. Soft-archiving hides this entity, preserves all fiscal/audit data, frees its plan slot, and can be restored anytime.',
@@ -1028,7 +1028,7 @@ export const TenantLifecycleModal: React.FC = () => {
 
               {impact.canHardDelete && (
                 <div className="space-y-2 pt-1">
-                  <p className="text-xs text-[var(--muted)]">
+                  <p className="t-small text-[var(--muted)]">
                     {txt(
                       language,
                       `To permanently delete this empty entity, type "${deletionTargetName}":`,
@@ -1044,7 +1044,7 @@ export const TenantLifecycleModal: React.FC = () => {
                 </div>
               )}
 
-              {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
+              {formError && <p role="alert" className="t-small text-[var(--atr-danger)]">{formError}</p>}
 
               <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-end gap-2.5">
                 <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
@@ -1076,7 +1076,7 @@ export const TenantLifecycleModal: React.FC = () => {
       ) : (
         <div dir={language === 'ar' ? 'rtl' : 'ltr'} className="space-y-4">
           {archivedBusinesses.length === 0 && archivedBranches.length === 0 ? (
-            <p className="text-sm text-[var(--muted)] py-6 text-center">
+            <p className="t-body text-[var(--muted)] py-6 text-center">
               {txt(language, 'No archived businesses or branches.', 'Aucun établissement ou succursale archivé.', 'لا توجد منشآت أو فروع مؤرشفة.')}
             </p>
           ) : (
@@ -1088,8 +1088,8 @@ export const TenantLifecycleModal: React.FC = () => {
                   className="p-3 bg-[var(--tile)] border border-[var(--line)] flex items-center justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[var(--ink)]">{biz.displayName || biz.name}</div>
-                    <div className="text-[11px] text-[var(--muted)]">{CATEGORY_LABELS[biz.category]?.[language] || biz.category}</div>
+                    <div className="t-small font-semibold text-[var(--ink)]">{biz.displayName || biz.name}</div>
+                    <div className="t-small text-[var(--muted)]">{CATEGORY_LABELS[biz.category]?.[language] || biz.category}</div>
                   </div>
                   <AtriumButton
                     size="sm"
@@ -1110,8 +1110,8 @@ export const TenantLifecycleModal: React.FC = () => {
                     className="p-3 bg-[var(--tile)] border border-[var(--line)] flex items-center justify-between gap-3"
                   >
                     <div className="min-w-0">
-                      <div className="text-xs font-semibold text-[var(--ink)]">{br.name}</div>
-                      <div className="text-[11px] text-[var(--muted)]">
+                      <div className="t-small font-semibold text-[var(--ink)]">{br.name}</div>
+                      <div className="t-small text-[var(--muted)]">
                         {parent?.displayName || parent?.name} · {br.code || '—'}
                       </div>
                     </div>

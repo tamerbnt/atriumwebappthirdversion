@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X, Calculator, Printer, Landmark, Building, FileCheck } from 'lucide-react';
+import { X, Printer } from 'lucide-react';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -44,7 +44,6 @@ export const NotarySimulatorModal: React.FC<NotarySimulatorModalProps> = ({ isOp
 			<div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="printable-document print-format-a4 relative w-full max-h-[92dvh] overflow-hidden flex flex-col print:max-h-none print:overflow-visible bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)]">
 <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-4 border-b border-[var(--atr-divider)] print:hidden">
 <div className="flex items-center gap-3">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"><Landmark size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <div>
 <h2 className="t-dialog font-semibold">Simulateur de Frais de Notaire & Enregistrement</h2>
 </div>
@@ -74,9 +73,9 @@ export const NotarySimulatorModal: React.FC<NotarySimulatorModalProps> = ({ isOp
 						]} />
 </div>
 <div className="hidden print:block border-b-2 border-neutral-900 pb-3 mb-3 space-y-1 text-neutral-900">
-	<h1 className="text-lg font-bold">Devis Frais de Notaire &amp; Enregistrement</h1>
-	<p className="text-xs">{propertyTitle}</p>
-	<p className="text-xs"><strong>Prix déclaré :</strong> {formatMoney(priceDzd, businessCurrency)} · <strong>Typologie :</strong> {propertyType}</p>
+	<h1 className="t-unit font-bold">Devis Frais de Notaire &amp; Enregistrement</h1>
+	<p className="t-small">{propertyTitle}</p>
+	<p className="t-small"><strong>Prix déclaré :</strong> {formatMoney(priceDzd, businessCurrency)} · <strong>Typologie :</strong> {propertyType}</p>
 </div>
 <div data-sq="card" data-sq-border="none" className="p-5 bg-[var(--pod)] space-y-4">
 <div className="flex items-center justify-between">

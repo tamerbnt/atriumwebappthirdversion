@@ -455,10 +455,10 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
                       data-sq="ctl-sm"
                       data-sq-border="solid"
                       className={`px-3 py-1.5 t-small font-semibold tabular-nums cursor-pointer ${
-                        tipInput === amt
-                          ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
-                          : 'bg-[var(--card)] text-[var(--ink)]'
-                      }`}
+ tipInput === amt
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
+ : 'bg-[var(--card)] text-[var(--ink)]'
+ }`}
                     >
                       {amt === 0 ? L('No Tip', 'Sans', 'بدون') : `+${formatMoney(amt, businessCurrency)}`}
                     </button>
@@ -614,10 +614,10 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
                       data-sq="ctl-sm"
                       data-sq-border="solid"
                       className={`w-8 h-8 t-small font-semibold tabular-nums cursor-pointer ${
-                        splitCount === n
-                          ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
-                          : 'bg-[var(--card)] text-[var(--ink)]'
-                      }`}
+ splitCount === n
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] [--sq-stroke:transparent]'
+ : 'bg-[var(--card)] text-[var(--ink)]'
+ }`}
                     >
                       {n}
                     </button>

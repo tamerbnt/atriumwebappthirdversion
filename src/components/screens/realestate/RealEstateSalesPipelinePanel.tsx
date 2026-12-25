@@ -716,8 +716,8 @@ export const RealEstateSalesPipelinePanel: React.FC<RealEstateSalesPipelinePanel
                       <div
                         key={s}
                         className={`h-1.5 rounded-full ${
-                          i <= stageIdx ? 'bg-[var(--pri)]' : 'bg-black/10 dark:bg-white/10'
-                        }`}
+ i <= stageIdx ? 'bg-[var(--pri)]' : 'bg-black/10 dark:bg-white/10'
+ }`}
                         title={stageLabel(s)}
                       />
                     ))}

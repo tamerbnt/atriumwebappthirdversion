@@ -1,15 +1,5 @@
 import React, { useState } from 'react';
-import {
-  CheckCircle2,
-  ClipboardCheck,
-  Lock,
-  Paperclip,
-  Plus,
-  ShieldCheck,
-  Sliders,
-  Unlock,
-  XCircle,
-} from 'lucide-react';
+import { CheckCircle2, Lock, Plus, ShieldCheck, Unlock, XCircle } from 'lucide-react';
 import {
   selectCurrentBusinessFromState,
   selectCurrentPlatformApprovalRequestsFromState,
@@ -173,13 +163,6 @@ export const PlatformGovernanceWorkspace: React.FC<PlatformGovernanceWorkspacePr
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-[var(--s3,12px)]">
-              <div
-                data-sq="tile"
-                data-sq-border="none"
-                className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
-              >
-                <Sliders size={20} strokeWidth={1.8} aria-hidden="true" />
-              </div>
               <div>
                 <h2 className="t-pod text-[var(--ink)]">{t('phase2_plat_title', language)}</h2>
                 <p className="t-small text-[var(--muted)]">
@@ -204,12 +187,9 @@ export const PlatformGovernanceWorkspace: React.FC<PlatformGovernanceWorkspacePr
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-[var(--card-gap,12px)]">
             <div data-sq="card" className="p-[var(--card-pad,16px)] bg-[var(--card)] flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <ClipboardCheck size={18} strokeWidth={1.8} className="text-[var(--brand-text)]" aria-hidden="true" />
-                  <h3 className="t-small font-semibold text-[var(--ink)]">
-                    {L('Approval Workflows & Maker-Checker', 'Circuits de validation & Maker-Checker', 'مسارات الموافقة والتدقيق الثنائي')}
-                  </h3>
-                </div>
+                <h3 className="t-card font-semibold text-[var(--ink)]">
+                  {L('Approval Workflows & Maker-Checker', 'Circuits de validation & Maker-Checker', 'مسارات الموافقة والتدقيق الثنائي')}
+                </h3>
                 <span className="t-cap text-[var(--muted)] tabular-nums">
                   {approvalRules.filter((r) => r.isActive).length} {L('rules', 'règles', 'قواعد')} ·{' '}
                   {pendingRequests.length} {L('pending', 'en attente', 'معلقة')}
@@ -293,7 +273,7 @@ export const PlatformGovernanceWorkspace: React.FC<PlatformGovernanceWorkspacePr
                     {L('Pending Approval Queue', 'Demandes en attente', 'طلبات قيد الانتظار')}
                   </div>
                   {pendingRequests.slice(0, 5).map((req) => (
-                    <div key={req.id} className="flex items-center justify-between gap-2 text-xs">
+                    <div key={req.id} className="flex items-center justify-between gap-2 t-small">
                       <div className="min-w-0">
                         <div className="font-medium text-[var(--ink)] truncate">{req.entityLabel}</div>
                         <div className="text-[var(--muted)] tabular-nums truncate">
@@ -328,12 +308,9 @@ export const PlatformGovernanceWorkspace: React.FC<PlatformGovernanceWorkspacePr
 
             <div data-sq="card" className="p-[var(--card-pad,16px)] bg-[var(--card)] flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <Paperclip size={18} strokeWidth={1.8} className="text-[var(--brand-text)]" aria-hidden="true" />
-                  <h3 className="t-small font-semibold text-[var(--ink)]">
-                    {L('Document Vault & Legal Hold', 'Coffre documentaire & Rétention légale', 'خزنة الوثائق والاحتفاظ القانوني')}
-                  </h3>
-                </div>
+                <h3 className="t-card font-semibold text-[var(--ink)]">
+                  {L('Document Vault & Legal Hold', 'Coffre documentaire & Rétention légale', 'خزنة الوثائق والاحتفاظ القانوني')}
+                </h3>
                 <span className="t-cap text-[var(--muted)] tabular-nums">
                   {attachments.filter((a) => !a.deletedAt).length} {L('files', 'fichiers', 'ملفات')}
                 </span>

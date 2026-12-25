@@ -1085,14 +1085,14 @@ export const LegalVaultView: React.FC<any> = () => {
         renderCell: (i) => (
           <span
             className={`inline-flex items-center px-2 py-1 rounded-full t-small font-semibold ${
-              i.status === 'MinuteOfficielle'
-                ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300'
-                : i.status === 'DossierAudit'
-                ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
-                : i.status === 'Confidential'
-                ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
-                : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
-            }`}
+ i.status === 'MinuteOfficielle'
+ ? 'bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300'
+ : i.status === 'DossierAudit'
+ ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
+ : i.status === 'Confidential'
+ ? 'bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-300'
+ : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+ }`}
           >
             {i.status === 'MinuteOfficielle'
               ? 'Minute Inaliénable'

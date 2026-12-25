@@ -70,7 +70,7 @@ export const PWAInstallButton: React.FC = () => {
           <div className="fixed inset-0 z-[9990] flex items-center justify-center bg-black/50 p-4">
             <div className="w-full max-w-sm rounded-2xl border border-[var(--line)] bg-[var(--atr-pop)] p-6 shadow-2xl text-[var(--ink)]">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="text-base font-bold">
+                <h3 className="t-card font-bold">
                   {language === 'ar'
                     ? 'التثبيت على iPhone / iPad'
                     : language === 'fr'
@@ -86,7 +86,7 @@ export const PWAInstallButton: React.FC = () => {
                   <X size={16} strokeWidth={2} />
                 </button>
               </div>
-              <p className="mt-2.5 text-sm text-[var(--text-2)] leading-relaxed">
+              <p className="mt-2.5 t-body text-[var(--text-2)] leading-relaxed">
                 {language === 'ar' ? (
                   <>
                     1. اضغط على زر <strong>مشاركة (Share)</strong> في شريط Safari.<br />
@@ -107,7 +107,7 @@ export const PWAInstallButton: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="mt-4 w-full rounded-xl border border-[var(--line)] bg-[var(--brand-bg)] py-2 text-sm font-semibold text-[var(--brand-text)] hover:opacity-90 transition cursor-pointer"
+                className="mt-4 w-full rounded-xl border border-[var(--line)] bg-[var(--brand-bg)] py-2 t-body font-semibold text-[var(--brand-text)] hover:opacity-90 transition cursor-pointer"
               >
                 {language === 'ar' ? 'إغلاق' : language === 'fr' ? 'Fermer' : 'Close'}
               </button>
@@ -132,7 +132,7 @@ export const OfflineIndicator: React.FC<{ suppressed?: boolean }> = ({ suppresse
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-4 z-[9940] flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--warn-bg)] px-3.5 py-2 text-xs font-semibold text-[var(--warn-fg)] shadow-lg pointer-events-none"
+      className="fixed bottom-4 left-4 z-[9940] flex items-center gap-2 rounded-xl border border-[var(--line)] bg-[var(--warn-bg)] px-3.5 py-2 t-small font-semibold text-[var(--warn-fg)] shadow-lg pointer-events-none"
     >
       <WifiOff size={14} strokeWidth={2.2} aria-hidden="true" />
       <span>

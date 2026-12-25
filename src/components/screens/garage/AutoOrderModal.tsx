@@ -1,13 +1,5 @@
 import React from 'react';
-import {
-  X,
-  Car,
-  ShieldCheck,
-  CheckCircle2,
-  Trash2,
-  PenTool,
-  ChevronDown,
-} from 'lucide-react';
+import { X, ShieldCheck, CheckCircle2, Trash2, PenTool, ChevronDown } from 'lucide-react';
 import {
   showToast,
   useAtriumSelector,
@@ -309,7 +301,6 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 <div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[92dvh] flex flex-col overflow-hidden">
 <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)]">
 <div className="flex items-center gap-3 min-w-0">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0"><Car size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <div className="min-w-0">
 <h3 className="font-semibold t-dialog text-[var(--ink)] truncate">
 {language === "ar" ? "استلام مركبة جديدة وأمر تصليح (OR)" : "Fiche d'Entrée Atelier & Ordre de Réparation"}
@@ -686,7 +677,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 {language === "ar" ? "تم توثيق التوقيع" : "Signé & certifié"}
 </span>}
 </div>
-<button type="button" data-no-liquid="true" data-sq="empty" data-sq-border="dashed" data-sq-stroke-w={2} onClick={() => setIsClientSigned(true)} className={`w-full h-28 flex items-center justify-center cursor-pointer transition-colors ${isClientSigned ? "bg-[var(--ok-bg)] [--sq-stroke:var(--ok-fg)]" : "bg-[var(--card)] hover:[--sq-stroke:var(--pri)]"}`}>
+<button type="button" data-no-liquid="true" data-sq="empty" data-sq-border="dashed" data-sq-stroke-w={2} onClick={() => setIsClientSigned(true)} className={`w-full h-28 flex items-center justify-center cursor-pointer transition-colors ${isClientSigned ?"bg-[var(--ok-bg)] [--sq-stroke:var(--ok-fg)]":"bg-[var(--card)] hover:[--sq-stroke:var(--pri)]"}`}>
 {isClientSigned ? <span className="text-center space-y-1 block">
 <span className="italic t-dialog text-[var(--ink)] font-semibold block">{activeVehicle?.ownerName || 'Client'}</span>
 <span className="t-cap text-[var(--muted)] tabular-nums block">

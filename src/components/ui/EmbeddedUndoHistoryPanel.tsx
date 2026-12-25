@@ -503,10 +503,10 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
                 <div className="flex flex-col gap-[var(--name-sub-gap,2px)] min-w-0 flex-1">
                   <p
                     className={`t-label truncate ${
-                      isUndone
-                        ? 'text-[var(--muted)] line-through font-medium'
-                        : 'text-[var(--ink)] font-semibold'
-                    }`}
+ isUndone
+ ? 'text-[var(--muted)] line-through font-medium'
+ : 'text-[var(--ink)] font-semibold'
+ }`}
                     title={entry.summary}
                   >
                     {entry.summary}

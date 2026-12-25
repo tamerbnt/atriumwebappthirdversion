@@ -393,10 +393,10 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
           return (
             <span
               className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
-                slip.isPaid
-                  ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                  : 'bg-amber-500/12 text-amber-700 dark:text-amber-400'
-              }`}
+ slip.isPaid
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : 'bg-amber-500/12 text-amber-700 dark:text-amber-400'
+ }`}
             >
               {slip.isPaid ? (isAr ? 'مدفوع' : isEn ? 'Paid' : 'Payé') : isAr ? 'معلق' : isEn ? 'Pending' : 'À Payer'}
             </span>
@@ -603,12 +603,12 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
                 <span
                   data-testid="payroll-run-status-pill"
                   className={`inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
-                    activeRun.status === 'paid'
-                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
-                      : activeRun.status === 'approved'
-                      ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300'
-                      : 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
-                  }`}
+ activeRun.status === 'paid'
+ ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+ : activeRun.status === 'approved'
+ ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300'
+ : 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
+ }`}
                 >
                   {activeRun.status === 'paid'
                     ? isAr ? 'رواتب مدفوعة' : isEn ? 'Closed & Paid' : 'Clôturée & Payée'
@@ -992,12 +992,12 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
                       )}
                       <span
                         className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
-                          adv.status === 'deducted'
-                            ? 'bg-[var(--chip)] text-[var(--ink)]'
-                            : adv.status === 'waived'
-                            ? 'bg-[var(--chip)] text-[var(--muted)]'
-                            : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                        }`}
+ adv.status === 'deducted'
+ ? 'bg-[var(--chip)] text-[var(--ink)]'
+ : adv.status === 'waived'
+ ? 'bg-[var(--chip)] text-[var(--muted)]'
+ : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+ }`}
                       >
                         {adv.status === 'deducted'
                           ? isAr ? 'مخصومة' : isEn ? 'Deducted' : 'Déduit'
