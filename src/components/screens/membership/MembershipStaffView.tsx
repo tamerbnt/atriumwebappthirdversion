@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from 'react';
+import React, { useMemo, useCallback, useState } from 'react';
 import {
   Users,
   Clock,
@@ -26,7 +26,9 @@ import { TrainerCommissionsPanel } from './TrainerCommissionsPanel';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import { formatMoney } from '../../../utils/rules';
 import {
-  ScreenKpiBanner,
+  ScreenHeaderKpisSlotContext,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   KineticRowData,
   KineticRowFanAction,
@@ -394,8 +396,11 @@ export const MembershipStaffView: React.FC<any> = () => {
       ? foundation.metricLabel?.labelEn
       : foundation.metricLabel?.labelFr;
 
+  const [kpisSlotEl, setKpisSlotEl] = useState<HTMLDivElement | null>(null);
+
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative">
+    <ScreenHeaderKpisSlotContext.Provider value={kpisSlotEl}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <StaffHeaderTray
         totalStaffCount={totalStaffCount}
         activeCount={foundation.activeCount}
@@ -415,8 +420,10 @@ export const MembershipStaffView: React.FC<any> = () => {
         statusFilter={foundation.statusFilter}
         onStatusFilterChange={foundation.setStatusFilter}
         hideKpiBanner={true}
+        kpisSlotRef={setKpisSlotEl}
         tabsSlot={
           <BeadTabs
+            calm
             value={foundation.activeSubTab}
             onValueChange={(val) => foundation.setActiveSubTab(val as any)}
             onTransitionSettle={subTabTransition.notifySettled}
@@ -471,58 +478,60 @@ export const MembershipStaffView: React.FC<any> = () => {
         }
       >
       {displaySubTab === 'directory' && (
-        <div className="space-y-6">
-        <ScreenKpiBanner
-          heading={categoryTitle}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'قاعدة الفريق النشطة' : isEn ? 'Active Staff Base' : 'Base active collaborateurs',
-            badgeText: `↗ ${activePct}% ${isAr ? 'نشط' : isEn ? 'active' : 'Actifs'}`,
-            count: foundation.activeCount,
-            tone: 'emerald',
-            isActive: foundation.statusFilter === 'active',
-            onToggle: () => foundation.setStatusFilter(foundation.statusFilter === 'active' ? 'all' : 'active'),
-            title: isAr ? 'تصفية النشطين' : isEn ? 'Filter active staff' : 'Filtrer les collaborateurs actifs',
-          }}
-          secondaryCard={{
-            label: isAr ? 'حضور اليوم' : isEn ? "Today's Attendance" : 'Pointage du Jour',
-            badgeText: `${isAr ? 'حاضرون' : isEn ? 'present' : 'présents'} · ${foundation.presentPercentage}%`,
-            count: foundation.todayPresentCount,
-            tone: 'terracotta',
-            isActive: foundation.statusFilter === 'on_leave',
-            onToggle: () => foundation.setStatusFilter(foundation.statusFilter === 'on_leave' ? 'all' : 'on_leave'),
-            title: isAr ? 'عرض الإجازات / الحضور' : isEn ? 'Filter staff on leave' : 'Voir congés / pointage',
-          }}
-          darkCard={
-            foundation.isOwnerViewer
-              ? {
-                  label: isAr ? 'الكتلة الأجرية الشهرية' : isEn ? 'Monthly Payroll Budget' : 'Masse Salariale Mensuelle',
-                  badgePrefix: '',
-                  badgeCount: totalStaffCount,
-                  badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
-                  valuePrefix: '',
-                  valueCount: foundation.totalMonthlyPayroll,
-                  valueSuffix: ` ${currency}`,
-                  formatValue: (n) => formatMoney(n, currency),
-                  caption: isAr
-                    ? `${foundation.onLeaveCount} عطلة · ${foundation.frozenCount} موقوف`
-                    : isEn
-                    ? `${foundation.onLeaveCount} on leave · ${foundation.frozenCount} paused`
-                    : `${foundation.onLeaveCount} en congé · ${foundation.frozenCount} gelé(s) · Virement le 28`,
-                }
-              : {
-                  label: isAr ? 'مؤشر الأداء العام' : isEn ? 'Operational Score' : 'Indice de Performance',
-                  badgePrefix: '',
-                  badgeCount: totalStaffCount,
-                  badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
-                  valuePrefix: '',
-                  valueCount: foundation.presentPercentage,
-                  valueSuffix: '%',
-                  caption: resolvedMetricLabel || (isAr ? 'مقيد للإدارة' : isEn ? 'Restricted payroll' : 'Paie restreinte'),
-                }
-          }
-        />
-        <ScreenPod>
+        <div className="flex flex-col gap-6 sm:gap-8">
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={categoryTitle}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'قاعدة الفريق النشطة' : isEn ? 'Active Staff Base' : 'Base active collaborateurs',
+              badgeText: `↗ ${activePct}% ${isAr ? 'نشط' : isEn ? 'active' : 'Actifs'}`,
+              count: foundation.activeCount,
+              tone: 'emerald',
+              isActive: foundation.statusFilter === 'active',
+              onToggle: () => foundation.setStatusFilter(foundation.statusFilter === 'active' ? 'all' : 'active'),
+              title: isAr ? 'تصفية النشطين' : isEn ? 'Filter active staff' : 'Filtrer les collaborateurs actifs',
+            }}
+            secondaryCard={{
+              label: isAr ? 'حضور اليوم' : isEn ? "Today's Attendance" : 'Pointage du Jour',
+              badgeText: `${isAr ? 'حاضرون' : isEn ? 'present' : 'présents'} · ${foundation.presentPercentage}%`,
+              count: foundation.todayPresentCount,
+              tone: 'terracotta',
+              isActive: foundation.statusFilter === 'on_leave',
+              onToggle: () => foundation.setStatusFilter(foundation.statusFilter === 'on_leave' ? 'all' : 'on_leave'),
+              title: isAr ? 'عرض الإجازات / الحضور' : isEn ? 'Filter staff on leave' : 'Voir congés / pointage',
+            }}
+            darkCard={
+              foundation.isOwnerViewer
+                ? {
+                    label: isAr ? 'الكتلة الأجرية الشهرية' : isEn ? 'Monthly Payroll Budget' : 'Masse Salariale Mensuelle',
+                    badgePrefix: '',
+                    badgeCount: totalStaffCount,
+                    badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
+                    valuePrefix: '',
+                    valueCount: foundation.totalMonthlyPayroll,
+                    valueSuffix: ` ${currency}`,
+                    formatValue: (n) => formatMoney(n, currency),
+                    caption: isAr
+                      ? `${foundation.onLeaveCount} عطلة · ${foundation.frozenCount} موقوف`
+                      : isEn
+                      ? `${foundation.onLeaveCount} on leave · ${foundation.frozenCount} paused`
+                      : `${foundation.onLeaveCount} en congé · ${foundation.frozenCount} gelé(s) · Virement le 28`,
+                  }
+                : {
+                    label: isAr ? 'مؤشر الأداء العام' : isEn ? 'Operational Score' : 'Indice de Performance',
+                    badgePrefix: '',
+                    badgeCount: totalStaffCount,
+                    badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
+                    valuePrefix: '',
+                    valueCount: foundation.presentPercentage,
+                    valueSuffix: '%',
+                    caption: resolvedMetricLabel || (isAr ? 'مقيد للإدارة' : isEn ? 'Restricted payroll' : 'Paie restreinte'),
+                  }
+            }
+          />
+        </ScreenHeaderKpisPortal>
+        <ScreenPod variant="plain">
           <StaffActionToolbar
             title={
               isAr
@@ -618,7 +627,7 @@ export const MembershipStaffView: React.FC<any> = () => {
       )}
 
       {displaySubTab === 'attendance' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <StaffAttendanceSubView
             staffList={foundation.facilityStaff}
             attendanceLogs={foundation.staffAttendanceLogs}
@@ -632,8 +641,8 @@ export const MembershipStaffView: React.FC<any> = () => {
       )}
 
       {displaySubTab === 'payroll' && (
-        <div className="space-y-6 pb-16">
-          <ScreenPod>
+        <div className="flex flex-col gap-6 pb-16">
+          <ScreenPod variant="plain">
             <StaffPayrollSubView
               staffList={foundation.facilityStaff}
               payrollRuns={foundation.staffPayrollRuns}
@@ -661,7 +670,7 @@ export const MembershipStaffView: React.FC<any> = () => {
       )}
 
       {displaySubTab === 'history' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <StaffHistorySubView
             staffList={foundation.facilityStaff}
             payrollRuns={foundation.staffPayrollRuns}
@@ -702,5 +711,6 @@ export const MembershipStaffView: React.FC<any> = () => {
         language={language}
       />
     </div>
+    </ScreenHeaderKpisSlotContext.Provider>
   );
 };

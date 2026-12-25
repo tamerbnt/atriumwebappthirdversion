@@ -39,7 +39,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -798,7 +800,8 @@ export const TradingCatalogView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('trading_catalog_title', 'Catalogue')}
@@ -832,7 +835,7 @@ export const TradingCatalogView: React.FC = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val as CatalogTab)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -859,44 +862,46 @@ export const TradingCatalogView: React.FC = () => {
           />
         }
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {(displayTab === 'products' || displayTab === 'services') && (
-          <ScreenKpiBanner
-            heading={isAr ? 'مؤشرات الكتالوج والهوامش' : isEn ? 'Catalog & Margin Metrics' : 'Indicateurs Catalogue & Marges'}
-            language={language}
-            primaryCard={{
-              label: isAr ? 'مواد وسلع المخزن' : 'Articles & Matériaux',
-              count: stats.productsCount,
-              badgeText: `${stats.productsCount} réf.`,
-              tone: 'terracotta',
-              title: `Prix de vente HT moyen: ${formatMoney(stats.avgSalePrice, businessCurrency)}`,
-              isActive: activeTab === 'products',
-              onToggle: () => setActiveTab('products'),
-            }}
-            secondaryCard={{
-              label: isAr ? 'الخدمات والاستشارات' : 'Prestations & Services',
-              count: stats.servicesCount,
-              badgeText: `Marge ${stats.avgMargin}%`,
-              tone: 'emerald',
-              title: `Marge commerciale brute: ${stats.avgMargin}%`,
-              isActive: activeTab === 'services',
-              onToggle: () => setActiveTab('services'),
-            }}
-            darkCard={{
-              label: isAr ? 'القيمة الإجمالية للكتالوج' : 'Valorisation Globale du Stock',
-              valueCount: stats.totalValuation,
-              valuePrefix: '',
-              formatValue: (v) => formatMoney(v, businessCurrency),
-              badgeCount: stats.totalSalesPotential,
-              badgePrefix: '',
-              formatBadgeValue: (v) => formatMoney(v, businessCurrency),
-              badgeSuffix: 'HT',
-              caption: isAr ? 'تكلفة المخزون الفعلية وإجمالي المبيعات المتوقعة' : "Coût d'Achat & Potentiel Vente HT",
-            }}
-          />
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={isAr ? 'مؤشرات الكتالوج والهوامش' : isEn ? 'Catalog & Margin Metrics' : 'Indicateurs Catalogue & Marges'}
+              language={language}
+              primaryCard={{
+                label: isAr ? 'مواد وسلع المخزن' : 'Articles & Matériaux',
+                count: stats.productsCount,
+                badgeText: `${stats.productsCount} réf.`,
+                tone: 'terracotta',
+                title: `Prix de vente HT moyen: ${formatMoney(stats.avgSalePrice, businessCurrency)}`,
+                isActive: activeTab === 'products',
+                onToggle: () => setActiveTab('products'),
+              }}
+              secondaryCard={{
+                label: isAr ? 'الخدمات والاستشارات' : 'Prestations & Services',
+                count: stats.servicesCount,
+                badgeText: `Marge ${stats.avgMargin}%`,
+                tone: 'emerald',
+                title: `Marge commerciale brute: ${stats.avgMargin}%`,
+                isActive: activeTab === 'services',
+                onToggle: () => setActiveTab('services'),
+              }}
+              darkCard={{
+                label: isAr ? 'القيمة الإجمالية للكتالوج' : 'Valorisation Globale du Stock',
+                valueCount: stats.totalValuation,
+                valuePrefix: '',
+                formatValue: (v) => formatMoney(v, businessCurrency),
+                badgeCount: stats.totalSalesPotential,
+                badgePrefix: '',
+                formatBadgeValue: (v) => formatMoney(v, businessCurrency),
+                badgeSuffix: 'HT',
+                caption: isAr ? 'تكلفة المخزون الفعلية وإجمالي المبيعات المتوقعة' : "Coût d'Achat & Potentiel Vente HT",
+              }}
+            />
+          </ScreenHeaderKpisPortal>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           {!perms.canManageCatalogue && (
             <div className="mb-3 px-3.5 py-2 rounded-[10px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 text-[12.5px] font-medium text-[var(--text-2)]">
               <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
@@ -905,7 +910,7 @@ export const TradingCatalogView: React.FC = () => {
           )}
 
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               displayTab === 'pricelists'
                 ? t('trading_catalog_pricelists_title', isAr ? 'قوائم الأسعار والخصومات' : isEn ? 'Tier Price Lists' : 'Grilles Tarifaires & Paliers')
                 : displayTab === 'products'
@@ -1817,5 +1822,6 @@ export const TradingCatalogView: React.FC = () => {
         </div>
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

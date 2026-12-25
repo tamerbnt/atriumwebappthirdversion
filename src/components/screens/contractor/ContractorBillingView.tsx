@@ -53,6 +53,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -878,12 +879,46 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={isAr ? 'الفواتير' : isEn ? 'Billings' : 'Décomptes'}
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr ? 'الوضعية المالية للمشروع' : 'Situation Financière & Retenues du Projet'
+        }
+        language={language}
+        primaryCard={{
+          label: isAr ? 'وضعيات مقبولة BET' : isEn ? 'BET Approved' : 'Approuvées BET',
+          badgeText: isAr ? 'مقبولة' : 'Validées',
+          count: betApprovedCount,
+          tone: 'terracotta',
+          isActive: billingStatus === 'bet',
+          onToggle: () => setBillingStatus((prev) => (prev === 'bet' ? 'all' : 'bet')),
+        }}
+        secondaryCard={{
+          label: isAr ? 'وضعيات مسددة' : isEn ? 'Paid Situations' : 'Situations Réglées',
+          badgeText: isAr ? 'مسددة' : 'Réglées',
+          count: paidCount,
+          tone: 'emerald',
+          isActive: billingStatus === 'paid',
+          onToggle: () => setBillingStatus((prev) => (prev === 'paid' ? 'all' : 'paid')),
+        }}
+        darkCard={{
+          label: isAr ? 'إجمالي الصافي المستحق' : isEn ? 'Net Situations TTC' : 'Net des Situations Travaux',
+          badgeCount: totalRetention,
+          badgePrefix: `Ret. ${defaultRetPct}% `,
+          badgeSuffix: ` ${businessCurrency}`,
+          formatBadgeValue: (v) => Math.round(v).toLocaleString(),
+          valueCount: totalNetPayable,
+          formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
+          caption: isAr ? `بعد خصم التسبيق واقتطاع الضمان (TVA ${defaultTvaPct}%)` : `Déduction avances & TVA ${defaultTvaPct}% incluse`,
+        }}
+      />
+        }
+        primaryAction={
             canEditBilling
               ? {
                   label: isAr ? 'كشف جديد (DGP)' : isEn ? 'New DGP' : 'Nouvelle Situation DGP',
@@ -964,38 +999,6 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
         )
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr ? 'الوضعية المالية للمشروع' : 'Situation Financière & Retenues du Projet'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'وضعيات مقبولة BET' : isEn ? 'BET Approved' : 'Approuvées BET',
-          badgeText: isAr ? 'مقبولة' : 'Validées',
-          count: betApprovedCount,
-          tone: 'terracotta',
-          isActive: billingStatus === 'bet',
-          onToggle: () => setBillingStatus((prev) => (prev === 'bet' ? 'all' : 'bet')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'وضعيات مسددة' : isEn ? 'Paid Situations' : 'Situations Réglées',
-          badgeText: isAr ? 'مسددة' : 'Réglées',
-          count: paidCount,
-          tone: 'emerald',
-          isActive: billingStatus === 'paid',
-          onToggle: () => setBillingStatus((prev) => (prev === 'paid' ? 'all' : 'paid')),
-        }}
-        darkCard={{
-          label: isAr ? 'إجمالي الصافي المستحق' : isEn ? 'Net Situations TTC' : 'Net des Situations Travaux',
-          badgeCount: totalRetention,
-          badgePrefix: `Ret. ${defaultRetPct}% `,
-          badgeSuffix: ` ${businessCurrency}`,
-          formatBadgeValue: (v) => Math.round(v).toLocaleString(),
-          valueCount: totalNetPayable,
-          formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
-          caption: isAr ? `بعد خصم التسبيق واقتطاع الضمان (TVA ${defaultTvaPct}%)` : `Déduction avances & TVA ${defaultTvaPct}% incluse`,
-        }}
-      />
 
       <div
         data-sq="ctl"
@@ -1037,7 +1040,7 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
       </div>
 
       {billingSection === 'subcontractors' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="p-4 space-y-4">
             <h2 className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'وضعيات المقاولين الفرعيين والضمان' : 'Situations Sous-traitants & Retenues de Garantie'}
@@ -1108,9 +1111,9 @@ export const ContractorBillingView: React.FC<ContractorBillingViewProps> = ({ em
       )}
 
       {billingSection === 'dgps' && (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'كشوف الحساب والوضعيات المالية (DGP)'
               : 'Décomptes Généraux & Situations de Travaux (DGP)'

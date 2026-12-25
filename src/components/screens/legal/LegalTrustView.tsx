@@ -62,7 +62,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -94,6 +96,9 @@ const extractStr = (v: unknown): string => {
   }
   return String(v ?? '');
 };
+
+const TrustKpisScope: React.FC<{ embedded?: boolean; children: React.ReactNode }> = ({ embedded, children }) =>
+  embedded ? <>{children}</> : <ScreenHeaderKpisScope>{children}</ScreenHeaderKpisScope>;
 
 export interface LegalTrustViewProps {
   embedded?: boolean;
@@ -1307,7 +1312,8 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
     ];
 
     return (
-      <div className="space-y-6 animate-in fade-in duration-200">
+      <TrustKpisScope embedded={embedded}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
         {!embedded ? (
           <ScreenHeaderBar
             icon={<Lock size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -1394,48 +1400,50 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
           </div>
         )}
 
-        <ScreenKpiBanner
-          heading={
-            isAr
-              ? 'مؤشرات حسابات الودائع والحراسة العقارية'
-              : 'Fonds Mandants & Prix de Vente Séquestrés'
-          }
-          language={language}
-          primaryCard={{
-            label: isAr ? 'إجمالي الودائع المودعة' : 'Total Fonds Consignés',
-            badgeText: isAr ? 'محرر ومفرج' : 'Libérés',
-            count: totalEscrowDeposited,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            isActive: escrowLockFilter === 'Released',
-            onToggle: () =>
-              setEscrowLockFilter((p) => (p === 'Released' ? 'All' : 'Released')),
-            tone: 'emerald',
-          }}
-          secondaryCard={{
-            label: isAr ? 'بانتظار الإشهار العقاري' : 'En Attente Publicité Foncière',
-            badgeText: isAr ? 'حساب مقفل' : 'verrouillés',
-            count: lockedEscrowsCount,
-            isActive: escrowLockFilter === 'Locked',
-            onToggle: () =>
-              setEscrowLockFilter((p) => (p === 'Locked' ? 'All' : 'Locked')),
-            tone: 'terracotta',
-          }}
-          darkCard={{
-            label: isAr ? 'الرصيد المحمي تحت الحراسة' : 'Solde Séquestre Actuel',
-            badgeCount: escrowAccounts.length,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'حساب' : 'mandats',
-            valueCount: totalEscrowBalance,
-            valuePrefix: '',
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            caption: isAr ? 'حساب مصرفي مخصص مستقل' : 'Sous-compte Trésor séparé',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'مؤشرات حسابات الودائع والحراسة العقارية'
+                : 'Fonds Mandants & Prix de Vente Séquestrés'
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'إجمالي الودائع المودعة' : 'Total Fonds Consignés',
+              badgeText: isAr ? 'محرر ومفرج' : 'Libérés',
+              count: totalEscrowDeposited,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              isActive: escrowLockFilter === 'Released',
+              onToggle: () =>
+                setEscrowLockFilter((p) => (p === 'Released' ? 'All' : 'Released')),
+              tone: 'emerald',
+            }}
+            secondaryCard={{
+              label: isAr ? 'بانتظار الإشهار العقاري' : 'En Attente Publicité Foncière',
+              badgeText: isAr ? 'حساب مقفل' : 'verrouillés',
+              count: lockedEscrowsCount,
+              isActive: escrowLockFilter === 'Locked',
+              onToggle: () =>
+                setEscrowLockFilter((p) => (p === 'Locked' ? 'All' : 'Locked')),
+              tone: 'terracotta',
+            }}
+            darkCard={{
+              label: isAr ? 'الرصيد المحمي تحت الحراسة' : 'Solde Séquestre Actuel',
+              badgeCount: escrowAccounts.length,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'حساب' : 'mandats',
+              valueCount: totalEscrowBalance,
+              valuePrefix: '',
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              caption: isAr ? 'حساب مصرفي مخصص مستقل' : 'Sous-compte Trésor séparé',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
 
         {isCarpaEnabled && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               isAr ? 'سجل حسابات الحراسة العقارية' : 'Registre des Comptes Séquestres Immobiliers'
             }
             liveRegionText={`${filteredEscrows.length}`}
@@ -1834,6 +1842,7 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
           pages={customPrintSheet?.pages || []}
         />
       </div>
+      </TrustKpisScope>
     );
   }
 
@@ -1991,7 +2000,8 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
     ];
 
     return (
-      <div className="space-y-6 animate-in fade-in duration-200">
+      <TrustKpisScope embedded={embedded}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
         {!embedded ? (
           <ScreenHeaderBar
             icon={<Scale size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -2019,7 +2029,7 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
         ) : null}
 
         {isPhase2_5Enabled() && (
-          <BeadTabs
+          <BeadTabs calm
             value={legalScfViewMode}
             onValueChange={(val) => setLegalScfViewMode(val as 'shared_scf' | 'cabinet_journal')}
             onTransitionSettle={scfTabTransition.notifySettled}
@@ -2066,48 +2076,50 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
         {isPhase2_5Enabled() && displayScfViewMode === 'shared_scf' ? (
           <ScfAccountingWorkspace sourceVerticalFilter="legal_accounting" compactHeader />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
-        <ScreenKpiBanner
-          heading={
-            isAr
-              ? 'المؤشرات المحاسبية وميزان المراجعة'
-              : 'Balance des Écritures & Conformité SCF'
-          }
-          language={language}
-          primaryCard={{
-            label: isAr ? 'إجمالي حركات المدين (Débit)' : 'Total Mouvements Débit',
-            badgeText: `${scfEntries.length} ${isAr ? 'قيد' : 'écritures'}`,
-            count: totalDebitAll,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            isActive: scfJournalFilter === 'VE',
-            onToggle: () => setScfJournalFilter((p) => (p === 'VE' ? 'ALL' : 'VE')),
-            tone: 'emerald',
-          }}
-          secondaryCard={{
-            label: isAr ? 'إجمالي حركات الدائن (Crédit)' : 'Total Mouvements Crédit',
-            badgeText: isLedgerBalanced ? `Δ = ${formatMoney(0, businessCurrency)}` : 'Écart',
-            count: totalCreditAll,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            isActive: scfJournalFilter === 'CA',
-            onToggle: () => setScfJournalFilter((p) => (p === 'CA' ? 'ALL' : 'CA')),
-            tone: 'terracotta',
-          }}
-          darkCard={{
-            label: isAr ? 'توازن النظام المحاسبي' : 'Statut Grand Livre SCF 07-11',
-            badgeCount: scfEntries.length,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'قيود' : 'validées',
-            valueCount: isLedgerBalanced ? 100 : 0,
-            valuePrefix: '',
-            valueSuffix: '%',
-            caption: isAr ? 'قيود مدققة ومطابقة' : 'Zéro écart de clôture',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'المؤشرات المحاسبية وميزان المراجعة'
+                : 'Balance des Écritures & Conformité SCF'
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'إجمالي حركات المدين (Débit)' : 'Total Mouvements Débit',
+              badgeText: `${scfEntries.length} ${isAr ? 'قيد' : 'écritures'}`,
+              count: totalDebitAll,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              isActive: scfJournalFilter === 'VE',
+              onToggle: () => setScfJournalFilter((p) => (p === 'VE' ? 'ALL' : 'VE')),
+              tone: 'emerald',
+            }}
+            secondaryCard={{
+              label: isAr ? 'إجمالي حركات الدائن (Crédit)' : 'Total Mouvements Crédit',
+              badgeText: isLedgerBalanced ? `Δ = ${formatMoney(0, businessCurrency)}` : 'Écart',
+              count: totalCreditAll,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              isActive: scfJournalFilter === 'CA',
+              onToggle: () => setScfJournalFilter((p) => (p === 'CA' ? 'ALL' : 'CA')),
+              tone: 'terracotta',
+            }}
+            darkCard={{
+              label: isAr ? 'توازن النظام المحاسبي' : 'Statut Grand Livre SCF 07-11',
+              badgeCount: scfEntries.length,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'قيود' : 'validées',
+              valueCount: isLedgerBalanced ? 100 : 0,
+              valuePrefix: '',
+              valueSuffix: '%',
+              caption: isAr ? 'قيود مدققة ومطابقة' : 'Zéro écart de clôture',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'سجل القيود المحاسبية' : 'Écritures Comptables SCF'}
+            ariaLabel={isAr ? 'سجل القيود المحاسبية' : 'Écritures Comptables SCF'}
             liveRegionText={`${filteredEntries.length}`}
             language={language}
             searchQuery={searchQuery}
@@ -2466,6 +2478,7 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
           onRecalculateDeadlines={recalculateDeadlinesByHolidays}
         />
       </div>
+      </TrustKpisScope>
     );
   }
 
@@ -2620,7 +2633,8 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
     ];
 
     return (
-      <div className="space-y-6 animate-in fade-in duration-200">
+      <TrustKpisScope embedded={embedded}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
         {!embedded ? (
           <ScreenHeaderBar
             icon={<CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -2666,45 +2680,47 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
           </div>
         ) : null}
 
-        <ScreenKpiBanner
-          heading={
-            isAr ? 'حالة الصندوق والسيولة النقدية' : 'Situation de Caisse & Droits de Timbre'
-          }
-          language={language}
-          primaryCard={{
-            label: isAr ? 'الرصيد النظري للصندوق' : 'Solde Théorique en Caisse',
-            badgeText: `${cashReceipts.length} ${isAr ? 'وصولات' : 'quittances'}`,
-            count: dailyClosure.theoreticalCashDzd || 0,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            tone: 'emerald',
-          }}
-          secondaryCard={{
-            label: isAr ? 'طابع المادة 317 المحصل' : 'Timbre Fiscal Art. 317 Collecté',
-            badgeText: isAr ? 'مصلحة الضرائب' : 'Recette Impôts',
-            count: dailyClosure.totalTimbreAccruedDzd || 0,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            tone: 'terracotta',
-          }}
-          darkCard={{
-            label: isAr ? 'مطابقة الجرد الفعلي' : 'Arrêté Physique',
-            badgeCount: cashReceipts.length,
-            badgePrefix: '',
-            badgeSuffix:
-              dailyClosure.status === 'balanced'
-                ? isAr
-                  ? 'مطابق'
-                  : 'Conforme'
-                : 'Écart',
-            valueCount: dailyClosure.actualPhysicalCashCountedDzd || 0,
-            valuePrefix: '',
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            caption: isAr ? 'مطابق تماماً بدون أي فارق' : `Écart = ${formatMoney(0, businessCurrency)} (Validé)`,
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr ? 'حالة الصندوق والسيولة النقدية' : 'Situation de Caisse & Droits de Timbre'
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'الرصيد النظري للصندوق' : 'Solde Théorique en Caisse',
+              badgeText: `${cashReceipts.length} ${isAr ? 'وصولات' : 'quittances'}`,
+              count: dailyClosure.theoreticalCashDzd || 0,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              tone: 'emerald',
+            }}
+            secondaryCard={{
+              label: isAr ? 'طابع المادة 317 المحصل' : 'Timbre Fiscal Art. 317 Collecté',
+              badgeText: isAr ? 'مصلحة الضرائب' : 'Recette Impôts',
+              count: dailyClosure.totalTimbreAccruedDzd || 0,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              tone: 'terracotta',
+            }}
+            darkCard={{
+              label: isAr ? 'مطابقة الجرد الفعلي' : 'Arrêté Physique',
+              badgeCount: cashReceipts.length,
+              badgePrefix: '',
+              badgeSuffix:
+                dailyClosure.status === 'balanced'
+                  ? isAr
+                    ? 'مطابق'
+                    : 'Conforme'
+                  : 'Écart',
+              valueCount: dailyClosure.actualPhysicalCashCountedDzd || 0,
+              valuePrefix: '',
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              caption: isAr ? 'مطابق تماماً بدون أي فارق' : `Écart = ${formatMoney(0, businessCurrency)} (Validé)`,
+            }}
+          />
+        </ScreenHeaderKpisPortal>
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               isAr ? 'سجل وصولات القبض النقدية' : 'Quittances de Caisse & Timbre Fiscal'
             }
             liveRegionText={`${filteredReceipts.length}`}
@@ -3034,6 +3050,7 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
           pages={customPrintSheet?.pages || []}
         />
       </div>
+      </TrustKpisScope>
     );
   }
 
@@ -3198,7 +3215,8 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
   ];
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <TrustKpisScope embedded={embedded}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -3285,46 +3303,48 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'إدارة أموال الموكلين والودائع القضائية'
-            : 'Comptabilité des Fonds Mandants & Diligences'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'أتعاب الدفاع والخدمات' : 'Honoraires & Diligences',
-          badgeText: `${matters.length} ${isAr ? 'قضية' : 'affaires'}`,
-          count: totalRetainers,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          isActive: carpaFilter === 'Settled',
-          onToggle: () => setCarpaFilter((p) => (p === 'Settled' ? 'All' : 'Settled')),
-          tone: 'emerald',
-        }}
-        secondaryCard={{
-          label: isAr ? 'قضايا مودعة تحت الحراسة' : 'Dossiers Sous Séquestre',
-          badgeText: isAr ? 'مراقبة نقابية' : 'CARPA actifs',
-          count: escrowedCount,
-          isActive: carpaFilter === 'WithEscrow',
-          onToggle: () => setCarpaFilter((p) => (p === 'WithEscrow' ? 'All' : 'WithEscrow')),
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: isAr ? 'إجمالي الودائع (Séquestre)' : 'Fonds Séquestre Protégés',
-          badgeCount: matters.length,
-          badgePrefix: '',
-          badgeSuffix: 'CARPA',
-          valueCount: totalTrust,
-          valuePrefix: '',
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          caption: isAr ? 'حسابات مصفاة ومدققة' : 'Comptes audités sous égide du barreau',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={
+            isAr
+              ? 'إدارة أموال الموكلين والودائع القضائية'
+              : 'Comptabilité des Fonds Mandants & Diligences'
+          }
+          language={language}
+          primaryCard={{
+            label: isAr ? 'أتعاب الدفاع والخدمات' : 'Honoraires & Diligences',
+            badgeText: `${matters.length} ${isAr ? 'قضية' : 'affaires'}`,
+            count: totalRetainers,
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            isActive: carpaFilter === 'Settled',
+            onToggle: () => setCarpaFilter((p) => (p === 'Settled' ? 'All' : 'Settled')),
+            tone: 'emerald',
+          }}
+          secondaryCard={{
+            label: isAr ? 'قضايا مودعة تحت الحراسة' : 'Dossiers Sous Séquestre',
+            badgeText: isAr ? 'مراقبة نقابية' : 'CARPA actifs',
+            count: escrowedCount,
+            isActive: carpaFilter === 'WithEscrow',
+            onToggle: () => setCarpaFilter((p) => (p === 'WithEscrow' ? 'All' : 'WithEscrow')),
+            tone: 'terracotta',
+          }}
+          darkCard={{
+            label: isAr ? 'إجمالي الودائع (Séquestre)' : 'Fonds Séquestre Protégés',
+            badgeCount: matters.length,
+            badgePrefix: '',
+            badgeSuffix: 'CARPA',
+            valueCount: totalTrust,
+            valuePrefix: '',
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            caption: isAr ? 'حسابات مصفاة ومدققة' : 'Comptes audités sous égide du barreau',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
       {isCarpaEnabled && (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'سجل الحسابات والودائع'
               : 'Relevé des Comptes Séquestres CARPA & Honoraires'
@@ -3688,5 +3708,6 @@ export const LegalTrustView: React.FC<LegalTrustViewProps> = ({ embedded = false
         pages={customPrintSheet?.pages || []}
       />
     </div>
+    </TrustKpisScope>
   );
 };

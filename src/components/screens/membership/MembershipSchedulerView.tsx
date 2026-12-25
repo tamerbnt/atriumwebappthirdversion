@@ -42,7 +42,7 @@ import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -724,7 +724,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-2">
         <div className="min-w-0 flex-1 max-w-full">
-          <BeadTabs
+          <BeadTabs calm
             variant="compact"
             value={String(selectedDay)}
             onValueChange={(v) => setSelectedDay(Number(v))}
@@ -864,10 +864,43 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
   }, [showClasses, showCourts, isAr, isEn, allScheduleEvents.length]);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <ScreenHeaderBar
         icon={<Calendar size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={resolveScreenTitle('membership_session', 'scheduler', language)}
+        kpis={
+          displaySectionMode !== 'courts' ? (
+            <ScreenKpisDropdownFromBanner
+              heading={isAr ? 'الطاقة الاستيعابية وجدول التمارين' : isEn ? 'Weekly Session Matrix' : 'Matrice des Séances & Occupation'}
+              language={language}
+              primaryCard={{
+                label: isAr ? 'الحصص المتاحة' : isEn ? 'Open Sessions' : 'Créneaux Ouverts',
+                badgeText: `↗ ${allScheduleEvents.length} total`,
+                count: openCount,
+                tone: 'emerald',
+                isActive: availabilityFilter === 'Open',
+                onToggle: () => setAvailabilityFilter((p) => (p === 'Open' ? 'All' : 'Open')),
+              }}
+              secondaryCard={{
+                label: isAr ? 'الحصص المكتملة' : isEn ? 'Full Capacity' : 'Séances Complètes',
+                badgeText: isAr ? 'مكتمل' : isEn ? 'full' : 'complètes',
+                count: fullCount,
+                tone: 'terracotta',
+                isActive: availabilityFilter === 'Full',
+                onToggle: () => setAvailabilityFilter((p) => (p === 'Full' ? 'All' : 'Full')),
+              }}
+              darkCard={{
+                label: t('schedule_enrolled_athletes', language),
+                badgePrefix: '',
+                badgeCount: allScheduleEvents.length,
+                badgeSuffix: 'sessions',
+                valuePrefix: '',
+                valueCount: totalEnrolled,
+                caption: `${t('schedule_peak_capacity', language)} · 12:00 - 18:30`,
+              }}
+            />
+          ) : undefined
+        }
         primaryAction={
           isReadOnlyAuditor || !showClasses || displaySectionMode !== 'classes'
             ? undefined
@@ -882,6 +915,7 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
 
       {sectionTabOptions.length > 1 && (
         <BeadTabs
+          calm
           value={schedulerSectionMode}
           onValueChange={(v) => setSchedulerSectionMode(v as 'classes' | 'courts')}
           onTransitionSettle={sectionTransition.notifySettled}
@@ -910,40 +944,10 @@ export const MembershipSchedulerView: React.FC = React.memo(() => {
       {displaySectionMode === 'courts' ? (
         <MembershipCourtsPanel language={language} />
       ) : (
-        <div className="space-y-6">
-          <ScreenKpiBanner
-            heading={isAr ? 'الطاقة الاستيعابية وجدول التمارين' : isEn ? 'Weekly Session Matrix' : 'Matrice des Séances & Occupation'}
-            language={language}
-            primaryCard={{
-              label: isAr ? 'الحصص المتاحة' : isEn ? 'Open Sessions' : 'Créneaux Ouverts',
-              badgeText: `↗ ${allScheduleEvents.length} total`,
-              count: openCount,
-              tone: 'emerald',
-              isActive: availabilityFilter === 'Open',
-              onToggle: () => setAvailabilityFilter((p) => (p === 'Open' ? 'All' : 'Open')),
-            }}
-            secondaryCard={{
-              label: isAr ? 'الحصص المكتملة' : isEn ? 'Full Capacity' : 'Séances Complètes',
-              badgeText: isAr ? 'مكتمل' : isEn ? 'full' : 'complètes',
-              count: fullCount,
-              tone: 'terracotta',
-              isActive: availabilityFilter === 'Full',
-              onToggle: () => setAvailabilityFilter((p) => (p === 'Full' ? 'All' : 'Full')),
-            }}
-            darkCard={{
-              label: t('schedule_enrolled_athletes', language),
-              badgePrefix: '',
-              badgeCount: allScheduleEvents.length,
-              badgeSuffix: 'sessions',
-              valuePrefix: '',
-              valueCount: totalEnrolled,
-              caption: `${t('schedule_peak_capacity', language)} · 12:00 - 18:30`,
-            }}
-          />
-
-          <ScreenPod>
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-          title={isAr ? 'قائمة الحصص والجلسات' : isEn ? 'Schedule Collection' : 'Planning des Séances'}
+          ariaLabel={isAr ? 'قائمة الحصص والجلسات' : isEn ? 'Schedule Collection' : 'Planning des Séances'}
           liveRegionText={`${sortedCollectionEvents.length} sessions`}
           language={language}
           searchQuery={searchQuery}

@@ -71,7 +71,9 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { useGuideEnsureTab } from '../../../guide/useGuideEnsureTab';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1370,7 +1372,8 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Calendar size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'اليومية' : isEn ? 'Site Log' : 'Journal'}
@@ -1434,7 +1437,7 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeSection}
         onValueChange={(v) => setActiveSection(v as typeof activeSection)}
         onTransitionSettle={sectionTransition.notifySettled}
@@ -1504,48 +1507,50 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
           />
         }
       >
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
           {(displaySection === 'logs' || displaySection === 'concrete' || displaySection === 'equipment') && (
-            <ScreenKpiBanner
-              heading={
-                isAr
-                  ? 'مؤشرات التواجد الميداني والأمان الفني'
-                  : 'Pointages Météo, Béton & Effectifs Chantier'
-              }
-              language={language}
-              primaryCard={{
-                label: isAr ? 'التقارير اليومية الموقعة' : 'Rapports Journaliers Signés',
-                badgeText: isAr ? 'محضر' : 'Journaux',
-                count: projectLogs.length,
-                tone: 'terracotta',
-                isActive: displaySection === 'logs',
-                onToggle: () => setActiveSection('logs'),
-              }}
-              secondaryCard={{
-                label: isAr ? 'صبات الخرسانة المقبولة CTC' : 'Coulées Béton & CTC (CBA 93)',
-                badgeText: isAr ? 'خرسانة' : 'Béton',
-                count: projectConcretePours.length,
-                tone: 'emerald',
-                isActive: displaySection === 'concrete',
-                onToggle: () => setActiveSection('concrete'),
-              }}
-              darkCard={{
-                label: isAr ? 'العتاد والعمالة المتوسطة' : 'Engins & Effectif Moyen',
-                badgeCount: avgHeadcount,
-                badgeSuffix: ' ouvriers/j',
-                valueCount: projectEquipmentLogs.length,
-                valueSuffix: ' engins',
-                caption:
-                  projectEquipmentLogs.filter((eq) => eq.hasOverconsumptionAlert).length > 0
-                    ? `${projectEquipmentLogs.filter((eq) => eq.hasOverconsumptionAlert).length} alerte(s) surconsommation gasoil`
-                    : 'Ratios consommation conformes',
-              }}
-            />
+            <ScreenHeaderKpisPortal>
+              <ScreenKpisDropdownFromBanner
+                heading={
+                  isAr
+                    ? 'مؤشرات التواجد الميداني والأمان الفني'
+                    : 'Pointages Météo, Béton & Effectifs Chantier'
+                }
+                language={language}
+                primaryCard={{
+                  label: isAr ? 'التقارير اليومية الموقعة' : 'Rapports Journaliers Signés',
+                  badgeText: isAr ? 'محضر' : 'Journaux',
+                  count: projectLogs.length,
+                  tone: 'terracotta',
+                  isActive: displaySection === 'logs',
+                  onToggle: () => setActiveSection('logs'),
+                }}
+                secondaryCard={{
+                  label: isAr ? 'صبات الخرسانة المقبولة CTC' : 'Coulées Béton & CTC (CBA 93)',
+                  badgeText: isAr ? 'خرسانة' : 'Béton',
+                  count: projectConcretePours.length,
+                  tone: 'emerald',
+                  isActive: displaySection === 'concrete',
+                  onToggle: () => setActiveSection('concrete'),
+                }}
+                darkCard={{
+                  label: isAr ? 'العتاد والعمالة المتوسطة' : 'Engins & Effectif Moyen',
+                  badgeCount: avgHeadcount,
+                  badgeSuffix: ' ouvriers/j',
+                  valueCount: projectEquipmentLogs.length,
+                  valueSuffix: ' engins',
+                  caption:
+                    projectEquipmentLogs.filter((eq) => eq.hasOverconsumptionAlert).length > 0
+                      ? `${projectEquipmentLogs.filter((eq) => eq.hasOverconsumptionAlert).length} alerte(s) surconsommation gasoil`
+                      : 'Ratios consommation conformes',
+                }}
+              />
+            </ScreenHeaderKpisPortal>
           )}
       {displaySection === 'logs' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               isAr ? 'محاضر الورشة اليومية' : 'Journaux & Attachements de Chantier'
             }
             liveRegionText={`${sortedLogs.length} ${isAr ? 'محضر' : 'rapports'}`}
@@ -1877,7 +1882,7 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
       )}
 
       {hasHseModule && displaySection === 'hse' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="p-4 space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="t-label font-semibold text-[var(--ink)]">
@@ -1917,7 +1922,7 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
       )}
 
       {displaySection === 'materials' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="p-4 space-y-4">
             <h2 className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'مخزون الورشة وطلبات التموين BSM' : 'Stock Matériaux Chantier & Bons de Réquisition'}
@@ -1981,7 +1986,7 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
       )}
 
       {hasCacobatphModule && displaySection === 'payroll' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="p-4 space-y-4">
             <h2 className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'نقاط الحضور وأجور العمال اليوميين' : 'Pointage & Paie des Ouvriers Journaliers (Chantier)'}
@@ -2024,9 +2029,9 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
       )}
 
       {displaySection === 'equipment' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               isAr
                 ? 'مراقبة العتاد الثقيل واستهلاك الوقود'
                 : 'Gestion du Parc Engins & Rapprochement Gasoil'
@@ -3240,5 +3245,6 @@ export const ContractorDailyLogsView: React.FC<any> = () => {
         }}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

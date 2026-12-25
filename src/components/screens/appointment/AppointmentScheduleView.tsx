@@ -61,7 +61,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -760,7 +762,8 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
   }
 
   return (
-    <div className="w-full space-y-6 animate-in fade-in duration-200 relative">
+    <ScreenHeaderKpisScope>
+    <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <ScreenHeaderBar
         icon={<Scissors size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('salon_schedule_title', language)}
@@ -811,7 +814,7 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={scheduleTab}
         onValueChange={(v) => setScheduleTab(v as 'appointments' | 'walkins' | 'hammam' | 'deposits')}
         onTransitionSettle={scheduleTabTransition.notifySettled}
@@ -903,41 +906,43 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
       ) : displayScheduleTab === 'hammam' && isHammamEnabled ? (
         <SalonHammamPanel />
       ) : (
-      <div className="space-y-6">
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات جدول المواعيد' : isEn ? 'Daily Chair Schedule' : 'Occupation des Postes & Recette Jour'}
-        language={language}
-        primaryCard={{
-          label: t('salon_kpi_total_bookings', language),
-          badgeText: `↗ ${stats.completed} terminés`,
-          count: stats.all,
-          tone: 'emerald',
-          isActive: statusFilter === 'Confirmed',
-          onToggle: () => setStatusFilter((p) => (p === 'Confirmed' ? 'All' : 'Confirmed')),
-        }}
-        secondaryCard={{
-          label: t('salon_kpi_in_chair', language),
-          badgeText: `/ ${salonStylists.length} postes`,
-          count: stats.inChair,
-          tone: 'terracotta',
-          isActive: statusFilter === 'InChair',
-          onToggle: () => setStatusFilter((p) => (p === 'InChair' ? 'All' : 'InChair')),
-        }}
-        darkCard={{
-          label: t('salon_kpi_est_revenue', language),
-          badgePrefix: '',
-          badgeCount: stats.completed,
-          badgeSuffix: ' clôturés',
-          valuePrefix: '',
-          valueCount: stats.revenue,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          caption: `${currentBranch?.name || 'Salon'} · ${selectedDate}`,
-        }}
-      />
+      <div className="flex flex-col gap-6 sm:gap-8">
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'مؤشرات جدول المواعيد' : isEn ? 'Daily Chair Schedule' : 'Occupation des Postes & Recette Jour'}
+          language={language}
+          primaryCard={{
+            label: t('salon_kpi_total_bookings', language),
+            badgeText: `↗ ${stats.completed} terminés`,
+            count: stats.all,
+            tone: 'emerald',
+            isActive: statusFilter === 'Confirmed',
+            onToggle: () => setStatusFilter((p) => (p === 'Confirmed' ? 'All' : 'Confirmed')),
+          }}
+          secondaryCard={{
+            label: t('salon_kpi_in_chair', language),
+            badgeText: `/ ${salonStylists.length} postes`,
+            count: stats.inChair,
+            tone: 'terracotta',
+            isActive: statusFilter === 'InChair',
+            onToggle: () => setStatusFilter((p) => (p === 'InChair' ? 'All' : 'InChair')),
+          }}
+          darkCard={{
+            label: t('salon_kpi_est_revenue', language),
+            badgePrefix: '',
+            badgeCount: stats.completed,
+            badgeSuffix: ' clôturés',
+            valuePrefix: '',
+            valueCount: stats.revenue,
+            formatValue: (n) => formatMoney(n, businessCurrency),
+            caption: `${currentBranch?.name || 'Salon'} · ${selectedDate}`,
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             viewMode === 'calendar'
               ? isAr ? 'مخطط كراسي المصففين' : 'Planning des Postes'
               : isAr ? 'سجل المواعيد' : 'Registre des Rendez-Vous'
@@ -1749,6 +1754,7 @@ export const AppointmentScheduleView: React.FC<AppointmentScheduleViewProps> = R
         })()}
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 });
 

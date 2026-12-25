@@ -23,6 +23,7 @@ export interface ActiveFilterChip {
 
 export interface ScreenCollectionToolbarProps {
   title?: string;
+  ariaLabel?: string;
   liveRegionText?: string;
   language?: string;
   searchQuery: string;
@@ -56,6 +57,7 @@ export interface ScreenCollectionToolbarProps {
 
 export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = React.memo(({
   title,
+  ariaLabel,
   liveRegionText,
   language = 'fr',
   searchQuery,
@@ -252,7 +254,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
           options={statusOptions}
           value={statusValue ?? String(statusOptions[0]?.value ?? '')}
           onValueChange={onStatusChange}
-          aria-label={statusAriaLabel || title}
+          aria-label={statusAriaLabel || ariaLabel || title}
         />
       </div>
     ) : null;

@@ -44,7 +44,9 @@ import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -748,7 +750,8 @@ export const TradingInventoryView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<Boxes size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('trading_inventory_title', 'Stocks')}
@@ -776,7 +779,7 @@ export const TradingInventoryView: React.FC = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={subTab}
         onValueChange={(val) => setSubTab(val as InventoryViewTab)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -803,54 +806,56 @@ export const TradingInventoryView: React.FC = () => {
           />
         }
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {(displayTab === 'stock_state' || displayTab === 'vouchers') && (
           <>
-            <ScreenKpiBanner
-              heading={isAr ? 'مؤشرات المخزون والمستودعات' : isEn ? 'Inventory Metrics' : 'Indicateurs Stocks & Dépôts'}
-              language={language}
-              primaryCard={{
-                label: isAr ? 'المقالات والوحدات المخزنة' : 'Références & Volume Réel',
-                count: metrics.totalUnits,
-                formatValue: (v) => `${v}${isAr ? ' وحدة' : ' u'}`,
-                badgeText: `${products.length} SKUs · ${metrics.lowStockCount} alerte`,
-                tone: metrics.lowStockCount > 0 ? 'terracotta' : 'emerald',
-                title:
-                  metrics.lowStockCount > 0
-                    ? `${metrics.lowStockCount} en rupture imminente`
-                    : 'Niveaux de stocks nominaux',
-                isActive: stockLevelFilter === 'low',
-                onToggle: () => {
-                  setSubTab('stock_state');
-                  setStockLevelFilter((v) => (v === 'low' ? 'all' : 'low'));
-                },
-              }}
-              secondaryCard={{
-                label: isAr ? 'المستودعات وسندات النقل' : 'Maillage & Mouvements',
-                count: metrics.vouchersCount,
-                badgeText: `${metrics.depotsCount} sites`,
-                tone: 'emerald',
-                title: "Bons d'entrée, sortie et transferts",
-                isActive: subTab === 'vouchers',
-                onToggle: () => setSubTab((prev) => (prev === 'vouchers' ? 'stock_state' : 'vouchers')),
-              }}
-              darkCard={{
-                label: isAr ? 'إجمالي قيمة المخزون الحالية' : 'Valorisation Totale du Stock',
-                valueCount: metrics.totalValuation,
-                valuePrefix: '',
-                formatValue: (v) => formatMoney(v, businessCurrency),
-                badgeCount: metrics.depotsCount,
-                badgePrefix: '',
-                badgeSuffix: 'Dépôts',
-                caption: 'Coût PMP (HT) — Actif circulant multi-dépôts',
-              }}
-            />
+            <ScreenHeaderKpisPortal>
+              <ScreenKpisDropdownFromBanner
+                heading={isAr ? 'مؤشرات المخزون والمستودعات' : isEn ? 'Inventory Metrics' : 'Indicateurs Stocks & Dépôts'}
+                language={language}
+                primaryCard={{
+                  label: isAr ? 'المقالات والوحدات المخزنة' : 'Références & Volume Réel',
+                  count: metrics.totalUnits,
+                  formatValue: (v) => `${v}${isAr ? ' وحدة' : ' u'}`,
+                  badgeText: `${products.length} SKUs · ${metrics.lowStockCount} alerte`,
+                  tone: metrics.lowStockCount > 0 ? 'terracotta' : 'emerald',
+                  title:
+                    metrics.lowStockCount > 0
+                      ? `${metrics.lowStockCount} en rupture imminente`
+                      : 'Niveaux de stocks nominaux',
+                  isActive: stockLevelFilter === 'low',
+                  onToggle: () => {
+                    setSubTab('stock_state');
+                    setStockLevelFilter((v) => (v === 'low' ? 'all' : 'low'));
+                  },
+                }}
+                secondaryCard={{
+                  label: isAr ? 'المستودعات وسندات النقل' : 'Maillage & Mouvements',
+                  count: metrics.vouchersCount,
+                  badgeText: `${metrics.depotsCount} sites`,
+                  tone: 'emerald',
+                  title: "Bons d'entrée, sortie et transferts",
+                  isActive: subTab === 'vouchers',
+                  onToggle: () => setSubTab((prev) => (prev === 'vouchers' ? 'stock_state' : 'vouchers')),
+                }}
+                darkCard={{
+                  label: isAr ? 'إجمالي قيمة المخزون الحالية' : 'Valorisation Totale du Stock',
+                  valueCount: metrics.totalValuation,
+                  valuePrefix: '',
+                  formatValue: (v) => formatMoney(v, businessCurrency),
+                  badgeCount: metrics.depotsCount,
+                  badgePrefix: '',
+                  badgeSuffix: 'Dépôts',
+                  caption: 'Coût PMP (HT) — Actif circulant multi-dépôts',
+                }}
+              />
+            </ScreenHeaderKpisPortal>
           </>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               displayTab === 'stock_state'
                 ? t('trading_inventory_tab_state', 'État des Stocks')
                 : displayTab === 'vouchers'
@@ -1517,5 +1522,6 @@ export const TradingInventoryView: React.FC = () => {
         targets={barcodePrintTargets || undefined}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

@@ -258,7 +258,7 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
             </div>
             <button type="button" onClick={onClose} aria-label="Fermer" data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 flex items-center justify-center text-[var(--atr-ink-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"><X size={16} strokeWidth={2} aria-hidden="true" /></button>
           </div>
-          <BeadTabs
+          <BeadTabs calm
             variant="compact"
             value={activeTab}
             onValueChange={setActiveTab}

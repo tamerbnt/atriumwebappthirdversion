@@ -408,6 +408,7 @@ export const ScfAccountingWorkspace: React.FC<ScfAccountingWorkspaceProps> = ({
         {/* Sub-tab Strip */}
         <div className="pt-2">
           <BeadTabs
+            calm
             value={activeTab}
             onValueChange={handleTabChange}
             onTabHover={handleTabHover}

@@ -583,7 +583,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
     'm-0 mb-2.5 text-[13px] font-semibold leading-[1.3] tracking-[-0.01em] rtl:tracking-normal normal-case text-[var(--muted)]';
 
   return (
-    <div data-testid="customer-360-panel" className="space-y-6 select-text">
+    <div data-testid="customer-360-panel" className="flex flex-col gap-6 sm:gap-8 select-text">
       {/* Duplicate Detection Banner */}
       {duplicates.length > 0 && (
         <div
@@ -1164,7 +1164,7 @@ export const Customer360Panel: React.FC<Customer360PanelProps> = ({
 
       {/* Sub-navigation */}
       <div className="pt-1 space-y-4">
-        <BeadTabs
+        <BeadTabs calm
           variant="compact"
           value={subView}
           onValueChange={handleSubTabChange}

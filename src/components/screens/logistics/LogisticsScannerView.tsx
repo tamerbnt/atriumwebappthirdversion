@@ -47,7 +47,9 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -759,7 +761,8 @@ export const LogisticsScannerView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<ScanLine size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الماسح' : 'Scanner'}
@@ -770,7 +773,7 @@ export const LogisticsScannerView: React.FC = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={scanMode}
         onValueChange={(v) => setScanMode(v as 'Bagging' | 'Intake' | 'Unbagging')}
         onTransitionSettle={scanModeTransition.notifySettled}
@@ -787,39 +790,41 @@ export const LogisticsScannerView: React.FC = () => {
         revealKey={scanModeTransition.revealKey}
         skeleton={<VerticalTabSkeleton preset="scanner_intake" />}
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
       {displayScanMode === 'Bagging' && (
-        <ScreenKpiBanner
-          heading={isAr ? 'مؤشرات الفرز والأكياس' : isEn ? 'Hub Sorting & Bags Overview' : 'Indicateurs Tri Quai & Sacs-Navette'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'طرود مفرزة' : isEn ? 'Sorted Shipments' : 'Colis Triés Quai',
-            badgeText: isAr ? 'مفرز' : isEn ? 'Sorted' : 'Triés',
-            count: shipments.filter((s) => s.status === 'Sorted').length,
-            tone: 'emerald',
-            isActive: statusFilter === 'Sorted',
-            onToggle: () => setStatusFilter((prev) => (prev === 'Sorted' ? 'All' : 'Sorted')),
-          }}
-          secondaryCard={{
-            label: isAr ? 'طرود قيد الانتظار' : isEn ? 'Pending Hub Intake' : 'En Attente de Tri',
-            badgeText: isAr ? 'بالمستودع' : isEn ? 'At Hub' : 'Au Hub',
-            count: shipments.filter((s) => s.status === 'ReceivedAtHub').length,
-            tone: 'terracotta',
-            isActive: statusFilter === 'ReceivedAtHub',
-            onToggle: () => setStatusFilter((prev) => (prev === 'ReceivedAtHub' ? 'All' : 'ReceivedAtHub')),
-          }}
-          darkCard={{
-            label: isAr ? 'الأكياس المختومة' : isEn ? 'Sealed Bags' : 'Sacs-Navette Scellés',
-            badgeCount: activeBag ? Math.round(activeBag.totalWeightKg) : 0,
-            badgeSuffix: ' kg',
-            valueCount: bags.filter((b) => b.status === 'Sealed').length,
-            formatValue: (v) => `${Math.round(v)} / ${bags.length}`,
-            caption: isAr ? 'نسبة إحكام الأكياس الأمنية' : isEn ? 'Sealed shuttle bags ratio' : 'Scellés de sécurité apposés',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'مؤشرات الفرز والأكياس' : isEn ? 'Hub Sorting & Bags Overview' : 'Indicateurs Tri Quai & Sacs-Navette'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'طرود مفرزة' : isEn ? 'Sorted Shipments' : 'Colis Triés Quai',
+              badgeText: isAr ? 'مفرز' : isEn ? 'Sorted' : 'Triés',
+              count: shipments.filter((s) => s.status === 'Sorted').length,
+              tone: 'emerald',
+              isActive: statusFilter === 'Sorted',
+              onToggle: () => setStatusFilter((prev) => (prev === 'Sorted' ? 'All' : 'Sorted')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'طرود قيد الانتظار' : isEn ? 'Pending Hub Intake' : 'En Attente de Tri',
+              badgeText: isAr ? 'بالمستودع' : isEn ? 'At Hub' : 'Au Hub',
+              count: shipments.filter((s) => s.status === 'ReceivedAtHub').length,
+              tone: 'terracotta',
+              isActive: statusFilter === 'ReceivedAtHub',
+              onToggle: () => setStatusFilter((prev) => (prev === 'ReceivedAtHub' ? 'All' : 'ReceivedAtHub')),
+            }}
+            darkCard={{
+              label: isAr ? 'الأكياس المختومة' : isEn ? 'Sealed Bags' : 'Sacs-Navette Scellés',
+              badgeCount: activeBag ? Math.round(activeBag.totalWeightKg) : 0,
+              badgeSuffix: ' kg',
+              valueCount: bags.filter((b) => b.status === 'Sealed').length,
+              formatValue: (v) => `${Math.round(v)} / ${bags.length}`,
+              caption: isAr ? 'نسبة إحكام الأكياس الأمنية' : isEn ? 'Sealed shuttle bags ratio' : 'Scellés de sécurité apposés',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           {displayScanMode === 'Bagging' && activeBag && (
             <div className="sq-elev-card">
@@ -952,7 +957,7 @@ export const LogisticsScannerView: React.FC = () => {
       </ScreenPod>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="t-small font-semibold text-[var(--ink)]">
@@ -1011,9 +1016,9 @@ export const LogisticsScannerView: React.FC = () => {
         </ScreenPod>
 
         <div className="lg:col-span-2">
-          <ScreenPod>
+          <ScreenPod variant="plain">
             <ScreenCollectionToolbar
-              title={isAr ? 'طرود رصيف الفرز' : isEn ? 'Dock Shipments' : 'Colis au Quai de Tri'}
+              ariaLabel={isAr ? 'طرود رصيف الفرز' : isEn ? 'Dock Shipments' : 'Colis au Quai de Tri'}
               liveRegionText={`${sortedShipments.length} ${isAr ? 'طرد' : isEn ? 'items' : 'colis'}`}
               language={language}
               searchQuery={searchQuery}
@@ -1394,5 +1399,6 @@ export const LogisticsScannerView: React.FC = () => {
         />
       )}
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

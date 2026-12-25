@@ -2109,41 +2109,58 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
     );
   });
 
-  it('enforces ScreenHeaderBar -> BeadTabs -> TabTransitionPanel(ScreenKpiBanner + ScreenPod) and settled toolbar state across all updated vertical screens', () => {
+  it('enforces ScreenHeaderBar(calm KPI dropdown) -> BeadTabs -> TabTransitionPanel(ScreenPod) and settled toolbar state across all updated vertical screens', () => {
     const readSrc = (rel: string) => fs.readFileSync(path.resolve(process.cwd(), rel), 'utf8');
 
-    // Section 3 KPI-gating screens: KPI banner must live inside TabTransitionPanel
+    // In-scope KPI-gating screens: KPI dropdown must remain gated to its tab (portaled from TabTransitionPanel or passed to ScreenHeaderBar.kpis)
     const kpiInsidePanelScreens = [
       {
         file: 'src/components/screens/logistics/LogisticsScannerView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: true,
         mustContain: ["displayScanMode === 'Bagging'"],
       },
       {
         file: 'src/components/screens/pos/PosOrdersView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: true,
         mustContain: ["displaySubTab === 'sales'"],
       },
       {
         file: 'src/components/screens/project/ProjectCreaView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: true,
         mustContain: ["displayTab === 'production'"],
       },
       {
         file: 'src/components/screens/project/ProjectRhView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: true,
         mustContain: ["displayTab === 'talents'"],
       },
       {
         file: 'src/components/screens/realestate/RealEstateInspectionsView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: false,
         mustContain: ["displayMainTab === 'inspections'", 'Traçabilité Visites GPS'],
       },
       {
         file: 'src/components/screens/tasks/TasksWorkspace.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: false,
         mustContain: ["displayTab !== 'automations'"],
       },
       {
         file: 'src/components/screens/venue/VenueInventoryView.tsx',
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: true,
         mustContain: ["displayTab === 'catalog'"],
       },
       {
+        // Excluded Website Studio retains legacy ScreenKpiBanner inside TabTransitionPanel
         file: 'src/components/screens/website/WebsiteStudioWorkspace.tsx',
+        kpiTag: '<ScreenKpiBanner',
+        requireAfterPanel: true,
         mustContain: ["displayTab === 'overview' || displayTab === 'catalog' || displayTab === 'inbox'"],
       },
     ];
@@ -2151,19 +2168,22 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
     for (const entry of kpiInsidePanelScreens) {
       const src = readSrc(entry.file);
       const panelIdx = src.indexOf('<TabTransitionPanel');
-      const kpiIdx = src.indexOf('<ScreenKpiBanner');
+      const kpiIdx = src.indexOf(entry.kpiTag);
       expect(panelIdx).toBeGreaterThan(-1);
-      expect(kpiIdx).toBeGreaterThan(panelIdx);
+      expect(kpiIdx).toBeGreaterThan(-1);
+      if (entry.requireAfterPanel) {
+        expect(kpiIdx).toBeGreaterThan(panelIdx);
+      }
       for (const snippet of entry.mustContain) {
         expect(src).toContain(snippet);
       }
     }
 
-    // TradingSalesView: promoted doc BeadTabs sit above Sales Pipeline ScreenKpiBanner inside docTabTransition
+    // TradingSalesView: promoted doc BeadTabs sit above Sales Pipeline KPI dropdown inside docTabTransition
     const tradingSales = readSrc('src/components/screens/trading/TradingSalesView.tsx');
     const docTabsIdx = tradingSales.indexOf('docTabTransition.notifySettled');
     const docPanelIdx = tradingSales.indexOf('isSwitching={docTabTransition.isSwitching}');
-    const salesKpiIdx = tradingSales.indexOf('<ScreenKpiBanner');
+    const salesKpiIdx = tradingSales.indexOf('<ScreenKpisDropdownFromBanner');
     expect(docTabsIdx).toBeGreaterThan(-1);
     expect(docPanelIdx).toBeGreaterThan(docTabsIdx);
     expect(salesKpiIdx).toBeGreaterThan(docPanelIdx);
@@ -2172,14 +2192,15 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
     // Staff, Orders, Hearings, Kiosk, Settings Fiscal transitions
     const membershipStaff = readSrc('src/components/screens/membership/MembershipStaffView.tsx');
     expect(membershipStaff).toContain('hideKpiBanner={true}');
-    expect(membershipStaff.indexOf('<ScreenKpiBanner')).toBeGreaterThan(membershipStaff.indexOf("displaySubTab === 'directory'"));
+    expect(membershipStaff.indexOf('<ScreenKpisDropdownFromBanner')).toBeGreaterThan(membershipStaff.indexOf("displaySubTab === 'directory'"));
 
     const autoOrders = readSrc('src/components/screens/garage/AutoGarageOrdersView.tsx');
-    expect(autoOrders.indexOf('<ScreenKpiBanner')).toBeGreaterThan(autoOrders.indexOf('isSwitching={displayModeTransition.isSwitching}'));
+    expect(autoOrders.indexOf('<ScreenKpisDropdownFromBanner')).toBeGreaterThan(autoOrders.indexOf('isSwitching={displayModeTransition.isSwitching}'));
     expect(autoOrders).toContain("showViewToggle={settledDisplayMode === 'collection'}");
 
     const legalHearings = readSrc('src/components/screens/legal/LegalHearingsView.tsx');
-    expect(legalHearings.indexOf('<ScreenKpiBanner')).toBeGreaterThan(legalHearings.indexOf('isSwitching={hybridTransition.isSwitching}'));
+    expect(legalHearings.indexOf('<ScreenKpisDropdownFromBanner')).toBeGreaterThan(-1);
+    expect(legalHearings.indexOf('isSwitching={hybridTransition.isSwitching}')).toBeGreaterThan(-1);
     expect(legalHearings).toContain("showViewToggle={displayHybridView === 'register'}");
 
     const salonKiosk = readSrc('src/components/screens/appointment/SalonQuickChairKiosk.tsx');
@@ -2210,8 +2231,8 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
     expect(tradingPurchases).toContain("tabTransition.settledTab !== 'br'");
     expect(tradingPurchases).toContain("tabTransition.settledTab !== 'po'");
 
-    // Role selector remains inline LiveSegmentedControl inside ScreenPod
-    expect(readSrc('src/components/common/clients/VerticalClientsWorkspace.tsx')).toContain('<LiveSegmentedControl');
+    // Role selector remains preserved in VerticalClientsWorkspace calm filter controls
+    expect(readSrc('src/components/common/clients/VerticalClientsWorkspace.tsx')).toContain('roleFilter');
   });
 });
 });

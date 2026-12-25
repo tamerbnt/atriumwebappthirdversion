@@ -41,7 +41,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1002,7 +1004,8 @@ export const LegalMattersView: React.FC<LegalMattersViewProps> = ({ initialTab }
   });
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={isNotary ? <BookOpen size={20} strokeWidth={1.8} aria-hidden="true" /> : <Scale size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={headerTitle}
@@ -1031,7 +1034,7 @@ export const LegalMattersView: React.FC<LegalMattersViewProps> = ({ initialTab }
       />
 
       {canViewEscrowTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={workspaceTab}
           onValueChange={(val) => setWorkspaceTab(val as 'matters' | 'escrow')}
           onTransitionSettle={workspaceTransition.notifySettled}
@@ -1064,77 +1067,81 @@ export const LegalMattersView: React.FC<LegalMattersViewProps> = ({ initialTab }
         {settledWorkspaceTab === 'escrow' && canViewEscrowTab ? (
           <LegalTrustView embedded />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
       {isNotary ? (
-        <ScreenKpiBanner
-          heading={isAr ? 'مؤشرات الفهرس التوثيقي' : 'Indicateurs du Répertoire Notarial'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'عقود مشهرة بالمحافظة' : 'Actes Publiés Conservation',
-            badgeText: isAr ? 'مشهر رسمياً' : 'Publiés CF',
-            count: publishedDeedsCount,
-            isActive: kpiStatusFilter === 'Published',
-            onToggle: () =>
-              setKpiStatusFilter((prev) => (prev === 'Published' ? 'All' : 'Published')),
-            tone: 'emerald',
-          }}
-          secondaryCard={{
-            label: isAr ? 'بانتظار الإشهار والتسجيل' : 'En Attente Publication',
-            badgeText: isAr ? 'قيد الإجراء' : 'en cours',
-            count: pendingDeedsCount,
-            isActive: kpiStatusFilter === 'Pending',
-            onToggle: () => setKpiStatusFilter((prev) => (prev === 'Pending' ? 'All' : 'Pending')),
-            tone: 'terracotta',
-          }}
-          darkCard={{
-            label: isAr ? 'أتعاب التوثيق (مرسوم 08-243)' : 'Honoraires Décret 08-243',
-            badgeCount: notaryDeeds.length,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'عقد' : 'actes',
-            valueCount: totalNotaryHonoraires,
-            valuePrefix: '',
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            caption: isAr ? 'إجمالي التعريفة الصافية (HT)' : 'Total honoraires HT répertoriés',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'مؤشرات الفهرس التوثيقي' : 'Indicateurs du Répertoire Notarial'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'عقود مشهرة بالمحافظة' : 'Actes Publiés Conservation',
+              badgeText: isAr ? 'مشهر رسمياً' : 'Publiés CF',
+              count: publishedDeedsCount,
+              isActive: kpiStatusFilter === 'Published',
+              onToggle: () =>
+                setKpiStatusFilter((prev) => (prev === 'Published' ? 'All' : 'Published')),
+              tone: 'emerald',
+            }}
+            secondaryCard={{
+              label: isAr ? 'بانتظار الإشهار والتسجيل' : 'En Attente Publication',
+              badgeText: isAr ? 'قيد الإجراء' : 'en cours',
+              count: pendingDeedsCount,
+              isActive: kpiStatusFilter === 'Pending',
+              onToggle: () => setKpiStatusFilter((prev) => (prev === 'Pending' ? 'All' : 'Pending')),
+              tone: 'terracotta',
+            }}
+            darkCard={{
+              label: isAr ? 'أتعاب التوثيق (مرسوم 08-243)' : 'Honoraires Décret 08-243',
+              badgeCount: notaryDeeds.length,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'عقد' : 'actes',
+              valueCount: totalNotaryHonoraires,
+              valuePrefix: '',
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              caption: isAr ? 'إجمالي التعريفة الصافية (HT)' : 'Total honoraires HT répertoriés',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       ) : (
-        <ScreenKpiBanner
-          heading={isAr ? 'مؤشرات ملفات المكتب' : 'Portefeuille Contentieux & CARPA'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'قضايا جارية' : 'Dossiers Actifs',
-            badgeText: isAr ? 'قيد المتابعة' : 'En cours',
-            count: activeMattersCount,
-            isActive: kpiStatusFilter === 'Active',
-            onToggle: () => setKpiStatusFilter((prev) => (prev === 'Active' ? 'All' : 'Active')),
-            tone: 'emerald',
-          }}
-          secondaryCard={{
-            label: isAr ? 'قضايا في انتظار الجلسة' : "En Attente d'Audience",
-            badgeText: isAr ? 'مبرمجة' : 'fixées',
-            count: pendingHearingCount,
-            isActive: kpiStatusFilter === 'PendingHearing',
-            onToggle: () =>
-              setKpiStatusFilter((prev) => (prev === 'PendingHearing' ? 'All' : 'PendingHearing')),
-            tone: 'terracotta',
-          }}
-          darkCard={{
-            label: isAr ? 'رصيد حساب الحراسة CARPA' : 'Fonds Séquestres CARPA',
-            badgeCount: roleScopedMatters.length,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'ملفات' : 'dossiers',
-            valueCount: totalCarpaTrust,
-            valuePrefix: '',
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            caption: isAr ? 'ودائع الموكلين المضمونة' : 'Fonds mandants sous séquestre',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'مؤشرات ملفات المكتب' : 'Portefeuille Contentieux & CARPA'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'قضايا جارية' : 'Dossiers Actifs',
+              badgeText: isAr ? 'قيد المتابعة' : 'En cours',
+              count: activeMattersCount,
+              isActive: kpiStatusFilter === 'Active',
+              onToggle: () => setKpiStatusFilter((prev) => (prev === 'Active' ? 'All' : 'Active')),
+              tone: 'emerald',
+            }}
+            secondaryCard={{
+              label: isAr ? 'قضايا في انتظار الجلسة' : "En Attente d'Audience",
+              badgeText: isAr ? 'مبرمجة' : 'fixées',
+              count: pendingHearingCount,
+              isActive: kpiStatusFilter === 'PendingHearing',
+              onToggle: () =>
+                setKpiStatusFilter((prev) => (prev === 'PendingHearing' ? 'All' : 'PendingHearing')),
+              tone: 'terracotta',
+            }}
+            darkCard={{
+              label: isAr ? 'رصيد حساب الحراسة CARPA' : 'Fonds Séquestres CARPA',
+              badgeCount: roleScopedMatters.length,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'ملفات' : 'dossiers',
+              valueCount: totalCarpaTrust,
+              valuePrefix: '',
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              caption: isAr ? 'ودائع الموكلين المضمونة' : 'Fonds mandants sous séquestre',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isNotary
               ? isAr
                 ? 'سجل العقود الرسمية'
@@ -1865,5 +1872,6 @@ export const LegalMattersView: React.FC<LegalMattersViewProps> = ({ initialTab }
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

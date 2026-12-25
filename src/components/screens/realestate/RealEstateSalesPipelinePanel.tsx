@@ -46,6 +46,8 @@ import {
   KineticFilterSection,
   KineticModalShell,
   ScreenCollectionToolbar,
+  ScreenHeaderPrimaryActionPortal,
+  ScreenHeaderPrimaryActionButton,
   ScreenPod,
   buildBranchesByIdMap,
   downloadCsvSafe,
@@ -610,9 +612,9 @@ export const RealEstateSalesPipelinePanel: React.FC<RealEstateSalesPipelinePanel
         </div>
       </div>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={L('Sales Closing Pipeline', 'Pipeline Ventes & Étapes Notariales', 'مسار صفقات البيع والتوثيق')}
+          ariaLabel={L('Sales Closing Pipeline', 'Pipeline Ventes & Étapes Notariales', 'مسار صفقات البيع والتوثيق')}
           liveRegionText={`${filteredDeals.length} ${L('deals', 'dossiers', 'ملفات')}`}
           language={language}
           searchQuery={searchQuery}
@@ -633,25 +635,20 @@ export const RealEstateSalesPipelinePanel: React.FC<RealEstateSalesPipelinePanel
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'list' ? 'list' : 'grid')}
           onExport={handleExportDealsCsv}
-          extraTrailingControls={
-            !isReadOnlyAuditor ? (
-              <button
-                type="button"
-                data-no-liquid="true"
-                data-sq="ctl"
-                data-sq-border="none"
-                onClick={() => setIsNewModalOpen(true)}
-                className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--pri)] text-[var(--on-pri)] inline-flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shrink-0"
-                title={L('New Sale Deal', 'Nouveau Dossier Vente', 'صفقة بيع جديدة')}
-                aria-label={L('New Sale Deal', 'Nouveau Dossier Vente', 'صفقة بيع جديدة')}
-              >
-                <Plus size={16} strokeWidth={2} aria-hidden="true" />
-              </button>
-            ) : undefined
-          }
           activeChips={activeChips}
           onResetAllFilters={resetAllFilters}
         />
+
+        {!isReadOnlyAuditor && (
+          <ScreenHeaderPrimaryActionPortal>
+            <ScreenHeaderPrimaryActionButton
+              label={L('New Sale Deal', 'Nouveau Dossier Vente', 'صفقة بيع جديدة')}
+              onClick={() => setIsNewModalOpen(true)}
+              icon={<Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
+              dataAction="re-sale-deal"
+            />
+          </ScreenHeaderPrimaryActionPortal>
+        )}
 
         <div className="pt-4">
           {filteredDeals.length === 0 ? (

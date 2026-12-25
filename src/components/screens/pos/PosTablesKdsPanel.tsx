@@ -156,7 +156,7 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
   return (
     <div className="space-y-5" dir={isRtl ? 'rtl' : 'ltr'}>
       {/* Floor Tables Map */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><UtensilsCrossed size={20} strokeWidth={1.8} aria-hidden="true" /></span>
@@ -264,7 +264,7 @@ export const PosTablesKdsPanel: React.FC<PosTablesKdsPanelProps> = ({
       </ScreenPod>
 
       {/* Kitchen Display Queue (KDS) */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ChefHat size={20} strokeWidth={1.8} aria-hidden="true" /></span>

@@ -50,6 +50,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -683,12 +684,44 @@ export const ManufacturingQcView: React.FC<ManufacturingQcViewProps> = ({ embedd
   const activeBranchInfo = activeOrder ? resolveRecordBranch(activeOrder, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={isAr ? 'الجودة' : isEn ? 'Quality' : 'Qualité'}
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={isAr ? 'مؤشرات المطابقة ونسب الفاقد' : 'Indicateurs de Conformité & Maîtrise des Rebuts'}
+        language={language}
+        primaryCard={{
+          label: isAr ? 'دفعات مطابقة ومحَرّرة' : 'Lots Libérés Conformes',
+          badgeText: isAr ? 'مطابق ISO 9001' : 'AQL Validé',
+          count: releasedCount,
+          tone: 'emerald',
+          isActive: qcStatusFilter === 'libere',
+          onToggle: () => setQcStatusFilter((prev) => (prev === 'libere' ? 'All' : 'libere')),
+        }}
+        secondaryCard={{
+          label: isAr ? 'دفعات قيد الفحص / الحجر' : 'Lots En Contrôle / Attente',
+          badgeText: isAr ? 'فحص مخبري' : 'En contrôle',
+          count: pendingCount,
+          tone: 'terracotta',
+          isActive: qcStatusFilter === 'quarantaine',
+          onToggle: () => setQcStatusFilter((prev) => (prev === 'quarantaine' ? 'All' : 'quarantaine')),
+        }}
+        darkCard={{
+          label: isAr ? 'معدل المطابقة ونسبة الفاقد (1.2%)' : 'Conformité & Libération Lots',
+          badgeCount: orders.length,
+          badgePrefix: '',
+          badgeSuffix: isAr ? 'دفعة' : 'lots',
+          valueCount: 98.8,
+          valuePrefix: '',
+          valueSuffix: '%',
+          caption: isAr ? 'شهادات IANOR / ISO معتمدة 100%' : `Taux de rebut < ${scrapTolerancePercent}% (Seuil ISO)`,
+        }}
+      />
+        }
+        primaryAction={
             !isReadOnlyAuditor
               ? {
                   label: isAr ? 'فحص جودة جديد' : isEn ? 'New QC Check' : 'Nouveau Contrôle QC',
@@ -783,40 +816,10 @@ export const ManufacturingQcView: React.FC<ManufacturingQcViewProps> = ({ embedd
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات المطابقة ونسب الفاقد' : 'Indicateurs de Conformité & Maîtrise des Rebuts'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'دفعات مطابقة ومحَرّرة' : 'Lots Libérés Conformes',
-          badgeText: isAr ? 'مطابق ISO 9001' : 'AQL Validé',
-          count: releasedCount,
-          tone: 'emerald',
-          isActive: qcStatusFilter === 'libere',
-          onToggle: () => setQcStatusFilter((prev) => (prev === 'libere' ? 'All' : 'libere')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'دفعات قيد الفحص / الحجر' : 'Lots En Contrôle / Attente',
-          badgeText: isAr ? 'فحص مخبري' : 'En contrôle',
-          count: pendingCount,
-          tone: 'terracotta',
-          isActive: qcStatusFilter === 'quarantaine',
-          onToggle: () => setQcStatusFilter((prev) => (prev === 'quarantaine' ? 'All' : 'quarantaine')),
-        }}
-        darkCard={{
-          label: isAr ? 'معدل المطابقة ونسبة الفاقد (1.2%)' : 'Conformité & Libération Lots',
-          badgeCount: orders.length,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'دفعة' : 'lots',
-          valueCount: 98.8,
-          valuePrefix: '',
-          valueSuffix: '%',
-          caption: isAr ? 'شهادات IANOR / ISO معتمدة 100%' : `Taux de rebut < ${scrapTolerancePercent}% (Seuil ISO)`,
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل الفحص المخبري ومراقبة الجودة (QC / ISO)' : 'Registre des Contrôles Qualité Libératoires (AQL)'}
+          ariaLabel={isAr ? 'سجل الفحص المخبري ومراقبة الجودة (QC / ISO)' : 'Registre des Contrôles Qualité Libératoires (AQL)'}
           liveRegionText={`${sortedOrders.length} lots`}
           language={language}
           searchQuery={searchQuery}
@@ -1470,7 +1473,7 @@ export const ManufacturingQcView: React.FC<ManufacturingQcViewProps> = ({ embedd
         )}
       </KineticModalShell>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>

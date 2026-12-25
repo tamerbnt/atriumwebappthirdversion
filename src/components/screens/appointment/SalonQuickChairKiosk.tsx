@@ -77,6 +77,7 @@ import {
   useRetainedModalValue,
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   KineticSlideOverInspector,
   InspectorSection,
@@ -899,14 +900,14 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
 
   if (showSkeleton && (appointments.length === 0 || networkMode === 'force_skeleton')) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut}
           lastSyncedAt={lastSyncedAt}
           onRetry={retryCloudSync}
         />
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <SkeletonKioskGrid count={4} />
         </ScreenPod>
       </div>
@@ -914,7 +915,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut}
@@ -923,7 +924,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
       />
 
       {kioskTabs.length > 1 && (
-        <BeadTabs
+        <BeadTabs calm
           options={kioskTabs}
           value={kioskMode}
           onValueChange={(v) => setKioskMode(v as 'chairs' | 'boutique')}
@@ -947,7 +948,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
         revealKey={kioskTransition.revealKey}
         skeleton={<VerticalTabSkeleton preset="kiosk" />}
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
       <ScreenHeaderBar
         icon={<Scissors size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isRtl ? 'المحطات' : language === 'en' ? 'Stations' : 'Fauteuils'}
@@ -975,18 +976,8 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
             </div>
           ) : undefined
         }
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: isRtl ? 'تسكين زبون جديد' : 'Installer un Client',
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => setIsAddClientModalOpen(true),
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isRtl ? 'متابعة محطات الحلاقة المباشرة' : 'Pilotage des Fauteuils en Direct'}
         language={language}
         primaryCard={{
@@ -1016,8 +1007,20 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
           caption: `${currentBranch?.name || 'Salon Principal'} · Live Kiosk`,
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: isRtl ? 'تسكين زبون جديد' : 'Installer un Client',
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: () => setIsAddClientModalOpen(true),
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <div className="flex items-center justify-between gap-2 pb-1">
           <h2 className="t-card font-semibold tracking-[-0.018em] rtl:tracking-normal text-[var(--ink)]">
             {isRtl ? 'محطات العمل والخدمة السريعة' : 'Postes de Coiffage & Cabines'}

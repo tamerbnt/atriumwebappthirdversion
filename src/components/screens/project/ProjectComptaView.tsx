@@ -77,7 +77,9 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { OfflineRetryBanner } from '../../common/OfflineRetryBanner';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -941,7 +943,7 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
     ((pmPayrollBatches.length === 0 && pmCcpSlips.length === 0) || networkMode === 'force_skeleton')
   ) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut || isSyncTimeout}
@@ -964,7 +966,8 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
   ).length;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut || isSyncTimeout}
@@ -1078,60 +1081,62 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
         />
       )}
 
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {(displayTab === 'ccp' || displayTab === 'expenses') && (
-          <ScreenKpiBanner
-            heading={
-              isAr
-                ? 'خزينة الوكالة والمدفوعات البريدية CCP SFP 01'
-                : isEn
-                ? 'Agency Treasury & Algérie Poste Disbursements'
-                : 'Trésorerie Agence & Décaissements Postaux'
-            }
-            language={language}
-            primaryCard={{
-              label: isAr ? 'حوالات CCP المُصدرة' : isEn ? 'Issued CCP Slips' : 'Bordereaux CCP Émis',
-              count: pmCcpSlips.length,
-              badgeText: `${pmCcpSlips.filter((s) => s.isPrinted).length} ${
-                isAr ? 'مطبوع' : isEn ? 'printed' : 'imprimés'
-              }`,
-              tone: 'emerald',
-              isActive: activeTab === 'ccp',
-              onToggle: () => setActiveTab('ccp'),
-            }}
-            secondaryCard={{
-              label: isAr
-                ? 'استرداد المشتريات المصادق عليها'
-                : isEn
-                ? 'Approved Expense Claims'
-                : 'Remboursements DG Validés',
-              count: approvedExpensesCount,
-              badgeText: `/ ${pmExpenses.length} ${isAr ? 'وصل' : isEn ? 'claims' : 'reçus'}`,
-              tone: 'terracotta',
-              isActive: activeTab === 'expenses',
-              onToggle: () => setActiveTab('expenses'),
-            }}
-            darkCard={{
-              label: isAr
-                ? 'إجمالي حوالات CCP SFP 01'
-                : isEn
-                ? 'Total CCP SFP 01 Volume'
-                : 'Volume Mandats CCP SFP 01',
-              valueCount: totalCcpVolume,
-              formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
-              badgeCount: pmPayrollBatches.filter((b) => b.status === 'approved_by_direction').length,
-              badgePrefix: 'POSTE ALGÉRIE · ',
-              badgeSuffix: isAr ? ' دفعات' : ' lots',
-              caption: isAr
-                ? 'السيولة البريدية للصرف الفعلي'
-                : isEn
-                ? 'Postal disbursement liquidity ready'
-                : 'Liquidité postale décaissement effectif',
-            }}
-          />
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={
+                isAr
+                  ? 'خزينة الوكالة والمدفوعات البريدية CCP SFP 01'
+                  : isEn
+                  ? 'Agency Treasury & Algérie Poste Disbursements'
+                  : 'Trésorerie Agence & Décaissements Postaux'
+              }
+              language={language}
+              primaryCard={{
+                label: isAr ? 'حوالات CCP المُصدرة' : isEn ? 'Issued CCP Slips' : 'Bordereaux CCP Émis',
+                count: pmCcpSlips.length,
+                badgeText: `${pmCcpSlips.filter((s) => s.isPrinted).length} ${
+                  isAr ? 'مطبوع' : isEn ? 'printed' : 'imprimés'
+                }`,
+                tone: 'emerald',
+                isActive: activeTab === 'ccp',
+                onToggle: () => setActiveTab('ccp'),
+              }}
+              secondaryCard={{
+                label: isAr
+                  ? 'استرداد المشتريات المصادق عليها'
+                  : isEn
+                  ? 'Approved Expense Claims'
+                  : 'Remboursements DG Validés',
+                count: approvedExpensesCount,
+                badgeText: `/ ${pmExpenses.length} ${isAr ? 'وصل' : isEn ? 'claims' : 'reçus'}`,
+                tone: 'terracotta',
+                isActive: activeTab === 'expenses',
+                onToggle: () => setActiveTab('expenses'),
+              }}
+              darkCard={{
+                label: isAr
+                  ? 'إجمالي حوالات CCP SFP 01'
+                  : isEn
+                  ? 'Total CCP SFP 01 Volume'
+                  : 'Volume Mandats CCP SFP 01',
+                valueCount: totalCcpVolume,
+                formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
+                badgeCount: pmPayrollBatches.filter((b) => b.status === 'approved_by_direction').length,
+                badgePrefix: 'POSTE ALGÉRIE · ',
+                badgeSuffix: isAr ? ' دفعات' : ' lots',
+                caption: isAr
+                  ? 'السيولة البريدية للصرف الفعلي'
+                  : isEn
+                  ? 'Postal disbursement liquidity ready'
+                  : 'Liquidité postale décaissement effectif',
+              }}
+            />
+          </ScreenHeaderKpisPortal>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-5">
             {displayTab === 'payroll' && (
               <div className="flex items-center justify-between gap-3">
@@ -1248,7 +1253,7 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
           {displayTab === 'ccp' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'حوالات CCP SFP 01' : isEn ? 'CCP Slips Registry' : 'Registre Bordereaux CCP'}
+                ariaLabel={isAr ? 'حوالات CCP SFP 01' : isEn ? 'CCP Slips Registry' : 'Registre Bordereaux CCP'}
                 liveRegionText={`${sortedSlips.length} bordereaux`}
                 language={language}
                 searchQuery={ccpSearch}
@@ -1401,7 +1406,7 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
           {displayTab === 'expenses' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'مصاريف وفواتير الميدان' : isEn ? 'Expense Reimbursements' : 'Remboursements & Factures Terrain'}
+                ariaLabel={isAr ? 'مصاريف وفواتير الميدان' : isEn ? 'Expense Reimbursements' : 'Remboursements & Factures Terrain'}
                 liveRegionText={`${filteredExpenses.length} justificatifs`}
                 language={language}
                 searchQuery={expenseSearch}
@@ -1640,7 +1645,7 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
           {displayTab === 'stock' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'جرد العتاد والأصول' : isEn ? 'Agency Equipment Stock' : 'Inventaire Stock & Immobilisations'}
+                ariaLabel={isAr ? 'جرد العتاد والأصول' : isEn ? 'Agency Equipment Stock' : 'Inventaire Stock & Immobilisations'}
                 liveRegionText={`${filteredStock.length} actifs`}
                 language={language}
                 searchQuery={stockSearch}
@@ -2668,5 +2673,6 @@ export const ProjectComptaView: React.FC<ProjectComptaViewProps> = ({ initialTab
         />
       )}
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

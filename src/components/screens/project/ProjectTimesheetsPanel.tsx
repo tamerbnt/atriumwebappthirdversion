@@ -117,8 +117,8 @@ export const ProjectTimesheetsPanel: React.FC<ProjectTimesheetsPanelProps> = ({
   };
 
   return (
-    <ScreenPod>
-      <div className="space-y-6" dir={isRtl ? 'rtl' : 'ltr'} data-testid="project-timesheets-panel">
+    <ScreenPod variant="plain">
+      <div className="flex flex-col gap-6 sm:gap-8" dir={isRtl ? 'rtl' : 'ltr'} data-testid="project-timesheets-panel">
         {/* Team Utilization KPI Summary */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="sq-elev-card">

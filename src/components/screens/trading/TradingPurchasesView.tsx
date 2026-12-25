@@ -38,7 +38,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -672,7 +674,8 @@ export const TradingPurchasesView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<Truck size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('trading_purchases_title', 'Achats')}
@@ -698,7 +701,7 @@ export const TradingPurchasesView: React.FC = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val as PurchaseTab)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -720,53 +723,55 @@ export const TradingPurchasesView: React.FC = () => {
         revealKey={tabTransition.revealKey}
         skeleton={<VerticalTabSkeleton preset={viewMode === 'grid' ? 'collection_grid' : 'collection_table'} />}
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {tabTransition.settledTab !== 'facture_fournisseur' && (
-          <ScreenKpiBanner
-            heading={isAr ? 'مؤشرات التموين والمشتريات' : isEn ? 'Procurement Metrics' : 'Indicateurs Approvisionnement'}
-            language={language}
-            primaryCard={{
-              label: isAr ? 'طلبيات الشراء قيد التنفيذ' : "Commandes d'Achat (PO) Ouvertes",
-              count: metrics.pendingPoTtc,
-              formatValue: (v) => formatMoney(v, businessCurrency),
-              badgeText: `(${metrics.pendingPoCount} ${isAr ? 'جارية' : 'en cours'})`,
-              tone: 'terracotta',
-              title: isAr ? 'في انتظار الاستلام بالمستودع' : 'En attente de livraison quai fournisseur',
-              isActive: tabTransition.settledTab !== 'br' && statusFilter === 'Ordered',
-              onToggle:
-                tabTransition.settledTab !== 'br'
-                  ? () => setStatusFilter((prev) => (prev === 'Ordered' ? 'all' : 'Ordered'))
-                  : undefined,
-            }}
-            secondaryCard={{
-              label: isAr ? 'الاستلامات الفعلية بالمستودع' : 'Bons de Réception à Quai (BR)',
-              count: metrics.receivedBrTtc,
-              formatValue: (v) => formatMoney(v, businessCurrency),
-              badgeText: `${metrics.receivedBrCount} ${isAr ? 'استلامات' : 'réceptions'}`,
-              tone: 'emerald',
-              title: isAr ? 'تمت إضافة المخزون' : 'Stock incrémenté dans les dépôts désignés',
-              isActive: tabTransition.settledTab !== 'po' && statusFilter === 'Received',
-              onToggle:
-                tabTransition.settledTab !== 'po'
-                  ? () => setStatusFilter((prev) => (prev === 'Received' ? 'all' : 'Received'))
-                  : undefined,
-            }}
-            darkCard={{
-              label: isAr ? 'إجمالي تعهدات الشراء TTC' : 'Total Engagements Achats',
-              valueCount: metrics.totalPurchasesTtc,
-              valuePrefix: '',
-              formatValue: (v) => formatMoney(v, businessCurrency),
-              badgeCount: Math.round(metrics.receivedRatio),
-              badgePrefix: '',
-              badgeSuffix: isAr ? '% مستلم' : '% Livré',
-              caption: isAr ? 'تدفقات التموين متعدد المستودعات (TTC)' : 'Flux réapprovisionnement multi-dépôts (TTC)',
-            }}
-          />
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={isAr ? 'مؤشرات التموين والمشتريات' : isEn ? 'Procurement Metrics' : 'Indicateurs Approvisionnement'}
+              language={language}
+              primaryCard={{
+                label: isAr ? 'طلبيات الشراء قيد التنفيذ' : "Commandes d'Achat (PO) Ouvertes",
+                count: metrics.pendingPoTtc,
+                formatValue: (v) => formatMoney(v, businessCurrency),
+                badgeText: `(${metrics.pendingPoCount} ${isAr ? 'جارية' : 'en cours'})`,
+                tone: 'terracotta',
+                title: isAr ? 'في انتظار الاستلام بالمستودع' : 'En attente de livraison quai fournisseur',
+                isActive: tabTransition.settledTab !== 'br' && statusFilter === 'Ordered',
+                onToggle:
+                  tabTransition.settledTab !== 'br'
+                    ? () => setStatusFilter((prev) => (prev === 'Ordered' ? 'all' : 'Ordered'))
+                    : undefined,
+              }}
+              secondaryCard={{
+                label: isAr ? 'الاستلامات الفعلية بالمستودع' : 'Bons de Réception à Quai (BR)',
+                count: metrics.receivedBrTtc,
+                formatValue: (v) => formatMoney(v, businessCurrency),
+                badgeText: `${metrics.receivedBrCount} ${isAr ? 'استلامات' : 'réceptions'}`,
+                tone: 'emerald',
+                title: isAr ? 'تمت إضافة المخزون' : 'Stock incrémenté dans les dépôts désignés',
+                isActive: tabTransition.settledTab !== 'po' && statusFilter === 'Received',
+                onToggle:
+                  tabTransition.settledTab !== 'po'
+                    ? () => setStatusFilter((prev) => (prev === 'Received' ? 'all' : 'Received'))
+                    : undefined,
+              }}
+              darkCard={{
+                label: isAr ? 'إجمالي تعهدات الشراء TTC' : 'Total Engagements Achats',
+                valueCount: metrics.totalPurchasesTtc,
+                valuePrefix: '',
+                formatValue: (v) => formatMoney(v, businessCurrency),
+                badgeCount: Math.round(metrics.receivedRatio),
+                badgePrefix: '',
+                badgeSuffix: isAr ? '% مستلم' : '% Livré',
+                caption: isAr ? 'تدفقات التموين متعدد المستودعات (TTC)' : 'Flux réapprovisionnement multi-dépôts (TTC)',
+              }}
+            />
+          </ScreenHeaderKpisPortal>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={t('trading_purchases_docs_register', 'Registre des Achats')}
+            ariaLabel={t('trading_purchases_docs_register', 'Registre des Achats')}
             liveRegionText={`${sortedDocs.length} ${isAr ? 'مستند' : 'pièces'}`}
             language={language}
             searchQuery={searchQuery}
@@ -1378,5 +1383,6 @@ export const TradingPurchasesView: React.FC = () => {
 
       <CommercialDocPrintModal isOpen={!!printDoc} onClose={() => setPrintDoc(null)} document={printDoc} />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

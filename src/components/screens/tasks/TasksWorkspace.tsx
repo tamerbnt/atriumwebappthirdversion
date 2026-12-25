@@ -24,7 +24,7 @@ import { BeadTabs } from '../../ui/live/BeadTabs';
 import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   KineticCollectionStage,
@@ -83,6 +83,7 @@ import {
 import { getEffectiveUserRole, normalizeBusinessCategory } from '../../../utils/staffRules';
 import { getRoleDefinition } from '../../../utils/roleCatalog';
 import type { RolePermissionState } from '../../../utils/routePermissions';
+import { TeamDispatchBoard } from './TeamDispatchBoard';
 import { useIsReadOnlyAuditor, useScreenAccessMode } from '../../../hooks/useIsReadOnlyAuditor';
 
 const loadTaskSlideOverInspector = () => import('./TaskSlideOverInspector');
@@ -243,8 +244,8 @@ export const TasksWorkspace: React.FC = () => {
     currentUser.roleRank >= 6 ||
     ['owner', 'manager', 'gerant', 'direction', 'club_manager', 'branch_manager'].includes(effectiveRole);
 
-  // Core data state
-  const [activeTab, setActiveTab] = useState<TasksTabId>('my_day');
+  // Core data state (Team Board opens first with calm two-pane drag-and-drop dispatch)
+  const [activeTab, setActiveTab] = useState<TasksTabId>('team_board');
   const [tasks, setTasks] = useState<AtriumTask[]>([]);
   const [teams, setTeams] = useState<TeamRecord[]>([]);
   const [rules, setRules] = useState<AutomationRule[]>([]);
@@ -323,7 +324,43 @@ export const TasksWorkspace: React.FC = () => {
     setRoutineTemplates(bundle.routineTemplates);
   }, [currentBusiness.accountId, currentBusiness.id, currentBranchId, category, staffList]);
 
+  const handleLoadSampleTasks = useCallback(() => {
+    const added = tasksService.seedDemoTeamTasks({
+      accountId: currentBusiness.accountId,
+      businessId: currentBusiness.id,
+      branchId: currentBranchId,
+      category,
+      staff: staffList,
+      language,
+    });
+    if (added > 0) reloadWorkspace();
+  }, [currentBusiness.accountId, currentBusiness.id, currentBranchId, category, staffList, language, reloadWorkspace]);
+
   useEffect(() => {
+    // Populate sample tasks once per business in dev preview so Team Board can be inspected immediately.
+    if (import.meta.env.DEV && currentBusiness?.id && typeof window !== 'undefined') {
+      const flagKey = `atrium_tasks_demo_seeded_${currentBusiness.id}`;
+      if (!window.localStorage.getItem(flagKey)) {
+        const existing = tasksService.loadWorkspace({
+          accountId: currentBusiness.accountId,
+          businessId: currentBusiness.id,
+          branchId: currentBranchId,
+          category,
+          staff: staffList,
+        });
+        if (existing.tasks.length === 0) {
+          tasksService.seedDemoTeamTasks({
+            accountId: currentBusiness.accountId,
+            businessId: currentBusiness.id,
+            branchId: currentBranchId,
+            category,
+            staff: staffList,
+            language,
+          });
+        }
+        window.localStorage.setItem(flagKey, '1');
+      }
+    }
     reloadWorkspace();
     if (!currentBusiness?.id) return;
     let cancelled = false;
@@ -608,14 +645,14 @@ export const TasksWorkspace: React.FC = () => {
   const tasksTabOptions = useMemo(
     () => [
       {
-        value: 'my_day',
-        label: L('My Day', 'Mon jour', 'يومي'),
-        icon: <Clock size={20} strokeWidth={1.8} aria-hidden="true" />,
-      },
-      {
         value: 'team_board',
         label: L('Team Board', 'Tableau équipe', 'لوحة الفريق'),
         icon: <Users size={20} strokeWidth={1.8} aria-hidden="true" />,
+      },
+      {
+        value: 'my_day',
+        label: L('My Day', 'Mon jour', 'يومي'),
+        icon: <Clock size={20} strokeWidth={1.8} aria-hidden="true" />,
       },
       {
         value: 'routines',
@@ -855,6 +892,111 @@ export const TasksWorkspace: React.FC = () => {
       reloadWorkspace();
     },
     [isReadOnly, actorStaffId, reloadWorkspace]
+  );
+
+  const handleAssignTasks = useCallback(
+    (taskIds: string[], targetStaffId: string | 'unassigned', mode: 'replace' | 'add') => {
+      if (isReadOnly || taskIds.length === 0) return;
+      extendActingStaffActivity();
+
+      const snapshots: Array<{
+        taskId: string;
+        prevStaffIds: string[];
+        prevMode: 'direct' | 'team_pool';
+      }> = [];
+      let changedCount = 0;
+
+      for (const taskId of taskIds) {
+        const task = tasks.find((t) => t.id === taskId && !t.deletedAt);
+        if (!task) continue;
+        const prevStaffIds = task.assignees.map((a) => a.staffId);
+        const prevMode: 'direct' | 'team_pool' =
+          prevStaffIds.length === 0 ? 'team_pool' : 'direct';
+
+        let nextIds: string[];
+        let nextMode: 'direct' | 'team_pool';
+        if (targetStaffId === 'unassigned') {
+          nextIds = [];
+          nextMode = 'team_pool';
+        } else if (mode === 'add') {
+          nextIds = prevStaffIds.includes(targetStaffId)
+            ? prevStaffIds
+            : [...prevStaffIds, targetStaffId];
+          nextMode = 'direct';
+        } else {
+          nextIds = [targetStaffId];
+          nextMode = 'direct';
+        }
+
+        const isSame =
+          prevStaffIds.length === nextIds.length &&
+          prevStaffIds.every((id) => nextIds.includes(id));
+        if (isSame) continue;
+
+        snapshots.push({ taskId, prevStaffIds, prevMode });
+        tasksService.updateTaskAssignees({
+          taskId,
+          assignedStaffIds: nextIds,
+          shiftAssignmentMode: nextMode,
+          actorStaffId,
+        });
+        changedCount += 1;
+      }
+
+      if (changedCount === 0) return;
+      setSelectedTaskIds((prev) => {
+        const next = new Set(prev);
+        for (const id of taskIds) next.delete(id);
+        return next;
+      });
+      reloadWorkspace();
+
+      const targetName =
+        targetStaffId === 'unassigned'
+          ? L('Unassigned', 'Non assigné', 'غير معيّن')
+          : staffList.find((s) => s.id === targetStaffId)?.fullName || L('teammate', 'membre', 'عضو');
+
+      const firstChangedTask = tasks.find((t) => t.id === snapshots[0]?.taskId);
+      showToast({
+        type: 'success',
+        title:
+          targetStaffId === 'unassigned'
+            ? L(
+                changedCount === 1 ? 'Moved to Unassigned' : `${changedCount} tasks unassigned`,
+                changedCount === 1 ? 'Déplacé vers Non assigné' : `${changedCount} tâches non assignées`,
+                changedCount === 1 ? 'نُقلت إلى غير معيّن' : `تم إلغاء تعيين ${changedCount} مهام`
+              )
+            : mode === 'add'
+            ? L(
+                changedCount === 1 ? `Added ${targetName}` : `Added ${targetName} to ${changedCount} tasks`,
+                changedCount === 1 ? `${targetName} ajouté` : `${targetName} ajouté à ${changedCount} tâches`,
+                `تمت إضافة ${targetName}`
+              )
+            : L(
+                changedCount === 1 ? `Assigned to ${targetName}` : `Assigned ${changedCount} tasks to ${targetName}`,
+                changedCount === 1 ? `Assigné à ${targetName}` : `${changedCount} tâches assignées à ${targetName}`,
+                changedCount === 1 ? `تم التعيين إلى ${targetName}` : `تم تعيين ${changedCount} مهام إلى ${targetName}`
+              ),
+        message:
+          changedCount === 1 && firstChangedTask
+            ? firstChangedTask.title
+            : L('Click Undo to revert changes.', 'Cliquez sur Annuler pour rétablir.', 'اضغط تراجع للاسترجاع.'),
+        hasUndo: true,
+        undoLabel: L('Undo', 'Annuler', 'تراجع'),
+        onUndo: () => {
+          for (const snap of snapshots) {
+            tasksService.updateTaskAssignees({
+              taskId: snap.taskId,
+              assignedStaffIds: snap.prevStaffIds,
+              shiftAssignmentMode: snap.prevMode,
+              actorStaffId,
+            });
+          }
+          reloadWorkspace();
+        },
+      });
+    },
+    [isReadOnly, extendActingStaffActivity, tasks, actorStaffId, reloadWorkspace, staffList, L]
   );
 
   const handleAddComment = useCallback(
@@ -1617,7 +1759,10 @@ export const TasksWorkspace: React.FC = () => {
     if (filteredTasks.length > 0) return undefined;
 
     const isFiltered = Boolean(
-      searchQuery.trim() || statusFilter !== 'All' || hasActiveAdvancedFilters
+      searchQuery.trim() ||
+        statusFilter !== 'All' ||
+        assigneeFilter !== 'All' ||
+        hasActiveAdvancedFilters
     );
 
     if (isFiltered) {
@@ -1719,6 +1864,14 @@ export const TasksWorkspace: React.FC = () => {
             icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
             onClick: () => openQuickTaskModal(),
           }}
+          secondaryAction={
+            !isReadOnly
+              ? {
+                  label: L('Load Sample Tasks', 'Charger des exemples', 'تحميل مهام تجريبية'),
+                  onClick: handleLoadSampleTasks,
+                }
+              : undefined
+          }
         />
       </KineticEmptyStateMotion>
     );
@@ -1727,12 +1880,15 @@ export const TasksWorkspace: React.FC = () => {
     filteredTasks.length,
     searchQuery,
     statusFilter,
+    assigneeFilter,
     hasActiveAdvancedFilters,
     activeTab,
+    isReadOnly,
     L,
     retry,
     retryCloudSync,
     handleResetFilters,
+    handleLoadSampleTasks,
     openQuickTaskModal,
   ]);
 
@@ -1789,11 +1945,53 @@ export const TasksWorkspace: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       {/* Header matching MembershipMembersView */}
       <ScreenHeaderBar
         icon={<CheckSquare size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={L('Tasks', 'Tâches', 'المهام')}
+        kpis={
+          displayTab !== 'automations' ? (
+            <ScreenKpisDropdownFromBanner
+              heading={L('Operations & Execution Health', 'Pilotage Opérationnel & Routines', 'مؤشرات الإنجاز والروتين')}
+              language={language}
+              primaryCard={{
+                label: L('Active Open Tasks', 'Tâches ouvertes', 'المهام المفتوحة'),
+                badgeText: `${metrics.counts.dueToday} ${L('due today', 'du jour', 'لليوم')}`,
+                count: metrics.counts.open,
+                isActive: statusFilter === 'ActiveOpen',
+                onToggle: () => {
+                  setAlertsOnly(false);
+                  setStatusFilter((prev) => (prev === 'ActiveOpen' ? 'All' : 'ActiveOpen'));
+                },
+                title: L('Filter active open tasks', 'Filtrer les tâches ouvertes', 'تصفية المهام المفتوحة'),
+              }}
+              secondaryCard={{
+                label: L('Overdue & Blocked Alerts', 'Alertes retards & blocages', 'التأخير والتوقف'),
+                badgeText: L('require attention', 'nécessitent action', 'تتطلب متابعة'),
+                count: metrics.counts.overdue + metrics.counts.blocked,
+                tone: 'terracotta',
+                isActive: alertsOnly,
+                onToggle: () => setAlertsOnly((prev) => !prev),
+                title: L('Filter overdue & blocked tasks', 'Filtrer retards et blocages', 'تصفية المتأخرة والمتوقفة'),
+              }}
+              darkCard={{
+                label: L('Daily Routine Rate', 'Taux de routines quotidiennes', 'نسبة إنجاز الروتين'),
+                badgeCount: metrics.routineRate.completedChecklistItems,
+                badgePrefix: '',
+                badgeSuffix: `/ ${metrics.routineRate.totalChecklistItems} ${L('steps', 'étapes', 'خطوات')}`,
+                valueCount: metrics.routineRate.completionRatePct,
+                valuePrefix: '',
+                valueSuffix: '%',
+                caption: `${routineTemplates.filter((rt) => rt.isActive).length} ${L(
+                  'active routine templates configured',
+                  'modèles de routines configurés',
+                  'قوالب روتين نشطة'
+                )}`,
+              }}
+            />
+          ) : undefined
+        }
         secondaryActions={
           <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
             {activeTab !== 'automations' && (
@@ -1850,6 +2048,7 @@ export const TasksWorkspace: React.FC = () => {
 
       {/* Bead Tab Navigation Bar */}
       <BeadTabs
+        calm
         aria-label={L('Tasks Workspace Views', 'Vues des tâches', 'أقسام المهام')}
         value={activeTab}
         onValueChange={handleTasksTabChange}
@@ -1865,47 +2064,10 @@ export const TasksWorkspace: React.FC = () => {
         skeleton={<TasksTabSkeleton tab={tabTransition.activeTab} viewMode={viewMode} />}
       >
       {displayTab !== 'automations' ? (
-        <div className="space-y-6">
-          <ScreenKpiBanner
-            heading={L('Operations & Execution Health', 'Pilotage Opérationnel & Routines', 'مؤشرات الإنجاز والروتين')}
-            language={language}
-            primaryCard={{
-              label: L('Active Open Tasks', 'Tâches ouvertes', 'المهام المفتوحة'),
-              badgeText: `${metrics.counts.dueToday} ${L('due today', 'du jour', 'لليوم')}`,
-              count: metrics.counts.open,
-              isActive: statusFilter === 'ActiveOpen',
-              onToggle: () => {
-                setAlertsOnly(false);
-                setStatusFilter((prev) => (prev === 'ActiveOpen' ? 'All' : 'ActiveOpen'));
-              },
-              title: L('Filter active open tasks', 'Filtrer les tâches ouvertes', 'تصفية المهام المفتوحة'),
-            }}
-            secondaryCard={{
-              label: L('Overdue & Blocked Alerts', 'Alertes retards & blocages', 'التأخير والتوقف'),
-              badgeText: L('require attention', 'nécessitent action', 'تتطلب متابعة'),
-              count: metrics.counts.overdue + metrics.counts.blocked,
-              isActive: alertsOnly,
-              onToggle: () => setAlertsOnly((prev) => !prev),
-              title: L('Filter overdue & blocked tasks', 'Filtrer retards et blocages', 'تصفية المتأخرة والمتوقفة'),
-            }}
-            darkCard={{
-              label: L('Daily Routine Rate', 'Taux de routines quotidiennes', 'نسبة إنجاز الروتين'),
-              badgeCount: metrics.routineRate.completedChecklistItems,
-              badgePrefix: '',
-              badgeSuffix: `/ ${metrics.routineRate.totalChecklistItems} ${L('steps', 'étapes', 'خطوات')}`,
-              valueCount: metrics.routineRate.completionRatePct,
-              valuePrefix: '',
-              valueSuffix: '%',
-              caption: `${routineTemplates.filter((rt) => rt.isActive).length} ${L(
-                'active routine templates configured',
-                'modèles de routines configurés',
-                'قوالب روتين نشطة'
-              )}`,
-            }}
-          />
-          <ScreenPod>
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               displayTab === 'my_day'
                 ? L('My Day Focus', 'Tâches du jour', 'مهام اليوم')
                 : displayTab === 'routines'
@@ -1993,6 +2155,32 @@ export const TasksWorkspace: React.FC = () => {
               }}
               onResetFilters={handleResetFilters}
             />
+          ) : displayTab === 'team_board' && displayViewMode === 'list' ? (
+            <TeamDispatchBoard
+              tasks={isErrorState ? [] : filteredTasks}
+              allTasks={isErrorState ? [] : tasks}
+              staffList={staffList}
+              assigneeFilter={assigneeFilter}
+              onAssigneeFilterChange={setAssigneeFilter}
+              selectedTaskIds={selectedTaskIds}
+              onToggleSelectTask={(id) =>
+                setSelectedTaskIds((prev) => {
+                  const next = new Set(prev);
+                  if (next.has(id)) next.delete(id);
+                  else next.add(id);
+                  return next;
+                })
+              }
+              onAssignTasks={handleAssignTasks}
+              onToggleDone={(task) =>
+                handleStatusTransition(task, task.status === 'done' ? 'todo' : 'done')
+              }
+              onOpenTask={(taskId, openerEl) => handleOpenTaskDetails(taskId, openerEl ?? undefined)}
+              emptyState={taskEmptyState}
+              isReadOnly={isReadOnly}
+              language={language}
+              openTaskId={detailTask ? detailTask.id : null}
+            />
           ) : mountStage ? (
             <KineticCollectionStage<AtriumTask>
               scrollContainerRef={scrollContainerRef}
@@ -2064,9 +2252,9 @@ export const TasksWorkspace: React.FC = () => {
         </div>
       ) : (
         /* TAB 4: AUTOMATION RULES IN KINETIC COLLECTION STAGE */
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={L('Automation Safety Valves', 'Règles d’Automatisation', 'قواعد الأتمتة الآمنة')}
+            ariaLabel={L('Automation Safety Valves', 'Règles d’Automatisation', 'قواعد الأتمتة الآمنة')}
             liveRegionText={`${filteredRules.length} ${L('rules', 'règles', 'قواعد')}`}
             language={language}
             searchQuery={ruleSearch}

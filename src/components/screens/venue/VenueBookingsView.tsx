@@ -71,7 +71,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -720,7 +722,8 @@ export const VenueBookingsView: React.FC<VenueBookingsViewProps> = ({
   }
 
   return (
-    <div className="space-y-6">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8">
       {!hideHeader && (
         <ScreenHeaderBar
           icon={<Calendar size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -755,7 +758,7 @@ export const VenueBookingsView: React.FC<VenueBookingsViewProps> = ({
       )}
 
       {!hideHeader && canViewDeposits && canAccessBookings && (
-        <BeadTabs
+        <BeadTabs calm
           value={activeMainTab}
           onValueChange={(v) => setActiveMainTab(v as 'bookings' | 'deposits')}
           onTransitionSettle={mainTabTransition.notifySettled}
@@ -793,63 +796,65 @@ export const VenueBookingsView: React.FC<VenueBookingsViewProps> = ({
       {settledMainTab === 'deposits' && canViewDeposits ? (
         <VenueFinanceView embedded />
       ) : (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
 
       {!hideHeader && !hideKpis && (
-        <ScreenKpiBanner
-          heading={
-            isAr
-              ? 'سجل الحجوزات & مؤشرات الاستغلال'
-              : isFr
-              ? "Réservations & Indicateurs d'Activité"
-              : 'Bookings Pipeline & Utilization Indicators'
-          }
-          language={language}
-          primaryCard={{
-            label: isAr
-              ? 'الحجوزات المؤكدة'
-              : isFr
-              ? 'Réservations Confirmées'
-              : 'Confirmed Bookings',
-            badgeText: `${confirmedCount} ${isAr ? 'مؤكدة' : isFr ? 'validées' : 'confirmed'}`,
-            count: confirmedCount,
-            tone: 'emerald',
-            isActive: selectedStatus === 'Confirmed',
-            onToggle: () =>
-              setSelectedStatus((prev) => (prev === 'Confirmed' ? 'All' : 'Confirmed')),
-          }}
-          secondaryCard={{
-            label: isAr
-              ? 'جلسات قيد الاستخدام الآن'
-              : isFr
-              ? 'Sessions En Cours (Live)'
-              : 'In-Session Spaces',
-            badgeText: isAr ? 'قاعة مستغلة' : isFr ? 'en cours' : 'active',
-            count: inUseCount,
-            tone: 'terracotta',
-            isActive: selectedStatus === 'InUse',
-            onToggle: () => setSelectedStatus((prev) => (prev === 'InUse' ? 'All' : 'InUse')),
-          }}
-          darkCard={{
-            label: isAr
-              ? 'إجمالي المداخيل المحجوزة'
-              : isFr
-              ? 'Volume Réservé Cumulé'
-              : 'Total Booked Turnover',
-            badgeCount: totalBookingsCount,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'عقود وحجوزات' : isFr ? 'dossiers actifs' : 'total files',
-            valueCount: totalRevenue,
-            valuePrefix: '',
-            formatValue: (v) => formatCurrencyAmount(v, businessCurrency),
-            caption: currentBranch?.name || (isFr ? 'Complexe Principal' : 'Main Complex'),
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'سجل الحجوزات & مؤشرات الاستغلال'
+                : isFr
+                ? "Réservations & Indicateurs d'Activité"
+                : 'Bookings Pipeline & Utilization Indicators'
+            }
+            language={language}
+            primaryCard={{
+              label: isAr
+                ? 'الحجوزات المؤكدة'
+                : isFr
+                ? 'Réservations Confirmées'
+                : 'Confirmed Bookings',
+              badgeText: `${confirmedCount} ${isAr ? 'مؤكدة' : isFr ? 'validées' : 'confirmed'}`,
+              count: confirmedCount,
+              tone: 'emerald',
+              isActive: selectedStatus === 'Confirmed',
+              onToggle: () =>
+                setSelectedStatus((prev) => (prev === 'Confirmed' ? 'All' : 'Confirmed')),
+            }}
+            secondaryCard={{
+              label: isAr
+                ? 'جلسات قيد الاستخدام الآن'
+                : isFr
+                ? 'Sessions En Cours (Live)'
+                : 'In-Session Spaces',
+              badgeText: isAr ? 'قاعة مستغلة' : isFr ? 'en cours' : 'active',
+              count: inUseCount,
+              tone: 'terracotta',
+              isActive: selectedStatus === 'InUse',
+              onToggle: () => setSelectedStatus((prev) => (prev === 'InUse' ? 'All' : 'InUse')),
+            }}
+            darkCard={{
+              label: isAr
+                ? 'إجمالي المداخيل المحجوزة'
+                : isFr
+                ? 'Volume Réservé Cumulé'
+                : 'Total Booked Turnover',
+              badgeCount: totalBookingsCount,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'عقود وحجوزات' : isFr ? 'dossiers actifs' : 'total files',
+              valueCount: totalRevenue,
+              valuePrefix: '',
+              formatValue: (v) => formatCurrencyAmount(v, businessCurrency),
+              caption: currentBranch?.name || (isFr ? 'Complexe Principal' : 'Main Complex'),
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr ? 'جدول الحجوزات' : isFr ? 'Planning des Réservations' : 'Bookings Register'
           }
           liveRegionText={`${sortedBookings.length}`}
@@ -2093,5 +2098,6 @@ export const VenueBookingsView: React.FC<VenueBookingsViewProps> = ({
         )}
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

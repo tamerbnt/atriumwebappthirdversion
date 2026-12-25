@@ -40,7 +40,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -617,7 +619,8 @@ export const MedicalQueueView: React.FC<MedicalQueueViewProps> = ({ initialTab }
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Clock size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الانتظار' : language === 'en' ? 'Queue' : 'Attente'}
@@ -658,7 +661,7 @@ export const MedicalQueueView: React.FC<MedicalQueueViewProps> = ({ initialTab }
       />
 
       {canViewBillingTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={activeMainTab}
           onValueChange={(val) => setActiveMainTab(val as 'queue' | 'billing')}
           onTransitionSettle={mainTabTransition.notifySettled}
@@ -685,46 +688,48 @@ export const MedicalQueueView: React.FC<MedicalQueueViewProps> = ({ initialTab }
         {settledMainTab === 'billing' && canViewBillingTab ? (
           <MedicalBillingView embedded />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-            heading={
-              isAr
-                ? 'مؤشرات تدفق المرضى وأوقات الانتظار'
-                : "Flux Salle d'Attente & Triage des Urgences"
-            }
-            language={language}
-            primaryCard={{
-              label: isAr ? 'مرضى في الانتظار' : "Patients en Salle d'Attente",
-              badgeText: isAr ? 'الانتظار' : 'Triage',
-              count: queueCounts.waiting,
-              tone: 'terracotta',
-              isActive: statusFilter === 'waiting',
-              onToggle: () =>
-                setStatusFilter((prev) => (prev === 'waiting' ? 'all' : 'waiting')),
-            }}
-            secondaryCard={{
-              label: isAr ? 'حالياً في الفحص' : 'En Examen Médical',
-              badgeText: isAr ? 'نشط' : 'Cabinet',
-              count: queueCounts.in_progress,
-              tone: 'emerald',
-              isActive: statusFilter === 'in_progress',
-              onToggle: () =>
-                setStatusFilter((prev) => (prev === 'in_progress' ? 'all' : 'in_progress')),
-            }}
-            darkCard={{
-              label: isAr ? 'إجمالي الفحوصات المنجزة' : 'Prise en Charge Clinique',
-              badgeCount: consultations.length,
-              badgeSuffix: isAr ? ' إجمالي' : ' total',
-              valueCount: queueCounts.completed,
-              valueSuffix: ` / ${consultations.length}`,
-              caption: isAr ? 'استشارات مكتملة بنجاح' : 'Consultations clôturées avec succès',
-            }}
-          />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+              heading={
+                isAr
+                  ? 'مؤشرات تدفق المرضى وأوقات الانتظار'
+                  : "Flux Salle d'Attente & Triage des Urgences"
+              }
+              language={language}
+              primaryCard={{
+                label: isAr ? 'مرضى في الانتظار' : "Patients en Salle d'Attente",
+                badgeText: isAr ? 'الانتظار' : 'Triage',
+                count: queueCounts.waiting,
+                tone: 'terracotta',
+                isActive: statusFilter === 'waiting',
+                onToggle: () =>
+                  setStatusFilter((prev) => (prev === 'waiting' ? 'all' : 'waiting')),
+              }}
+              secondaryCard={{
+                label: isAr ? 'حالياً في الفحص' : 'En Examen Médical',
+                badgeText: isAr ? 'نشط' : 'Cabinet',
+                count: queueCounts.in_progress,
+                tone: 'emerald',
+                isActive: statusFilter === 'in_progress',
+                onToggle: () =>
+                  setStatusFilter((prev) => (prev === 'in_progress' ? 'all' : 'in_progress')),
+              }}
+              darkCard={{
+                label: isAr ? 'إجمالي الفحوصات المنجزة' : 'Prise en Charge Clinique',
+                badgeCount: consultations.length,
+                badgeSuffix: isAr ? ' إجمالي' : ' total',
+                valueCount: queueCounts.completed,
+                valueSuffix: ` / ${consultations.length}`,
+                caption: isAr ? 'استشارات مكتملة بنجاح' : 'Consultations clôturées avec succès',
+              }}
+            />
+      </ScreenHeaderKpisPortal>
 
-          <ScreenPod>
+          <ScreenPod variant="plain">
             <ScreenCollectionToolbar
-              title={isAr ? 'سجل الاستشارات والفرز' : 'Registre des Consultations & Triage'}
+              ariaLabel={isAr ? 'سجل الاستشارات والفرز' : 'Registre des Consultations & Triage'}
               liveRegionText={`${sortedConsultations.length} ${isAr ? 'استشارة' : 'consultations'}`}
               language={language}
               searchQuery={searchQuery}
@@ -1397,5 +1402,6 @@ export const MedicalQueueView: React.FC<MedicalQueueViewProps> = ({ initialTab }
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

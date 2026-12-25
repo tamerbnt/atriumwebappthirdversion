@@ -89,7 +89,9 @@ import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1490,7 +1492,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
 
   if (showSkeleton && ((pmProjects.length === 0 && pmPrintOrders.length === 0) || networkMode === 'force_skeleton')) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut || isSyncTimeout}
@@ -1518,7 +1520,8 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
   const cartCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut || isSyncTimeout}
@@ -1598,7 +1601,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -1704,62 +1707,64 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           />
         }
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {(displayTab === 'portfolio' || displayTab === 'bat') && (
-          <ScreenKpiBanner
-            heading={
-              isAr
-                ? 'مؤشرات التنسيق الميداني والإنتاج الطباعي'
-                : isEn
-                ? 'Coordination & Print Production Metrics'
-                : 'Indicateurs de Coordination & Production Print'
-            }
-            language={language}
-            primaryCard={{
-              label: isAr
-                ? 'المشاريع الخاضعة للمتابعة'
-                : isEn
-                ? 'Supervised Projects'
-                : 'Campagnes Supervisées',
-              count: pmProjects.length,
-              badgeText: `${pmProjects.length} ${isAr ? 'نشطة' : isEn ? 'active' : 'actives'}`,
-              tone: 'emerald',
-              isActive: activeTab === 'portfolio',
-              onToggle: () => setActiveTab('portfolio'),
-            }}
-            secondaryCard={{
-              label: isAr
-                ? 'أوامر الطباعة ومراجعة BAT'
-                : isEn
-                ? 'Pending BAT & Print Orders'
-                : 'BAT en Attente & Commandes',
-              count: pendingBatCount,
-              badgeText: `${pmPrintOrders.length} ${isAr ? 'أمر' : isEn ? 'orders' : 'ordres'}`,
-              tone: 'terracotta',
-              isActive: activeTab === 'bat',
-              onToggle: () => setActiveTab('bat'),
-            }}
-            darkCard={{
-              label: isAr
-                ? 'المشتريات الميدانية المستهلكة'
-                : isEn
-                ? 'Field Expenses Consumed'
-                : 'Dépenses Terrain Consommées',
-              valueCount: totalExpensesSpent,
-              formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
-              badgeCount: burnRatePercent,
-              badgePrefix: '',
-              badgeSuffix: `% ${isAr ? 'مستهلك' : isEn ? 'used' : 'consommé'}`,
-              caption: isAr
-                ? `سقف المشروع: ${formatMoney(fieldExpensesLimit, businessCurrency)}`
-                : isEn
-                ? `Project Cap: ${formatMoney(fieldExpensesLimit, businessCurrency)}`
-                : `Plafond : ${formatMoney(fieldExpensesLimit, businessCurrency)}`,
-            }}
-          />
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={
+                isAr
+                  ? 'مؤشرات التنسيق الميداني والإنتاج الطباعي'
+                  : isEn
+                  ? 'Coordination & Print Production Metrics'
+                  : 'Indicateurs de Coordination & Production Print'
+              }
+              language={language}
+              primaryCard={{
+                label: isAr
+                  ? 'المشاريع الخاضعة للمتابعة'
+                  : isEn
+                  ? 'Supervised Projects'
+                  : 'Campagnes Supervisées',
+                count: pmProjects.length,
+                badgeText: `${pmProjects.length} ${isAr ? 'نشطة' : isEn ? 'active' : 'actives'}`,
+                tone: 'emerald',
+                isActive: activeTab === 'portfolio',
+                onToggle: () => setActiveTab('portfolio'),
+              }}
+              secondaryCard={{
+                label: isAr
+                  ? 'أوامر الطباعة ومراجعة BAT'
+                  : isEn
+                  ? 'Pending BAT & Print Orders'
+                  : 'BAT en Attente & Commandes',
+                count: pendingBatCount,
+                badgeText: `${pmPrintOrders.length} ${isAr ? 'أمر' : isEn ? 'orders' : 'ordres'}`,
+                tone: 'terracotta',
+                isActive: activeTab === 'bat',
+                onToggle: () => setActiveTab('bat'),
+              }}
+              darkCard={{
+                label: isAr
+                  ? 'المشتريات الميدانية المستهلكة'
+                  : isEn
+                  ? 'Field Expenses Consumed'
+                  : 'Dépenses Terrain Consommées',
+                valueCount: totalExpensesSpent,
+                formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
+                badgeCount: burnRatePercent,
+                badgePrefix: '',
+                badgeSuffix: `% ${isAr ? 'مستهلك' : isEn ? 'used' : 'consommé'}`,
+                caption: isAr
+                  ? `سقف المشروع: ${formatMoney(fieldExpensesLimit, businessCurrency)}`
+                  : isEn
+                  ? `Project Cap: ${formatMoney(fieldExpensesLimit, businessCurrency)}`
+                  : `Plafond : ${formatMoney(fieldExpensesLimit, businessCurrency)}`,
+              }}
+            />
+          </ScreenHeaderKpisPortal>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             {displayTab === 'portfolio' && (
               <div className="flex items-center justify-between gap-3">
@@ -1987,7 +1992,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           {displayTab === 'catalog' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'كتالوج الدعائم والمواد POSM' : isEn ? 'POSM & Print Catalog' : 'Catalogue POSM & PLV'}
+                ariaLabel={isAr ? 'كتالوج الدعائم والمواد POSM' : isEn ? 'POSM & Print Catalog' : 'Catalogue POSM & PLV'}
                 liveRegionText={`${filteredCatalog.length} ${isAr ? 'دعامة' : isEn ? 'items' : 'supports'}`}
                 language={language}
                 searchQuery={catalogSearch}
@@ -2133,7 +2138,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           {displayTab === 'orders' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'سجل أوامر الطباعة' : isEn ? 'Print Orders Registry' : 'Registre Commandes Print'}
+                ariaLabel={isAr ? 'سجل أوامر الطباعة' : isEn ? 'Print Orders Registry' : 'Registre Commandes Print'}
                 liveRegionText={`${sortedOrders.length} ${isAr ? 'طلبية' : isEn ? 'orders' : 'commandes'}`}
                 language={language}
                 searchQuery={ordersSearch}
@@ -2308,7 +2313,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
           {displayTab === 'bat' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'مراجعة ملفات BAT' : isEn ? 'Artwork Proofing (BAT)' : 'Revue & Validation BAT'}
+                ariaLabel={isAr ? 'مراجعة ملفات BAT' : isEn ? 'Artwork Proofing (BAT)' : 'Revue & Validation BAT'}
                 liveRegionText={`${filteredBats.length} BAT`}
                 language={language}
                 searchQuery={batSearch}
@@ -2548,7 +2553,7 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               <div className={isReadOnlyAuditor ? 'lg:col-span-12 space-y-4' : 'lg:col-span-7 space-y-4'}>
                 <ScreenCollectionToolbar
-                  title={isAr ? 'مصاريف الحملة الميدانية' : isEn ? 'Project Field Expenses' : 'Dépenses Terrain Projet'}
+                  ariaLabel={isAr ? 'مصاريف الحملة الميدانية' : isEn ? 'Project Field Expenses' : 'Dépenses Terrain Projet'}
                   liveRegionText={`${filteredProjectExpenses.length} ${isAr ? 'مصاريف' : isEn ? 'expenses' : 'dépenses'}`}
                   language={language}
                   searchQuery={expenseSearch}
@@ -3706,5 +3711,6 @@ export const ProjectChefProjetView: React.FC<ProjectChefProjetViewProps> = ({ in
         />
       )}
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

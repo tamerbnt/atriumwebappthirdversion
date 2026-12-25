@@ -55,6 +55,7 @@ interface SkeletonTableProps {
   columns?: SkeletonColumnDef[];
   rowCount?: number;
   showHeaderControls?: boolean;
+  calm?: boolean;
 }
 
 export const SkeletonTable: React.FC<SkeletonTableProps> = ({
@@ -67,6 +68,7 @@ export const SkeletonTable: React.FC<SkeletonTableProps> = ({
   ],
   rowCount = 6,
   showHeaderControls = true,
+  calm = false,
 }) => {
   return (
     <div
@@ -96,12 +98,16 @@ export const SkeletonTable: React.FC<SkeletonTableProps> = ({
 
       {/* Table Surface */}
       <div
-        data-sq="table"
-        data-sq-border="solid"
-        className="w-full p-[var(--table-pad,8px)] bg-[var(--card)]"
+        data-sq={calm ? undefined : 'table'}
+        data-sq-border={calm ? undefined : 'solid'}
+        className={calm ? 'w-full' : 'w-full p-[var(--table-pad,8px)] bg-[var(--card)]'}
       >
         {/* Table Header Row */}
-        <div className="h-[var(--head-h,36px)] flex items-center px-[var(--row-inset,12px)] border-b border-[var(--atr-divider)] bg-[var(--pod)]/80 gap-[var(--col-gap,16px)]">
+        <div
+          className={`h-[var(--head-h,36px)] flex items-center px-[var(--row-inset,12px)] border-b border-[var(--atr-divider)] gap-[var(--col-gap,16px)] ${
+            calm ? 'bg-transparent' : 'bg-[var(--pod)]/80'
+          }`}
+        >
           <SkeletonBox width={20} height={20} rounded="rounded-[var(--r-check,6px)]" className="shrink-0" />
           {columns.map((col, idx) => (
             <div
@@ -326,6 +332,7 @@ export interface SkeletonPageHeaderProps {
   hasSubtitle?: boolean;
   hasViewToggle?: boolean;
   hasFacility?: boolean;
+  hasKpisBtn?: boolean;
   hasActionBtn?: boolean;
   actionBtnWidth?: number;
 }
@@ -335,6 +342,7 @@ export const SkeletonPageHeader: React.FC<SkeletonPageHeaderProps> = ({
   hasSubtitle = false,
   hasViewToggle = false,
   hasFacility: _hasFacility = false,
+  hasKpisBtn = false,
   hasActionBtn = true,
   actionBtnWidth = 160,
 }) => {
@@ -357,6 +365,9 @@ export const SkeletonPageHeader: React.FC<SkeletonPageHeaderProps> = ({
       <div className="flex items-center gap-[10px] sm:gap-[12px] flex-wrap">
         {hasViewToggle && (
           <SkeletonBox width={190} height={40} sq="ctl" />
+        )}
+        {hasKpisBtn && (
+          <SkeletonBox width={88} height={44} rounded="rounded-[12px]" />
         )}
         {hasActionBtn && (
           <SkeletonBox
@@ -1132,6 +1143,7 @@ export interface SkeletonCollectionScreenProps {
   hasFacility?: boolean;
   hasActionBtn?: boolean;
   actionBtnWidth?: number;
+  calm?: boolean;
   isOffline?: boolean;
   isTimedOut?: boolean;
   lastSyncedAt?: string | null;
@@ -1155,6 +1167,7 @@ export const SkeletonCollectionScreen: React.FC<SkeletonCollectionScreenProps> =
   hasFacility = false,
   hasActionBtn = true,
   actionBtnWidth = 156,
+  calm = true,
   isOffline,
   isTimedOut,
   lastSyncedAt,
@@ -1164,24 +1177,29 @@ export const SkeletonCollectionScreen: React.FC<SkeletonCollectionScreenProps> =
     <div
       data-skeleton="true"
       aria-busy="true"
-      className="flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200"
+      className={
+        calm
+          ? 'flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200'
+          : 'flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200'
+      }
       role="status"
       aria-label="Loading collection view"
     >
       <OfflineRetryBanner isOffline={isOffline} isTimedOut={isTimedOut} lastSyncedAt={lastSyncedAt} onRetry={onRetry} />
 
-      {/* 1. Text-only Header Bar matching ScreenHeaderBar */}
+      {/* 1. Text-only Header Bar matching ScreenHeaderBar (with compact KPI dropdown slot in calm mode) */}
       <SkeletonPageHeader
         hasIcon={hasIcon}
         hasSubtitle={false}
         hasViewToggle={false}
         hasFacility={hasFacility}
+        hasKpisBtn={calm && kpiCount > 0}
         hasActionBtn={hasActionBtn}
         actionBtnWidth={actionBtnWidth}
       />
 
-      {/* 2. Collapsed White KPI Banner matching ScreenKpiBanner default state */}
-      {kpiCount > 0 && (
+      {/* 2. Legacy Collapsed KPI Banner (non-calm only) */}
+      {!calm && kpiCount > 0 && (
         <div
           data-sq="panel"
           data-sq-border="solid"
@@ -1192,25 +1210,43 @@ export const SkeletonCollectionScreen: React.FC<SkeletonCollectionScreenProps> =
         </div>
       )}
 
-      {/* 3. Collection Pod matching ScreenPod + ScreenCollectionToolbar */}
+      {/* 3. Open-canvas collection (calm) or legacy pod */}
       <div
-        data-sq="panel"
-        data-sq-border="solid"
-        className="bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 flex flex-col gap-[var(--s4,16px)]"
+        data-sq={calm ? undefined : 'panel'}
+        data-sq-border={calm ? undefined : 'solid'}
+        className={
+          calm
+            ? 'flex flex-col gap-3 sm:gap-4'
+            : 'bg-[var(--pod)] rounded-[var(--r-panel,24px)] p-4 flex flex-col gap-[var(--s4,16px)]'
+        }
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-1">
-          <SkeletonText size="sm" width="160px" className="h-[18px]" />
-          <div className="flex flex-wrap items-center gap-2 ms-auto">
-            <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
-            <SkeletonBox width={210} height={36} rounded="rounded-[10px]" />
-            <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
-            {hasViewToggle && <SkeletonBox width={76} height={36} rounded="rounded-[10px]" />}
-            <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+        {calm ? (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <SkeletonBox width={180} height={36} rounded="rounded-[10px]" />
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+            </div>
+            <div className="flex items-center gap-2 ms-auto">
+              {hasViewToggle && <SkeletonBox width={76} height={36} rounded="rounded-[10px]" />}
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-3 px-1 pb-1">
+            <SkeletonText size="sm" width="160px" className="h-[18px]" />
+            <div className="flex flex-wrap items-center gap-2 ms-auto">
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+              <SkeletonBox width={210} height={36} rounded="rounded-[10px]" />
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+              {hasViewToggle && <SkeletonBox width={76} height={36} rounded="rounded-[10px]" />}
+              <SkeletonBox width={36} height={36} rounded="rounded-[10px]" />
+            </div>
+          </div>
+        )}
 
         {viewMode === 'list' ? (
-          <SkeletonTable columns={columns} rowCount={6} showHeaderControls={false} />
+          <SkeletonTable columns={columns} rowCount={6} showHeaderControls={false} calm={calm} />
         ) : (
           <SkeletonCardGrid count={6} />
         )}

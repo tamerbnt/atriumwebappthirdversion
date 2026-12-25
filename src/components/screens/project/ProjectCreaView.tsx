@@ -47,7 +47,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -851,7 +853,8 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<Palette size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الاستوديو' : 'Studio'}
@@ -867,7 +870,7 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={setActiveTab}
         onTransitionSettle={tabTransition.notifySettled}
@@ -920,7 +923,7 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
       <TabTransitionPanel
         isSwitching={tabTransition.isSwitching}
         revealKey={tabTransition.revealKey}
-        className="space-y-6"
+        className="flex flex-col gap-6 sm:gap-8"
         skeleton={
           <VerticalTabSkeleton
             preset={
@@ -936,7 +939,7 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
         }
       >
       {displayTab === 'demandes' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex flex-wrap items-center justify-between gap-3 px-1">
             <div>
               <h2 className="t-pod text-[var(--text-1)] dark:text-white">
@@ -1037,46 +1040,48 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
         </ScreenPod>
       )}
       {displayTab === 'production' && (
-        <ScreenKpiBanner
-          heading={
-            isAr
-              ? 'مؤشرات ما قبل الطباعة وملفات الاعتماد BAT'
-              : isEn
-              ? 'Pre-Press & BAT Deliverables'
-              : 'Indicateurs Pré-Presse & Livrables BAT'
-          }
-          language={language}
-          primaryCard={{
-            label: isAr ? 'ملفات BAT المصممة' : isEn ? 'Designed Proofs' : 'Livrables BAT Conçus',
-            badgeText: `${pmBatDeliverables.filter((b) => b.approvalStatus === 'pending_review').length} ${isAr ? 'قيد المراجعة' : 'en revue'}`,
-            count: pmBatDeliverables.length,
-            tone: 'emerald',
-            isActive: statusFilter === 'pending_review',
-            onToggle: () => setStatusFilter((prev) => (prev === 'pending_review' ? 'all' : 'pending_review')),
-          }}
-          secondaryCard={{
-            label: isAr ? 'BAT المعتمدة للطباعة' : isEn ? 'Approved Proofs' : 'BAT Bons à Tirer Validés',
-            badgeText: isAr ? 'جاهز للمطبعة' : 'Prêts imprimeur',
-            count: pmBatDeliverables.filter((b) => b.approvalStatus === 'approved').length,
-            tone: 'terracotta',
-            isActive: statusFilter === 'approved',
-            onToggle: () => setStatusFilter((prev) => (prev === 'approved' ? 'all' : 'approved')),
-          }}
-          darkCard={{
-            label: isAr ? 'معيار القبول الطباعي' : isEn ? 'Pre-Press Compliance' : 'Norme Déblocage Imprimerie',
-            badgeCount: 300,
-            badgePrefix: 'CMJN · ',
-            badgeSuffix: ' DPI',
-            valueCount: cmjnCompliantPct,
-            valuePrefix: '',
-            valueSuffix: '%',
-            caption: isAr ? 'هوامش قص +3 ملم معتمدة' : 'Fonds perdus +3mm certifiés',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'مؤشرات ما قبل الطباعة وملفات الاعتماد BAT'
+                : isEn
+                ? 'Pre-Press & BAT Deliverables'
+                : 'Indicateurs Pré-Presse & Livrables BAT'
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'ملفات BAT المصممة' : isEn ? 'Designed Proofs' : 'Livrables BAT Conçus',
+              badgeText: `${pmBatDeliverables.filter((b) => b.approvalStatus === 'pending_review').length} ${isAr ? 'قيد المراجعة' : 'en revue'}`,
+              count: pmBatDeliverables.length,
+              tone: 'emerald',
+              isActive: statusFilter === 'pending_review',
+              onToggle: () => setStatusFilter((prev) => (prev === 'pending_review' ? 'all' : 'pending_review')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'BAT المعتمدة للطباعة' : isEn ? 'Approved Proofs' : 'BAT Bons à Tirer Validés',
+              badgeText: isAr ? 'جاهز للمطبعة' : 'Prêts imprimeur',
+              count: pmBatDeliverables.filter((b) => b.approvalStatus === 'approved').length,
+              tone: 'terracotta',
+              isActive: statusFilter === 'approved',
+              onToggle: () => setStatusFilter((prev) => (prev === 'approved' ? 'all' : 'approved')),
+            }}
+            darkCard={{
+              label: isAr ? 'معيار القبول الطباعي' : isEn ? 'Pre-Press Compliance' : 'Norme Déblocage Imprimerie',
+              badgeCount: 300,
+              badgePrefix: 'CMJN · ',
+              badgeSuffix: ' DPI',
+              valueCount: cmjnCompliantPct,
+              valuePrefix: '',
+              valueSuffix: '%',
+              caption: isAr ? 'هوامش قص +3 ملم معتمدة' : 'Fonds perdus +3mm certifiés',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
       {displayTab === 'kanban' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between gap-3 px-1">
             <h2 className="t-pod text-[var(--text-1)] dark:text-white">
               {isAr ? 'لوحة تنفيذ التصميم' : isEn ? 'Studio Kanban Pipeline' : 'Kanban Studio Créa'}
@@ -1258,9 +1263,9 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
 
       {displayTab === 'production' && (
         <>
-          <ScreenPod>
+          <ScreenPod variant="plain">
             <ScreenCollectionToolbar
-              title={
+              ariaLabel={
                 isAr
                   ? 'ملفات التنفيذ واعتماد BAT'
                   : isEn
@@ -1435,12 +1440,12 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
       )}
 
       {displayTab === 'upload' && !isReadOnlyAuditor && batProofingEnabled && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="sq-elev-card max-w-3xl mx-auto">
             <div
               data-sq="card"
               data-sq-border="none"
-              className="p-6 bg-[var(--card)] space-y-6"
+              className="p-6 bg-[var(--card)] flex flex-col gap-6 sm:gap-8"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -1650,7 +1655,7 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
       )}
 
       {displayTab === 'briefs' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between gap-3 px-1">
             <h2 className="t-pod text-[var(--text-1)] dark:text-white">
               {isAr ? 'موجزات المشاريع الإبداعية' : isEn ? 'Creative Project Briefs' : 'Briefs Créatifs & KV'}
@@ -1900,5 +1905,6 @@ export const ProjectCreaView: React.FC<ProjectCreaViewProps> = ({ initialTab }) 
         )}
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

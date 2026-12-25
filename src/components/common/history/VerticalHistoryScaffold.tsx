@@ -15,7 +15,7 @@ import { SkeletonCollectionScreen } from '../../ui/skeleton/StructuralSkeletons'
 import {
   ScreenHeaderBar,
   ScreenHeaderPrimaryAction,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   KpiFilterCardConfig,
   KpiDarkCardConfig,
   ScreenPod,
@@ -196,10 +196,26 @@ export function VerticalHistoryScaffold<T>({
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
-      <ScreenHeaderBar icon={icon} title={title} primaryAction={primaryAction} />
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
+      <ScreenHeaderBar
+        icon={icon}
+        title={title}
+        kpis={
+          displayHistoryTab !== 'annulations' ? (
+            <ScreenKpisDropdownFromBanner
+              heading={kpiHeading}
+              language={language}
+              primaryCard={primaryCard}
+              secondaryCard={secondaryCard}
+              darkCard={darkCard}
+            />
+          ) : undefined
+        }
+        primaryAction={primaryAction}
+      />
 
       <BeadTabs
+        calm
         value={activeHistoryTab}
         onValueChange={(val) => {
           const next = val as 'history' | 'annulations';
@@ -241,21 +257,11 @@ export function VerticalHistoryScaffold<T>({
           />
         }
       >
-        <div className="space-y-6">
-          {displayHistoryTab !== 'annulations' && (
-            <ScreenKpiBanner
-              heading={kpiHeading}
-              language={language}
-              primaryCard={primaryCard}
-              secondaryCard={secondaryCard}
-              darkCard={darkCard}
-            />
-          )}
-
-          <ScreenPod>
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <ScreenPod variant="plain">
 
         <ScreenCollectionToolbar
-          title={isSettledAnnulationsTab ? undoController.title : podTitle}
+          ariaLabel={isSettledAnnulationsTab ? undoController.title : podTitle}
           liveRegionText={isSettledAnnulationsTab ? undoController.liveRegionText : `${items.length} ${entityPluralLabel}`}
           language={language}
           searchQuery={searchQuery}

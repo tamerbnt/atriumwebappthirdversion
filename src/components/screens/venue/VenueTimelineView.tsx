@@ -56,6 +56,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -797,7 +798,7 @@ export const VenueTimelineView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <ScreenHeaderBar
         icon={<CalendarIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('venue_timeline_matrix_title')}
@@ -844,24 +845,8 @@ export const VenueTimelineView: React.FC = () => {
             )}
           </div>
         }
-        primaryAction={
-          canEditBookings
-            ? {
-                label: t('venue_btn_new_booking'),
-                onClick: () => {
-                  setBookingToEdit(null);
-                  setModalInitialUnitId(undefined);
-                  setModalInitialHour(undefined);
-                  setIsBookingModalOpen(true);
-                },
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                dataAction: 'new-timeline-booking',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'المخطط الزمني وإشغال القاعات'
@@ -909,10 +894,28 @@ export const VenueTimelineView: React.FC = () => {
           caption: currentBranch?.name || (isFr ? 'Chiffre prévisionnel' : 'Booked Turnover'),
         }}
       />
+        }
+        primaryAction={
+          canEditBookings
+            ? {
+                label: t('venue_btn_new_booking'),
+                onClick: () => {
+                  setBookingToEdit(null);
+                  setModalInitialUnitId(undefined);
+                  setModalInitialHour(undefined);
+                  setIsBookingModalOpen(true);
+                },
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                dataAction: 'new-timeline-booking',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             displayViewMode === 'calendar'
               ? isAr
                 ? 'الجدول الزمني للقاعات'

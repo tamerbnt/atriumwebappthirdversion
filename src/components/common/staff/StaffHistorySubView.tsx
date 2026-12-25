@@ -379,7 +379,7 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
           data-sq="card"
           className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)] p-[var(--card-pad,20px)] card-opt bg-[var(--card)]"
         >
-        <BeadTabs
+        <BeadTabs calm
           className="min-w-0 flex-1"
           value={historyMode}
           onValueChange={(val) => setHistoryMode(val as 'salaires' | 'pointages' | 'annulations')}
@@ -547,9 +547,9 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
       )}
 
       {displayHistoryMode === 'pointages' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'سجل الحضور' : isEn ? 'Attendance Log' : 'Journal Pointages'}
+            ariaLabel={isAr ? 'سجل الحضور' : isEn ? 'Attendance Log' : 'Journal Pointages'}
             liveRegionText={`${filteredPunchLogs.length} ${isAr ? 'سجلات' : isEn ? 'logs' : 'pointages'}`}
             language={language}
             searchQuery={searchPunchQuery}

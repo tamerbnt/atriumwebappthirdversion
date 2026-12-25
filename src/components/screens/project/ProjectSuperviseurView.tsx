@@ -50,7 +50,9 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { OfflineRetryBanner } from '../../common/OfflineRetryBanner';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -929,7 +931,7 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
     ((pmMissions.length === 0 && pmAttendances.length === 0) || networkMode === 'force_skeleton')
   ) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut || isSyncTimeout}
@@ -955,7 +957,8 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut || isSyncTimeout}
@@ -1009,7 +1012,7 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -1060,64 +1063,66 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
           />
         }
       >
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {displayTab !== 'expense' && (
-          <ScreenKpiBanner
-            heading={
-              isAr
-                ? 'الإشراف العملياتي والانتشار الميداني'
-                : isEn
-                ? 'Field Operations & Workforce Deployment'
-                : 'Supervision Opérationnelle & Déploiement Terrains'
-            }
-            language={language}
-            primaryCard={{
-              label: isAr
-                ? 'المنشطون النشطون المجندون'
-                : isEn
-                ? 'Active Mobilized Talents'
-                : 'Talents Actifs Mobilisés',
-              count: pmTalents.filter((tal) => tal.status === 'active').length,
-              badgeText: `${pmTalents.length} ${isAr ? 'ملف مؤهل' : isEn ? 'qualified' : 'profils qualifiés'}`,
-              tone: 'emerald',
-              isActive: activeTab === 'staffing',
-              onToggle: () => setActiveTab('staffing'),
-            }}
-            secondaryCard={{
-              label: isAr
-                ? 'المهام الميدانية المنشورة'
-                : isEn
-                ? 'Deployed Missions'
-                : 'Missions Déployées',
-              count: pmMissions.length,
-              badgeText: `${new Set(pmMissions.map((m) => m.wilayaCode)).size} ${
-                isAr ? 'ولايات' : 'wilayas'
-              }`,
-              tone: 'terracotta',
-              isActive: activeTab === 'missions',
-              onToggle: () => setActiveTab('missions'),
-            }}
-            darkCard={{
-              label: isAr
-                ? 'معدل الالتزام بإغلاق الحضور'
-                : isEn
-                ? 'SLA Closure Compliance'
-                : 'SLA Conformité Clôture',
-              valueCount: slaSummary.closureCompliancePct,
-              formatValue: (v) => (slaSummary.hasData ? `${v.toFixed(1)}%` : '—'),
-              badgeCount: slaSummary.activeWilayasCount,
-              badgePrefix: '',
-              badgeSuffix: isAr ? ' ولايات' : isEn ? ' WILAYAS' : ' WILAYAS',
-              caption: isAr
-                ? 'توقيعات حضور محددة جغرافياً ومؤكدة'
-                : isEn
-                ? 'Geolocated attendance roll-calls closed'
-                : 'Émargements géolocalisés clôturés',
-            }}
-          />
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={
+                isAr
+                  ? 'الإشراف العملياتي والانتشار الميداني'
+                  : isEn
+                  ? 'Field Operations & Workforce Deployment'
+                  : 'Supervision Opérationnelle & Déploiement Terrains'
+              }
+              language={language}
+              primaryCard={{
+                label: isAr
+                  ? 'المنشطون النشطون المجندون'
+                  : isEn
+                  ? 'Active Mobilized Talents'
+                  : 'Talents Actifs Mobilisés',
+                count: pmTalents.filter((tal) => tal.status === 'active').length,
+                badgeText: `${pmTalents.length} ${isAr ? 'ملف مؤهل' : isEn ? 'qualified' : 'profils qualifiés'}`,
+                tone: 'emerald',
+                isActive: activeTab === 'staffing',
+                onToggle: () => setActiveTab('staffing'),
+              }}
+              secondaryCard={{
+                label: isAr
+                  ? 'المهام الميدانية المنشورة'
+                  : isEn
+                  ? 'Deployed Missions'
+                  : 'Missions Déployées',
+                count: pmMissions.length,
+                badgeText: `${new Set(pmMissions.map((m) => m.wilayaCode)).size} ${
+                  isAr ? 'ولايات' : 'wilayas'
+                }`,
+                tone: 'terracotta',
+                isActive: activeTab === 'missions',
+                onToggle: () => setActiveTab('missions'),
+              }}
+              darkCard={{
+                label: isAr
+                  ? 'معدل الالتزام بإغلاق الحضور'
+                  : isEn
+                  ? 'SLA Closure Compliance'
+                  : 'SLA Conformité Clôture',
+                valueCount: slaSummary.closureCompliancePct,
+                formatValue: (v) => (slaSummary.hasData ? `${v.toFixed(1)}%` : '—'),
+                badgeCount: slaSummary.activeWilayasCount,
+                badgePrefix: '',
+                badgeSuffix: isAr ? ' ولايات' : isEn ? ' WILAYAS' : ' WILAYAS',
+                caption: isAr
+                  ? 'توقيعات حضور محددة جغرافياً ومؤكدة'
+                  : isEn
+                  ? 'Geolocated attendance roll-calls closed'
+                  : 'Émargements géolocalisés clôturés',
+              }}
+            />
+          </ScreenHeaderKpisPortal>
         )}
 
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             {displayTab === 'expense' && (
               <div className="flex items-center justify-between gap-3">
@@ -1134,7 +1139,7 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
           {displayTab === 'missions' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'جدول المهام الميدانية' : isEn ? 'Field Missions Registry' : 'Registre des Missions Terrain'}
+                ariaLabel={isAr ? 'جدول المهام الميدانية' : isEn ? 'Field Missions Registry' : 'Registre des Missions Terrain'}
                 liveRegionText={`${filteredMissions.length} ${isAr ? 'مهمة' : isEn ? 'missions' : 'missions'}`}
                 language={language}
                 searchQuery={missionSearch}
@@ -1298,7 +1303,7 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
           {displayTab === 'attendance' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={
+                ariaLabel={
                   selectedMission
                     ? `${isAr ? 'تنقيط' : isEn ? 'Roll Call' : 'Émargements'} · ${selectedMission.code}`
                     : isAr
@@ -1515,7 +1520,7 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
           {displayTab === 'staffing' && (
             <div className="space-y-4">
               <ScreenCollectionToolbar
-                title={isAr ? 'دليل المنشطين' : isEn ? 'Field Promoters Directory' : 'Répertoire des Animateurs'}
+                ariaLabel={isAr ? 'دليل المنشطين' : isEn ? 'Field Promoters Directory' : 'Répertoire des Animateurs'}
                 liveRegionText={`${filteredTalents.length} ${isAr ? 'منشط' : 'profils'}`}
                 language={language}
                 searchQuery={talentSearch}
@@ -2220,5 +2225,6 @@ export const ProjectSuperviseurView: React.FC<ProjectSuperviseurViewProps> = ({ 
         </div>
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

@@ -241,7 +241,7 @@ export const StaffActionToolbar: React.FC<StaffActionToolbarProps> = React.memo(
   return (
     <>
       <ScreenCollectionToolbar
-        title={
+        ariaLabel={
           title ||
           (isAr ? 'قائمة فريق العمل' : isEn ? 'Staff Directory' : 'Liste des collaborateurs')
         }

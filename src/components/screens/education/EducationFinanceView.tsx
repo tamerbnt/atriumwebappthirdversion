@@ -74,6 +74,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -907,7 +908,7 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -963,7 +964,45 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
               </AtriumButton>
             </div>
           }
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr
+            ? 'مؤشرات التحصيل والذمم المالية'
+            : isEn
+            ? 'Tuition & Receivables Performance'
+            : 'Performance Financière & Recouvrement'
+        }
+        language={language}
+        primaryCard={{
+          label: isAr ? 'سرعة التحصيل' : isEn ? 'Collection Rate' : 'Taux de Recouvrement',
+          count: totalCollected,
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          badgeText: `↗ ${collectionVelocity}%`,
+          tone: 'emerald',
+          isActive: filterKey === 'paid',
+          onToggle: () => setFilterKey((p) => (p === 'paid' ? 'all' : 'paid')),
+        }}
+        secondaryCard={{
+          label: t('edu_fin_receivables'),
+          count: totalOutstanding,
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          badgeText: `${eduEnrollments.filter((e) => e.balanceDue > 0).length} ${isAr ? 'معلق' : isEn ? 'pending' : 'en attente'}`,
+          tone: 'terracotta',
+          isActive: filterKey === 'pending',
+          onToggle: () => setFilterKey((p) => (p === 'pending' ? 'all' : 'pending')),
+        }}
+        darkCard={{
+          label: t('edu_fin_overdue'),
+          valueCount: overdueBalance,
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          badgeCount: eduEnrollments.filter((e) => e.paymentStatus === 'Overdue').length,
+          badgeSuffix: isAr ? ' متأخر' : isEn ? ' overdue' : ' retards',
+          caption: isAr ? 'متأخرات تستوجب المتابعة' : isEn ? 'Overdue receivables with reminders' : 'Créances échues avec relance',
+        }}
+      />
+        }
+        primaryAction={
             !isReadOnlyAuditor && eduEnrollments.length > 0
               ? {
                   label: t('edu_btn_log_payment'),
@@ -1081,46 +1120,10 @@ export const EducationFinanceView: React.FC<EducationFinanceViewProps> = ({ embe
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات التحصيل والذمم المالية'
-            : isEn
-            ? 'Tuition & Receivables Performance'
-            : 'Performance Financière & Recouvrement'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'سرعة التحصيل' : isEn ? 'Collection Rate' : 'Taux de Recouvrement',
-          count: totalCollected,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeText: `↗ ${collectionVelocity}%`,
-          tone: 'emerald',
-          isActive: filterKey === 'paid',
-          onToggle: () => setFilterKey((p) => (p === 'paid' ? 'all' : 'paid')),
-        }}
-        secondaryCard={{
-          label: t('edu_fin_receivables'),
-          count: totalOutstanding,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeText: `${eduEnrollments.filter((e) => e.balanceDue > 0).length} ${isAr ? 'معلق' : isEn ? 'pending' : 'en attente'}`,
-          tone: 'terracotta',
-          isActive: filterKey === 'pending',
-          onToggle: () => setFilterKey((p) => (p === 'pending' ? 'all' : 'pending')),
-        }}
-        darkCard={{
-          label: t('edu_fin_overdue'),
-          valueCount: overdueBalance,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeCount: eduEnrollments.filter((e) => e.paymentStatus === 'Overdue').length,
-          badgeSuffix: isAr ? ' متأخر' : isEn ? ' overdue' : ' retards',
-          caption: isAr ? 'متأخرات تستوجب المتابعة' : isEn ? 'Overdue receivables with reminders' : 'Créances échues avec relance',
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('edu_finance_title')}
+          ariaLabel={t('edu_finance_title')}
           liveRegionText={`${sortedEnrollments.length} ${isAr ? 'حساب' : 'contrats'}`}
           language={language}
           searchQuery={searchQuery}

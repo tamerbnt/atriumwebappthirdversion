@@ -45,6 +45,7 @@ import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -666,54 +667,12 @@ export const TradingDirectoryView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('trading_directory_title', 'Partenaires')}
-        primaryAction={
-          canMutateDirectory
-            ? {
-                label:
-                  mode === 'clients'
-                    ? isAr
-                      ? 'عميل تجاري جديد'
-                      : 'Nouveau Client B2B'
-                    : isAr
-                    ? 'مورد جديد'
-                    : 'Nouveau Fournisseur',
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => {
-                  setEditingEntity(null);
-                  setEntityModalOpen(true);
-                },
-                dataAction: 'trading-partner',
-              }
-            : undefined
-        }
-      />
-
-      <BeadTabs
-        value={mode}
-        onValueChange={(val) => {
-          setMode(val as DirectoryMode);
-          setSelectedEntity(null);
-          setSelectedEntityIds(new Set<string>());
-        }}
-        onTransitionSettle={tabTransition.notifySettled}
-        aria-label={t('trading_directory_sections', isAr ? 'أقسام الدليل' : isEn ? 'Directory Sections' : 'Sections annuaire')}
-        options={[
-          { value: 'clients', label: isAr ? 'العملاء' : 'Clients', count: b2bClients.length },
-          { value: 'suppliers', label: isAr ? 'الموردون' : isEn ? 'Suppliers' : 'Fournisseurs', count: b2bSuppliers.length },
-        ]}
-      />
-
-      <TabTransitionPanel
-        isSwitching={tabTransition.isSwitching}
-        revealKey={tabTransition.revealKey}
-        skeleton={<VerticalTabSkeleton preset={viewMode === 'grid' ? 'collection_grid' : 'collection_table'} />}
-      >
-      <div className="space-y-6">
-        <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
           heading={isAr ? 'مؤشرات الشركاء B2B' : isEn ? 'B2B Partners Metrics' : 'Indicateurs Partenaires B2B'}
           language={language}
           primaryCard={{
@@ -778,10 +737,54 @@ export const TradingDirectoryView: React.FC = () => {
                 }
           }
         />
+        }
+        primaryAction={
+          canMutateDirectory
+            ? {
+                label:
+                  mode === 'clients'
+                    ? isAr
+                      ? 'عميل تجاري جديد'
+                      : 'Nouveau Client B2B'
+                    : isAr
+                    ? 'مورد جديد'
+                    : 'Nouveau Fournisseur',
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: () => {
+                  setEditingEntity(null);
+                  setEntityModalOpen(true);
+                },
+                dataAction: 'trading-partner',
+              }
+            : undefined
+        }
+      />
 
-        <ScreenPod>
+      <BeadTabs calm
+        value={mode}
+        onValueChange={(val) => {
+          setMode(val as DirectoryMode);
+          setSelectedEntity(null);
+          setSelectedEntityIds(new Set<string>());
+        }}
+        onTransitionSettle={tabTransition.notifySettled}
+        aria-label={t('trading_directory_sections', isAr ? 'أقسام الدليل' : isEn ? 'Directory Sections' : 'Sections annuaire')}
+        options={[
+          { value: 'clients', label: isAr ? 'العملاء' : 'Clients', count: b2bClients.length },
+          { value: 'suppliers', label: isAr ? 'الموردون' : isEn ? 'Suppliers' : 'Fournisseurs', count: b2bSuppliers.length },
+        ]}
+      />
+
+      <TabTransitionPanel
+        isSwitching={tabTransition.isSwitching}
+        revealKey={tabTransition.revealKey}
+        skeleton={<VerticalTabSkeleton preset={viewMode === 'grid' ? 'collection_grid' : 'collection_table'} />}
+      >
+      <div className="flex flex-col gap-6 sm:gap-8">
+
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               displayMode === 'clients'
                 ? t('trading_directory_clients_title', 'Portefeuille Clients')
                 : t('trading_directory_suppliers_title', 'Fournisseurs Référencés')

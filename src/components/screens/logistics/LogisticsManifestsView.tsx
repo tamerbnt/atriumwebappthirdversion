@@ -41,7 +41,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -737,7 +739,8 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Truck size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'المسارات' : isEn ? 'Routes' : 'Tournées'}
@@ -753,7 +756,7 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
       />
 
       {canViewCodTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={workspaceTab}
           onValueChange={(val) => setWorkspaceTab(val as 'manifests' | 'cod')}
           onTransitionSettle={workspaceTransition.notifySettled}
@@ -780,46 +783,48 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
         {settledWorkspaceTab === 'cod' && canViewCodTab ? (
           <LogisticsCodView embedded />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'حمولة الأسطول ومبالغ التحصيل الميداني'
-            : isEn
-            ? 'Fleet Activity & Courier COD'
-            : 'Activité Flotte & Encaissement Livreur'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'المسارات في التوزيع' : isEn ? 'Active Dispatches' : 'Tournées Actives',
-          badgeText: isAr ? 'توزيع' : 'Tournée',
-          count: dispatchedCount,
-          tone: 'terracotta',
-          isActive: filterStatus === 'Dispatched',
-          onToggle: () => setFilterStatus((prev) => (prev === 'Dispatched' ? 'All' : 'Dispatched')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'المسارات المكتملة' : isEn ? 'Completed Routes' : 'Tournées Clôturées',
-          badgeText: isAr ? 'مكتملة' : 'Clôturées',
-          count: completedTournees,
-          tone: 'emerald',
-          isActive: filterStatus === 'Completed',
-          onToggle: () => setFilterStatus((prev) => (prev === 'Completed' ? 'All' : 'Completed')),
-        }}
-        darkCard={{
-          label: isAr ? 'مجموع مبالغ COD المطلوبة' : isEn ? 'Expected COD' : 'Encaissements COD',
-          badgeCount: totalParcelsInManifests,
-          badgeSuffix: isAr ? ' طرد' : ' colis',
-          valueCount: totalCodInManifests,
-          formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
-          caption: isAr ? 'تحت عهدة السائقين' : 'Bordereaux scellés',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={
+            isAr
+              ? 'حمولة الأسطول ومبالغ التحصيل الميداني'
+              : isEn
+              ? 'Fleet Activity & Courier COD'
+              : 'Activité Flotte & Encaissement Livreur'
+          }
+          language={language}
+          primaryCard={{
+            label: isAr ? 'المسارات في التوزيع' : isEn ? 'Active Dispatches' : 'Tournées Actives',
+            badgeText: isAr ? 'توزيع' : 'Tournée',
+            count: dispatchedCount,
+            tone: 'terracotta',
+            isActive: filterStatus === 'Dispatched',
+            onToggle: () => setFilterStatus((prev) => (prev === 'Dispatched' ? 'All' : 'Dispatched')),
+          }}
+          secondaryCard={{
+            label: isAr ? 'المسارات المكتملة' : isEn ? 'Completed Routes' : 'Tournées Clôturées',
+            badgeText: isAr ? 'مكتملة' : 'Clôturées',
+            count: completedTournees,
+            tone: 'emerald',
+            isActive: filterStatus === 'Completed',
+            onToggle: () => setFilterStatus((prev) => (prev === 'Completed' ? 'All' : 'Completed')),
+          }}
+          darkCard={{
+            label: isAr ? 'مجموع مبالغ COD المطلوبة' : isEn ? 'Expected COD' : 'Encaissements COD',
+            badgeCount: totalParcelsInManifests,
+            badgeSuffix: isAr ? ' طرد' : ' colis',
+            valueCount: totalCodInManifests,
+            formatValue: (v) => formatMoney(Math.round(v), businessCurrency),
+            caption: isAr ? 'تحت عهدة السائقين' : 'Bordereaux scellés',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'بيانات الشحن وأوراق الطريق الرسمية'
               : isEn
@@ -1397,5 +1402,6 @@ export const LogisticsManifestsView: React.FC<LogisticsManifestsViewProps> = ({ 
         }}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

@@ -37,6 +37,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -504,23 +505,12 @@ export const RealEstateMandatesView: React.FC<any> = () => {
   const activeBranchInfo = activeMandate ? resolveRecordBranch(activeMandate, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<FileText size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الوكالات' : isEn ? 'Mandates' : 'Mandats'}
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: isAr ? 'تحرير وكالة جديدة' : isEn ? 'New Mandate' : 'Nouveau Mandat',
-                onClick: () => setIsMandateModalOpen(true),
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                dataAction: 're-mandate',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isAr ? 'حالة الوكالات القانونية وحجم المحفظة' : 'Portefeuille des Mandats & Conformité Décret 09-18'}
         language={language}
         primaryCard={{
@@ -550,10 +540,23 @@ export const RealEstateMandatesView: React.FC<any> = () => {
           caption: isAr ? `${mandates.length} وكالة مسجلة بالسجل` : `${mandates.length} mandats au registre légal`,
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: isAr ? 'تحرير وكالة جديدة' : isEn ? 'New Mandate' : 'Nouveau Mandat',
+                onClick: () => setIsMandateModalOpen(true),
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                dataAction: 're-mandate',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل الوكالات القانوني' : 'Registre des Mandats'}
+          ariaLabel={isAr ? 'سجل الوكالات القانوني' : 'Registre des Mandats'}
           liveRegionText={`${sortedMandates.length} ${isAr ? 'وكالة' : 'mandats'}`}
           language={language}
           searchQuery={searchQuery}

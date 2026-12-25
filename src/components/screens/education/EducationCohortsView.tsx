@@ -44,6 +44,7 @@ import {
   KineticEmptyStateMotion,
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -674,23 +675,12 @@ export const EducationCohortsView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<GraduationCap size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('edu_cohorts_title')}
-        primaryAction={
-          canManageCohorts
-            ? {
-                label: t('edu_modal_add_cohort'),
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: openCreateCohortModal,
-                dataAction: 'add-course',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isAr ? 'طاقة استيعاب الأفواج والبرامج' : isEn ? 'Capacity & Cohorts Health' : 'Capacité & Santé des Cohortes'}
         language={language}
         primaryCard={{
@@ -723,10 +713,23 @@ export const EducationCohortsView: React.FC = () => {
           caption: isAr ? 'إجمالي الرسوم التعاقدية' : isEn ? 'Committed tuition volume' : 'Volume scolarité engagé',
         }}
       />
+        }
+        primaryAction={
+          canManageCohorts
+            ? {
+                label: t('edu_modal_add_cohort'),
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: openCreateCohortModal,
+                dataAction: 'add-course',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'الأفواج والبرامج الدراسية' : isEn ? 'Academic Cohorts' : 'Cohortes & Programmes'}
+          ariaLabel={isAr ? 'الأفواج والبرامج الدراسية' : isEn ? 'Academic Cohorts' : 'Cohortes & Programmes'}
           liveRegionText={`${sortedCohorts.length} cohortes`}
           language={language}
           searchQuery={searchQuery}

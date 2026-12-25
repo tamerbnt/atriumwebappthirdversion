@@ -62,7 +62,7 @@ export const LogisticsClientsView: React.FC<LogisticsClientsViewProps> = ({ init
   return (
     <div className="space-y-4">
       {canViewCodTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={workspaceTab}
           onValueChange={(val) => setWorkspaceTab(val as 'clients' | 'cod')}
           onTransitionSettle={workspaceTransition.notifySettled}

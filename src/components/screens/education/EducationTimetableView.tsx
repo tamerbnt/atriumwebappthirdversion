@@ -66,7 +66,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1068,7 +1070,8 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<CalendarIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('edu_timetable_title')}
@@ -1118,7 +1121,7 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeMode}
         onValueChange={(val) => setActiveMode(val as 'timetable' | 'driving' | 'k12' | 'attendance')}
         onTransitionSettle={modeTransition.notifySettled}
@@ -1530,37 +1533,39 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
           </div>
         </div>
       ) : (
-      <div className="space-y-6">
-      <ScreenKpiBanner
-        heading={isAr ? 'تخطيط واستخدام القاعات' : isEn ? 'Timetable & Classroom Utilization' : 'Planning & Utilisation des Espaces'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'الحصص المبرمجة' : isEn ? 'Scheduled Sessions' : 'Séances Planifiées',
-          count: filteredSessions.length,
-          badgeText: `${eduSessions.length} total`,
-          tone: 'emerald',
-          isActive: selectedClassroomId === 'all',
-          onToggle: () => setSelectedClassroomId('all'),
-        }}
-        secondaryCard={{
-          label: isAr ? 'القاعات والورشات' : isEn ? 'Classrooms' : 'Salles & Ateliers',
-          count: eduClassrooms.length,
-          badgeText: '100% actives',
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: isAr ? 'سلامة الجدول الزمني' : isEn ? 'Schedule Integrity' : 'Intégrité des Horaires',
-          valueCount: conflicts.size,
-          valueSuffix: conflicts.size === 0 ? ' Conflit' : ' Alertes',
-          badgeCount: filteredSessions.length,
-          badgeSuffix: isAr ? ' حصة' : ' séances',
-          caption: conflicts.size === 0 ? 'Zéro conflit salle ou formateur' : 'Ajustement de planning requis',
-        }}
-      />
+      <div className="flex flex-col gap-6 sm:gap-8">
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'تخطيط واستخدام القاعات' : isEn ? 'Timetable & Classroom Utilization' : 'Planning & Utilisation des Espaces'}
+          language={language}
+          primaryCard={{
+            label: isAr ? 'الحصص المبرمجة' : isEn ? 'Scheduled Sessions' : 'Séances Planifiées',
+            count: filteredSessions.length,
+            badgeText: `${eduSessions.length} total`,
+            tone: 'emerald',
+            isActive: selectedClassroomId === 'all',
+            onToggle: () => setSelectedClassroomId('all'),
+          }}
+          secondaryCard={{
+            label: isAr ? 'القاعات والورشات' : isEn ? 'Classrooms' : 'Salles & Ateliers',
+            count: eduClassrooms.length,
+            badgeText: '100% actives',
+            tone: 'terracotta',
+          }}
+          darkCard={{
+            label: isAr ? 'سلامة الجدول الزمني' : isEn ? 'Schedule Integrity' : 'Intégrité des Horaires',
+            valueCount: conflicts.size,
+            valueSuffix: conflicts.size === 0 ? ' Conflit' : ' Alertes',
+            badgeCount: filteredSessions.length,
+            badgeSuffix: isAr ? ' حصة' : ' séances',
+            caption: conflicts.size === 0 ? 'Zéro conflit salle ou formateur' : 'Ajustement de planning requis',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'جدول الحصص والقاعات التدريبية' : isEn ? 'Master Timetable' : 'Grille Générale des Séances & Horaires'}
+          ariaLabel={isAr ? 'جدول الحصص والقاعات التدريبية' : isEn ? 'Master Timetable' : 'Grille Générale des Séances & Horaires'}
           liveRegionText={`${sortedSessions.length} ${isAr ? 'حصة' : 'séances'}`}
           language={language}
           searchQuery={searchQuery}
@@ -2172,5 +2177,6 @@ export const EducationTimetableView: React.FC<EducationTimetableViewProps> = ({ 
         warningBanner={attendancePrintState?.warning}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

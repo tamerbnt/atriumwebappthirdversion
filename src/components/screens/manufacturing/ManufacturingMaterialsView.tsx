@@ -77,7 +77,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1131,7 +1133,8 @@ export const ManufacturingMaterialsView: React.FC<any> = () => {
       : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Warehouse size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'المواد' : isEn ? 'Materials' : 'Matières'}
@@ -1163,7 +1166,7 @@ export const ManufacturingMaterialsView: React.FC<any> = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeSubTab}
         onValueChange={(val) => {
           setActiveSubTab(val as typeof activeSubTab);
@@ -1195,48 +1198,50 @@ export const ManufacturingMaterialsView: React.FC<any> = () => {
           />
         }
       >
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
           {(displaySubTab === 'inventory' || displaySubTab === 'vouchers') && (
-            <ScreenKpiBanner
-              heading={isAr ? 'مؤشرات المخزون والامتثال للمرسوم 05-468' : 'Valorisation PMP & Traçabilité Décret 05-468'}
-              language={language}
-              primaryCard={{
-                label: isAr ? 'المواد تحت العتبة الحرجة' : 'Alertes Réapprovisionnement',
-                badgeText: isAr ? 'تتطلب تمويناً' : 'Sous sécurité',
-                count: lowStockCount,
-                tone: 'terracotta',
-                isActive: activeSubTab === 'inventory' && stockAlertFilter === 'Low',
-                onToggle: () => {
-                  setActiveSubTab('inventory');
-                  setStockAlertFilter((prev) => (prev === 'Low' ? 'All' : 'Low'));
-                },
-              }}
-              secondaryCard={{
-                label: isAr ? 'سجل السندات الموقعة' : 'Bons BSM / BR / BT',
-                badgeText: isAr ? 'المرسوم 05-468' : 'Mouvements',
-                count: vouchers.length,
-                tone: 'emerald',
-                isActive: activeSubTab === 'vouchers',
-                onToggle: () => setActiveSubTab((prev) => (prev === 'vouchers' ? 'inventory' : 'vouchers')),
-              }}
-              darkCard={{
-                label: isAr ? 'إجمالي قيمة المخزون PMP' : 'Valeur Totale du Dépôt (PMP)',
-                badgeCount: materials.length,
-                badgePrefix: '',
-                badgeSuffix: isAr ? 'صنف' : 'réf.',
-                valueCount: Math.round(totalValuation),
-                valuePrefix: '',
-                valueSuffix: '',
-                formatValue: (v) => formatMoney(v, businessCurrency),
-                caption: isAr ? 'حساب المتوسط المرجح للتكلفة' : 'Coût Moyen Unitaire Pondéré',
-              }}
-            />
+            <ScreenHeaderKpisPortal>
+              <ScreenKpisDropdownFromBanner
+                heading={isAr ? 'مؤشرات المخزون والامتثال للمرسوم 05-468' : 'Valorisation PMP & Traçabilité Décret 05-468'}
+                language={language}
+                primaryCard={{
+                  label: isAr ? 'المواد تحت العتبة الحرجة' : 'Alertes Réapprovisionnement',
+                  badgeText: isAr ? 'تتطلب تمويناً' : 'Sous sécurité',
+                  count: lowStockCount,
+                  tone: 'terracotta',
+                  isActive: activeSubTab === 'inventory' && stockAlertFilter === 'Low',
+                  onToggle: () => {
+                    setActiveSubTab('inventory');
+                    setStockAlertFilter((prev) => (prev === 'Low' ? 'All' : 'Low'));
+                  },
+                }}
+                secondaryCard={{
+                  label: isAr ? 'سجل السندات الموقعة' : 'Bons BSM / BR / BT',
+                  badgeText: isAr ? 'المرسوم 05-468' : 'Mouvements',
+                  count: vouchers.length,
+                  tone: 'emerald',
+                  isActive: activeSubTab === 'vouchers',
+                  onToggle: () => setActiveSubTab((prev) => (prev === 'vouchers' ? 'inventory' : 'vouchers')),
+                }}
+                darkCard={{
+                  label: isAr ? 'إجمالي قيمة المخزون PMP' : 'Valeur Totale du Dépôt (PMP)',
+                  badgeCount: materials.length,
+                  badgePrefix: '',
+                  badgeSuffix: isAr ? 'صنف' : 'réf.',
+                  valueCount: Math.round(totalValuation),
+                  valuePrefix: '',
+                  valueSuffix: '',
+                  formatValue: (v) => formatMoney(v, businessCurrency),
+                  caption: isAr ? 'حساب المتوسط المرجح للتكلفة' : 'Coût Moyen Unitaire Pondéré',
+                }}
+              />
+            </ScreenHeaderKpisPortal>
           )}
 
-          <ScreenPod>
+          <ScreenPod variant="plain">
         {(displaySubTab === 'inventory' || displaySubTab === 'vouchers') && (
           <ScreenCollectionToolbar
-            title={
+            ariaLabel={
               displaySubTab === 'inventory'
                 ? isAr ? 'دليل المواد الأولية' : 'Catalogue Matières Premières'
                 : isAr ? 'سجل السندات الرسمية (المرسوم التنفيذي 05-468)' : 'Registre Officiel des Bons (Décret 05-468)'
@@ -2654,5 +2659,6 @@ export const ManufacturingMaterialsView: React.FC<any> = () => {
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

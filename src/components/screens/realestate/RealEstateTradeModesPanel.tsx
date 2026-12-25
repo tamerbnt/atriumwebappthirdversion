@@ -382,14 +382,14 @@ export const RealEstateTradeModesPanel: React.FC<RealEstateTradeModesPanelProps>
   }, [isSyndicEnabled, isVefaEnabled, modeTab]);
 
   return (
-    <ScreenPod>
+    <ScreenPod variant="plain">
       <div className="space-y-5">
         <div className="space-y-3">
           <h2 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span>{L('Specialized Real Estate Trade Modes', 'Modes Métiers Spécialisés', 'أنماط النشاط العقاري المتخصصة')}</span>
           </h2>
-          <BeadTabs
+          <BeadTabs calm
             variant="compact"
             value={modeTab}
             onValueChange={(v) => setModeTab(v as typeof modeTab)}

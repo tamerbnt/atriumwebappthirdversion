@@ -45,7 +45,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -839,7 +841,8 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'المواهب' : 'Talents'}
@@ -864,7 +867,7 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val)}
         onTransitionSettle={tabTransition.notifySettled}
@@ -906,41 +909,43 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
       >
       {canViewHrTabs && displayTab === 'talents' && (
         <>
-          <div className="space-y-6">
-          <ScreenKpiBanner
-            heading={isAr ? 'الموارد البشرية والطاقم الميداني' : isEn ? 'Human Resources & Field Pool' : 'Ressources Humaines & Équipe Terrain'}
-            language={language}
-            primaryCard={{
-              label: isAr ? 'الطاقم النشط والمتاح' : isEn ? 'Active Profiles' : 'Profils Actifs & Disponibles',
-              badgeText: isAr ? 'موثق إدارياً' : 'Certifiés RH',
-              count: activeCount,
-              tone: 'emerald',
-              isActive: statusFilter === 'active',
-              onToggle: () => setStatusFilter((prev) => (prev === 'active' ? 'All' : 'active')),
-            }}
-            secondaryCard={{
-              label: isAr ? 'إجمالي المسجلين' : isEn ? 'Total Enrolled' : 'Total Enrôlé',
-              badgeText: isAr ? 'متوقف' : 'en pause',
-              count: pmTalents.filter((x) => x.status === 'paused').length,
-              formatValue: () => String(pmTalents.length),
-              tone: 'terracotta',
-              isActive: statusFilter === 'paused',
-              onToggle: () => setStatusFilter((prev) => (prev === 'paused' ? 'All' : 'paused')),
-            }}
-            darkCard={{
-              label: isAr ? 'شبكة الأجور CCP' : isEn ? 'Banked Payroll Grid' : 'Grille Paie Bancarisée CCP',
-              badgeCount: pmTalents.filter((x) => x.isHrVerified).length,
-              badgePrefix: 'KYC · ',
-              badgeSuffix: `/${pmTalents.length}`,
-              valueCount: verifiedKycPct,
-              valuePrefix: '',
-              valueSuffix: '%',
-              caption: isAr ? 'حسابات ومفاتيح CCP موثقة' : isEn ? 'Verified KYC & CCP accounts' : 'Comptes CCP & KYC vérifiés',
-            }}
-          />
-          <ScreenPod>
+          <div className="flex flex-col gap-6 sm:gap-8">
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={isAr ? 'الموارد البشرية والطاقم الميداني' : isEn ? 'Human Resources & Field Pool' : 'Ressources Humaines & Équipe Terrain'}
+              language={language}
+              primaryCard={{
+                label: isAr ? 'الطاقم النشط والمتاح' : isEn ? 'Active Profiles' : 'Profils Actifs & Disponibles',
+                badgeText: isAr ? 'موثق إدارياً' : 'Certifiés RH',
+                count: activeCount,
+                tone: 'emerald',
+                isActive: statusFilter === 'active',
+                onToggle: () => setStatusFilter((prev) => (prev === 'active' ? 'All' : 'active')),
+              }}
+              secondaryCard={{
+                label: isAr ? 'إجمالي المسجلين' : isEn ? 'Total Enrolled' : 'Total Enrôlé',
+                badgeText: isAr ? 'متوقف' : 'en pause',
+                count: pmTalents.filter((x) => x.status === 'paused').length,
+                formatValue: () => String(pmTalents.length),
+                tone: 'terracotta',
+                isActive: statusFilter === 'paused',
+                onToggle: () => setStatusFilter((prev) => (prev === 'paused' ? 'All' : 'paused')),
+              }}
+              darkCard={{
+                label: isAr ? 'شبكة الأجور CCP' : isEn ? 'Banked Payroll Grid' : 'Grille Paie Bancarisée CCP',
+                badgeCount: pmTalents.filter((x) => x.isHrVerified).length,
+                badgePrefix: 'KYC · ',
+                badgeSuffix: `/${pmTalents.length}`,
+                valueCount: verifiedKycPct,
+                valuePrefix: '',
+                valueSuffix: '%',
+                caption: isAr ? 'حسابات ومفاتيح CCP موثقة' : isEn ? 'Verified KYC & CCP accounts' : 'Comptes CCP & KYC vérifiés',
+              }}
+            />
+          </ScreenHeaderKpisPortal>
+          <ScreenPod variant="plain">
             <ScreenCollectionToolbar
-              title={isAr ? 'قاعدة بيانات المنشطين والمضيفين' : isEn ? 'Talent Directory' : 'Répertoire des Animateurs & Hôtesses'}
+              ariaLabel={isAr ? 'قاعدة بيانات المنشطين والمضيفين' : isEn ? 'Talent Directory' : 'Répertoire des Animateurs & Hôtesses'}
               liveRegionText={`${sortedTalents.length} profils`}
               language={language}
               searchQuery={searchTerm}
@@ -1098,7 +1103,7 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
       )}
 
       {displayTab === 'dossier' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-end px-1">
             <ListAdvancedMenuButton language={language} />
           </div>
@@ -1106,10 +1111,10 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
             <div
               data-sq="card"
               data-sq-border="none"
-              className="p-6 bg-[var(--card)] space-y-6"
+              className="p-6 bg-[var(--card)] flex flex-col gap-6 sm:gap-8"
             >
               {activeSelectedTalent ? (
-                <div className="space-y-6">
+                <div className="flex flex-col gap-6 sm:gap-8">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--atr-divider)]">
                     <div className="flex items-center gap-4">
                       <div
@@ -1295,12 +1300,12 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
       )}
 
       {displayTab === 'walkin' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="sq-elev-card max-w-2xl mx-auto">
             <div
               data-sq="card"
               data-sq-border="none"
-              className="p-6 bg-[var(--card)] space-y-6"
+              className="p-6 bg-[var(--card)] flex flex-col gap-6 sm:gap-8"
             >
               <div className="flex items-start justify-between gap-3">
                 <div>
@@ -1677,5 +1682,6 @@ export const ProjectRhView: React.FC<ProjectRhViewProps> = ({ initialTab }) => {
         }}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

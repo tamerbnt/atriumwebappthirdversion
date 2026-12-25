@@ -1062,7 +1062,7 @@ export const PosRegisterView: React.FC<PosRegisterViewProps> = ({
             : t('shop_receipt_sample_num');
 
           return (
-            <ScreenPod>
+            <ScreenPod variant="plain">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <div
                   data-sq="card"

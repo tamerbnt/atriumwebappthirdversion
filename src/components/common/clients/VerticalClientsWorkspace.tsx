@@ -103,7 +103,7 @@ import {
   KineticSlideOverInspector,
   ScreenCollectionToolbar,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   buildBranchesByIdMap,
   downloadCsvSafe,
@@ -1837,11 +1837,40 @@ export const VerticalClientsWorkspace: React.FC<VerticalClientsWorkspaceProps> =
   const filterKey = `${roleFilter}|${statusFilter}|${branchFilter}|${wilayaFilter}|${rfmFilter}|${smartPreset}|${searchQuery}`;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <ScreenHeaderBar
         icon={headerIcon}
         title={title}
         secondaryActions={headerSecondaryActions}
+        kpis={
+          <ScreenKpisDropdownFromBanner
+            heading={`${pluralLabel} · ${L('CRM & Retention', 'CRM & Fidélisation', 'إدارة العملاء')}`}
+            language={language}
+            primaryCard={{
+              label: primaryKpiLabel || L(`Active ${pluralLabel}`, `Base active ${pluralLabel.toLowerCase()}`, `قاعدة ${pluralLabel} النشطة`),
+              badgeText: `↗ ${vipCount} VIP`,
+              count: activeCount,
+              isActive: statusFilter === 'Active',
+              onToggle: () => setStatusFilter((s) => (s === 'Active' ? 'All' : 'Active')),
+            }}
+            secondaryCard={{
+              label: secondaryKpiLabel || L('Follow-up / Balance Due', 'Relances & Soldes ouverts', 'متابعة / أرصدة مفتوحة'),
+              badgeText: L('Requires action', 'Action requise', 'يتطلب متابعة'),
+              count: attentionCount,
+              tone: 'terracotta',
+              isActive: statusFilter === 'Attention',
+              onToggle: () => setStatusFilter((s) => (s === 'Attention' ? 'All' : 'Attention')),
+            }}
+            darkCard={{
+              label: darkKpiLabel || L('Portfolio Outstanding / Value', 'Encours & Valeur Portefeuille', 'قيمة المحفظة / الرصيد'),
+              badgeCount: clients.length,
+              badgeSuffix: ` ${pluralLabel.toLowerCase()}`,
+              valueCount: totalBalanceDzd,
+              valueSuffix: ` ${tenantCurrency}`,
+              caption: L('Synced to CRM 360° & Smart Pass ID', 'Synchronisé CRM 360° & Smart Pass', 'متزامن مع CRM 360° والبطاقة الذكية'),
+            }}
+          />
+        }
         primaryAction={
           isReadOnlyAuditor
             ? undefined
@@ -1854,36 +1883,9 @@ export const VerticalClientsWorkspace: React.FC<VerticalClientsWorkspaceProps> =
         }
       />
 
-      <ScreenKpiBanner
-        heading={`${pluralLabel} · ${L('CRM & Retention', 'CRM & Fidélisation', 'إدارة العملاء')}`}
-        language={language}
-        primaryCard={{
-          label: primaryKpiLabel || L(`Active ${pluralLabel}`, `Base active ${pluralLabel.toLowerCase()}`, `قاعدة ${pluralLabel} النشطة`),
-          badgeText: `↗ ${vipCount} VIP`,
-          count: activeCount,
-          isActive: statusFilter === 'Active',
-          onToggle: () => setStatusFilter((s) => (s === 'Active' ? 'All' : 'Active')),
-        }}
-        secondaryCard={{
-          label: secondaryKpiLabel || L('Follow-up / Balance Due', 'Relances & Soldes ouverts', 'متابعة / أرصدة مفتوحة'),
-          badgeText: L('Requires action', 'Action requise', 'يتطلب متابعة'),
-          count: attentionCount,
-          isActive: statusFilter === 'Attention',
-          onToggle: () => setStatusFilter((s) => (s === 'Attention' ? 'All' : 'Attention')),
-        }}
-        darkCard={{
-          label: darkKpiLabel || L('Portfolio Outstanding / Value', 'Encours & Valeur Portefeuille', 'قيمة المحفظة / الرصيد'),
-          badgeCount: clients.length,
-          badgeSuffix: ` ${pluralLabel.toLowerCase()}`,
-          valueCount: totalBalanceDzd,
-          valueSuffix: ` ${tenantCurrency}`,
-          caption: L('Synced to CRM 360° & Smart Pass ID', 'Synchronisé CRM 360° & Smart Pass', 'متزامن مع CRM 360° والبطاقة الذكية'),
-        }}
-      />
-
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={pluralLabel}
+          ariaLabel={pluralLabel}
           liveRegionText={`${filteredClients.length} ${pluralLabel.toLowerCase()}`}
           language={language}
           searchQuery={searchQuery}

@@ -55,7 +55,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -678,7 +680,8 @@ export const RealEstatePropertiesView: React.FC<any> = () => {
   const activeBranchInfo = activeProperty ? resolveRecordBranch(activeProperty, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Building2 size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'العقارات' : isEn ? 'Properties' : 'Biens'}
@@ -704,7 +707,7 @@ export const RealEstatePropertiesView: React.FC<any> = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={workspaceMode}
         onValueChange={(v) => setWorkspaceMode(v as 'portfolio' | 'matching' | 'pipeline' | 'maintenance' | 'trades')}
         onTransitionSettle={tabTransition.notifySettled}
@@ -801,50 +804,52 @@ export const RealEstatePropertiesView: React.FC<any> = () => {
       )}
 
       {displayMode === 'portfolio' && (
-      <div className="space-y-6">
-        <ScreenKpiBanner
-          heading={
-            isAr
-              ? 'مؤشرات المحفظة العقارية ونسبة الإشغال'
-              : isEn
-              ? 'Portfolio Indicators & Occupancy Rate'
-              : "Indicateurs de Portefeuille & Taux d'Occupation"
-          }
-          language={language}
-          primaryCard={{
-            label: isAr ? 'شاغرة متاحة' : isEn ? 'Available Lots' : 'Biens Disponibles',
-            badgeText: isAr ? 'جاهز للتأجير/البيع' : isEn ? 'Available' : 'Disponibles',
-            count: availableCount,
-            tone: 'emerald',
-            isActive: statusFilter === 'Available',
-            onToggle: () => setStatusFilter((prev) => (prev === 'Available' ? 'All' : 'Available')),
-          }}
-          secondaryCard={{
-            label: isAr ? 'وحدات مؤجرة' : isEn ? 'Rented Units' : 'Biens Loués',
-            badgeText: isAr ? 'عقد سارٍ' : isEn ? 'Active lease' : 'Sous bail actif',
-            count: rentedCount,
-            tone: 'terracotta',
-            isActive: statusFilter === 'Rented',
-            onToggle: () => setStatusFilter((prev) => (prev === 'Rented' ? 'All' : 'Rented')),
-          }}
-          darkCard={{
-            label: isAr ? 'نسبة الإشغال والتوثيق' : isEn ? 'Occupancy & Escrow Security' : 'Taux Occupation & Sécurité',
-            badgeCount: properties.length,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'عقار' : isEn ? 'units' : 'lots',
-            valueCount: occupancyRate,
-            valuePrefix: '',
-            valueSuffix: '%',
-            caption: isAr
-              ? 'عقود موثقة وضمانات محفوظة'
-              : isEn
-              ? 'Notarized leases & escrowed deposits'
-              : 'Baux notariés & cautions séquestrées',
-          }}
-        />
-        <ScreenPod>
+      <div className="flex flex-col gap-6 sm:gap-8">
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'مؤشرات المحفظة العقارية ونسبة الإشغال'
+                : isEn
+                ? 'Portfolio Indicators & Occupancy Rate'
+                : "Indicateurs de Portefeuille & Taux d'Occupation"
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'شاغرة متاحة' : isEn ? 'Available Lots' : 'Biens Disponibles',
+              badgeText: isAr ? 'جاهز للتأجير/البيع' : isEn ? 'Available' : 'Disponibles',
+              count: availableCount,
+              tone: 'emerald',
+              isActive: statusFilter === 'Available',
+              onToggle: () => setStatusFilter((prev) => (prev === 'Available' ? 'All' : 'Available')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'وحدات مؤجرة' : isEn ? 'Rented Units' : 'Biens Loués',
+              badgeText: isAr ? 'عقد سارٍ' : isEn ? 'Active lease' : 'Sous bail actif',
+              count: rentedCount,
+              tone: 'terracotta',
+              isActive: statusFilter === 'Rented',
+              onToggle: () => setStatusFilter((prev) => (prev === 'Rented' ? 'All' : 'Rented')),
+            }}
+            darkCard={{
+              label: isAr ? 'نسبة الإشغال والتوثيق' : isEn ? 'Occupancy & Escrow Security' : 'Taux Occupation & Sécurité',
+              badgeCount: properties.length,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'عقار' : isEn ? 'units' : 'lots',
+              valueCount: occupancyRate,
+              valuePrefix: '',
+              valueSuffix: '%',
+              caption: isAr
+                ? 'عقود موثقة وضمانات محفوظة'
+                : isEn
+                ? 'Notarized leases & escrowed deposits'
+                : 'Baux notariés & cautions séquestrées',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
+        <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'دليل العقارات' : isEn ? 'Property Portfolio' : 'Inventaire Immobilier'}
+          ariaLabel={isAr ? 'دليل العقارات' : isEn ? 'Property Portfolio' : 'Inventaire Immobilier'}
           liveRegionText={`${sortedProperties.length} ${isAr ? 'عقار' : 'biens'}`}
           language={language}
           searchQuery={searchQuery}
@@ -1400,5 +1405,6 @@ export const RealEstatePropertiesView: React.FC<any> = () => {
         pages={flyerPrintPage ? [flyerPrintPage] : []}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

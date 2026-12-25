@@ -62,7 +62,7 @@ import { resolveCategoryCapabilities } from '../../../utils/categoryCapabilities
 import { ShoppingBag } from 'lucide-react';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   KineticModalShell,
   KineticSlideOverInspector,
@@ -706,15 +706,15 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
 
   if (showSkeleton && (members.length === 0 || networkMode === 'force_skeleton')) {
     return (
-      <div className="w-full space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut}
           lastSyncedAt={lastSyncedAt}
           onRetry={retryCloudSync}
         />
-        <SkeletonPageHeader />
-        <ScreenPod>
+        <SkeletonPageHeader hasKpisBtn />
+        <ScreenPod variant="plain">
           <SkeletonKioskGrid count={8} />
         </ScreenPod>
       </div>
@@ -722,7 +722,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
   }
 
   return (
-    <div className="w-full space-y-6 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut}
@@ -733,6 +733,39 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
       <ScreenHeaderBar
         icon={<Scan size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isRtl ? 'الدخول' : language === 'en' ? 'Check-In' : 'Borne'}
+        kpis={
+          kioskTabTransition.settledTab === 'checkins' ? (
+            <ScreenKpisDropdownFromBanner
+              heading={isRtl ? 'بوابة الدخول وتدفق الاستقبال' : language === 'en' ? 'Access Control & Check-Ins' : 'Contrôle d’Accès & Passages Directs'}
+              language={language}
+              primaryCard={{
+                label: isRtl ? 'دخول اليوم المقبول' : language === 'en' ? 'Granted Check-Ins' : 'Passages Validés',
+                badgeText: `↗ ${memberCheckIns.length} total`,
+                count: grantedLogsCount,
+                tone: 'emerald',
+                isActive: logFilter === 'Granted',
+                onToggle: () => setLogFilter((p) => (p === 'Granted' ? 'All' : 'Granted')),
+              }}
+              secondaryCard={{
+                label: isRtl ? 'تنبيهات ورفض البوابة' : language === 'en' ? 'Expiring & Denied' : 'Alertes & Refus Portique',
+                badgeText: isRtl ? 'تنبيهات' : 'alertes',
+                count: alertLogsCount,
+                tone: 'terracotta',
+                isActive: logFilter === 'Alert',
+                onToggle: () => setLogFilter((p) => (p === 'Alert' ? 'All' : 'Alert')),
+              }}
+              darkCard={{
+                label: isRtl ? 'المشتركون النشطون' : language === 'en' ? 'Active Members' : 'Adhérents Actifs',
+                badgePrefix: '',
+                badgeCount: walkInTickets.length,
+                badgeSuffix: isRtl ? 'تذاكر' : 'pass',
+                valuePrefix: '',
+                valueCount: activeMembersCount,
+                caption: `${currentBranch?.name || 'Portique'} · ${isRtl ? 'متصل' : 'Opérationnel'}`,
+              }}
+            />
+          ) : undefined
+        }
         primaryAction={
           !isReadOnlyAuditor && kioskTab !== 'boutique'
             ? {
@@ -746,6 +779,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
       />
 
       <BeadTabs
+        calm
         options={kioskTabOptions}
         value={kioskTab}
         onValueChange={(v) => setKioskTab(v as 'checkins' | 'day_passes' | 'boutique')}
@@ -769,8 +803,8 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
             catalogItems={boutiqueCatalogItems}
           />
         ) : kioskTabTransition.settledTab === 'day_passes' ? (
-          <div data-testid="gym-day-passes-log" className="space-y-6">
-            <ScreenPod>
+          <div data-testid="gym-day-passes-log" className="flex flex-col gap-6">
+            <ScreenPod variant="plain">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--atr-divider)]">
                 <div className="relative flex-1 min-w-[220px] max-w-md">
                   <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
@@ -884,40 +918,10 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
             </ScreenPod>
           </div>
         ) : (
-          <div className="space-y-6">
-            <ScreenKpiBanner
-              heading={isRtl ? 'بوابة الدخول وتدفق الاستقبال' : language === 'en' ? 'Access Control & Check-Ins' : 'Contrôle d’Accès & Passages Directs'}
-              language={language}
-              primaryCard={{
-                label: isRtl ? 'دخول اليوم المقبول' : language === 'en' ? 'Granted Check-Ins' : 'Passages Validés',
-                badgeText: `↗ ${memberCheckIns.length} total`,
-                count: grantedLogsCount,
-                tone: 'emerald',
-                isActive: logFilter === 'Granted',
-                onToggle: () => setLogFilter((p) => (p === 'Granted' ? 'All' : 'Granted')),
-              }}
-              secondaryCard={{
-                label: isRtl ? 'تنبيهات ورفض البوابة' : language === 'en' ? 'Expiring & Denied' : 'Alertes & Refus Portique',
-                badgeText: isRtl ? 'تنبيهات' : 'alertes',
-                count: alertLogsCount,
-                tone: 'terracotta',
-                isActive: logFilter === 'Alert',
-                onToggle: () => setLogFilter((p) => (p === 'Alert' ? 'All' : 'Alert')),
-              }}
-              darkCard={{
-                label: isRtl ? 'المشتركون النشطون' : language === 'en' ? 'Active Members' : 'Adhérents Actifs',
-                badgePrefix: '',
-                badgeCount: walkInTickets.length,
-                badgeSuffix: isRtl ? 'تذاكر' : 'pass',
-                valuePrefix: '',
-                valueCount: activeMembersCount,
-                caption: `${currentBranch?.name || 'Portique'} · ${isRtl ? 'متصل' : 'Opérationnel'}`,
-              }}
-            />
-
+          <div className="flex flex-col gap-6">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="lg:col-span-2 space-y-6">
-                <ScreenPod>
+              <div className="lg:col-span-2 flex flex-col gap-6">
+                <ScreenPod variant="plain">
             <form onSubmit={handleScanSubmit} className="relative space-y-3">
               <label
                 htmlFor="barcodeInput"
@@ -1160,7 +1164,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
           )}
         </div>
 
-        <ScreenPod className="flex flex-col h-[520px]">
+        <ScreenPod variant="plain" className="flex flex-col h-[520px]">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--atr-divider)]">
             <h2 className="t-card font-semibold tracking-[-0.018em] rtl:tracking-normal text-[var(--ink)] flex items-center gap-2 min-w-0">
               <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>

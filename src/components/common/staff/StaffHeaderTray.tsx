@@ -1,7 +1,7 @@
 import React from 'react';
 import { Users, Plus } from 'lucide-react';
 import { formatMoney } from '../../../utils/rules';
-import { ScreenHeaderBar, ScreenKpiBanner } from '../../ui/kinetic';
+import { ScreenHeaderBar, ScreenKpisDropdownFromBanner } from '../../ui/kinetic';
 import { resolveScreenTitle } from '../../../utils/screenTitles';
 import { StaffLifecycleStatus } from '../../../types/index';
 
@@ -26,6 +26,7 @@ interface StaffHeaderTrayProps {
   onStatusFilterChange?: (next: 'all' | StaffLifecycleStatus) => void;
   tabsSlot?: React.ReactNode;
   hideKpiBanner?: boolean;
+  kpisSlotRef?: React.Ref<HTMLDivElement>;
 }
 
 export const StaffHeaderTray: React.FC<StaffHeaderTrayProps> = React.memo(({
@@ -49,6 +50,7 @@ export const StaffHeaderTray: React.FC<StaffHeaderTrayProps> = React.memo(({
   onStatusFilterChange,
   tabsSlot,
   hideKpiBanner = false,
+  kpisSlotRef,
 }) => {
   const isAr = language === 'ar';
   const isEn = language === 'en';
@@ -71,11 +73,70 @@ export const StaffHeaderTray: React.FC<StaffHeaderTrayProps> = React.memo(({
     categoryTitle ||
     (isAr ? 'فريق العمل ومؤشرات الحضور' : isEn ? 'Workforce & Operational Health' : 'Effectif & Santé Opérationnelle');
 
+  const kpisDropdown = !hideKpiBanner ? (
+    <ScreenKpisDropdownFromBanner
+      heading={resolvedBannerHeading}
+      language={language}
+      primaryCard={{
+        label: isAr ? 'قاعدة الفريق النشطة' : isEn ? 'Active Staff Base' : 'Base active collaborateurs',
+        badgeText: `↗ ${activePct}% ${isAr ? 'نشط' : isEn ? 'active' : 'Actifs'}`,
+        count: activeCount,
+        tone: 'emerald',
+        isActive: statusFilter === 'active',
+        onToggle: onStatusFilterChange
+          ? () => onStatusFilterChange(statusFilter === 'active' ? 'all' : 'active')
+          : undefined,
+        title: isAr ? 'تصفية النشطين' : isEn ? 'Filter active staff' : 'Filtrer les collaborateurs actifs',
+      }}
+      secondaryCard={{
+        label: isAr ? 'حضور اليوم' : isEn ? "Today's Attendance" : 'Pointage du Jour',
+        badgeText: `${isAr ? 'حاضرون' : isEn ? 'present' : 'présents'} · ${presentPercentage}%`,
+        count: todayPresentCount,
+        tone: 'terracotta',
+        isActive: statusFilter === 'on_leave',
+        onToggle: onStatusFilterChange
+          ? () => onStatusFilterChange(statusFilter === 'on_leave' ? 'all' : 'on_leave')
+          : undefined,
+        title: isAr ? 'عرض الإجازات / الحضور' : isEn ? 'Filter staff on leave' : 'Voir congés / pointage',
+      }}
+      darkCard={
+        isOwnerViewer
+          ? {
+              label: isAr ? 'الكتلة الأجرية الشهرية' : isEn ? 'Monthly Payroll Budget' : 'Masse Salariale Mensuelle',
+              badgePrefix: '',
+              badgeCount: totalStaffCount,
+              badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
+              valuePrefix: '',
+              valueCount: totalMonthlyPayroll,
+              valueSuffix: ' DZD',
+              formatValue: (n) => formatMoney(n),
+              caption: isAr
+                ? `${onLeaveCount} عطلة · ${frozenCount} موقوف`
+                : isEn
+                ? `${onLeaveCount} on leave · ${frozenCount} paused`
+                : `${onLeaveCount} en congé · ${frozenCount} gelé(s) · Virement le 28`,
+            }
+          : {
+              label: isAr ? 'مؤشر الأداء العام' : isEn ? 'Operational Score' : 'Indice de Performance',
+              badgePrefix: '',
+              badgeCount: totalStaffCount,
+              badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
+              valuePrefix: '',
+              valueCount: presentPercentage,
+              valueSuffix: '%',
+              caption: resolvedMetricLabel || (isAr ? 'مقيد للإدارة' : isEn ? 'Restricted payroll' : 'Paie restreinte'),
+            }
+      }
+    />
+  ) : undefined;
+
   return (
-    <div className="flex flex-col gap-[var(--ph-mb,24px)]">
+    <div className="flex flex-col gap-6">
       <ScreenHeaderBar
         icon={headerIcon || <Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={resolvedPageTitle}
+        kpis={kpisDropdown}
+        kpisSlotRef={kpisSlotRef}
         primaryAction={
           onOpenCreate && canCreate
             ? {
@@ -91,63 +152,6 @@ export const StaffHeaderTray: React.FC<StaffHeaderTrayProps> = React.memo(({
       />
 
       {tabsSlot}
-
-      {!hideKpiBanner && (
-        <ScreenKpiBanner
-        heading={resolvedBannerHeading}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'قاعدة الفريق النشطة' : isEn ? 'Active Staff Base' : 'Base active collaborateurs',
-          badgeText: `↗ ${activePct}% ${isAr ? 'نشط' : isEn ? 'active' : 'Actifs'}`,
-          count: activeCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'active',
-          onToggle: onStatusFilterChange
-            ? () => onStatusFilterChange(statusFilter === 'active' ? 'all' : 'active')
-            : undefined,
-          title: isAr ? 'تصفية النشطين' : isEn ? 'Filter active staff' : 'Filtrer les collaborateurs actifs',
-        }}
-        secondaryCard={{
-          label: isAr ? 'حضور اليوم' : isEn ? "Today's Attendance" : 'Pointage du Jour',
-          badgeText: `${isAr ? 'حاضرون' : isEn ? 'present' : 'présents'} · ${presentPercentage}%`,
-          count: todayPresentCount,
-          tone: 'terracotta',
-          isActive: statusFilter === 'on_leave',
-          onToggle: onStatusFilterChange
-            ? () => onStatusFilterChange(statusFilter === 'on_leave' ? 'all' : 'on_leave')
-            : undefined,
-          title: isAr ? 'عرض الإجازات / الحضور' : isEn ? 'Filter staff on leave' : 'Voir congés / pointage',
-        }}
-        darkCard={
-          isOwnerViewer
-            ? {
-                label: isAr ? 'الكتلة الأجرية الشهرية' : isEn ? 'Monthly Payroll Budget' : 'Masse Salariale Mensuelle',
-                badgePrefix: '',
-                badgeCount: totalStaffCount,
-                badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
-                valuePrefix: '',
-                valueCount: totalMonthlyPayroll,
-                valueSuffix: ' DZD',
-                formatValue: (n) => formatMoney(n),
-                caption: isAr
-                  ? `${onLeaveCount} عطلة · ${frozenCount} موقوف`
-                  : isEn
-                  ? `${onLeaveCount} on leave · ${frozenCount} paused`
-                  : `${onLeaveCount} en congé · ${frozenCount} gelé(s) · Virement le 28`,
-              }
-            : {
-                label: isAr ? 'مؤشر الأداء العام' : isEn ? 'Operational Score' : 'Indice de Performance',
-                badgePrefix: '',
-                badgeCount: totalStaffCount,
-                badgeSuffix: isAr ? 'عضو' : isEn ? 'staff' : 'agents',
-                valuePrefix: '',
-                valueCount: presentPercentage,
-                valueSuffix: '%',
-                caption: resolvedMetricLabel || (isAr ? 'مقيد للإدارة' : isEn ? 'Restricted payroll' : 'Paie restreinte'),
-              }
-        }
-        />
-      )}
     </div>
   );
 });

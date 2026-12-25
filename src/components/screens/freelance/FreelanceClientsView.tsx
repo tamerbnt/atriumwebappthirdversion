@@ -56,6 +56,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -920,10 +921,51 @@ export const FreelanceClientsView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('free_clients_crm_title', language)}
+        kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr
+            ? 'سعة ومؤشرات شبكة العملاء'
+            : isFr
+            ? 'Capacité & Santé du Portefeuille Clients'
+            : 'Client Roster & Capacity'
+        }
+        language={language}
+        primaryCard={{
+          label: t('free_kpi_active_clients', language),
+          badgeText: `${activeRetainersCount} ${isAr ? 'عقد شهري' : isFr ? 'forfaits' : 'retainers'}`,
+          count: activeRetainersCount,
+          tone: 'emerald',
+          isActive: selectedStatus === 'activeretainer',
+          onToggle: () =>
+            setSelectedStatus((prev) => (prev === 'activeretainer' ? 'all' : 'activeretainer')),
+        }}
+        secondaryCard={{
+          label: t('free_clients_status_project_based', language),
+          badgeText: isAr ? 'بالـمشروع' : isFr ? 'au projet' : 'project-based',
+          count: projectBasedCount,
+          tone: 'terracotta',
+          isActive: selectedStatus === 'projectbased',
+          onToggle: () =>
+            setSelectedStatus((prev) => (prev === 'projectbased' ? 'all' : 'projectbased')),
+        }}
+        darkCard={{
+          label: t('free_kpi_invoiced_ytd', language),
+          badgeCount: totalClientsCount,
+          badgePrefix: '',
+          badgeSuffix: isAr ? 'عميل' : 'clients',
+          valueCount: totalBilledEquiv,
+          valuePrefix: '',
+          valueSuffix: ` ${businessCurrency}`,
+          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+          caption: isAr ? 'إجمالي المقبوضات المسواة' : isFr ? 'Volume cumulé réglé' : 'Total paid revenue',
+        }}
+      />
+        }
         primaryAction={
           isReadOnlyAuditor
             ? undefined
@@ -1010,49 +1052,10 @@ export const FreelanceClientsView: React.FC = () => {
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'سعة ومؤشرات شبكة العملاء'
-            : isFr
-            ? 'Capacité & Santé du Portefeuille Clients'
-            : 'Client Roster & Capacity'
-        }
-        language={language}
-        primaryCard={{
-          label: t('free_kpi_active_clients', language),
-          badgeText: `${activeRetainersCount} ${isAr ? 'عقد شهري' : isFr ? 'forfaits' : 'retainers'}`,
-          count: activeRetainersCount,
-          tone: 'emerald',
-          isActive: selectedStatus === 'activeretainer',
-          onToggle: () =>
-            setSelectedStatus((prev) => (prev === 'activeretainer' ? 'all' : 'activeretainer')),
-        }}
-        secondaryCard={{
-          label: t('free_clients_status_project_based', language),
-          badgeText: isAr ? 'بالـمشروع' : isFr ? 'au projet' : 'project-based',
-          count: projectBasedCount,
-          tone: 'terracotta',
-          isActive: selectedStatus === 'projectbased',
-          onToggle: () =>
-            setSelectedStatus((prev) => (prev === 'projectbased' ? 'all' : 'projectbased')),
-        }}
-        darkCard={{
-          label: t('free_kpi_invoiced_ytd', language),
-          badgeCount: totalClientsCount,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'عميل' : 'clients',
-          valueCount: totalBilledEquiv,
-          valuePrefix: '',
-          valueSuffix: ` ${businessCurrency}`,
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          caption: isAr ? 'إجمالي المقبوضات المسواة' : isFr ? 'Volume cumulé réglé' : 'Total paid revenue',
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_clients_crm_title', language)}
+          ariaLabel={t('free_clients_crm_title', language)}
           liveRegionText={`${sortedClients.length} ${isAr ? 'عملاء' : 'clients'}`}
           language={language}
           searchQuery={searchQuery}

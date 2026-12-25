@@ -65,6 +65,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1211,7 +1212,7 @@ export const LegalVaultView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={targetScope === 'notaire' ? <Scroll size={20} strokeWidth={1.8} aria-hidden="true" /> : <Lock size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={roleMetadata.title}
@@ -1248,36 +1249,8 @@ export const LegalVaultView: React.FC<any> = () => {
             </AtriumButton>
           </div>
         }
-        primaryAction={
-          isReadOnlyAuditor
-            ? undefined
-            : {
-                label:
-                  targetScope === 'notaire'
-                    ? isAr
-                      ? 'إيداع أصل العقد'
-                      : 'Déposer une Minute'
-                    : isAr
-                    ? 'إيداع وثيقة بالخزينة'
-                    : 'Déposer une Pièce',
-                onClick: openCreateModal,
-                dataAction: 'legal-doc',
-              }
-        }
-      />
-
-      {isFilingOnly && (
-        <div
-          data-testid="legal-vault-filing-only-banner"
-          data-sq="card"
-          className="p-[var(--s3,12px)] bg-[var(--pod)] text-[var(--text-1)] dark:text-white t-small flex items-center gap-[var(--s2,8px)]"
-        >
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Lock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
-          <span>{t('legal_vault_filing_only_banner', language)}</span>
-        </div>
-      )}
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr ? 'أمان الوثائق والقوة الإثباتية' : 'Force Probante & Intégrité des Pièces'
         }
@@ -1317,10 +1290,40 @@ export const LegalVaultView: React.FC<any> = () => {
           caption: isAr ? 'شهادة إلكترونية سارية المفعول' : 'Inviolabilité cryptographique certifiée',
         }}
       />
+        }
+        primaryAction={
+          isReadOnlyAuditor
+            ? undefined
+            : {
+                label:
+                  targetScope === 'notaire'
+                    ? isAr
+                      ? 'إيداع أصل العقد'
+                      : 'Déposer une Minute'
+                    : isAr
+                    ? 'إيداع وثيقة بالخزينة'
+                    : 'Déposer une Pièce',
+                onClick: openCreateModal,
+                dataAction: 'legal-doc',
+              }
+        }
+      />
 
-      <ScreenPod>
+      {isFilingOnly && (
+        <div
+          data-testid="legal-vault-filing-only-banner"
+          data-sq="card"
+          className="p-[var(--s3,12px)] bg-[var(--pod)] text-[var(--text-1)] dark:text-white t-small flex items-center gap-[var(--s2,8px)]"
+        >
+          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Lock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+          <span>{t('legal_vault_filing_only_banner', language)}</span>
+        </div>
+      )}
+
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={roleMetadata.title}
+          ariaLabel={roleMetadata.title}
           liveRegionText={`${filteredItems.length}`}
           language={language}
           searchQuery={searchQuery}

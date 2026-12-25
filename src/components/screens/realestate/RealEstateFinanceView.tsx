@@ -42,6 +42,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -665,7 +666,7 @@ export const RealEstateFinanceView: React.FC<RealEstateFinanceViewProps> = ({ em
   const activeBranchInfo = selectedLease ? resolveRecordBranch(selectedLease, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Receipt size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -687,7 +688,41 @@ export const RealEstateFinanceView: React.FC<RealEstateFinanceViewProps> = ({ em
               {isAr ? 'طباعة كشف الحسابات' : 'Bordereau Bailleurs'}
             </AtriumButton>
           }
-          primaryAction={{
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={isAr ? 'مؤشرات التحصيل وعمولات الوكالة' : 'Encaissement des Loyers & Reversements Bailleurs'}
+        language={language}
+        primaryCard={{
+          label: isAr ? 'إجمالي الإيجارات المحصلة' : 'Masse des Loyers Appelée',
+          badgeText: isAr ? `${leases.length} وصل سارٍ` : `${leases.length} baux quittancés`,
+          count: totalMonthlyRents,
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          tone: 'emerald',
+          isActive: settlementFilter === 'loyers',
+          onToggle: () => setSettlementFilter((prev) => (prev === 'loyers' ? 'all' : 'loyers')),
+        }}
+        secondaryCard={{
+          label: isAr ? `عمولة التسيير (${managementFeePct}%)` : 'Honoraires Gestion Agence',
+          badgeText: isAr ? 'إيراد الوكالة' : `Revenu agence ${managementFeePct}%`,
+          count: totalCommissions,
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          tone: 'terracotta',
+          isActive: settlementFilter === 'commissions',
+          onToggle: () => setSettlementFilter((prev) => (prev === 'commissions' ? 'all' : 'commissions')),
+        }}
+        darkCard={{
+          label: isAr ? 'صافي مستحقات الملاك' : 'Reversements Net Bailleurs',
+          badgeCount: settledBailleurIds.length,
+          badgePrefix: '',
+          badgeSuffix: isAr ? ' مسوى' : ' réglés',
+          valueCount: netOwnerDisbursal,
+          valuePrefix: '',
+          formatValue: (v) => formatMoney(v, businessCurrency),
+          caption: isAr ? 'صافي التحويل البنكي بعد خصم العمولة' : `Net propriétaire après prélèvement ${managementFeePct}%`,
+        }}
+      />
+        }
+        primaryAction={{
             label: isAr ? 'حاسبة الموثق (08-243)' : 'Simulateur Notaire (08-243)',
             onClick: () => setIsNotaryModalOpen(true),
             icon: <Calculator size={16} strokeWidth={2} aria-hidden="true" />,
@@ -723,42 +758,10 @@ export const RealEstateFinanceView: React.FC<RealEstateFinanceViewProps> = ({ em
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات التحصيل وعمولات الوكالة' : 'Encaissement des Loyers & Reversements Bailleurs'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'إجمالي الإيجارات المحصلة' : 'Masse des Loyers Appelée',
-          badgeText: isAr ? `${leases.length} وصل سارٍ` : `${leases.length} baux quittancés`,
-          count: totalMonthlyRents,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          tone: 'emerald',
-          isActive: settlementFilter === 'loyers',
-          onToggle: () => setSettlementFilter((prev) => (prev === 'loyers' ? 'all' : 'loyers')),
-        }}
-        secondaryCard={{
-          label: isAr ? `عمولة التسيير (${managementFeePct}%)` : 'Honoraires Gestion Agence',
-          badgeText: isAr ? 'إيراد الوكالة' : `Revenu agence ${managementFeePct}%`,
-          count: totalCommissions,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          tone: 'terracotta',
-          isActive: settlementFilter === 'commissions',
-          onToggle: () => setSettlementFilter((prev) => (prev === 'commissions' ? 'all' : 'commissions')),
-        }}
-        darkCard={{
-          label: isAr ? 'صافي مستحقات الملاك' : 'Reversements Net Bailleurs',
-          badgeCount: settledBailleurIds.length,
-          badgePrefix: '',
-          badgeSuffix: isAr ? ' مسوى' : ' réglés',
-          valueCount: netOwnerDisbursal,
-          valuePrefix: '',
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          caption: isAr ? 'صافي التحويل البنكي بعد خصم العمولة' : `Net propriétaire après prélèvement ${managementFeePct}%`,
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل الوصولات ومستحقات الملاك' : 'Registre des Quittances & Règlements Bailleurs'}
+          ariaLabel={isAr ? 'سجل الوصولات ومستحقات الملاك' : 'Registre des Quittances & Règlements Bailleurs'}
           liveRegionText={`${sortedFinanceLeases.length}`}
           language={language}
           searchQuery={searchQuery}
@@ -1069,7 +1072,7 @@ export const RealEstateFinanceView: React.FC<RealEstateFinanceViewProps> = ({ em
         }}
       />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="t-pod font-semibold text-[var(--ink)]">

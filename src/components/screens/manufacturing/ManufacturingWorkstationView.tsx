@@ -45,6 +45,7 @@ import { AtriumButton } from '../../ui/AtriumButton';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   KineticModalShell,
   KineticSlideOverInspector,
@@ -520,7 +521,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
 
   if (showSkeleton && (orders.length === 0 || networkMode === 'force_skeleton')) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut || isSyncTimeout}
@@ -537,7 +538,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut || isSyncTimeout}
@@ -571,6 +572,70 @@ export const ManufacturingWorkstationView: React.FC = () => {
               label: `${o.orderNumber} - ${o.productName} (${o.actualQuantityProduced || o.quantityProduced || 0}/${o.targetQuantity})`,
             }))}
           />
+        }
+        kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr
+            ? 'مؤشرات الإنتاجية والسلامة المهنية (قانون 88-07)'
+            : isEn
+            ? 'Workstation Output & Loi 88-07 Safety Indicators'
+            : 'Pilotage Cadence Poste CNC & Conformité EPI (Loi 88-07)'
+        }
+        language={language}
+        primaryCard={{
+          label: isAr
+            ? 'القطع المطابقة / الهدف'
+            : isEn
+            ? 'Conforming / Target'
+            : 'Conformes / Cible OF',
+          count: producedCount,
+          formatValue: (v) => `${v}/${targetCount}`,
+          badgeText: `${yieldStats.yieldPercent}% ${isAr ? 'جودة' : isEn ? 'yield' : 'rendement'}`,
+          tone: 'emerald',
+          isActive: isInspectorOpen && inspectorTab === 'of',
+          onToggle: () => {
+            setInspectorTab('of');
+            setIsInspectorOpen((prev) => (inspectorTab === 'of' ? !prev : true));
+          },
+          filteredLabel: isAr ? 'المعاينة مفتوحة' : isEn ? 'Inspecting' : 'Inspecteur ouvert',
+        }}
+        secondaryCard={{
+          label: isAr ? 'الخردة المسجلة' : isEn ? 'Cumulative Scrap' : 'Rebuts Cumulés',
+          count: scrapCount,
+          badgeText: isAr ? 'قطعة' : isEn ? 'units' : 'pièces',
+          tone: 'terracotta',
+          isActive: isInspectorOpen && inspectorTab === 'yield',
+          onToggle: () => {
+            setInspectorTab('yield');
+            setIsInspectorOpen((prev) => (inspectorTab === 'yield' ? !prev : true));
+          },
+          filteredLabel: isAr ? 'تحليل المردود' : isEn ? 'Yield View' : 'Vue Rendement',
+        }}
+        darkCard={{
+          label: isAr
+            ? 'وقت الدورة والتوافر'
+            : isEn
+            ? 'Cycle Time & Availability'
+            : 'Temps de Cycle & Disponibilité',
+          valueCount: elapsedSeconds,
+          formatValue: (v) => formatTimer(Math.round(v)),
+          badgeCount: epiCount,
+          badgePrefix: 'EPI Loi 88-07 · ',
+          badgeSuffix: '/4',
+          caption: isRunning
+            ? isAr
+              ? 'الآلة قيد التشغيل · التوافر 96.4%'
+              : isEn
+              ? 'Running · Availability 96.4%'
+              : 'Cycle actif · Disponibilité 96.4%'
+            : isAr
+            ? 'وضع الاستعداد · التوافر 96.4%'
+            : isEn
+            ? 'Standby · Availability 96.4%'
+            : 'Poste prêt · Disponibilité 96.4%',
+        }}
+      />
         }
         primaryAction={
           isReadOnlyAuditor || !isAndonAlertsEnabled
@@ -634,70 +699,8 @@ export const ManufacturingWorkstationView: React.FC = () => {
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات الإنتاجية والسلامة المهنية (قانون 88-07)'
-            : isEn
-            ? 'Workstation Output & Loi 88-07 Safety Indicators'
-            : 'Pilotage Cadence Poste CNC & Conformité EPI (Loi 88-07)'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr
-            ? 'القطع المطابقة / الهدف'
-            : isEn
-            ? 'Conforming / Target'
-            : 'Conformes / Cible OF',
-          count: producedCount,
-          formatValue: (v) => `${v}/${targetCount}`,
-          badgeText: `${yieldStats.yieldPercent}% ${isAr ? 'جودة' : isEn ? 'yield' : 'rendement'}`,
-          tone: 'emerald',
-          isActive: isInspectorOpen && inspectorTab === 'of',
-          onToggle: () => {
-            setInspectorTab('of');
-            setIsInspectorOpen((prev) => (inspectorTab === 'of' ? !prev : true));
-          },
-          filteredLabel: isAr ? 'المعاينة مفتوحة' : isEn ? 'Inspecting' : 'Inspecteur ouvert',
-        }}
-        secondaryCard={{
-          label: isAr ? 'الخردة المسجلة' : isEn ? 'Cumulative Scrap' : 'Rebuts Cumulés',
-          count: scrapCount,
-          badgeText: isAr ? 'قطعة' : isEn ? 'units' : 'pièces',
-          tone: 'terracotta',
-          isActive: isInspectorOpen && inspectorTab === 'yield',
-          onToggle: () => {
-            setInspectorTab('yield');
-            setIsInspectorOpen((prev) => (inspectorTab === 'yield' ? !prev : true));
-          },
-          filteredLabel: isAr ? 'تحليل المردود' : isEn ? 'Yield View' : 'Vue Rendement',
-        }}
-        darkCard={{
-          label: isAr
-            ? 'وقت الدورة والتوافر'
-            : isEn
-            ? 'Cycle Time & Availability'
-            : 'Temps de Cycle & Disponibilité',
-          valueCount: elapsedSeconds,
-          formatValue: (v) => formatTimer(Math.round(v)),
-          badgeCount: epiCount,
-          badgePrefix: 'EPI Loi 88-07 · ',
-          badgeSuffix: '/4',
-          caption: isRunning
-            ? isAr
-              ? 'الآلة قيد التشغيل · التوافر 96.4%'
-              : isEn
-              ? 'Running · Availability 96.4%'
-              : 'Cycle actif · Disponibilité 96.4%'
-            : isAr
-            ? 'وضع الاستعداد · التوافر 96.4%'
-            : isEn
-            ? 'Standby · Availability 96.4%'
-            : 'Poste prêt · Disponibilité 96.4%',
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex items-center justify-between gap-3 px-1">
           <h2 className="t-pod text-[var(--text-1)] dark:text-white">
             {isAr ? 'محطة الإنتاج المباشرة' : isEn ? 'Workstation Console' : 'Poste de Production'}
@@ -1104,7 +1107,7 @@ export const ManufacturingWorkstationView: React.FC = () => {
         </div>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <h2 className="t-pod text-[var(--text-1)] dark:text-white flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><CalendarClock size={20} strokeWidth={1.8} aria-hidden="true" /></span>

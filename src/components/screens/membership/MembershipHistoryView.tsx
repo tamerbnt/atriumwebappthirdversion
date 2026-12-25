@@ -54,7 +54,7 @@ import { PrintSheetModal, type PrintSheetPage } from '../../modals/PrintSheetMod
 import { UniversalDataCollection, ColumnDefinition } from '../../ui/collection';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1055,7 +1055,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative flex-1 min-h-0 flex flex-col">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative flex-1 min-h-0">
       {refundSuccessToast && (
         <div className="sq-elev-card">
           <div
@@ -1077,6 +1077,44 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
       <ScreenHeaderBar
         icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('history_sales_ledger', language)}
+        kpis={
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isAr
+                ? 'التسويات المالية ومؤشرات التدقيق'
+                : isEn
+                ? 'Unified Activity & Audit'
+                : "Règlements unifiés & Piste d'audit"
+            }
+            language={language}
+            primaryCard={{
+              label: isAr ? 'صافي الحجم المحصل' : isEn ? 'Net Reconciled Volume' : 'Volume Net Encaissé',
+              badgeText: `↗ ${kpiMetrics.settledCount} ${isAr ? 'مسدد' : isEn ? 'settled' : 'encaissés'}`,
+              count: kpiMetrics.totalSettledAmount,
+              formatValue: (n) => formatMoney(n, businessCurrency),
+              tone: 'emerald',
+              isActive: statusFilter === 'Settled',
+              onToggle: () => setStatusFilter((p) => (p === 'Settled' ? 'All' : 'Settled')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'نسبة الدفع النقدي' : isEn ? 'Cash Tender Ratio' : 'Part des espèces',
+              badgeText: `% ${isAr ? 'نقداً' : isEn ? 'Cash' : 'Espèces'}`,
+              count: kpiMetrics.cashShare,
+              tone: 'terracotta',
+              isActive: statusFilter === 'Refunded',
+              onToggle: () => setStatusFilter((p) => (p === 'Refunded' ? 'All' : 'Refunded')),
+            }}
+            darkCard={{
+              label: isAr ? 'إجمالي السجلات' : isEn ? 'Activity Records' : 'Écritures & Passages',
+              badgePrefix: '',
+              badgeCount: kpiMetrics.refundedCount,
+              badgeSuffix: isAr ? 'مسترجع' : isEn ? 'void/refund' : 'annulés/remb.',
+              valuePrefix: '',
+              valueCount: activityItems.length,
+              caption: `${currentBranch?.name || 'Atrium'} · ${isAr ? 'سجل موحد' : isEn ? 'Unified Stream' : 'Flux unifié'}`,
+            }}
+          />
+        }
         primaryAction={
           !isReadOnlyAuditor && canOpenShop
             ? {
@@ -1089,44 +1127,8 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
         }
       />
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'التسويات المالية ومؤشرات التدقيق'
-            : isEn
-            ? 'Unified Activity & Audit'
-            : "Règlements unifiés & Piste d'audit"
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'صافي الحجم المحصل' : isEn ? 'Net Reconciled Volume' : 'Volume Net Encaissé',
-          badgeText: `↗ ${kpiMetrics.settledCount} ${isAr ? 'مسدد' : isEn ? 'settled' : 'encaissés'}`,
-          count: kpiMetrics.totalSettledAmount,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          tone: 'emerald',
-          isActive: statusFilter === 'Settled',
-          onToggle: () => setStatusFilter((p) => (p === 'Settled' ? 'All' : 'Settled')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'نسبة الدفع النقدي' : isEn ? 'Cash Tender Ratio' : 'Part des espèces',
-          badgeText: `% ${isAr ? 'نقداً' : isEn ? 'Cash' : 'Espèces'}`,
-          count: kpiMetrics.cashShare,
-          tone: 'terracotta',
-          isActive: statusFilter === 'Refunded',
-          onToggle: () => setStatusFilter((p) => (p === 'Refunded' ? 'All' : 'Refunded')),
-        }}
-        darkCard={{
-          label: isAr ? 'إجمالي السجلات' : isEn ? 'Activity Records' : 'Écritures & Passages',
-          badgePrefix: '',
-          badgeCount: kpiMetrics.refundedCount,
-          badgeSuffix: isAr ? 'مسترجع' : isEn ? 'void/refund' : 'annulés/remb.',
-          valuePrefix: '',
-          valueCount: activityItems.length,
-          caption: `${currentBranch?.name || 'Atrium'} · ${isAr ? 'سجل موحد' : isEn ? 'Unified Stream' : 'Flux unifié'}`,
-        }}
-      />
-
       <BeadTabs
+        calm
         value={activityCategory}
         onValueChange={(v) => setActivityCategory(v as ActivityCategory)}
         aria-label={isAr ? 'تصنيف السجل' : isEn ? 'Activity Categories' : 'Catégories d’activité'}
@@ -1170,9 +1172,9 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
         ]}
       />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             activityCategory === 'undos'
               ? undoController.title
               : isAr

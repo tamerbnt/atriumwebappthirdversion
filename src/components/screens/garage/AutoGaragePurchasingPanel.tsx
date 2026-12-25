@@ -175,7 +175,7 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
 
   if (mode === 'warranties') {
     return (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-3">
             <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
@@ -260,8 +260,8 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
   }
 
   return (
-    <div className="space-y-6">
-      <ScreenPod>
+    <div className="flex flex-col gap-6 sm:gap-8">
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -340,7 +340,7 @@ export const AutoGaragePurchasingPanel: React.FC<AutoGaragePurchasingPanelProps>
         </div>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <h3 className="t-pod font-semibold text-[var(--ink)] flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><FileCheck2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>

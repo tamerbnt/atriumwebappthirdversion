@@ -151,7 +151,7 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
   };
 
   return (
-    <ScreenPod data-testid="trainer-commissions-panel">
+    <ScreenPod variant="plain" data-testid="trainer-commissions-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
         <div className="flex items-center gap-2.5">
           <div

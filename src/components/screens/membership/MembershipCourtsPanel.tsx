@@ -278,8 +278,8 @@ export const MembershipCourtsPanel: React.FC<{ language: string }> = ({ language
   };
 
   return (
-    <div data-testid="membership-courts-panel" className="space-y-6">
-      <ScreenPod>
+    <div data-testid="membership-courts-panel" className="flex flex-col gap-6 sm:gap-8">
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--atr-divider)]">
           <h2 className="t-card font-semibold text-[var(--ink)]">
             {L('Courts, Lanes & Sports Resources', 'Terrains, Couloirs & Ressources', 'الملاعب والممرات والمرافق')}
@@ -383,7 +383,7 @@ export const MembershipCourtsPanel: React.FC<{ language: string }> = ({ language
       </ScreenPod>
 
       {courtBookings.length > 0 && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <h3 className="t-card font-semibold text-[var(--ink)] mb-3">
             {L('Court & Resource Reservations', 'Réservations Terrains & Zones', 'سجل حجوزات الملاعب')}
           </h3>

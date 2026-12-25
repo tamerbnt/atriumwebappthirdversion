@@ -838,9 +838,9 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
         </div>
       </div>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'جدول الرواتب' : isEn ? 'Payroll Sheet' : 'Livre de Paie'}
+          ariaLabel={isAr ? 'جدول الرواتب' : isEn ? 'Payroll Sheet' : 'Livre de Paie'}
           liveRegionText={`${filteredSlips.length} ${isAr ? 'قسيمة' : isEn ? 'slips' : 'bulletins'}`}
           language={language}
           searchQuery={searchQuery}

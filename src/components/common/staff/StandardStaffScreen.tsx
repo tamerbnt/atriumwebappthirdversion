@@ -369,7 +369,7 @@ export const StandardStaffScreen: React.FC<StandardStaffScreenProps> = React.mem
   }
 
   return (
-    <div className="w-full flex flex-col gap-[var(--ph-mb,24px)] animate-in fade-in duration-200 relative">
+    <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <StaffHeaderTray
         totalStaffCount={foundation.facilityStaff.length}
         activeCount={foundation.activeCount}
@@ -391,7 +391,7 @@ export const StandardStaffScreen: React.FC<StandardStaffScreenProps> = React.mem
         onStatusFilterChange={foundation.setStatusFilter}
       />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <StaffActionToolbar
           title={categoryTitle}
           searchQuery={foundation.searchQuery}

@@ -234,7 +234,7 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
   if (mode === 'carnet') {
     return (
       <div className="space-y-5" dir={isRtl ? 'rtl' : 'ltr'}>
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
             <div className="flex items-center gap-2">
               <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BookOpenCheck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
@@ -496,7 +496,7 @@ export const PosCarnetOpticalPanel: React.FC<PosCarnetOpticalPanelProps> = ({
   // Optical Prescriptions Mode
   return (
     <div className="space-y-5" dir={isRtl ? 'rtl' : 'ltr'}>
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex items-center gap-2">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Eye size={20} strokeWidth={1.8} aria-hidden="true" /></span>

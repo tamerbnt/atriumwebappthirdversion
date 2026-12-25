@@ -41,6 +41,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -597,7 +598,7 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -614,23 +615,9 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
               {isAr ? 'تصدير CSV' : isFr ? 'Exporter CSV' : 'Export CSV'}
             </AtriumButton>
           }
-        />
-      ) : (
-        <div className="flex flex-wrap items-center justify-end gap-2">
-          <AtriumButton
-            type="button"
-            variant="outline"
-            size="sm"
-            data-guide-action="finance-entry"
-            onClick={handleExportCautionCSV}
-            icon={<Download size={16} strokeWidth={2} aria-hidden="true" />}
-          >
-            {isAr ? 'تصدير CSV' : isFr ? 'Exporter CSV' : 'Export CSV'}
-          </AtriumButton>
-        </div>
-      )}
-
-      <ScreenKpiBanner
+        
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'الودائع الضامنة & سيولة الحسابات'
@@ -669,10 +656,27 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
           caption: currentBranch?.name || (isFr ? 'Complexe Principal' : 'Main Complex'),
         }}
       />
+        }
+      />
+      ) : (
+        <div className="flex flex-wrap items-center justify-end gap-2">
+          <AtriumButton
+            type="button"
+            variant="outline"
+            size="sm"
+            data-guide-action="finance-entry"
+            onClick={handleExportCautionCSV}
+            icon={<Download size={16} strokeWidth={2} aria-hidden="true" />}
+          >
+            {isAr ? 'تصدير CSV' : isFr ? 'Exporter CSV' : 'Export CSV'}
+          </AtriumButton>
+        </div>
+      )}
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'سجل الودائع الضامنة'
               : isFr
@@ -855,7 +859,7 @@ export const VenueFinanceView: React.FC<VenueFinanceViewProps> = ({ embedded = f
         </TabTransitionPanel>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="p-5 space-y-4">
           <h3 className="t-pod font-semibold text-[var(--ink)]">
             {t('venue_depth_ledger_title')}

@@ -53,6 +53,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -822,40 +823,13 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={t('free_fin_title', language)}
-          primaryAction={
-            isReadOnlyAuditor
-              ? undefined
-              : {
-                  label: t('free_fin_btn_add_expense', language),
-                  onClick: () => setIsAddExpenseModalOpen(true),
-                  icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                  dataAction: 'add-freelance-expense',
-                }
-          }
-        />
-      ) : (
-        !isReadOnlyAuditor && (
-          <div className="flex flex-wrap items-center justify-end gap-2">
-            <AtriumButton
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={() => setIsAddExpenseModalOpen(true)}
-              icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
-              data-guide-action="add-freelance-expense"
-            >
-              {t('free_fin_btn_add_expense', language)}
-            </AtriumButton>
-          </div>
-        )
-      )}
-
-      <ScreenKpiBanner
+          kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'ملخص السيولة والتدفقات المالية'
@@ -904,9 +878,38 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
             : `Provision fiscale: ${formatCurrencyAmount(taxReserveAmount, defaultCurrency)}`,
         }}
       />
+        }
+        primaryAction={
+            isReadOnlyAuditor
+              ? undefined
+              : {
+                  label: t('free_fin_btn_add_expense', language),
+                  onClick: () => setIsAddExpenseModalOpen(true),
+                  icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                  dataAction: 'add-freelance-expense',
+                }
+          }
+        />
+      ) : (
+        !isReadOnlyAuditor && (
+          <div className="flex flex-wrap items-center justify-end gap-2">
+            <AtriumButton
+              type="button"
+              variant="primary"
+              size="sm"
+              onClick={() => setIsAddExpenseModalOpen(true)}
+              icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
+              data-guide-action="add-freelance-expense"
+            >
+              {t('free_fin_btn_add_expense', language)}
+            </AtriumButton>
+          </div>
+        )
+      )}
+
 
       {/* Tax Reserve & Net Earnings Simulation Pod */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2">
@@ -1002,7 +1005,7 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
 
       {/* Auto-Entrepreneur Statutory Ceiling & Rates Pod */}
       {isAeCeilingEnabled && (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-4">
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div className="flex items-center gap-2 flex-wrap">
@@ -1135,9 +1138,9 @@ export const FreelanceFinanceView: React.FC<FreelanceFinanceViewProps> = ({ embe
       </ScreenPod>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_fin_operational_overhead', language)}
+          ariaLabel={t('free_fin_operational_overhead', language)}
           liveRegionText={`${sortedExpenses.length} ${isAr ? 'مصاريف' : 'expenses'}`}
           language={language}
           searchQuery={searchQuery}

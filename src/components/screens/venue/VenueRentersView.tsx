@@ -56,6 +56,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -633,23 +634,12 @@ export const VenueRentersView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <ScreenHeaderBar
         icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('venue_renters_page_title')}
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: t('venue_renters_btn_add'),
-                onClick: handleOpenAdd,
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                dataAction: 'new-venue-renter',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'دليل المستأجرين & مؤشرات النشاط'
@@ -691,10 +681,23 @@ export const VenueRentersView: React.FC = () => {
             : 'Cumulative Bookings Turnover',
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: t('venue_renters_btn_add'),
+                onClick: handleOpenAdd,
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                dataAction: 'new-venue-renter',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr ? 'دليل المستأجرين' : isFr ? 'Dossiers Locataires' : 'Venue Renters'
           }
           liveRegionText={`${sortedRenters.length}`}

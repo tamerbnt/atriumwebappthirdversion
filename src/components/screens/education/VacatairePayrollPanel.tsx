@@ -118,7 +118,7 @@ export const VacatairePayrollPanel: React.FC<VacatairePayrollPanelProps> = ({
   };
 
   return (
-    <ScreenPod data-testid="vacataire-payroll-panel">
+    <ScreenPod variant="plain" data-testid="vacataire-payroll-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
         <div className="flex items-center gap-2.5">
           <div

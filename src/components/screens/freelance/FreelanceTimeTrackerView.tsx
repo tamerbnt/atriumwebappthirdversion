@@ -46,6 +46,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -877,12 +878,70 @@ export const FreelanceTimeTrackerView: React.FC<FreelanceTimeTrackerViewProps> =
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Clock size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={t('free_time_title', language)}
-          primaryAction={
+          secondaryActions={
+            !isReadOnlyAuditor && canAccessInvoices && unbilledLogs.length > 0 ? (
+              <AtriumButton
+                type="button"
+                variant="outline"
+                size={44}
+                onClick={() => handleBillClientUnbilled(unbilledLogs[0].clientId)}
+                icon={<FileText size={16} strokeWidth={1.8} aria-hidden="true" />}
+                className="whitespace-nowrap shrink-0 min-h-[44px] h-[44px] [--r:12px] rounded-[12px]"
+              >
+                {`${t('free_clients_quick_bill', language)} (${unbilledHours}h)`}
+              </AtriumButton>
+            ) : undefined
+          }
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr
+            ? 'مؤشرات تتبع الوقت والإنتاجية'
+            : isFr
+            ? 'Indicateurs de Temps & Productivité'
+            : 'Time Tracking & Productivity Metrics'
+        }
+        language={language}
+        primaryCard={{
+          label: t('free_time_billable_ratio', language),
+          badgeText: `${(billableSeconds / 3600).toFixed(1)}h ${
+            isAr ? 'قابلة للفوترة' : isFr ? 'facturables' : 'billable'
+          }`,
+          count: billableRatio,
+          formatValue: (n) => `${n}%`,
+          tone: 'emerald',
+          isActive: statusFilter === 'invoiced',
+          onToggle: () =>
+            setStatusFilter((prev) => (prev === 'invoiced' ? 'all' : 'invoiced')),
+        }}
+        secondaryCard={{
+          label: t('free_time_total_hours_logged', language),
+          badgeText: t('free_time_tracked_sessions_unit', language),
+          count: Math.round((totalSecondsAll / 3600) * 10) / 10,
+          formatValue: (n) => `${n}h`,
+          tone: 'terracotta',
+          isActive: statusFilter === 'unbilled',
+          onToggle: () =>
+            setStatusFilter((prev) => (prev === 'unbilled' ? 'all' : 'unbilled')),
+        }}
+        darkCard={{
+          label: t('free_time_unbilled_total', language),
+          badgeCount: unbilledLogs.length,
+          badgePrefix: '',
+          badgeSuffix: isAr ? 'جلسات' : 'logs',
+          valueCount: unbilledHours,
+          valuePrefix: '',
+          valueSuffix: 'h',
+          caption: t('free_time_awaiting_invoice', language),
+        }}
+      />
+        }
+        primaryAction={
             isReadOnlyAuditor
               ? undefined
               : {
@@ -896,6 +955,17 @@ export const FreelanceTimeTrackerView: React.FC<FreelanceTimeTrackerViewProps> =
       ) : (
         !isReadOnlyAuditor && (
           <div className="flex flex-wrap items-center justify-end gap-2">
+            {canAccessInvoices && unbilledLogs.length > 0 && (
+              <AtriumButton
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => handleBillClientUnbilled(unbilledLogs[0].clientId)}
+                icon={<FileText size={16} strokeWidth={1.8} aria-hidden="true" />}
+              >
+                {`${t('free_clients_quick_bill', language)} (${unbilledHours}h)`}
+              </AtriumButton>
+            )}
             <AtriumButton
               type="button"
               variant="primary"
@@ -911,7 +981,7 @@ export const FreelanceTimeTrackerView: React.FC<FreelanceTimeTrackerViewProps> =
       )}
 
       {/* Live Focus Timer Hero Widget */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="sq-elev-pop">
           <div
             data-sq="card"
@@ -1112,52 +1182,10 @@ export const FreelanceTimeTrackerView: React.FC<FreelanceTimeTrackerViewProps> =
         </div>
       </ScreenPod>
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات تتبع الوقت والإنتاجية'
-            : isFr
-            ? 'Indicateurs de Temps & Productivité'
-            : 'Time Tracking & Productivity Metrics'
-        }
-        language={language}
-        primaryCard={{
-          label: t('free_time_billable_ratio', language),
-          badgeText: `${(billableSeconds / 3600).toFixed(1)}h ${
-            isAr ? 'قابلة للفوترة' : isFr ? 'facturables' : 'billable'
-          }`,
-          count: billableRatio,
-          formatValue: (n) => `${n}%`,
-          tone: 'emerald',
-          isActive: statusFilter === 'invoiced',
-          onToggle: () =>
-            setStatusFilter((prev) => (prev === 'invoiced' ? 'all' : 'invoiced')),
-        }}
-        secondaryCard={{
-          label: t('free_time_total_hours_logged', language),
-          badgeText: t('free_time_tracked_sessions_unit', language),
-          count: Math.round((totalSecondsAll / 3600) * 10) / 10,
-          formatValue: (n) => `${n}h`,
-          tone: 'terracotta',
-          isActive: statusFilter === 'unbilled',
-          onToggle: () =>
-            setStatusFilter((prev) => (prev === 'unbilled' ? 'all' : 'unbilled')),
-        }}
-        darkCard={{
-          label: t('free_time_unbilled_total', language),
-          badgeCount: unbilledLogs.length,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'جلسات' : 'logs',
-          valueCount: unbilledHours,
-          valuePrefix: '',
-          valueSuffix: 'h',
-          caption: t('free_time_awaiting_invoice', language),
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_time_recent_logs', language)}
+          ariaLabel={t('free_time_recent_logs', language)}
           liveRegionText={`${sortedLogs.length} ${t('free_time_tracked_sessions_unit', language)}`}
           language={language}
           searchQuery={searchQuery}
@@ -1174,33 +1202,6 @@ export const FreelanceTimeTrackerView: React.FC<FreelanceTimeTrackerViewProps> =
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          extraTrailingControls={
-            !isReadOnlyAuditor && canAccessInvoices && unbilledLogs.length > 0 ? (() => {
-              const billLabel = `${t('free_clients_quick_bill', language)} (${unbilledHours}h)`;
-              return (
-                <div className="relative shrink-0">
-                  <button
-                    type="button"
-                    data-no-liquid="true"
-                    data-sq="ctl"
-                    data-sq-border="none"
-                    onClick={() => handleBillClientUnbilled(unbilledLogs[0].clientId)}
-                    className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--pri)] text-[var(--on-pri)] flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shrink-0"
-                    title={billLabel}
-                    aria-label={billLabel}
-                  >
-                    <FileText size={16} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-1 -end-1 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-semibold leading-[18px] text-center flex items-center justify-center bg-[var(--card)] text-[var(--brand-text)] border border-[var(--atr-divider)] tabular-nums"
-                  >
-                    {unbilledHours}h
-                  </span>
-                </div>
-              );
-            })() : undefined
-          }
           onExport={handleExportCSV}
           activeChips={activeChips}
           onResetAllFilters={() => {

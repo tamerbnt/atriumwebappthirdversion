@@ -28,6 +28,7 @@ import { EmbeddedUndoHistoryPanel } from '../../ui/EmbeddedUndoHistoryPanel';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -535,18 +536,12 @@ export const PosHistoryView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'السجل' : isEn ? 'History' : 'Historique'}
-        primaryAction={{
-          label: isAr ? 'طباعة السجل' : isEn ? 'Print Ledger' : 'Imprimer Journal',
-          icon: <Printer size={16} strokeWidth={2} aria-hidden="true" />,
-          onClick: handlePrintLedger,
-        }}
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'مؤشرات المبيعات اليومية والتذاكر'
@@ -582,10 +577,18 @@ export const PosHistoryView: React.FC = () => {
           caption: `${saleStats.completedCount} ${isEn ? 'settled' : 'validés'} · ${currentBranch?.name || 'Magasin'}`,
         }}
       />
+        }
+        primaryAction={{
+          label: isAr ? 'طباعة السجل' : isEn ? 'Print Ledger' : 'Imprimer Journal',
+          icon: <Printer size={16} strokeWidth={2} aria-hidden="true" />,
+          onClick: handlePrintLedger,
+        }}
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'السجل الزمني للمبيعات والفواتير'
               : isEn

@@ -72,7 +72,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -926,7 +928,8 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <ScreenHeaderBar
         icon={<FileText size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={t('trading_sales_title', 'Ventes')}
@@ -985,7 +988,7 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={salesMode}
         onValueChange={(val) => setSalesMode(val as 'caisse' | 'documents' | 'rounds' | 'receivables')}
         onTransitionSettle={salesTabTransition.notifySettled}
@@ -1025,7 +1028,7 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
           }
         />
       ) : driverRoundsEnabled && salesTabTransition.settledTab === 'rounds' ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <h3 className="t-pod font-semibold text-[var(--ink)]">
               {isAr ? 'جولات التوزيع الميداني ومطابقة التحصيل' : isEn ? 'Field Delivery Rounds & Collection Reconciliation' : 'Tournées de Livraison & Rapprochement Cash'}
@@ -1137,7 +1140,7 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
       ) : (
         <>
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeTab}
         onValueChange={(val) => setActiveTab(val as TabKey)}
         onTransitionSettle={docTabTransition.notifySettled}
@@ -1155,51 +1158,53 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
       <TabTransitionPanel
         isSwitching={docTabTransition.isSwitching}
         revealKey={docTabTransition.revealKey}
-        className="space-y-6"
+        className="flex flex-col gap-6 sm:gap-8"
         skeleton={<VerticalTabSkeleton preset={viewMode === 'grid' ? 'collection_grid' : 'collection_table'} />}
       >
       {(docTabTransition.settledTab === 'all' ||
         docTabTransition.settledTab === 'facture' ||
         docTabTransition.settledTab === 'bl') && (
-        <ScreenKpiBanner
-          heading={isAr ? 'مؤشرات دورة المبيعات' : isEn ? 'Sales Pipeline Metrics' : 'Indicateurs Cycle de Vente'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'إجمالي المبيعات المفوترة HT' : 'Facturation Nette H.T.',
-            count: metrics.totalInvoicedHt,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            badgeText: `${metrics.invoicesCount} ${isAr ? 'فاتورة' : 'factures'} · ${metrics.recoveryRate.toFixed(0)}%`,
-            tone: 'emerald',
-            title: isAr ? 'تصفية حسب الفواتير' : 'Filtrer sur les factures',
-            isActive: docTabTransition.settledTab === 'facture',
-            onToggle: () => setActiveTab((prev) => (prev === 'facture' ? 'all' : 'facture')),
-          }}
-          secondaryCard={{
-            label: isAr ? 'سندات التسليم غير المفوترة' : 'BLs Livrés Non Facturés',
-            count: metrics.unbilledBlAmount,
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            badgeText: `(${metrics.unbilledBlCount} ${isAr ? 'في الانتظار' : 'en attente'})`,
-            tone: 'terracotta',
-            title: isAr ? 'تصفية حسب سندات التسليم' : 'Filtrer sur les BLs',
-            isActive: docTabTransition.settledTab === 'bl',
-            onToggle: () => setActiveTab((prev) => (prev === 'bl' ? 'all' : 'bl')),
-          }}
-          darkCard={{
-            label: isAr ? 'الفواتير المستحقة غير المسددة' : 'Créances Clients Exigibles',
-            valueCount: metrics.totalUnpaidAmount,
-            valuePrefix: '',
-            formatValue: (v) => formatMoney(v, businessCurrency),
-            badgeCount: metrics.unpaidInvoicesCount,
-            badgePrefix: '',
-            badgeSuffix: isAr ? 'مفتوحة' : 'en attente',
-            caption: isAr ? 'مستحقات تجارية مفتوحة (TTC)' : 'Échéances commerciales ouvertes (TTC)',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'مؤشرات دورة المبيعات' : isEn ? 'Sales Pipeline Metrics' : 'Indicateurs Cycle de Vente'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'إجمالي المبيعات المفوترة HT' : 'Facturation Nette H.T.',
+              count: metrics.totalInvoicedHt,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              badgeText: `${metrics.invoicesCount} ${isAr ? 'فاتورة' : 'factures'} · ${metrics.recoveryRate.toFixed(0)}%`,
+              tone: 'emerald',
+              title: isAr ? 'تصفية حسب الفواتير' : 'Filtrer sur les factures',
+              isActive: docTabTransition.settledTab === 'facture',
+              onToggle: () => setActiveTab((prev) => (prev === 'facture' ? 'all' : 'facture')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'سندات التسليم غير المفوترة' : 'BLs Livrés Non Facturés',
+              count: metrics.unbilledBlAmount,
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              badgeText: `(${metrics.unbilledBlCount} ${isAr ? 'في الانتظار' : 'en attente'})`,
+              tone: 'terracotta',
+              title: isAr ? 'تصفية حسب سندات التسليم' : 'Filtrer sur les BLs',
+              isActive: docTabTransition.settledTab === 'bl',
+              onToggle: () => setActiveTab((prev) => (prev === 'bl' ? 'all' : 'bl')),
+            }}
+            darkCard={{
+              label: isAr ? 'الفواتير المستحقة غير المسددة' : 'Créances Clients Exigibles',
+              valueCount: metrics.totalUnpaidAmount,
+              valuePrefix: '',
+              formatValue: (v) => formatMoney(v, businessCurrency),
+              badgeCount: metrics.unpaidInvoicesCount,
+              badgePrefix: '',
+              badgeSuffix: isAr ? 'مفتوحة' : 'en attente',
+              caption: isAr ? 'مستحقات تجارية مفتوحة (TTC)' : 'Échéances commerciales ouvertes (TTC)',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('trading_sales_docs_register', 'Registre des Ventes')}
+          ariaLabel={t('trading_sales_docs_register', 'Registre des Ventes')}
           liveRegionText={`${sortedDocs.length} ${isAr ? 'مستند' : 'pièces'}`}
           language={language}
           searchQuery={searchQuery}
@@ -1654,7 +1659,7 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
       />
 
       {salesTabTransition.settledTab === 'documents' && unifiedDocuments.length > 0 && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between mb-3">
             <span className="t-label font-semibold text-[var(--ink)]">
               {isAr ? 'سجل الفوترة الموحد' : isEn ? 'Unified Invoicing Register' : 'Registre Facturation Unifiée'}
@@ -2108,5 +2113,6 @@ export const TradingSalesView: React.FC<TradingSalesViewProps> = ({ initialTab }
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

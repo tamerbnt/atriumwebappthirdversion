@@ -41,7 +41,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -561,7 +563,8 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -607,7 +610,7 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
       )}
 
       {isPhase2_5Enabled() && (
-        <BeadTabs
+        <BeadTabs calm
           value={financeMode}
           onValueChange={(val) => setFinanceMode(val as 'receivables' | 'scf')}
           onTransitionSettle={tabTransition.notifySettled}
@@ -634,47 +637,49 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
       {isPhase2_5Enabled() && tabTransition.settledTab === 'scf' ? (
         <ScfAccountingWorkspace sourceVerticalFilter="trading_commercial" />
       ) : (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات التحصيل المالي' : isEn ? 'Receivables & Cash Metrics' : 'Indicateurs Trésorerie B2B'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'التحصيلات المحققة الفعلية' : 'Encaissements Clientèle Réalisés',
-          count: agingAnalysis.totalPaidAmount,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeText: `${agingAnalysis.paidCount} soldées`,
-          tone: 'emerald',
-          title: 'Règlements virement, chèque ou espèces',
-          isActive: filterMode === 'paid',
-          onToggle: () => setFilterMode((prev) => (prev === 'paid' ? 'all' : 'paid')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'المستحقات الواجبة للموردين' : 'Dettes Fournisseurs Exigibles',
-          count: agingAnalysis.totalSupplierPayable,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeText: `(${b2bSuppliers.length} fournisseurs)`,
-          tone: 'terracotta',
-          title: 'Échéancier de trésorerie décaissable',
-          isActive: filterMode === 'all',
-          onToggle: () => setFilterMode('all'),
-        }}
-        darkCard={{
-          label: isAr ? 'إجمالي مستحقات العملاء غير المحصلة' : 'Créances Clients Non Encaissées',
-          valueCount: agingAnalysis.totalUnpaid,
-          valuePrefix: '',
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          badgeCount: agingAnalysis.unpaidCount,
-          badgePrefix: '',
-          badgeSuffix: 'ouvertes',
-          caption:
-            agingAnalysis.bucket90Plus > 0
-              ? `${formatMoney(agingAnalysis.bucket90Plus, businessCurrency)} en contentieux (>90j)`
-              : 'Aucun dossier en contentieux',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'مؤشرات التحصيل المالي' : isEn ? 'Receivables & Cash Metrics' : 'Indicateurs Trésorerie B2B'}
+          language={language}
+          primaryCard={{
+            label: isAr ? 'التحصيلات المحققة الفعلية' : 'Encaissements Clientèle Réalisés',
+            count: agingAnalysis.totalPaidAmount,
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            badgeText: `${agingAnalysis.paidCount} soldées`,
+            tone: 'emerald',
+            title: 'Règlements virement, chèque ou espèces',
+            isActive: filterMode === 'paid',
+            onToggle: () => setFilterMode((prev) => (prev === 'paid' ? 'all' : 'paid')),
+          }}
+          secondaryCard={{
+            label: isAr ? 'المستحقات الواجبة للموردين' : 'Dettes Fournisseurs Exigibles',
+            count: agingAnalysis.totalSupplierPayable,
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            badgeText: `(${b2bSuppliers.length} fournisseurs)`,
+            tone: 'terracotta',
+            title: 'Échéancier de trésorerie décaissable',
+            isActive: filterMode === 'all',
+            onToggle: () => setFilterMode('all'),
+          }}
+          darkCard={{
+            label: isAr ? 'إجمالي مستحقات العملاء غير المحصلة' : 'Créances Clients Non Encaissées',
+            valueCount: agingAnalysis.totalUnpaid,
+            valuePrefix: '',
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            badgeCount: agingAnalysis.unpaidCount,
+            badgePrefix: '',
+            badgeSuffix: 'ouvertes',
+            caption:
+              agingAnalysis.bucket90Plus > 0
+                ? `${formatMoney(agingAnalysis.bucket90Plus, businessCurrency)} en contentieux (>90j)`
+                : 'Aucun dossier en contentieux',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex items-center justify-between">
           <span className="t-small font-semibold text-[var(--muted)]">
             {isAr ? 'تحليل أعمار الديون (Balance Âgée)' : 'Balance Âgée des Créances Commerciales (4 Paliers)'}
@@ -782,9 +787,9 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
         </div>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل فواتير التحصيل' : isEn ? 'Invoice Collection Ledger' : 'Journal des Encaissements Factures'}
+          ariaLabel={isAr ? 'سجل فواتير التحصيل' : isEn ? 'Invoice Collection Ledger' : 'Journal des Encaissements Factures'}
           liveRegionText={`${filteredInvoices.length} ${isAr ? 'فاتورة' : 'factures'}`}
           language={language}
           searchQuery={searchQuery}
@@ -916,7 +921,7 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
       </ScreenPod>
 
       {retentionDocs.length > 0 && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between mb-3">
             <h3 className="t-small font-semibold text-[var(--ink)]">
               {isAr ? 'مبالغ الضمان المحتجزة' : isEn ? 'Guarantee Retentions Held' : 'Retenues de Garantie Détenues'}
@@ -1319,5 +1324,6 @@ export const TradingFinanceView: React.FC<TradingFinanceViewProps> = ({ embedded
       />
       )}
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

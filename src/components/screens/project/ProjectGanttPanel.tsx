@@ -113,7 +113,7 @@ export const ProjectGanttPanel: React.FC<ProjectGanttPanelProps> = ({
   };
 
   return (
-    <ScreenPod>
+    <ScreenPod variant="plain">
       <div className="space-y-5" dir={isRtl ? 'rtl' : 'ltr'} data-testid="project-gantt-panel">
         <div className="sq-elev-card">
           <div

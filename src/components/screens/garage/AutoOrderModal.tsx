@@ -319,7 +319,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 <button type="button" onClick={onClose} aria-label={language === "ar" ? "إغلاق" : "Fermer"} className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer shrink-0"><X size={16} strokeWidth={2} aria-hidden="true" /></button>
 </div>
 <div className="shrink-0 px-6 pt-3 pb-1 border-b border-[var(--atr-divider)] bg-[var(--atr-pop)]">
-<BeadTabs
+<BeadTabs calm
   variant="compact"
   value={activeTab}
   onChange={setActiveTab}

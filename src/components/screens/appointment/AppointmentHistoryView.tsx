@@ -42,6 +42,7 @@ import { BeadTabs } from '../../ui/live/BeadTabs';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -833,18 +834,12 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
   }
 
   return (
-    <div className="w-full space-y-6 animate-in fade-in duration-200 relative">
+    <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       <ScreenHeaderBar
         icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'السجل' : isEn ? 'History' : 'Historique'}
-        primaryAction={{
-          label: isAr ? 'طباعة السجل' : isEn ? 'Print Ledger' : 'Imprimer Journal',
-          icon: <Printer size={16} strokeWidth={2} aria-hidden="true" />,
-          onClick: () => setPrintSheetState({ mode: 'ledger' }),
-        }}
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isAr ? 'سجل التدقيق والأداء' : isEn ? 'Audit & History Ledger' : 'Registre d’Audit & Prestations'}
         language={language}
         primaryCard={{
@@ -877,17 +872,25 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
           caption: `${currentBranch?.name || 'Salon'} · ${isAr ? 'وصولات 80mm' : 'Tickets 80mm Certifiés'}`,
         }}
       />
+        }
+        primaryAction={{
+          label: isAr ? 'طباعة السجل' : isEn ? 'Print Ledger' : 'Imprimer Journal',
+          icon: <Printer size={16} strokeWidth={2} aria-hidden="true" />,
+          onClick: () => setPrintSheetState({ mode: 'ledger' }),
+        }}
+      />
 
-      <BeadTabs
+
+      <BeadTabs calm
         value={sourceTab}
         onChange={(v) => setSourceTab(v as SalonHistorySourceTab)}
         options={sourceTabItems}
         className="w-fit max-w-full"
       />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isUndoTab
               ? undoController.title
               : isAr

@@ -647,9 +647,9 @@ export const StaffAttendanceSubView: React.FC<StaffAttendanceSubViewProps> = ({
         </div>
       </div>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'جدول الحضور الأسبوعي' : isEn ? 'Weekly Timesheet' : 'Grille Présence Hebdomadaire'}
+          ariaLabel={isAr ? 'جدول الحضور الأسبوعي' : isEn ? 'Weekly Timesheet' : 'Grille Présence Hebdomadaire'}
           liveRegionText={`${filteredStaff.length} ${isAr ? 'موظفين' : isEn ? 'staff' : 'collaborateurs'}`}
           language={language}
           searchQuery={searchQuery}

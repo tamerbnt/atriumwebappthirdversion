@@ -669,6 +669,214 @@ export const tasksService = {
     };
   },
 
+  /**
+   * Seeds idempotent sample tasks across teammates and the unassigned pool
+   * so Team Board drag-and-drop and workload indicators can be previewed cleanly.
+   */
+  seedDemoTeamTasks(params: {
+    accountId: string;
+    businessId: string;
+    branchId?: string | null;
+    category: BusinessCategory | string;
+    staff: StaffMember[];
+    language?: 'en' | 'fr' | 'ar';
+  }): number {
+    const cat = normalizeBusinessCategory(params.category) as BusinessCategory;
+    const stored = readAllStored();
+    const lang = params.language || 'en';
+    const L = (en: string, fr: string, ar: string) => (lang === 'ar' ? ar : lang === 'fr' ? fr : en);
+
+    const activeStaff = params.staff.filter(
+      (s) => s.status !== 'frozen' && s.status !== 'terminated'
+    );
+    const assignFor = (slot: number | 'pool'): string[] => {
+      if (slot === 'pool' || activeStaff.length === 0) return [];
+      const member = activeStaff[slot % activeStaff.length];
+      return member ? [member.id] : [];
+    };
+
+    const nowMs = Date.now();
+    const hour = 3600_000;
+    const nowIso = new Date(nowMs).toISOString();
+    const presets = getTaskPresetsForCategory(cat);
+
+    const demoBlueprints: Array<{
+      key: string;
+      title: string;
+      kind: AtriumTask['kind'];
+      priority: TaskPriority;
+      status: AtriumTask['status'];
+      dueOffsetHours: number;
+      slot: number | 'pool';
+    }> = [
+      {
+        key: 'p0',
+        title: presets[0] ? L(presets[0].labelEn, presets[0].labelFr, presets[0].labelAr) : L('Prepare morning opening checklist', "Préparer l'ouverture du matin", 'تحضير قائمة الافتتاح الصباحية'),
+        kind: presets[0]?.kind || 'routine_checklist',
+        priority: 'high',
+        status: 'todo',
+        dueOffsetHours: -4, // overdue
+        slot: 0,
+      },
+      {
+        key: 'p1',
+        title: presets[1] ? L(presets[1].labelEn, presets[1].labelFr, presets[1].labelAr) : L('Follow up with pending clients', 'Relancer les clients en attente', 'متابعة العملاء المنتظرين'),
+        kind: presets[1]?.kind || 'follow_up',
+        priority: 'urgent',
+        status: 'todo',
+        dueOffsetHours: -2, // overdue
+        slot: 0,
+      },
+      {
+        key: 'p2',
+        title: presets[2] ? L(presets[2].labelEn, presets[2].labelFr, presets[2].labelAr) : L('Verify daily stock & supplies', 'Vérifier le stock et fournitures', 'مراجعة المخزون والمستلزمات'),
+        kind: presets[2]?.kind || 'routine_checklist',
+        priority: 'normal',
+        status: 'todo',
+        dueOffsetHours: 3, // today
+        slot: 0,
+      },
+      {
+        key: 'p3',
+        title: L('Confirm tomorrow’s VIP schedule', 'Confirmer le planning VIP de demain', 'تأكيد جدول كبار العملاء لغد'),
+        kind: 'follow_up',
+        priority: 'high',
+        status: 'in_progress',
+        dueOffsetHours: 5, // today
+        slot: 0,
+      },
+      {
+        key: 'p4',
+        title: L('Reconcile yesterday’s cash closing', 'Rapprocher la clôture de caisse d’hier', 'مطابقة إغلاق صندوق الأمس'),
+        kind: 'routine_checklist',
+        priority: 'normal',
+        status: 'todo',
+        dueOffsetHours: 22, // tomorrow
+        slot: 0,
+      },
+      {
+        key: 'p5',
+        title: L('Send weekly summary to management', 'Envoyer le récapitulatif hebdomadaire', 'إرسال الملخص الأسبوعي للإدارة'),
+        kind: 'follow_up',
+        priority: 'low',
+        status: 'todo',
+        dueOffsetHours: 48,
+        slot: 0,
+      },
+      {
+        key: 'p6',
+        title: presets[3] ? L(presets[3].labelEn, presets[3].labelFr, presets[3].labelAr) : L('Call suppliers for restock confirmation', 'Appeler les fournisseurs pour réassort', 'الاتصال بالموردين لتأكيد التوريد'),
+        kind: presets[3]?.kind || 'follow_up',
+        priority: 'high',
+        status: 'todo',
+        dueOffsetHours: 4, // today
+        slot: 1,
+      },
+      {
+        key: 'p7',
+        title: L('Update client contact records', 'Mettre à jour les fiches clients', 'تحديث بيانات تواصل العملاء'),
+        kind: 'follow_up',
+        priority: 'normal',
+        status: 'todo',
+        dueOffsetHours: 26, // tomorrow
+        slot: 1,
+      },
+      {
+        key: 'p8',
+        title: L('Prepare welcome kit & onboarding notes', 'Préparer le kit d’accueil', 'تجهيز ملف الاستقبال'),
+        kind: 'follow_up',
+        priority: 'normal',
+        status: 'in_progress',
+        dueOffsetHours: 6, // today
+        slot: 2,
+      },
+      {
+        key: 'p9',
+        title: L('Review overdue invoices & reminders', 'Vérifier les factures échues', 'مراجعة الفواتير المتأخرة'),
+        kind: 'follow_up',
+        priority: 'urgent',
+        status: 'todo',
+        dueOffsetHours: -1, // overdue
+        slot: 'pool',
+      },
+      {
+        key: 'p10',
+        title: L('Inspect reception & signage readiness', 'Contrôler la signalétique d’accueil', 'تفقد جاهزية الاستقبال واللافتات'),
+        kind: 'routine_checklist',
+        priority: 'normal',
+        status: 'todo',
+        dueOffsetHours: 18,
+        slot: 'pool',
+      },
+      {
+        key: 'p11',
+        title: L('Archive signed agreements for the week', 'Archiver les dossiers signés de la semaine', 'أرشفة العقود الموقعة للأسبوع'),
+        kind: 'routine_checklist',
+        priority: 'low',
+        status: 'todo',
+        dueOffsetHours: 54,
+        slot: 'pool',
+      },
+      {
+        key: 'p12',
+        title: L('Morning brief completed with team', 'Brief du matin effectué avec l’équipe', 'تم إنجاز اجتماع الصباح مع الفريق'),
+        kind: 'routine_checklist',
+        priority: 'normal',
+        status: 'done',
+        dueOffsetHours: -6,
+        slot: 1,
+      },
+    ];
+
+    const existingIds = new Set(stored.tasks.map((t) => t.id));
+    const creatorId = activeStaff[0]?.id || 'staff_owner';
+    let added = 0;
+
+    for (const bp of demoBlueprints) {
+      const taskId = `task_demo_${params.businessId}_${bp.key}`;
+      if (existingIds.has(taskId)) continue;
+      const assignedIds = assignFor(bp.slot);
+      const dueAt = new Date(nowMs + bp.dueOffsetHours * hour).toISOString();
+
+      stored.tasks.unshift({
+        id: taskId,
+        accountId: params.accountId,
+        businessId: params.businessId,
+        branchId: params.branchId || null,
+        context: cat,
+        taskTypeKey: bp.key,
+        title: bp.title,
+        kind: bp.kind,
+        status: bp.status,
+        priority: bp.priority,
+        dueAt,
+        completedAt: bp.status === 'done' ? nowIso : null,
+        shiftAssignmentMode: assignedIds.length === 0 ? 'team_pool' : 'direct',
+        requiresApproval: false,
+        evidenceUrls: [],
+        createdByStaffId: creatorId,
+        assignees: assignedIds.map((staffId, i) => ({
+          id: `ta_${taskId}_${i}`,
+          taskId,
+          staffId,
+          role: 'owner',
+        })),
+        checklist: [],
+        comments: [],
+        activity: [],
+        version: 1,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+      });
+      added += 1;
+    }
+
+    if (added > 0) {
+      writeAllStored(stored);
+    }
+    return added;
+  },
+
   getTaskById(taskId: string): AtriumTask | null {
     const stored = readAllStored();
     return stored.tasks.find((t) => t.id === taskId && !t.deletedAt) || null;

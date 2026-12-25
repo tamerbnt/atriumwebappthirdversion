@@ -50,6 +50,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -625,23 +626,12 @@ export const MedicalPatientsView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<UserCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'المرضى' : 'Patients'}
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: isAr ? 'مريض جديد' : isFr ? 'Nouveau Patient' : 'New Patient',
-                onClick: handleOpenAdd,
-                icon: <UserPlus size={16} strokeWidth={2} aria-hidden="true" />,
-                dataAction: 'med-patient',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isAr ? 'مؤشرات الرعاية الصحية والسجلات' : 'Indicateurs de Prise en Charge Clinique'}
         language={language}
         primaryCard={{
@@ -671,10 +661,23 @@ export const MedicalPatientsView: React.FC<any> = () => {
           caption: isAr ? 'بطاقات الشفاء والتحقق الرقمي' : 'Cartes Chifa & Identifiants vérifiés',
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: isAr ? 'مريض جديد' : isFr ? 'Nouveau Patient' : 'New Patient',
+                onClick: handleOpenAdd,
+                icon: <UserPlus size={16} strokeWidth={2} aria-hidden="true" />,
+                dataAction: 'med-patient',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'دليل المرضى' : 'Registre des Patients'}
+          ariaLabel={isAr ? 'دليل المرضى' : 'Registre des Patients'}
           liveRegionText={`${sortedPatients.length} ${isAr ? 'مريض' : 'patients'}`}
           language={language}
           searchQuery={searchQuery}

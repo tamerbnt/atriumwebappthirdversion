@@ -31,6 +31,8 @@ export interface BeadTabsProps {
   onValueChange?: (val: string) => void;
   onChange?: (val: string) => void;
   variant?: 'default' | 'compact';
+  /** Quiet Apple-style horizontal tabs: text-only, hairline baseline, slim 2px ink underline, zero counts hidden. */
+  calm?: boolean;
   /** Called when the Bead indicator lands on the active tab (syncs Frame-0 tab skeletons) */
   onTransitionSettle?: (val: string) => void;
   /** Called when hovering or focusing an inactive tab (allows silent chunk prefetching) */
@@ -52,6 +54,7 @@ export const BeadTabs = React.memo(
       onValueChange,
       onChange,
       variant = 'default',
+      calm = false,
       onTransitionSettle,
       onTabHover,
       'aria-label': ariaLabel,
@@ -83,6 +86,8 @@ export const BeadTabs = React.memo(
     const hvbRef = useRef<SVGPathElement>(null);
     const railRef = useRef<SVGPathElement>(null);
     const filterRef = useRef<SVGFilterElement>(null);
+    const calmBarRef = useRef<HTMLSpanElement>(null);
+    const calmSettleTimerRef = useRef<number | null>(null);
     const ctrlRef = useRef<BeadTabsController | null>(null);
     const scrubRef = useRef(false);
     const isRtlRef = useRef(false);
@@ -209,7 +214,22 @@ export const BeadTabs = React.memo(
         const opt = optionsRef.current[idx];
         if (!opt || opt.disabled) return;
         const val = getOptVal(opt);
-        ctrlRef.current?.setIndex(idx, true);
+        if (calm) {
+          if (calmSettleTimerRef.current !== null) {
+            window.clearTimeout(calmSettleTimerRef.current);
+            calmSettleTimerRef.current = null;
+          }
+          if (Motion.isReduced || Motion.isInstant) {
+            onTransitionSettleRef.current?.(val);
+          } else {
+            calmSettleTimerRef.current = window.setTimeout(() => {
+              calmSettleTimerRef.current = null;
+              onTransitionSettleRef.current?.(val);
+            }, 190);
+          }
+        } else {
+          ctrlRef.current?.setIndex(idx, true);
+        }
         if (!isControlled) {
           setInternalValue(val);
         }
@@ -221,7 +241,7 @@ export const BeadTabs = React.memo(
           tabRefs.current[idx]?.focus({ preventScroll: true });
         }
       },
-      [isControlled, onChange, onValueChange]
+      [calm, isControlled, onChange, onValueChange]
     );
 
     const optionsLayoutKey = options
@@ -229,6 +249,60 @@ export const BeadTabs = React.memo(
       .join('|');
 
     useLayoutEffect(() => {
+      if (calm) {
+        const bar = calmBarRef.current;
+        const row = rowRef.current;
+        const activeBtn = tabRefs.current[indexRef.current];
+        if (!bar || !row) return;
+        refreshRtl();
+        const syncCalmBar = (instant: boolean) => {
+          const btn = tabRefs.current[indexRef.current];
+          if (!btn || !bar) return;
+          const x = btn.offsetLeft;
+          const w = btn.offsetWidth;
+          if (instant || Motion.isReduced || Motion.isInstant) {
+            bar.style.transition = 'none';
+          } else {
+            bar.style.transition = '';
+          }
+          bar.style.width = `${w}px`;
+          bar.style.transform = `translate3d(${x}px, 0, 0)`;
+          bar.style.opacity = w > 0 ? '1' : '0';
+          if (instant) {
+            void bar.offsetWidth;
+            bar.style.transition = '';
+          }
+        };
+        syncCalmBar(true);
+        updateOverflowEdges();
+        scrollActiveIntoView(indexRef.current, false);
+
+        let ro: ResizeObserver | undefined;
+        let resizeRaf = 0;
+        if (typeof ResizeObserver !== 'undefined') {
+          ro = new ResizeObserver(() => {
+            if (resizeRaf) return;
+            resizeRaf = requestAnimationFrame(() => {
+              resizeRaf = 0;
+              refreshRtl();
+              syncCalmBar(true);
+              updateOverflowEdges();
+            });
+          });
+          ro.observe(row);
+          if (scrollRef.current) ro.observe(scrollRef.current);
+          if (activeBtn) ro.observe(activeBtn);
+        }
+        return () => {
+          ro?.disconnect();
+          if (resizeRaf) cancelAnimationFrame(resizeRaf);
+          if (calmSettleTimerRef.current !== null) {
+            window.clearTimeout(calmSettleTimerRef.current);
+            calmSettleTimerRef.current = null;
+          }
+        };
+      }
+
       const row = rowRef.current;
       const bds = bdsRef.current;
       const hvb = hvbRef.current;
@@ -324,9 +398,20 @@ export const BeadTabs = React.memo(
         controller.dispose();
         ctrlRef.current = null;
       };
-    }, [options.length, variant, refreshRtl, scrollActiveIntoView, updateOverflowEdges]);
+    }, [calm, options.length, variant, refreshRtl, scrollActiveIntoView, updateOverflowEdges]);
 
     useLayoutEffect(() => {
+      if (calm) {
+        const bar = calmBarRef.current;
+        const btn = tabRefs.current[indexRef.current];
+        if (!bar || !btn) return;
+        refreshRtl();
+        bar.style.width = `${btn.offsetWidth}px`;
+        bar.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+        bar.style.opacity = btn.offsetWidth > 0 ? '1' : '0';
+        updateOverflowEdges();
+        return;
+      }
       const ctrl = ctrlRef.current;
       if (!ctrl) return;
       refreshRtl();
@@ -334,14 +419,26 @@ export const BeadTabs = React.memo(
       ctrl.bindTabs(tabEls);
       ctrl.remeasure();
       updateOverflowEdges();
-    }, [optionsLayoutKey, options.length, refreshRtl, updateOverflowEdges]);
+    }, [calm, optionsLayoutKey, options.length, refreshRtl, updateOverflowEdges]);
 
     useEffect(() => {
+      if (calm) {
+        const bar = calmBarRef.current;
+        const btn = tabRefs.current[selectedIndex];
+        if (bar && btn) {
+          bar.style.transition = Motion.isReduced || Motion.isInstant ? 'none' : '';
+          bar.style.width = `${btn.offsetWidth}px`;
+          bar.style.transform = `translate3d(${btn.offsetLeft}px, 0, 0)`;
+          bar.style.opacity = btn.offsetWidth > 0 ? '1' : '0';
+        }
+        scrollActiveIntoView(selectedIndex, true);
+        return;
+      }
       const ctrl = ctrlRef.current;
       if (!ctrl) return;
       ctrl.setIndex(selectedIndex, true);
       scrollActiveIntoView(selectedIndex, true);
-    }, [selectedIndex, scrollActiveIntoView]);
+    }, [calm, selectedIndex, scrollActiveIntoView]);
 
     // Clean global pointerup/pointercancel teardown for pointer scrubbing
     useEffect(() => {
@@ -425,6 +522,7 @@ export const BeadTabs = React.memo(
           role="tablist"
           aria-label={ariaLabel}
           data-variant={variant}
+          data-calm={calm ? 'true' : undefined}
           className={['atr-bead-tl', trackClassName].filter(Boolean).join(' ')}
           onPointerMove={handleRowPointerMove}
           onKeyDown={handleKeyDown}
@@ -432,7 +530,12 @@ export const BeadTabs = React.memo(
           {options.map((opt, idx) => {
             const val = getOptVal(opt);
             const isSelected = idx === selectedIndex;
-            const hasCount = opt.count !== undefined && opt.count !== null;
+            const rawCount = opt.count;
+            const isZeroCount = rawCount === 0 || rawCount === '0' || rawCount === '';
+            const hasCount =
+              rawCount !== undefined &&
+              rawCount !== null &&
+              (!calm || !isZeroCount);
             return (
               <button
                 key={val || idx}
@@ -451,7 +554,7 @@ export const BeadTabs = React.memo(
                 className="atr-bead-tab"
                 onPointerEnter={() => {
                   if (!opt.disabled) {
-                    ctrlRef.current?.setHover(idx);
+                    if (!calm) ctrlRef.current?.setHover(idx);
                     onTabHoverRef.current?.(val);
                   }
                 }}
@@ -459,57 +562,65 @@ export const BeadTabs = React.memo(
                   if (!opt.disabled) onTabHoverRef.current?.(val);
                 }}
                 onPointerLeave={() => {
-                  ctrlRef.current?.setHover(-1);
+                  if (!calm) ctrlRef.current?.setHover(-1);
                 }}
                 onPointerDown={() => {
                   if (opt.disabled) return;
                   scrubRef.current = true;
-                  ctrlRef.current?.setPress(true);
+                  if (!calm) ctrlRef.current?.setPress(true);
                 }}
                 onClick={() => {
                   if (!opt.disabled) commitSelect(idx, false);
                 }}
               >
-                {opt.icon && (
+                {!calm && opt.icon && (
                   <span className="atr-bead-ico" aria-hidden="true">
                     {opt.icon}
                   </span>
                 )}
                 <span className="atr-bead-lab">
                   <span>{opt.label}</span>
-                  {hasCount && <span className="atr-bead-count">{opt.count}</span>}
+                  {hasCount && <span className="atr-bead-count">{rawCount}</span>}
                 </span>
               </button>
             );
           })}
 
-          <svg className="atr-bead-svg" aria-hidden="true">
-            <defs>
-              <filter
-                ref={filterRef}
-                id={filterId}
-                filterUnits="userSpaceOnUse"
-                x="-16"
-                y="20"
-                width="400"
-                height="32"
-                colorInterpolationFilters="sRGB"
-              >
-                <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
-                <feColorMatrix
-                  in="blur"
-                  mode="matrix"
-                  values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
-                  result="goo"
-                />
-              </filter>
-            </defs>
-            <path ref={railRef} className="atr-bead-rail" d="M0 0" />
-            <g filter={`url(#${filterId})`}>
-              <path ref={bdsRef} className="atr-bead-drops" d="M0 0" />
-            </g>
-            <path ref={hvbRef} className="atr-bead-hover" d="M0 0" opacity="0.42" />
-          </svg>
+          {calm ? (
+            <span
+              ref={calmBarRef}
+              aria-hidden="true"
+              className="atr-bead-calm-indicator"
+            />
+          ) : (
+            <svg className="atr-bead-svg" aria-hidden="true">
+              <defs>
+                <filter
+                  ref={filterRef}
+                  id={filterId}
+                  filterUnits="userSpaceOnUse"
+                  x="-16"
+                  y="20"
+                  width="400"
+                  height="32"
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="2.2" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    mode="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                    result="goo"
+                  />
+                </filter>
+              </defs>
+              <path ref={railRef} className="atr-bead-rail" d="M0 0" />
+              <g filter={`url(#${filterId})`}>
+                <path ref={bdsRef} className="atr-bead-drops" d="M0 0" />
+              </g>
+              <path ref={hvbRef} className="atr-bead-hover" d="M0 0" opacity="0.42" />
+            </svg>
+          )}
         </div>
       </div>
     );

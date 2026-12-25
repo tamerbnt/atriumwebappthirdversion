@@ -55,6 +55,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1102,12 +1103,53 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={isAr ? 'الفوترة' : language === 'en' ? 'Billing' : 'Facturation'}
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={
+          isAr ? 'مؤشرات التحصيل الطبي والتأمين' : cnasEnabled ? 'Indicateurs de Recouvrement & Tiers-Payant' : 'Indicateurs de Recouvrement Médical'
+        }
+        language={language}
+        primaryCard={{
+          label: isAr ? 'فواتير محصلة' : 'Factures Encaissées',
+          badgeText: isAr ? 'محصل' : 'Encaissé',
+          count: billingCounts.paid,
+          tone: 'emerald',
+          isActive: statusFilter === 'paid' && billingMainTab === 'invoices',
+          onToggle: () => {
+            setBillingMainTab('invoices');
+            setStatusFilter((prev) => (prev === 'paid' ? 'all' : 'paid'));
+          },
+        }}
+        secondaryCard={{
+          label: isAr ? 'قيد الانتظار' : 'En Attente de Règlement',
+          badgeText: isAr ? 'معلق' : 'Attente',
+          count: billingCounts.pending,
+          tone: 'terracotta',
+          isActive: statusFilter === 'pending' && billingMainTab === 'invoices',
+          onToggle: () => {
+            setBillingMainTab('invoices');
+            setStatusFilter((prev) => (prev === 'pending' ? 'all' : 'pending'));
+          },
+        }}
+        darkCard={{
+          label: isAr ? 'المتحصلات الفعلية' : cnasEnabled ? 'Encaissements & Chifa' : 'Encaissements Réels',
+          badgeCount: cnasEnabled ? totalInsurance : billingCounts.paid,
+          badgeSuffix: cnasEnabled ? ` ${businessCurrency} Chifa` : ` ${isAr ? 'مدفوعة' : 'encaissées'}`,
+          valueCount: totalPaid,
+          valueSuffix: ` ${businessCurrency}`,
+          caption: `${isAr ? 'المتبقي' : 'Reste à percevoir'}: ${formatMoney(
+            Math.max(0, totalFee - totalPaid),
+            businessCurrency
+          )}`,
+        }}
+      />
+        }
+        primaryAction={
             isReadOnlyAuditor
               ? undefined
               : billingMainTab === 'bordereau' && cnasEnabled
@@ -1231,50 +1273,11 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
         </div>
       )}
 
-      <ScreenKpiBanner
-        heading={
-          isAr ? 'مؤشرات التحصيل الطبي والتأمين' : cnasEnabled ? 'Indicateurs de Recouvrement & Tiers-Payant' : 'Indicateurs de Recouvrement Médical'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr ? 'فواتير محصلة' : 'Factures Encaissées',
-          badgeText: isAr ? 'محصل' : 'Encaissé',
-          count: billingCounts.paid,
-          tone: 'emerald',
-          isActive: statusFilter === 'paid' && billingMainTab === 'invoices',
-          onToggle: () => {
-            setBillingMainTab('invoices');
-            setStatusFilter((prev) => (prev === 'paid' ? 'all' : 'paid'));
-          },
-        }}
-        secondaryCard={{
-          label: isAr ? 'قيد الانتظار' : 'En Attente de Règlement',
-          badgeText: isAr ? 'معلق' : 'Attente',
-          count: billingCounts.pending,
-          tone: 'terracotta',
-          isActive: statusFilter === 'pending' && billingMainTab === 'invoices',
-          onToggle: () => {
-            setBillingMainTab('invoices');
-            setStatusFilter((prev) => (prev === 'pending' ? 'all' : 'pending'));
-          },
-        }}
-        darkCard={{
-          label: isAr ? 'المتحصلات الفعلية' : cnasEnabled ? 'Encaissements & Chifa' : 'Encaissements Réels',
-          badgeCount: cnasEnabled ? totalInsurance : billingCounts.paid,
-          badgeSuffix: cnasEnabled ? ` ${businessCurrency} Chifa` : ` ${isAr ? 'مدفوعة' : 'encaissées'}`,
-          valueCount: totalPaid,
-          valueSuffix: ` ${businessCurrency}`,
-          caption: `${isAr ? 'المتبقي' : 'Reste à percevoir'}: ${formatMoney(
-            Math.max(0, totalFee - totalPaid),
-            businessCurrency
-          )}`,
-        }}
-      />
 
       {billingMainTab === 'invoices' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'دفتر الفواتير والتحصيل الطبي' : 'Journal de Facturation & Recouvrement'}
+            ariaLabel={isAr ? 'دفتر الفواتير والتحصيل الطبي' : 'Journal de Facturation & Recouvrement'}
             liveRegionText={`${sortedConsultations.length} ${isAr ? 'فاتورة' : 'factures'}`}
             language={language}
             searchQuery={searchQuery}
@@ -1428,7 +1431,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       )}
 
       {cnasEnabled && billingMainTab === 'bordereau' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
@@ -1595,7 +1598,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
             )}
 
             <ScreenCollectionToolbar
-              title={isAr ? 'كشوفات CNAS / Chifa' : 'Fiches de Télétransmission Chifa'}
+              ariaLabel={isAr ? 'كشوفات CNAS / Chifa' : 'Fiches de Télétransmission Chifa'}
               liveRegionText={`${sortedChifaClaims.length} dossiers`}
               language={language}
               searchQuery={bordereauSearch}
@@ -1904,7 +1907,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       )}
 
       {isPractitionerSplitsEnabled && billingMainTab === 'honoraires' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-3 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
@@ -2014,7 +2017,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       )}
 
       {billingMainTab === 'caisse' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3 pb-2 border-b border-[var(--atr-divider)]">
               <h2 className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
@@ -2232,7 +2235,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
       )}
 
       {billingMainTab === 'consumables' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <h3 className="font-semibold t-label text-[var(--ink)] flex items-center gap-2">

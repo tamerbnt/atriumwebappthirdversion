@@ -42,6 +42,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -795,32 +796,12 @@ export const ContractorBoqView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<ClipboardList size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الكميات' : isEn ? 'Estimates' : 'Devis'}
-        primaryAction={
-          canEditBoq
-            ? {
-                label: isAr ? 'إضافة بند' : isEn ? 'New Item' : 'Nouveau Poste',
-                onClick: openCreateModal,
-                dataAction: 'add-boq-item',
-              }
-            : undefined
-        }
-        secondaryActions={
-          <AtriumButton
-            variant="secondary"
-            size="sm"
-            onClick={() => setIsPriceRevisionModalOpen(true)}
-            icon={<Calculator size={16} strokeWidth={2} aria-hidden="true" />}
-          >
-            {isAr ? 'مراجعة الأسعار (CCAG)' : 'Révision Prix CCAG'}
-          </AtriumButton>
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr
             ? 'التقييم المالي والإنجاز الكمي للمشروع'
@@ -856,10 +837,32 @@ export const ContractorBoqView: React.FC<any> = () => {
           caption: isAr ? 'مطابق لدفتر الشروط' : 'Contrôlé au métré (Attachements)',
         }}
       />
+        }
+        primaryAction={
+          canEditBoq
+            ? {
+                label: isAr ? 'إضافة بند' : isEn ? 'New Item' : 'Nouveau Poste',
+                onClick: openCreateModal,
+                dataAction: 'add-boq-item',
+              }
+            : undefined
+        }
+        secondaryActions={
+          <AtriumButton
+            variant="secondary"
+            size="sm"
+            onClick={() => setIsPriceRevisionModalOpen(true)}
+            icon={<Calculator size={16} strokeWidth={2} aria-hidden="true" />}
+          >
+            {isAr ? 'مراجعة الأسعار (CCAG)' : 'Révision Prix CCAG'}
+          </AtriumButton>
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'قائمة بنود المقايسة والتسعير التعاقدي'
               : 'Nomenclature des Postes & Relevés Métrés'

@@ -77,7 +77,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1556,7 +1558,8 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded && (
         <ScreenHeaderBar
           icon={<CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -1582,7 +1585,7 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <BeadTabs
+        <BeadTabs calm
           value={activeScreenTab}
           onValueChange={(v) => setActiveScreenTab(v as 'orders' | 'fleets' | 'invoices')}
           onTransitionSettle={screenTabTransition.notifySettled}
@@ -1638,46 +1641,48 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
         }
       >
       {displayScreenTab === 'orders' && (
-        <div className="space-y-6">
-        <ScreenKpiBanner
-          heading={isAr ? 'المؤشرات المالية والضريبية DGI' : isEn ? 'Billing & DGI Tax KPIs' : 'Trésorerie Caisse & Fiscalité DGI'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'أوامر محصّلة ومغلقة' : isEn ? 'Settled Orders' : 'Ordres Réglés & Livrés',
-            badgeText: isAr ? 'محصّل' : 'Encaissés',
-            count: settledOrdersCount,
-            isActive: billingFilter === 'settled',
-            onToggle: () => {
-              setActiveScreenTab('orders');
-              setBillingFilter((prev) => (prev === 'settled' ? 'all' : 'settled'));
-            },
-            tone: 'emerald',
-            filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
-          }}
-          secondaryCard={{
-            label: isAr ? 'مستحقات قيد التحصيل' : isEn ? 'Pending Collection' : 'En Attente Règlement',
-            badgeText: isAr ? 'مستحق' : 'À Encaisser',
-            count: pendingOrdersCount,
-            isActive: billingFilter === 'pending',
-            onToggle: () => {
-              setActiveScreenTab('orders');
-              setBillingFilter((prev) => (prev === 'pending' ? 'all' : 'pending'));
-            },
-            tone: 'terracotta',
-            filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
-          }}
-          darkCard={{
-            label: isAr ? 'إجمالي المداخيل والديون B2B' : isEn ? 'Revenue & B2B Receivables' : 'Chiffre Encaissé & Encours B2B',
-            badgeCount: timbreTotal,
-            badgeSuffix: ` ${businessCurrency} timbre`,
-            valueCount: settledAmount,
-            valueSuffix: ` ${businessCurrency}`,
-            caption: `${isAr ? 'ديون أساطيل B2B:' : 'Créances Flottes B2B:'} ${formatMoney(corporateFleetArTotal, businessCurrency)} · ${isAr ? 'الإجمالي المتوقع:' : 'Total OR:'} ${formatMoney(totalOrdersAmount, businessCurrency)}`,
-          }}
-        />
-        <ScreenPod>
+        <div className="flex flex-col gap-6 sm:gap-8">
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'المؤشرات المالية والضريبية DGI' : isEn ? 'Billing & DGI Tax KPIs' : 'Trésorerie Caisse & Fiscalité DGI'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'أوامر محصّلة ومغلقة' : isEn ? 'Settled Orders' : 'Ordres Réglés & Livrés',
+              badgeText: isAr ? 'محصّل' : 'Encaissés',
+              count: settledOrdersCount,
+              isActive: billingFilter === 'settled',
+              onToggle: () => {
+                setActiveScreenTab('orders');
+                setBillingFilter((prev) => (prev === 'settled' ? 'all' : 'settled'));
+              },
+              tone: 'emerald',
+              filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
+            }}
+            secondaryCard={{
+              label: isAr ? 'مستحقات قيد التحصيل' : isEn ? 'Pending Collection' : 'En Attente Règlement',
+              badgeText: isAr ? 'مستحق' : 'À Encaisser',
+              count: pendingOrdersCount,
+              isActive: billingFilter === 'pending',
+              onToggle: () => {
+                setActiveScreenTab('orders');
+                setBillingFilter((prev) => (prev === 'pending' ? 'all' : 'pending'));
+              },
+              tone: 'terracotta',
+              filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
+            }}
+            darkCard={{
+              label: isAr ? 'إجمالي المداخيل والديون B2B' : isEn ? 'Revenue & B2B Receivables' : 'Chiffre Encaissé & Encours B2B',
+              badgeCount: timbreTotal,
+              badgeSuffix: ` ${businessCurrency} timbre`,
+              valueCount: settledAmount,
+              valueSuffix: ` ${businessCurrency}`,
+              caption: `${isAr ? 'ديون أساطيل B2B:' : 'Créances Flottes B2B:'} ${formatMoney(corporateFleetArTotal, businessCurrency)} · ${isAr ? 'الإجمالي المتوقع:' : 'Total OR:'} ${formatMoney(totalOrdersAmount, businessCurrency)}`,
+            }}
+          />
+        </ScreenHeaderKpisPortal>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'أوامر التصليح للتسوية' : 'Ordres de Réparation à Encaisser'}
+            ariaLabel={isAr ? 'أوامر التصليح للتسوية' : 'Ordres de Réparation à Encaisser'}
             language={language}
             liveRegionText={`${sortedBillingOrders.length} ${isAr ? 'أمر' : 'OR'}`}
             searchQuery={searchQuery}
@@ -1766,7 +1771,7 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
       )}
 
       {displayScreenTab === 'fleets' && isFleetBillingEnabled && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between gap-3 px-1">
             <h2 className="t-pod text-[var(--text-1)] dark:text-white">
               {isAr ? 'حسابات الأساطيل المتعاقدة B2B' : isEn ? 'B2B Fleet Accounts' : 'Comptes Flottes B2B'}
@@ -1972,9 +1977,9 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
       )}
 
       {displayScreenTab === 'invoices' && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'سجل الفواتير الصادرة' : 'Factures & Bons de Caisse Émis'}
+            ariaLabel={isAr ? 'سجل الفواتير الصادرة' : 'Factures & Bons de Caisse Émis'}
             language={language}
             liveRegionText={`${filteredInvoices.length} ${isAr ? 'فاتورة' : 'factures'}`}
             searchQuery={searchQuery}
@@ -3267,5 +3272,6 @@ export const AutoGarageBillingView: React.FC<AutoGarageBillingViewProps> = ({ em
         filenameBase={shareInvoiceTarget ? `facture-${shareInvoiceTarget.invoiceNumber}` : 'facture-atelier'}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

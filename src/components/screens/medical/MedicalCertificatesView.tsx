@@ -52,6 +52,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -578,22 +579,12 @@ export const MedicalCertificatesView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<FileBadge size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الشهادات' : language === 'en' ? 'Certificates' : 'Certificats'}
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: isAr ? 'إصدار شهادة' : 'Établir un Certificat',
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => setIsCreateModalOpen(true),
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={
           isAr ? 'نشاط الشهادات الطبية والتوقيع الرقمي' : 'Activité des Certifications Médicales'
         }
@@ -629,10 +620,22 @@ export const MedicalCertificatesView: React.FC<any> = () => {
           caption: isAr ? '100% موقعة ومختومة بالـ QR' : '100% signés, horodatés & QR certifiés',
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: isAr ? 'إصدار شهادة' : 'Établir un Certificat',
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: () => setIsCreateModalOpen(true),
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل الشهادات الطبية' : 'Registre des Certificats Officiels'}
+          ariaLabel={isAr ? 'سجل الشهادات الطبية' : 'Registre des Certificats Officiels'}
           liveRegionText={`${sortedCertificates.length} ${isAr ? 'شهادة' : 'certificats'}`}
           language={language}
           searchQuery={searchQuery}

@@ -5,6 +5,7 @@ export * from './useKineticCollectionLayout';
 export * from './ScreenHeaderBar';
 export * from './ScreenPod';
 export * from './ScreenKpiBanner';
+export * from './ScreenKpisDropdown';
 export * from './ScreenCollectionToolbar';
 export * from './KineticRowFan';
 export * from './KineticDetailIsland';

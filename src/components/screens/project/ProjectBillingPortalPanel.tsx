@@ -273,7 +273,7 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
 
   if (!activeProject) {
     return (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="sq-elev-card">
           <div data-sq="card" data-sq-border="none" className="p-8 bg-[var(--card)]">
             <EmptyState
@@ -290,8 +290,8 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
   }
 
   return (
-    <ScreenPod>
-      <div className="space-y-6" dir={isRtl ? 'rtl' : 'ltr'} data-testid="project-billing-portal">
+    <ScreenPod variant="plain">
+      <div className="flex flex-col gap-6 sm:gap-8" dir={isRtl ? 'rtl' : 'ltr'} data-testid="project-billing-portal">
         {/* Header Bar with Project Picker, Currency FX & Mode Switch */}
         <div className="sq-elev-card">
           <div
@@ -428,7 +428,7 @@ export const ProjectBillingPortalPanel: React.FC<ProjectBillingPortalPanelProps>
         </div>
 
         {subView === 'billing' ? (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
             {/* Milestones Partial Approval & Milestone Invoicing */}
             <div className="sq-elev-card">
               <div

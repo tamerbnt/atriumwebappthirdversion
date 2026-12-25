@@ -127,7 +127,7 @@ const WmsBinsSerialsTab: React.FC<{
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleCreateBin} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)]">
             {L('Warehouse Bins / Locations', 'Emplacements / Rayons (Bins)', 'مواقع الرفوف في المستودع')}
@@ -213,7 +213,7 @@ const WmsBinsSerialsTab: React.FC<{
         )}
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleCreateSerial} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)]">
             {L('Serial Number Tracking', 'Suivi Numéros de Série', 'تتبع الأرقام التسلسلية')}
@@ -368,7 +368,7 @@ const WmsTransfersCountsTab: React.FC<{
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleCreateTransfer} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)] flex items-center gap-2">
             <Truck size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -456,7 +456,7 @@ const WmsTransfersCountsTab: React.FC<{
         )}
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)] flex items-center gap-2">
             <ClipboardCheck size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -686,7 +686,7 @@ const WmsRulesLandedTab: React.FC<{
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleCreateReorderRule} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)]">
             {L('Reorder Rules (Min / Max)', 'Règles de Réassort (Min/Max)', 'قواعد إعادة التموين')}
@@ -738,7 +738,7 @@ const WmsRulesLandedTab: React.FC<{
         )}
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleCreateConversion} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)] flex items-center gap-2">
             <Scale size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -780,7 +780,7 @@ const WmsRulesLandedTab: React.FC<{
         )}
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <form onSubmit={handleApplyLandedCost} className="space-y-3 pb-4 border-b border-[var(--atr-divider)]">
           <div className="font-semibold t-small text-[var(--ink)] flex items-center gap-2">
             <Ship size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -895,7 +895,7 @@ const WmsConsignmentTab: React.FC = () => {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
       <div className="lg:col-span-5">
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <form onSubmit={handleRecordConsignment} className="space-y-3">
             <div className="font-semibold t-small text-[var(--ink)]">
               {L('Record Returnable Packaging Movement', 'Mouvement Emballage Consigné', 'حركة عبوات مرتجعة')}
@@ -935,7 +935,7 @@ const WmsConsignmentTab: React.FC = () => {
       </div>
 
       <div className="lg:col-span-7">
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="font-semibold t-small text-[var(--ink)] pb-3 border-b border-[var(--atr-divider)]">
             {L('Net Outstanding Consignments by Partner', 'Soldes Emballages Consignés par Tiers', 'أرصدة العبوات المرتجعة حسب العميل')}
           </div>

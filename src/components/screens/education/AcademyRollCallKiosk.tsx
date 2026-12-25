@@ -47,6 +47,7 @@ import {
   useRetainedModalValue,
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ListAdvancedMenuButton,
 } from '../../ui/kinetic';
@@ -380,7 +381,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
 
   if (showSkeleton && (eduSessions.length === 0 || networkMode === 'force_skeleton')) {
     return (
-      <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+      <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
         <OfflineRetryBanner
           isOffline={isOffline}
           isTimedOut={isTimedOut}
@@ -399,7 +400,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" dir={isRtl ? 'rtl' : 'ltr'}>
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut}
@@ -438,19 +439,8 @@ export const AcademyRollCallKiosk: React.FC = () => {
             ) : null}
           </div>
         }
-        primaryAction={
-          !effectiveLocked
-            ? {
-                label: isRtl ? 'تأكيد وقفل ورقة الحضور' : "Valider & Verrouiller l'Appel",
-                icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: handleSubmitRollCall,
-                dataAction: 'edu-rollcall',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isRtl ? 'مؤشرات الحضور والانضباط الفوري' : isEn ? 'Live Roll Call Indicators' : 'Indicateurs Appel & Assiduité'}
         language={language}
         primaryCard={{
@@ -479,8 +469,21 @@ export const AcademyRollCallKiosk: React.FC = () => {
           caption: isRtl ? 'متابعة فورية مع الأولياء' : 'Suivi disciplinaire & alertes parents',
         }}
       />
+        }
+        primaryAction={
+          !effectiveLocked
+            ? {
+                label: isRtl ? 'تأكيد وقفل ورقة الحضور' : "Valider & Verrouiller l'Appel",
+                icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: handleSubmitRollCall,
+                dataAction: 'edu-rollcall',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <div className="space-y-5">
           {activeSession && (
             <div

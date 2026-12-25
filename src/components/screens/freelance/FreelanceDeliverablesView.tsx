@@ -77,7 +77,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1127,7 +1129,8 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={
           workspaceTab === 'timetracker' ? (
@@ -1199,7 +1202,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={workspaceTab}
         onValueChange={(val) =>
           setWorkspaceTab(val as 'deliverables' | 'translator' | 'photo' | 'timetracker')
@@ -1226,7 +1229,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
       {displayWorkspaceTab === 'timetracker' ? (
         <FreelanceTimeTrackerView embedded />
       ) : isTranslatorEnabled && displayWorkspaceTab === 'translator' ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
@@ -1354,7 +1357,7 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
           </div>
         </ScreenPod>
       ) : isPhotoEnabled && displayWorkspaceTab === 'photo' ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
@@ -1530,69 +1533,71 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
           </div>
         </ScreenPod>
       ) : (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات إنجاز المشاريع والمهام'
-            : isFr
-            ? 'Indicateurs des Livrables & Projets'
-            : 'Deliverables & Production Performance'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr
-            ? 'قيد الإنجاز'
-            : isFr
-            ? 'En cours'
-            : 'In Progress',
-          badgeText: `${inProgressCount + reviewCount} ${isAr ? 'نشطة' : 'active'}`,
-          count: inProgressCount,
-          tone: 'emerald',
-          isActive: stageFilter === 'InProgress',
-          onToggle: () =>
-            setStageFilter((prev) => (prev === 'InProgress' ? 'all' : 'InProgress')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'ساعات الإنتاج المسجلة' : isFr ? 'Heures Déployées' : 'Hours Logged',
-          badgeText: `/ ${totalEstimatedHours}h est. (${hoursPct}%)`,
-          count: totalLoggedHours,
-          tone: 'terracotta',
-          isActive: stageFilter === 'ClientReview',
-          onToggle: () =>
-            setStageFilter((prev) => (prev === 'ClientReview' ? 'all' : 'ClientReview')),
-        }}
-        darkCard={{
-          label: isAr
-            ? 'تجاوزات النطاق والميزانية'
-            : isFr
-            ? 'Dépassement & Dérive Scope'
-            : 'Scope Creep & Overruns',
-          badgeCount: totalScopeCreepItems,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'تنبيهات' : 'alerts',
-          valueCount: totalScopeCreepItems,
-          valuePrefix: '',
-          valueSuffix: isAr ? ' مهام' : isFr ? ' tâches' : ' over',
-          caption:
-            totalScopeCreepItems > 0
-              ? isAr
-                ? 'يتطلب إعادة فوترة أو تسوية'
-                : isFr
-                ? 'Facturation additionnelle requise'
-                : 'Additional billing review needed'
-              : isAr
-              ? 'كافة الساعات ضمن الميزانيات'
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={
+            isAr
+              ? 'مؤشرات إنجاز المشاريع والمهام'
               : isFr
-              ? 'Toutes les heures respectent le devis'
-              : 'All logged hours within estimates',
-        }}
-      />
+              ? 'Indicateurs des Livrables & Projets'
+              : 'Deliverables & Production Performance'
+          }
+          language={language}
+          primaryCard={{
+            label: isAr
+              ? 'قيد الإنجاز'
+              : isFr
+              ? 'En cours'
+              : 'In Progress',
+            badgeText: `${inProgressCount + reviewCount} ${isAr ? 'نشطة' : 'active'}`,
+            count: inProgressCount,
+            tone: 'emerald',
+            isActive: stageFilter === 'InProgress',
+            onToggle: () =>
+              setStageFilter((prev) => (prev === 'InProgress' ? 'all' : 'InProgress')),
+          }}
+          secondaryCard={{
+            label: isAr ? 'ساعات الإنتاج المسجلة' : isFr ? 'Heures Déployées' : 'Hours Logged',
+            badgeText: `/ ${totalEstimatedHours}h est. (${hoursPct}%)`,
+            count: totalLoggedHours,
+            tone: 'terracotta',
+            isActive: stageFilter === 'ClientReview',
+            onToggle: () =>
+              setStageFilter((prev) => (prev === 'ClientReview' ? 'all' : 'ClientReview')),
+          }}
+          darkCard={{
+            label: isAr
+              ? 'تجاوزات النطاق والميزانية'
+              : isFr
+              ? 'Dépassement & Dérive Scope'
+              : 'Scope Creep & Overruns',
+            badgeCount: totalScopeCreepItems,
+            badgePrefix: '',
+            badgeSuffix: isAr ? 'تنبيهات' : 'alerts',
+            valueCount: totalScopeCreepItems,
+            valuePrefix: '',
+            valueSuffix: isAr ? ' مهام' : isFr ? ' tâches' : ' over',
+            caption:
+              totalScopeCreepItems > 0
+                ? isAr
+                  ? 'يتطلب إعادة فوترة أو تسوية'
+                  : isFr
+                  ? 'Facturation additionnelle requise'
+                  : 'Additional billing review needed'
+                : isAr
+                ? 'كافة الساعات ضمن الميزانيات'
+                : isFr
+                ? 'Toutes les heures respectent le devis'
+                : 'All logged hours within estimates',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_deliv_title', language)}
+          ariaLabel={t('free_deliv_title', language)}
           liveRegionText={`${sortedDeliverables.length} ${isAr ? 'مهام' : 'deliverables'}`}
           language={language}
           searchQuery={searchQuery}
@@ -3099,5 +3104,6 @@ export const FreelanceDeliverablesView: React.FC<FreelanceDeliverablesViewProps>
         </div>
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

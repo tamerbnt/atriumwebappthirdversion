@@ -58,7 +58,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -884,7 +886,8 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Wrench size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الإصلاحات' : isEn ? 'Repairs' : 'Réparations'}
@@ -913,7 +916,7 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={displayMode}
         onValueChange={(val) => setDisplayMode(val as 'kanban' | 'collection' | 'billing')}
         onTransitionSettle={displayModeTransition.notifySettled}
@@ -964,51 +967,53 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
       {settledDisplayMode === 'billing' && canViewBillingTab ? (
         <AutoGarageBillingView embedded />
       ) : (
-      <div className="space-y-6">
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات الورشة وجسور الرفع' : isEn ? 'Workshop & Lifts KPIs' : 'Indicateurs Atelier & Ponts'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'أوامر قيد الإنجاز' : isEn ? 'Active in Workshop' : 'En Réparation Active',
-          badgeText: isAr ? 'نشطة' : isEn ? 'Active' : 'Atelier',
-          count: activeCount,
-          isActive: statusFilter === 'active_shop',
-          onToggle: () => setStatusFilter((prev) => (prev === 'active_shop' ? 'all' : 'active_shop')),
-          tone: 'terracotta',
-          filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
-        }}
-        secondaryCard={{
-          label: isAr ? 'جاهزة للتسليم' : isEn ? 'Ready for Pickup' : 'Prêts pour Livraison',
-          badgeText: isAr ? 'مكتملة' : isEn ? 'Ready' : 'Prêts',
-          count: readyCount,
-          isActive: statusFilter === 'ReadyForPickup',
-          onToggle: () => setStatusFilter((prev) => (prev === 'ReadyForPickup' ? 'all' : 'ReadyForPickup')),
-          tone: 'emerald',
-          filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
-        }}
-        darkCard={
-          isMechanicRole
-            ? {
-                label: isAr ? 'جسور الرفع المشغولة' : isEn ? 'Workshop Lifts Occupied' : 'Ponts Élévateurs Occupés',
-                badgeCount: occupiedBaysCount,
-                badgeSuffix: ` / ${bays.length}`,
-                valueCount: bays.length - occupiedBaysCount,
-                valueSuffix: isAr ? ' متاح' : isEn ? ' free' : ' libres',
-                caption: isAr ? 'حالة الرافعات في الوقت الفعلي' : 'Disponibilité des postes en temps réel',
-              }
-            : {
-                label: isAr ? 'قيمة الأوامر الحالية' : isEn ? 'Active RO Pipeline' : "Volume d'Affaires OR",
-                badgeCount: occupiedBaysCount,
-                badgeSuffix: ` / ${bays.length} ponts`,
-                valueCount: totalBilled,
-                valueSuffix: ` ${businessCurrency}`,
-                caption: isAr ? 'إجمالي أوامر التصليح الجارية' : 'Cumul estimatif & facturé atelier',
-              }
-        }
-      />
+      <div className="flex flex-col gap-6 sm:gap-8">
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'مؤشرات الورشة وجسور الرفع' : isEn ? 'Workshop & Lifts KPIs' : 'Indicateurs Atelier & Ponts'}
+          language={language}
+          primaryCard={{
+            label: isAr ? 'أوامر قيد الإنجاز' : isEn ? 'Active in Workshop' : 'En Réparation Active',
+            badgeText: isAr ? 'نشطة' : isEn ? 'Active' : 'Atelier',
+            count: activeCount,
+            isActive: statusFilter === 'active_shop',
+            onToggle: () => setStatusFilter((prev) => (prev === 'active_shop' ? 'all' : 'active_shop')),
+            tone: 'terracotta',
+            filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
+          }}
+          secondaryCard={{
+            label: isAr ? 'جاهزة للتسليم' : isEn ? 'Ready for Pickup' : 'Prêts pour Livraison',
+            badgeText: isAr ? 'مكتملة' : isEn ? 'Ready' : 'Prêts',
+            count: readyCount,
+            isActive: statusFilter === 'ReadyForPickup',
+            onToggle: () => setStatusFilter((prev) => (prev === 'ReadyForPickup' ? 'all' : 'ReadyForPickup')),
+            tone: 'emerald',
+            filteredLabel: isAr ? 'تمت التصفية' : 'Filtre actif',
+          }}
+          darkCard={
+            isMechanicRole
+              ? {
+                  label: isAr ? 'جسور الرفع المشغولة' : isEn ? 'Workshop Lifts Occupied' : 'Ponts Élévateurs Occupés',
+                  badgeCount: occupiedBaysCount,
+                  badgeSuffix: ` / ${bays.length}`,
+                  valueCount: bays.length - occupiedBaysCount,
+                  valueSuffix: isAr ? ' متاح' : isEn ? ' free' : ' libres',
+                  caption: isAr ? 'حالة الرافعات في الوقت الفعلي' : 'Disponibilité des postes en temps réel',
+                }
+              : {
+                  label: isAr ? 'قيمة الأوامر الحالية' : isEn ? 'Active RO Pipeline' : "Volume d'Affaires OR",
+                  badgeCount: occupiedBaysCount,
+                  badgeSuffix: ` / ${bays.length} ponts`,
+                  valueCount: totalBilled,
+                  valueSuffix: ` ${businessCurrency}`,
+                  caption: isAr ? 'إجمالي أوامر التصليح الجارية' : 'Cumul estimatif & facturé atelier',
+                }
+          }
+        />
+      </ScreenHeaderKpisPortal>
 
       {/* Real-time Bay Strip */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-2">
@@ -1073,9 +1078,9 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
         </div>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             settledDisplayMode === 'kanban'
               ? isAr
                 ? 'لوحة مسار الورشة'
@@ -1973,5 +1978,6 @@ export const AutoGarageOrdersView: React.FC<AutoGarageOrdersViewProps> = ({ init
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

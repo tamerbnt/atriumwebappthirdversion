@@ -62,6 +62,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -824,7 +825,7 @@ export const AppointmentClientsView: React.FC<AppointmentClientsViewProps> = Rea
     }
 
     return (
-      <div className="w-full space-y-6 animate-in fade-in duration-200 relative">
+      <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
         <ScreenHeaderBar
           icon={<Scissors size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={isAr ? 'العملاء' : 'Clients'}
@@ -841,22 +842,8 @@ export const AppointmentClientsView: React.FC<AppointmentClientsViewProps> = Rea
               </AtriumButton>
             ) : undefined
           }
-          primaryAction={
-            !isReadOnlyAuditor
-              ? {
-                  label: isAr ? 'حجز موعد' : isEn ? 'Book Appointment' : 'Prendre RDV',
-                  icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                  dataAction: 'book-appointment',
-                  onClick: () => {
-                    setBookingClientId(undefined);
-                    setIsNewBookingModalOpen(true);
-                  },
-                }
-              : undefined
-          }
-        />
-
-        <ScreenKpiBanner
+          kpis={
+          <ScreenKpisDropdownFromBanner
           heading={isAr ? 'ملفات الزبونات والوصفات' : isEn ? 'Client Dossiers & VIP Loyalty' : 'Dossiers Clientes & Fidélité VIP'}
           language={language}
           primaryCard={{
@@ -886,10 +873,26 @@ export const AppointmentClientsView: React.FC<AppointmentClientsViewProps> = Rea
             caption: `${currentBranch?.name || 'Luxe Spa'} · ${isAr ? 'سجل الصالون' : 'Dossiers Salon'}`,
           }}
         />
+        }
+        primaryAction={
+            !isReadOnlyAuditor
+              ? {
+                  label: isAr ? 'حجز موعد' : isEn ? 'Book Appointment' : 'Prendre RDV',
+                  icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                  dataAction: 'book-appointment',
+                  onClick: () => {
+                    setBookingClientId(undefined);
+                    setIsNewBookingModalOpen(true);
+                  },
+                }
+              : undefined
+          }
+        />
 
-        <ScreenPod>
+
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={isAr ? 'سجل الزبونات والتشخيص' : isEn ? 'Client Directory' : 'Dossiers Clientes & Diagnostics'}
+            ariaLabel={isAr ? 'سجل الزبونات والتشخيص' : isEn ? 'Client Directory' : 'Dossiers Clientes & Diagnostics'}
             liveRegionText={`${sortedClients.length} clientes`}
             language={language}
             searchQuery={searchQuery}

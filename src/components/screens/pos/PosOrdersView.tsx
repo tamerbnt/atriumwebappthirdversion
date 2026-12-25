@@ -77,7 +77,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -887,7 +889,8 @@ export const PosOrdersView: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
 
       <ScreenHeaderBar
         icon={<ClipboardList size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -916,7 +919,7 @@ export const PosOrdersView: React.FC = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeSubTab}
         onValueChange={(val) => setActiveSubTab(val as 'sales' | 'parked' | 'carnet' | 'optical' | 'kds')}
         onTransitionSettle={subTabTransition.notifySettled}
@@ -976,7 +979,7 @@ export const PosOrdersView: React.FC = () => {
       <TabTransitionPanel
         isSwitching={subTabTransition.isSwitching}
         revealKey={subTabTransition.revealKey}
-        className="space-y-6"
+        className="flex flex-col gap-6 sm:gap-8"
         skeleton={
           <VerticalTabSkeleton
             preset={
@@ -992,36 +995,38 @@ export const PosOrdersView: React.FC = () => {
         }
       >
       {displaySubTab === 'sales' && (
-        <ScreenKpiBanner
-          heading={isAr ? 'حجم المبيعات والتذاكر' : isEn ? 'Sales Volume & Settlements' : 'Volume des Ventes & Encaissements'}
-          language={language}
-          primaryCard={{
-            label: isAr ? 'التذاكر المسددة' : isEn ? 'Completed Sales' : 'Tickets Encaissés',
-            badgeText: `${salesKpis.completionRate}% encaissés`,
-            count: salesKpis.completedCount,
-            tone: 'emerald',
-            isActive: statusFilter === 'completed',
-            onToggle: () => setStatusFilter((p) => (p === 'completed' ? 'all' : 'completed')),
-          }}
-          secondaryCard={{
-            label: isAr ? 'المرتجعات والمعلقة' : isEn ? 'Refunds & Hold' : 'Avoirs & Tickets en Pause',
-            badgeText: `${parkedOrders.length} en pause`,
-            count: salesKpis.refundedCount,
-            tone: 'terracotta',
-            isActive: statusFilter === 'refunded',
-            onToggle: () => setStatusFilter((p) => (p === 'refunded' ? 'all' : 'refunded')),
-          }}
-          darkCard={{
-            label: isAr ? 'صافي الإيرادات المقبوضة' : isEn ? 'Net Collected Revenue' : 'Chiffre d’Affaires Net Encaissé',
-            badgePrefix: '',
-            badgeCount: branchSales.length,
-            badgeSuffix: isAr ? 'وصل' : 'tickets',
-            valuePrefix: '',
-            valueCount: salesKpis.netRevenue,
-            formatValue: (n) => formatMoney(n, businessCurrency),
-            caption: `${currentBranch?.name || 'Magasin'} · ${isAr ? 'مجموع صافي بعد الخصومات' : 'Déduction faite des avoirs'}`,
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={isAr ? 'حجم المبيعات والتذاكر' : isEn ? 'Sales Volume & Settlements' : 'Volume des Ventes & Encaissements'}
+            language={language}
+            primaryCard={{
+              label: isAr ? 'التذاكر المسددة' : isEn ? 'Completed Sales' : 'Tickets Encaissés',
+              badgeText: `${salesKpis.completionRate}% encaissés`,
+              count: salesKpis.completedCount,
+              tone: 'emerald',
+              isActive: statusFilter === 'completed',
+              onToggle: () => setStatusFilter((p) => (p === 'completed' ? 'all' : 'completed')),
+            }}
+            secondaryCard={{
+              label: isAr ? 'المرتجعات والمعلقة' : isEn ? 'Refunds & Hold' : 'Avoirs & Tickets en Pause',
+              badgeText: `${parkedOrders.length} en pause`,
+              count: salesKpis.refundedCount,
+              tone: 'terracotta',
+              isActive: statusFilter === 'refunded',
+              onToggle: () => setStatusFilter((p) => (p === 'refunded' ? 'all' : 'refunded')),
+            }}
+            darkCard={{
+              label: isAr ? 'صافي الإيرادات المقبوضة' : isEn ? 'Net Collected Revenue' : 'Chiffre d’Affaires Net Encaissé',
+              badgePrefix: '',
+              badgeCount: branchSales.length,
+              badgeSuffix: isAr ? 'وصل' : 'tickets',
+              valuePrefix: '',
+              valueCount: salesKpis.netRevenue,
+              formatValue: (n) => formatMoney(n, businessCurrency),
+              caption: `${currentBranch?.name || 'Magasin'} · ${isAr ? 'مجموع صافي بعد الخصومات' : 'Déduction faite des avoirs'}`,
+            }}
+          />
+        </ScreenHeaderKpisPortal>
       )}
 
       {displaySubTab === 'kds' ? (
@@ -1057,9 +1062,9 @@ export const PosOrdersView: React.FC = () => {
           onUpsertOpticalRx={upsertOpticalPrescription}
         />
       ) : (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             displaySubTab === 'sales'
               ? isAr ? 'سجل تذاكر المبيعات' : isEn ? 'Sales Ledger' : 'Grand Livre des Encaissements'
               : isAr ? 'التذاكر المعلقة' : isEn ? 'Parked Carts' : 'Paniers Mis en Pause'
@@ -2307,5 +2312,6 @@ export const PosOrdersView: React.FC = () => {
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

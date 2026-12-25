@@ -370,7 +370,7 @@ export const LegalTradeSpecialtyPanel: React.FC<LegalTradeSpecialtyPanelProps> =
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <BeadTabs
+          <BeadTabs calm
             variant="compact"
             value={tab}
             onValueChange={(val) => setTab(val as typeof tab)}

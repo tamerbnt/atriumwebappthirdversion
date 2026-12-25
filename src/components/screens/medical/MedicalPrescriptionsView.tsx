@@ -55,7 +55,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -823,7 +825,8 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Pill size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الوصفات' : language === 'en' ? 'Prescriptions' : 'Ordonnances'}
@@ -854,7 +857,7 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeMainTab}
         onValueChange={(val) => setActiveMainTab(val as 'prescriptions' | 'ngap')}
         onTransitionSettle={mainTabTransition.notifySettled}
@@ -889,7 +892,7 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
         }
       >
       {displayMainTab === 'ngap' ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <h3 className="font-semibold t-label text-[var(--ink)] flex items-center gap-2">
               <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Stethoscope size={20} strokeWidth={1.8} aria-hidden="true" /></span>
@@ -900,7 +903,7 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
               </span>
             </h3>
             <ScreenCollectionToolbar
-              title={isAr ? 'دليل الأعمال NGAP' : 'Codification Officielle NGAP'}
+              ariaLabel={isAr ? 'دليل الأعمال NGAP' : 'Codification Officielle NGAP'}
               liveRegionText={`${sortedNgapActs.length} actes`}
               language={language}
               searchQuery={ngapSearch}
@@ -1103,47 +1106,49 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
           </div>
         </ScreenPod>
       ) : (
-        <div className="space-y-6">
-          <ScreenKpiBanner
-            heading={
-              isAr
-                ? 'مؤشرات الوصفات الطبية والسلامة الدوائية'
-                : 'Indicateurs de Prescription & Sécurisation Pharmacologique'
-            }
-            language={language}
-            primaryCard={{
-              label: isAr ? 'وصفات متعددة الأدوية' : 'Ordonnances Polymédic (≥3)',
-              badgeText: '≥3 lignes',
-              count: multiCount,
-              tone: 'terracotta',
-              isActive: filterStatus === 'multi',
-              onToggle: () =>
-                setFilterStatus((prev) => (prev === 'multi' ? 'all' : 'multi')),
-            }}
-            secondaryCard={{
-              label: isAr ? 'وصفات حديثة (<14 يوم)' : 'Ordonnances Récentes (<14j)',
-              badgeText: isAr ? 'حديثة' : 'Récentes',
-              count: recentCount,
-              tone: 'emerald',
-              isActive: filterStatus === 'recent',
-              onToggle: () =>
-                setFilterStatus((prev) => (prev === 'recent' ? 'all' : 'recent')),
-            }}
-            darkCard={{
-              label: isAr ? 'التأمين والصيدليات' : cnasEnabled ? 'Sécurité & Chifa' : 'Sécurité Pharmacologique',
-              badgeCount: totalDrugsPrescribed,
-              badgeSuffix: isAr ? ' دواء' : ' lignes',
-              valueCount: 100,
-              valueSuffix: '%',
-              caption: `${prescriptions.length} ${
-                isAr ? 'وصفة موثقة بـ QR' : 'ordonnances validées QR'
-              }`,
-            }}
-          />
+        <div className="flex flex-col gap-6 sm:gap-8">
+          <ScreenHeaderKpisPortal>
+            <ScreenKpisDropdownFromBanner
+              heading={
+                isAr
+                  ? 'مؤشرات الوصفات الطبية والسلامة الدوائية'
+                  : 'Indicateurs de Prescription & Sécurisation Pharmacologique'
+              }
+              language={language}
+              primaryCard={{
+                label: isAr ? 'وصفات متعددة الأدوية' : 'Ordonnances Polymédic (≥3)',
+                badgeText: '≥3 lignes',
+                count: multiCount,
+                tone: 'terracotta',
+                isActive: filterStatus === 'multi',
+                onToggle: () =>
+                  setFilterStatus((prev) => (prev === 'multi' ? 'all' : 'multi')),
+              }}
+              secondaryCard={{
+                label: isAr ? 'وصفات حديثة (<14 يوم)' : 'Ordonnances Récentes (<14j)',
+                badgeText: isAr ? 'حديثة' : 'Récentes',
+                count: recentCount,
+                tone: 'emerald',
+                isActive: filterStatus === 'recent',
+                onToggle: () =>
+                  setFilterStatus((prev) => (prev === 'recent' ? 'all' : 'recent')),
+              }}
+              darkCard={{
+                label: isAr ? 'التأمين والصيدليات' : cnasEnabled ? 'Sécurité & Chifa' : 'Sécurité Pharmacologique',
+                badgeCount: totalDrugsPrescribed,
+                badgeSuffix: isAr ? ' دواء' : ' lignes',
+                valueCount: 100,
+                valueSuffix: '%',
+                caption: `${prescriptions.length} ${
+                  isAr ? 'وصفة موثقة بـ QR' : 'ordonnances validées QR'
+                }`,
+              }}
+            />
+          </ScreenHeaderKpisPortal>
 
-          <ScreenPod>
+          <ScreenPod variant="plain">
             <ScreenCollectionToolbar
-              title={isAr ? 'أرشيف الوصفات الطبية' : 'Registre des Ordonnances Médicales'}
+              ariaLabel={isAr ? 'أرشيف الوصفات الطبية' : 'Registre des Ordonnances Médicales'}
               liveRegionText={`${sortedPrescriptions.length} ${isAr ? 'وصفة' : 'ordonnances'}`}
               language={language}
               searchQuery={searchQuery}
@@ -2161,5 +2166,6 @@ export const MedicalPrescriptionsView: React.FC<any> = () => {
         />
       )}
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

@@ -75,7 +75,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -1173,7 +1175,8 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<FileText size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الفوترة' : isFr ? 'Facturation' : 'Billing'}
@@ -1202,7 +1205,7 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={activeMainTab}
         onValueChange={(v) => setActiveMainTab(v as 'invoices' | 'proposals' | 'taxes')}
         onTransitionSettle={mainTabTransition.notifySettled}
@@ -1228,63 +1231,65 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
       ) : canAccessFinance && displayMainTab === 'taxes' ? (
         <FreelanceFinanceView embedded />
       ) : (
-        <div className="space-y-6">
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات الفوترة والمستحقات المالية'
-            : isFr
-            ? 'Indicateurs de Facturation & Recouvrement'
-            : 'Billing & Cash Flow Indicators'
-        }
-        language={language}
-        primaryCard={{
-          label: t('free_inv_filter_paid', language),
-          badgeText: `${paidCount} ${isAr ? 'مدفوعة' : isFr ? 'payées' : 'paid'}`,
-          count: Math.round(paidTotal),
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          tone: 'emerald',
-          isActive: selectedStatus === 'paid',
-          onToggle: () => setSelectedStatus((prev) => (prev === 'paid' ? 'all' : 'paid')),
-        }}
-        secondaryCard={{
-          label: isAr
-            ? 'فواتير مرسلة وبانتظار الدفع'
-            : isFr
-            ? 'Factures Envoyées'
-            : 'Sent & In Progress',
-          badgeText: `${pendingCount} ${isAr ? 'معلقة' : isFr ? 'en attente' : 'pending'}`,
-          count: Math.round(pendingTotal),
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          tone: 'terracotta',
-          isActive: selectedStatus === 'sent',
-          onToggle: () => setSelectedStatus((prev) => (prev === 'sent' ? 'all' : 'sent')),
-        }}
-        darkCard={{
-          label: t('free_inv_filter_overdue', language),
-          badgeCount: overdueCount,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'متأخرة' : isFr ? 'en retard' : 'overdue',
-          valueCount: Math.round(overdueTotal),
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          caption:
-            overdueCount > 0
-              ? isAr
-                ? `${overdueCount} فواتير تجاوزت الاستحقاق`
-                : isFr
-                ? `${overdueCount} créance(s) échue(s)`
-                : `${overdueCount} overdue receivable(s)`
-              : isAr
-              ? 'جميع فواتير العملاء مسددة'
+        <div className="flex flex-col gap-6 sm:gap-8">
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={
+            isAr
+              ? 'مؤشرات الفوترة والمستحقات المالية'
               : isFr
-              ? 'Toutes les échéances sont respectées'
-              : 'All invoices within due dates',
-        }}
-      />
+              ? 'Indicateurs de Facturation & Recouvrement'
+              : 'Billing & Cash Flow Indicators'
+          }
+          language={language}
+          primaryCard={{
+            label: t('free_inv_filter_paid', language),
+            badgeText: `${paidCount} ${isAr ? 'مدفوعة' : isFr ? 'payées' : 'paid'}`,
+            count: Math.round(paidTotal),
+            formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+            tone: 'emerald',
+            isActive: selectedStatus === 'paid',
+            onToggle: () => setSelectedStatus((prev) => (prev === 'paid' ? 'all' : 'paid')),
+          }}
+          secondaryCard={{
+            label: isAr
+              ? 'فواتير مرسلة وبانتظار الدفع'
+              : isFr
+              ? 'Factures Envoyées'
+              : 'Sent & In Progress',
+            badgeText: `${pendingCount} ${isAr ? 'معلقة' : isFr ? 'en attente' : 'pending'}`,
+            count: Math.round(pendingTotal),
+            formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+            tone: 'terracotta',
+            isActive: selectedStatus === 'sent',
+            onToggle: () => setSelectedStatus((prev) => (prev === 'sent' ? 'all' : 'sent')),
+          }}
+          darkCard={{
+            label: t('free_inv_filter_overdue', language),
+            badgeCount: overdueCount,
+            badgePrefix: '',
+            badgeSuffix: isAr ? 'متأخرة' : isFr ? 'en retard' : 'overdue',
+            valueCount: Math.round(overdueTotal),
+            formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+            caption:
+              overdueCount > 0
+                ? isAr
+                  ? `${overdueCount} فواتير تجاوزت الاستحقاق`
+                  : isFr
+                  ? `${overdueCount} créance(s) échue(s)`
+                  : `${overdueCount} overdue receivable(s)`
+                : isAr
+                ? 'جميع فواتير العملاء مسددة'
+                : isFr
+                ? 'Toutes les échéances sont respectées'
+                : 'All invoices within due dates',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_inv_title', language)}
+          ariaLabel={t('free_inv_title', language)}
           liveRegionText={`${sortedInvoices.length} ${t('free_inv_title', language).toLowerCase()}`}
           language={language}
           searchQuery={searchQuery}
@@ -2511,5 +2516,6 @@ export const FreelanceInvoicesView: React.FC<FreelanceInvoicesViewProps> = ({ in
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

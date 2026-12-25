@@ -66,7 +66,13 @@ import type {
   Product,
   Sale,
 } from '../../../types/index';
-import { ScreenHeaderBar, buildBranchesByIdMap, resolveRecordBranch } from '../../ui/kinetic';
+import {
+  ScreenHeaderBar,
+  ScreenHeaderKpisSlotContext,
+  ScreenHeaderPrimaryActionSlotContext,
+  buildBranchesByIdMap,
+  resolveRecordBranch,
+} from '../../ui/kinetic';
 import { BeadTabs, BeadTabOption } from '../../ui/live/BeadTabs';
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
@@ -1477,9 +1483,14 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
   const isCaisseLocked =
     settledTab === 'caisse' && perms.canUseCaisse && !showInitialSkeleton;
 
+  const [kpisSlotEl, setKpisSlotEl] = useState<HTMLDivElement | null>(null);
+  const [primaryActionSlotEl, setPrimaryActionSlotEl] = useState<HTMLDivElement | null>(null);
+
   return (
+    <ScreenHeaderKpisSlotContext.Provider value={kpisSlotEl}>
+      <ScreenHeaderPrimaryActionSlotContext.Provider value={primaryActionSlotEl}>
       <div
-        className={`flex flex-col gap-3 pb-16 ${
+        className={`flex flex-col gap-5 pb-16 ${
           isCaisseLocked ? 'boutique-caisse-locked md:pb-0' : 'md:pb-3'
         }`}
         dir={isRtl ? 'rtl' : 'ltr'}
@@ -1495,6 +1506,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
       {hideHeader ? (
         <div className="flex items-center justify-between gap-3 flex-wrap shrink-0">
           <BeadTabs
+            calm
             options={tabOptions}
             value={activeTab}
             onValueChange={(v) => setActiveTab(v)}
@@ -1506,25 +1518,26 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
             }}
             aria-label={strings.boutiqueTitle}
           />
+          <div className="inline-flex items-center gap-[10px] sm:gap-[12px] shrink-0 empty:hidden">
+            <div ref={setKpisSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
+            <div ref={setPrimaryActionSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
+          </div>
         </div>
       ) : (
-        <div
-          className={
-            headerSecondaryActions
-              ? 'flex flex-col gap-3 shrink-0'
-              : 'flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 flex-wrap shrink-0'
-          }
-        >
+        <div className="flex flex-col gap-6 shrink-0">
           <ScreenHeaderBar
             icon={headerIcon || <ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
             title={headerTitle || strings.boutiqueTitle}
             secondaryActions={headerSecondaryActions}
-            className={headerSecondaryActions ? '' : 'min-w-0'}
+            kpisSlotRef={setKpisSlotEl}
+            primaryActionSlotRef={setPrimaryActionSlotEl}
+            className="min-w-0"
           />
 
           {/* Top 3-Tab Strip (+ Specialized Vertical Tabs) */}
           <div className="flex items-center justify-between gap-3 flex-wrap shrink-0">
             <BeadTabs
+              calm
               options={tabOptions}
               value={activeTab}
               onValueChange={(v) => setActiveTab(v)}
@@ -1911,5 +1924,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
         </span>
       )}
     </div>
+      </ScreenHeaderPrimaryActionSlotContext.Provider>
+    </ScreenHeaderKpisSlotContext.Provider>
   );
 };

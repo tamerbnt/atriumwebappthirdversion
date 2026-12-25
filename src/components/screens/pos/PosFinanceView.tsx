@@ -62,6 +62,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -701,7 +702,7 @@ export const PosFinanceView: React.FC<PosFinanceViewProps> = ({ embedded = false
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative" dir={isRtl ? 'rtl' : 'ltr'}>
       {!embedded ? (
         <ScreenHeaderBar
           icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -734,7 +735,39 @@ export const PosFinanceView: React.FC<PosFinanceViewProps> = ({ embedded = false
               </div>
             ) : undefined
           }
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={isAr ? 'لوحة مؤشرات الخزينة والتسوية النقدية' : isEn ? 'Cash Drawer & Variance' : 'Indicateurs de Caisse & Contrôle des Écarts'}
+        language={language}
+        primaryCard={{
+          label: isAr ? 'إجمالي المبيعات اليومية' : isEn ? 'Gross Sales Today' : 'Ventes Brutes Jour',
+          badgeText: `${todaySales.length} tickets`,
+          count: financeTotals.totalGrossSales,
+          formatValue: (n) => formatMoney(n, businessCurrency),
+          tone: 'emerald',
+        }}
+        secondaryCard={{
+          label: isAr ? 'سحوبات ومصاريف' : isEn ? 'Cash Payouts' : 'Sorties de Caisse',
+          badgeText: 'dépenses',
+          count: financeTotals.totalCashPayouts,
+          formatValue: (n) => formatMoney(n, businessCurrency),
+          tone: 'terracotta',
+          isActive: methodFilter === 'Cash',
+          onToggle: () => setMethodFilter((p) => (p === 'Cash' ? 'all' : 'Cash')),
+        }}
+        darkCard={{
+          label: isAr ? 'الرصيد النظري في الدرج' : isEn ? 'Expected Drawer Cash' : 'Solde Théorique Attendu',
+          badgePrefix: '',
+          badgeCount: Math.round(financeTotals.cashVariance),
+          badgeSuffix: `${businessCurrency} ${financeTotals.hasCounted ? 'écart' : 'fond'}`,
+          valuePrefix: '',
+          valueCount: financeTotals.expectedCashInDrawer,
+          formatValue: (n) => formatMoney(n, businessCurrency),
+          caption: `${currentBranch?.name || 'Magasin'} · ${openSession ? (isAr ? 'الدرج مفتوح' : isEn ? 'Drawer Open' : 'Caisse ouverte') : (isAr ? 'مغلق' : isEn ? 'Drawer Closed' : 'Caisse fermée')}`,
+        }}
+      />
+        }
+        primaryAction={
             !isReadOnlyAuditor
               ? {
                   label: isAr ? 'تسجيل مصاريف الصندوق' : isEn ? 'Cash Payout' : 'Sortie de Caisse',
@@ -784,39 +817,9 @@ export const PosFinanceView: React.FC<PosFinanceViewProps> = ({ embedded = false
         )
       )}
 
-      <ScreenKpiBanner
-        heading={isAr ? 'لوحة مؤشرات الخزينة والتسوية النقدية' : isEn ? 'Cash Drawer & Variance' : 'Indicateurs de Caisse & Contrôle des Écarts'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'إجمالي المبيعات اليومية' : isEn ? 'Gross Sales Today' : 'Ventes Brutes Jour',
-          badgeText: `${todaySales.length} tickets`,
-          count: financeTotals.totalGrossSales,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          tone: 'emerald',
-        }}
-        secondaryCard={{
-          label: isAr ? 'سحوبات ومصاريف' : isEn ? 'Cash Payouts' : 'Sorties de Caisse',
-          badgeText: 'dépenses',
-          count: financeTotals.totalCashPayouts,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          tone: 'terracotta',
-          isActive: methodFilter === 'Cash',
-          onToggle: () => setMethodFilter((p) => (p === 'Cash' ? 'all' : 'Cash')),
-        }}
-        darkCard={{
-          label: isAr ? 'الرصيد النظري في الدرج' : isEn ? 'Expected Drawer Cash' : 'Solde Théorique Attendu',
-          badgePrefix: '',
-          badgeCount: Math.round(financeTotals.cashVariance),
-          badgeSuffix: `${businessCurrency} ${financeTotals.hasCounted ? 'écart' : 'fond'}`,
-          valuePrefix: '',
-          valueCount: financeTotals.expectedCashInDrawer,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          caption: `${currentBranch?.name || 'Magasin'} · ${openSession ? (isAr ? 'الدرج مفتوح' : isEn ? 'Drawer Open' : 'Caisse ouverte') : (isAr ? 'مغلق' : isEn ? 'Drawer Closed' : 'Caisse fermée')}`,
-        }}
-      />
 
       {/* Drawer Equation + Live Cash Counting Bar */}
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
           <div className="flex flex-wrap items-center gap-3 t-cap tabular-nums">
             <span className="text-[var(--muted)]">
@@ -958,9 +961,9 @@ export const PosFinanceView: React.FC<PosFinanceViewProps> = ({ embedded = false
         </div>
       </ScreenPod>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل مصاريف وسحوبات الصندوق' : isEn ? 'Cash Payout Journal' : 'Journal des Sorties de Caisse'}
+          ariaLabel={isAr ? 'سجل مصاريف وسحوبات الصندوق' : isEn ? 'Cash Payout Journal' : 'Journal des Sorties de Caisse'}
           liveRegionText={`${sortedExpenses.length} dépenses`}
           language={language}
           searchQuery={searchQuery}
@@ -1356,7 +1359,7 @@ export const PosFinanceView: React.FC<PosFinanceViewProps> = ({ embedded = false
       </Modal>
 
       {posZReports.length > 0 && (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--atr-divider)]">
             <h3 className="t-card font-semibold text-[var(--ink)]">
               {isAr ? 'أرشيف تقارير Z وإعادة الطباعة' : isEn ? 'Z-Report Archive & Reprints' : 'Archive Rapports Z & Réimpressions'}

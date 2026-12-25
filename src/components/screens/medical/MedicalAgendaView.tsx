@@ -30,6 +30,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -557,7 +558,7 @@ export const MedicalAgendaView: React.FC<any> = () => {
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Calendar size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الأجندة' : 'Agenda'}
@@ -617,19 +618,8 @@ export const MedicalAgendaView: React.FC<any> = () => {
             </div>
           </div>
         }
-        primaryAction={
-          !isReadOnlyAuditor
-            ? {
-                label: isAr ? 'موعد جديد' : isFr ? 'Nouveau RDV' : 'New Appointment',
-                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
-                onClick: () => handleOpenBooking(undefined, undefined),
-                dataAction: 'med-appointment',
-              }
-            : undefined
-        }
-      />
-
-      <ScreenKpiBanner
+        kpis={
+          <ScreenKpisDropdownFromBanner
         heading={isAr ? 'تنظيم المواعيد والعيادات' : 'Pilotage des Plannings & Cabinets'}
         language={language}
         primaryCard={{
@@ -657,10 +647,23 @@ export const MedicalAgendaView: React.FC<any> = () => {
           caption: `${completedCount} ${isAr ? 'مكتمل اليوم' : 'terminés · créneaux'} ${slotIntervalMinutes}m`,
         }}
       />
+        }
+        primaryAction={
+          !isReadOnlyAuditor
+            ? {
+                label: isAr ? 'موعد جديد' : isFr ? 'Nouveau RDV' : 'New Appointment',
+                icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                onClick: () => handleOpenBooking(undefined, undefined),
+                dataAction: 'med-appointment',
+              }
+            : undefined
+        }
+      />
 
-      <ScreenPod>
+
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'جدول المواعيد الطبي' : 'Planning Multi-Praticiens'}
+          ariaLabel={isAr ? 'جدول المواعيد الطبي' : 'Planning Multi-Praticiens'}
           liveRegionText={`${sortedAppointments.length} ${isAr ? 'موعد' : 'rendez-vous'}`}
           language={language}
           searchQuery={searchQuery}

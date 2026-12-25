@@ -58,7 +58,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -967,7 +969,8 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       {!embedded && (
         <ScreenHeaderBar
           icon={activeWorkspaceTab === 'contracts' ? <FileSignature size={20} strokeWidth={1.8} aria-hidden="true" /> : <FileText size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -1003,7 +1006,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <BeadTabs
+        <BeadTabs calm
           value={activeWorkspaceTab}
           onValueChange={(v) => setActiveWorkspaceTab(v as 'proposals' | 'contracts')}
           onTransitionSettle={tabTransition.notifySettled}
@@ -1047,7 +1050,7 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
         }
       >
       {displayWorkspaceTab === 'contracts' ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <div className="space-y-4">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <div className="flex items-center gap-2">
@@ -1192,64 +1195,66 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
           </div>
         </ScreenPod>
       ) : (
-        <div className="space-y-6">
+        <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={
-          isAr
-            ? 'مؤشرات العروض التجارية والفرص التعاقدية'
-            : isFr
-            ? 'Indicateurs des Devis & Opportunités'
-            : 'Proposals & Deal Pipeline Indicators'
-        }
-        language={language}
-        primaryCard={{
-          label: isAr
-            ? 'عروض قيد المراجعة'
-            : isFr
-            ? 'Devis en Négociation'
-            : 'Pending Review',
-          badgeText: `${draftOrPendingProposals.length} ${isAr ? 'عروض' : 'active'}`,
-          count: draftOrPendingProposals.length,
-          tone: 'emerald',
-          isActive: statusFilter === 'Pending',
-          onToggle: () => setStatusFilter((prev) => (prev === 'Pending' ? 'all' : 'Pending')),
-        }}
-        secondaryCard={{
-          label: isAr
-            ? 'قيمة خط العروض (Pipeline)'
-            : isFr
-            ? 'Pipeline Devis Actif'
-            : 'Active Pipeline',
-          badgeText: `${draftOrPendingProposals.length} ${isAr ? 'عرض' : 'devis'}`,
-          count: Math.round(pipelineValue),
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          tone: 'terracotta',
-          isActive: statusFilter === 'Accepted',
-          onToggle: () => setStatusFilter((prev) => (prev === 'Accepted' ? 'all' : 'Accepted')),
-        }}
-        darkCard={{
-          label: isAr
-            ? 'عقود موقّعة ومحققة'
-            : isFr
-            ? 'Contrats Signés & Gagnés'
-            : 'Won Contracts Value',
-          badgeCount: acceptedProposals.length,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'عقد' : isFr ? 'gagnés' : 'won',
-          valueCount: Math.round(wonValue),
-          formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
-          caption: isAr
-            ? 'قيمة المشاريع المحولة للإنتاج'
-            : isFr
-            ? 'Volume converti en projets'
-            : 'Converted project value',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={
+            isAr
+              ? 'مؤشرات العروض التجارية والفرص التعاقدية'
+              : isFr
+              ? 'Indicateurs des Devis & Opportunités'
+              : 'Proposals & Deal Pipeline Indicators'
+          }
+          language={language}
+          primaryCard={{
+            label: isAr
+              ? 'عروض قيد المراجعة'
+              : isFr
+              ? 'Devis en Négociation'
+              : 'Pending Review',
+            badgeText: `${draftOrPendingProposals.length} ${isAr ? 'عروض' : 'active'}`,
+            count: draftOrPendingProposals.length,
+            tone: 'emerald',
+            isActive: statusFilter === 'Pending',
+            onToggle: () => setStatusFilter((prev) => (prev === 'Pending' ? 'all' : 'Pending')),
+          }}
+          secondaryCard={{
+            label: isAr
+              ? 'قيمة خط العروض (Pipeline)'
+              : isFr
+              ? 'Pipeline Devis Actif'
+              : 'Active Pipeline',
+            badgeText: `${draftOrPendingProposals.length} ${isAr ? 'عرض' : 'devis'}`,
+            count: Math.round(pipelineValue),
+            formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+            tone: 'terracotta',
+            isActive: statusFilter === 'Accepted',
+            onToggle: () => setStatusFilter((prev) => (prev === 'Accepted' ? 'all' : 'Accepted')),
+          }}
+          darkCard={{
+            label: isAr
+              ? 'عقود موقّعة ومحققة'
+              : isFr
+              ? 'Contrats Signés & Gagnés'
+              : 'Won Contracts Value',
+            badgeCount: acceptedProposals.length,
+            badgePrefix: '',
+            badgeSuffix: isAr ? 'عقد' : isFr ? 'gagnés' : 'won',
+            valueCount: Math.round(wonValue),
+            formatValue: (n) => formatCurrencyAmount(n, businessCurrency),
+            caption: isAr
+              ? 'قيمة المشاريع المحولة للإنتاج'
+              : isFr
+              ? 'Volume converti en projets'
+              : 'Converted project value',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={t('free_prop_title', language)}
+          ariaLabel={t('free_prop_title', language)}
           liveRegionText={`${sortedProposals.length} ${isAr ? 'عروض' : 'proposals'}`}
           language={language}
           searchQuery={searchQuery}
@@ -2372,5 +2377,6 @@ export const FreelanceProposalsView: React.FC<FreelanceProposalsViewProps> = ({ 
         )}
       </KineticModalShell>
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

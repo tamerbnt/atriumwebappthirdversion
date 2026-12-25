@@ -35,7 +35,10 @@ import { B2bEntityModal } from '../../screens/trading/B2bEntityModal';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import {
-  ScreenKpiBanner,
+  ScreenHeaderKpisPortal,
+  ScreenHeaderPrimaryActionPortal,
+  ScreenHeaderPrimaryActionButton,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -519,8 +522,10 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
   );
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       <BeadTabs
+        calm
+        variant="compact"
         value={subMode}
         onValueChange={(v) => setSubMode(v as 'orders' | 'suppliers')}
         onTransitionSettle={subModeTransition.notifySettled}
@@ -551,34 +556,63 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
           />
         }
       >
-      <ScreenKpiBanner
-        heading={strings.tabSuppliers}
-        language={language}
-        primaryCard={{
-          label: strings.tabSuppliers,
-          badgeText: 'PART',
-          count: b2bSuppliers.length,
-          tone: 'emerald',
-          isActive: subMode === 'suppliers',
-          onToggle: () => setSubMode('suppliers'),
-        }}
-        secondaryCard={{
-          label: strings.reorderSectionTitle,
-          badgeText: 'PO',
-          count: lowStockProducts.length,
-          tone: 'terracotta',
-          isActive: subMode === 'orders',
-          onToggle: () => setSubMode('orders'),
-        }}
-        darkCard={{
-          label: isAr ? 'طلبات قيد الاستلام' : isEn ? 'Open Purchase Orders' : 'Commandes en cours',
-          badgeCount: openPoCount,
-          badgeSuffix: ' PO',
-          valueCount: Math.round(totalOpenAmount),
-          valueSuffix: ` ${businessCurrency}`,
-          caption: isAr ? 'إجمالي المشتريات المعلقة' : isEn ? 'Pending replenishment value' : 'Encours réassort fournisseurs',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={strings.tabSuppliers}
+          language={language}
+          primaryCard={{
+            label: strings.tabSuppliers,
+            badgeText: 'PART',
+            count: b2bSuppliers.length,
+            tone: 'emerald',
+            isActive: subMode === 'suppliers',
+            onToggle: () => setSubMode('suppliers'),
+          }}
+          secondaryCard={{
+            label: strings.reorderSectionTitle,
+            badgeText: 'PO',
+            count: lowStockProducts.length,
+            tone: 'terracotta',
+            isActive: subMode === 'orders',
+            onToggle: () => setSubMode('orders'),
+          }}
+          darkCard={{
+            label: isAr ? 'طلبات قيد الاستلام' : isEn ? 'Open Purchase Orders' : 'Commandes en cours',
+            badgeCount: openPoCount,
+            badgeSuffix: ' PO',
+            valueCount: Math.round(totalOpenAmount),
+            valueSuffix: ` ${businessCurrency}`,
+            caption: isAr ? 'إجمالي المشتريات المعلقة' : isEn ? 'Pending replenishment value' : 'Encours réassort fournisseurs',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
+
+      {canManageSuppliers && (
+        <ScreenHeaderPrimaryActionPortal>
+          {displaySubMode === 'orders' ? (
+            <ScreenHeaderPrimaryActionButton
+              label={strings.newPurchaseOrder}
+              onClick={() => {
+                setPoSupplierId(b2bSuppliers[0]?.id || '');
+                setPoProductId(lowStockProducts[0]?.id || products[0]?.id || '');
+                setIsNewPoOpen(true);
+              }}
+              icon={<Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
+              dataAction="new-purchase-order"
+            />
+          ) : (
+            <ScreenHeaderPrimaryActionButton
+              label={strings.newSupplier}
+              onClick={() => {
+                setEditingSupplier(null);
+                setIsSupplierModalOpen(true);
+              }}
+              icon={<Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
+              dataAction="new-supplier"
+            />
+          )}
+        </ScreenHeaderPrimaryActionPortal>
+      )}
 
       {lowStockProducts.length > 0 && canManageSuppliers && (
         <div
@@ -604,7 +638,7 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
           </div>
 
           <AtriumButton
-            variant="primary"
+            variant="outline"
             size="sm"
             icon={<Truck size={16} strokeWidth={2} aria-hidden="true" />}
             onClick={handleGenerateReorderPos}
@@ -614,9 +648,9 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
         </div>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={displaySubMode === 'orders' ? strings.poTabTitle : strings.suppliersTabTitle}
+          ariaLabel={displaySubMode === 'orders' ? strings.poTabTitle : strings.suppliersTabTitle}
           language={language}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
@@ -657,44 +691,6 @@ export const FournisseursTab: React.FC<FournisseursTabProps> = ({
           }}
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
-          extraTrailingControls={
-            canManageSuppliers ? (
-              displaySubMode === 'orders' ? (
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  data-sq="ctl"
-                  data-sq-border="none"
-                  onClick={() => {
-                    setPoSupplierId(b2bSuppliers[0]?.id || '');
-                    setPoProductId(lowStockProducts[0]?.id || products[0]?.id || '');
-                    setIsNewPoOpen(true);
-                  }}
-                  className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--pri)] text-[var(--on-pri)] inline-flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shrink-0"
-                  title={strings.newPurchaseOrder}
-                  aria-label={strings.newPurchaseOrder}
-                >
-                  <Plus size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  data-sq="ctl"
-                  data-sq-border="none"
-                  onClick={() => {
-                    setEditingSupplier(null);
-                    setIsSupplierModalOpen(true);
-                  }}
-                  className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--pri)] text-[var(--on-pri)] inline-flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shrink-0"
-                  title={strings.newSupplier}
-                  aria-label={strings.newSupplier}
-                >
-                  <Plus size={16} strokeWidth={2} aria-hidden="true" />
-                </button>
-              )
-            ) : undefined
-          }
         />
 
         {displaySubMode === 'orders' ? (

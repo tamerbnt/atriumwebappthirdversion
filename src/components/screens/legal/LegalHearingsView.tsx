@@ -50,6 +50,7 @@ import { LabelSelect } from '../../ui/LabelSelect';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -830,7 +831,7 @@ export const LegalHearingsView: React.FC<any> = () => {
   };
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Scale size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={screenTitle}
@@ -857,6 +858,41 @@ export const LegalHearingsView: React.FC<any> = () => {
             </AtriumButton>
           </div>
         }
+        kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={isAr ? 'مؤشرات الرول والآجال القانونية' : "Indicateurs d'Audiencier & Délais CPCA"}
+        language={language}
+        primaryCard={{
+          label: isAr ? 'الجلسات المبرمجة' : 'Audiences Fixées',
+          badgeText: isAr ? 'مدرجة بالرول' : 'Fixées',
+          count: totalScheduled,
+          isActive: filterCategory === 'Scheduled',
+          onToggle: () =>
+            setFilterCategory((prev) => (prev === 'Scheduled' ? 'All' : 'Scheduled')),
+          tone: 'emerald',
+        }}
+        secondaryCard={{
+          label: isAr ? 'جلسات مؤجلة (Renvois)' : 'Audiences Renvoyées',
+          badgeText: isAr ? 'تأجيل' : 'renvois',
+          count: totalPostponed,
+          isActive: filterCategory === 'Postponed',
+          onToggle: () =>
+            setFilterCategory((prev) => (prev === 'Postponed' ? 'All' : 'Postponed')),
+          tone: 'terracotta',
+        }}
+        darkCard={{
+          label: isAr ? 'قضايا نوقشت / قيد المداولة' : 'Affaires Plaidées & Délibérés',
+          badgeCount: totalCriticalDeadlines,
+          badgePrefix: '',
+          badgeSuffix: isAr ? `مواعيد CPCA (≤${cpcaAlertDays}ي)` : `délais CPCA (≤${cpcaAlertDays}j)`,
+          valueCount: totalCompleted,
+          valuePrefix: '',
+          caption: isAr
+            ? `في انتظار النطق بالحكم · تنبيه CPCA قبل ${cpcaAlertDays} أيام`
+            : `En délibéré · Alerte CPCA à J-${cpcaAlertDays}`,
+        }}
+      />
+        }
         primaryAction={
           isReadOnlyAuditor
             ? undefined
@@ -868,7 +904,7 @@ export const LegalHearingsView: React.FC<any> = () => {
         }
       />
 
-      <BeadTabs
+      <BeadTabs calm
         value={hybridView}
         onValueChange={(val) => setHybridView(val as 'docket' | 'register')}
         onTransitionSettle={hybridTransition.notifySettled}
@@ -902,44 +938,11 @@ export const LegalHearingsView: React.FC<any> = () => {
           />
         }
       >
-      <div className="space-y-6">
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات الرول والآجال القانونية' : "Indicateurs d'Audiencier & Délais CPCA"}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'الجلسات المبرمجة' : 'Audiences Fixées',
-          badgeText: isAr ? 'مدرجة بالرول' : 'Fixées',
-          count: totalScheduled,
-          isActive: filterCategory === 'Scheduled',
-          onToggle: () =>
-            setFilterCategory((prev) => (prev === 'Scheduled' ? 'All' : 'Scheduled')),
-          tone: 'emerald',
-        }}
-        secondaryCard={{
-          label: isAr ? 'جلسات مؤجلة (Renvois)' : 'Audiences Renvoyées',
-          badgeText: isAr ? 'تأجيل' : 'renvois',
-          count: totalPostponed,
-          isActive: filterCategory === 'Postponed',
-          onToggle: () =>
-            setFilterCategory((prev) => (prev === 'Postponed' ? 'All' : 'Postponed')),
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: isAr ? 'قضايا نوقشت / قيد المداولة' : 'Affaires Plaidées & Délibérés',
-          badgeCount: totalCriticalDeadlines,
-          badgePrefix: '',
-          badgeSuffix: isAr ? `مواعيد CPCA (≤${cpcaAlertDays}ي)` : `délais CPCA (≤${cpcaAlertDays}j)`,
-          valueCount: totalCompleted,
-          valuePrefix: '',
-          caption: isAr
-            ? `في انتظار النطق بالحكم · تنبيه CPCA قبل ${cpcaAlertDays} أيام`
-            : `En délibéré · Alerte CPCA à J-${cpcaAlertDays}`,
-        }}
-      />
+      <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             displayHybridView === 'docket'
               ? isAr
                 ? 'رول الجلسات اليومي'

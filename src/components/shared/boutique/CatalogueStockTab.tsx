@@ -27,7 +27,10 @@ import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { WmsBarcodePrintModal, BarcodeLabelTarget } from '../../common/wms/WmsBarcodePrintModal';
 import {
-  ScreenKpiBanner,
+  ScreenHeaderKpisPortal,
+  ScreenHeaderPrimaryActionPortal,
+  ScreenHeaderPrimaryActionButton,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -577,7 +580,7 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
     }, [stockMovements, activeInspected]);
 
     return (
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6 sm:gap-8">
         {!canManageCatalogue && (
           <div className="px-4 py-2.5 rounded-[12px] bg-[var(--atr-soft)] border border-[var(--atr-line)] flex items-center gap-2 text-[13px] font-medium text-[var(--text-2)]">
             <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
@@ -585,40 +588,53 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
           </div>
         )}
 
-        <ScreenKpiBanner
-          heading={strings.tabCatalogue}
-          language={language}
-          primaryCard={{
-            label: strings.stockOkLabel,
-            badgeText: 'OK',
-            count: metrics.okCount,
-            tone: 'emerald',
-            isActive: stockStatusFilter === 'ok',
-            onToggle: () =>
-              setStockStatusFilter((prev) => (prev === 'ok' ? 'all' : 'ok')),
-          }}
-          secondaryCard={{
-            label: strings.stockLowLabel,
-            badgeText: 'ALT',
-            count: metrics.alertCount,
-            tone: 'terracotta',
-            isActive: stockStatusFilter === 'low' || stockStatusFilter === 'out',
-            onToggle: () =>
-              setStockStatusFilter((prev) => (prev === 'low' ? 'all' : 'low')),
-          }}
-          darkCard={{
-            label: isAr ? 'قيمة المخزون' : isEn ? 'Stock Value' : 'Valeur Stock',
-            badgeCount: items.length,
-            badgeSuffix: ' SKUs',
-            valueCount: Math.round(metrics.totalValuation),
-            valueSuffix: ` ${businessCurrency}`,
-            caption: isAr ? 'متوسط التقييم للبيع' : isEn ? 'Retail catalog valuation' : 'Valorisation au prix de vente',
-          }}
-        />
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={strings.tabCatalogue}
+            language={language}
+            primaryCard={{
+              label: strings.stockOkLabel,
+              badgeText: 'OK',
+              count: metrics.okCount,
+              tone: 'emerald',
+              isActive: stockStatusFilter === 'ok',
+              onToggle: () =>
+                setStockStatusFilter((prev) => (prev === 'ok' ? 'all' : 'ok')),
+            }}
+            secondaryCard={{
+              label: strings.stockLowLabel,
+              badgeText: 'ALT',
+              count: metrics.alertCount,
+              tone: 'terracotta',
+              isActive: stockStatusFilter === 'low' || stockStatusFilter === 'out',
+              onToggle: () =>
+                setStockStatusFilter((prev) => (prev === 'low' ? 'all' : 'low')),
+            }}
+            darkCard={{
+              label: isAr ? 'قيمة المخزون' : isEn ? 'Stock Value' : 'Valeur Stock',
+              badgeCount: items.length,
+              badgeSuffix: ' SKUs',
+              valueCount: Math.round(metrics.totalValuation),
+              valueSuffix: ` ${businessCurrency}`,
+              caption: isAr ? 'متوسط التقييم للبيع' : isEn ? 'Retail catalog valuation' : 'Valorisation au prix de vente',
+            }}
+          />
+        </ScreenHeaderKpisPortal>
 
-        <ScreenPod>
+        {canManageCatalogue && (
+          <ScreenHeaderPrimaryActionPortal>
+            <ScreenHeaderPrimaryActionButton
+              label={strings.addArticle}
+              onClick={openAddModal}
+              icon={<Plus size={18} strokeWidth={1.75} aria-hidden="true" />}
+              dataAction="add-product"
+            />
+          </ScreenHeaderPrimaryActionPortal>
+        )}
+
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={strings.tabCatalogue}
+            ariaLabel={strings.tabCatalogue}
             language={language}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
@@ -661,23 +677,8 @@ export const CatalogueStockTab: React.FC<CatalogueStockTabProps> = React.memo(
               );
             }}
             extraTrailingControls={
-              canManageCatalogue ? (
-                <div className="flex items-center gap-2">
-                  {extraToolbarActions}
-                  <button
-                    type="button"
-                    data-no-liquid="true"
-                    data-sq="ctl"
-                    data-sq-border="none"
-                    onClick={openAddModal}
-                    data-guide-action="add-product"
-                    className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--pri)] text-[var(--on-pri)] inline-flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shrink-0"
-                    title={strings.addArticle}
-                    aria-label={strings.addArticle}
-                  >
-                    <Plus size={16} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                </div>
+              canManageCatalogue && extraToolbarActions ? (
+                <div className="flex items-center gap-2">{extraToolbarActions}</div>
               ) : undefined
             }
           />

@@ -47,7 +47,9 @@ import { PrintSheetModal, PrintSheetPage } from '../../modals/PrintSheetModal';
 import { buildVerificationUrl } from '../../../utils/autoIdEngine';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -617,7 +619,8 @@ export const RealEstateLeasesView: React.FC<RealEstateLeasesViewProps> = ({ init
   const activeBranchInfo = activeLease ? resolveRecordBranch(activeLease, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Key size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'العقود' : isEn ? 'Leases' : 'Baux'}
@@ -647,7 +650,7 @@ export const RealEstateLeasesView: React.FC<RealEstateLeasesViewProps> = ({ init
       />
 
       {canViewQuittancesTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={workspaceTab}
           onValueChange={(val) => setWorkspaceTab(val as 'leases' | 'quittances')}
           onTransitionSettle={workspaceTransition.notifySettled}
@@ -675,43 +678,45 @@ export const RealEstateLeasesView: React.FC<RealEstateLeasesViewProps> = ({ init
         {settledWorkspaceTab === 'quittances' && canViewQuittancesTab ? (
           <RealEstateFinanceView embedded />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={isAr ? 'التزامات الإيجار والضمانات المالية' : 'Engagements Locatifs & Cautions Déposées'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'عقود الإيجار السارية' : 'Baux Actifs en Cours',
-          badgeText: isAr ? 'موثقة قانونياً' : 'Conformes & signés',
-          count: leaseCounts.active,
-          tone: 'emerald',
-          isActive: statusFilter === 'Active',
-          onToggle: () => setStatusFilter((prev) => (prev === 'Active' ? 'All' : 'Active')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'تجديد < 30 يوم' : 'Échéances & Cautions',
-          badgeText: isAr ? 'ودائع ضامنة' : 'Avec caution séquestre',
-          count: leaseCounts.caution,
-          tone: 'terracotta',
-          isActive: statusFilter === 'Caution',
-          onToggle: () => setStatusFilter((prev) => (prev === 'Caution' ? 'All' : 'Caution')),
-        }}
-        darkCard={{
-          label: isAr ? 'الكتلة الإيجارية الشهرية' : 'Quittancement Mensuel',
-          badgeCount: totalDeposits,
-          badgePrefix: '',
-          badgeSuffix: '',
-          formatBadgeValue: (v) => formatMoney(v, businessCurrency),
-          valueCount: totalMonthlyRent,
-          valuePrefix: '',
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          caption: isAr ? `${leaseCounts.active} إيجار جاري` : `${leaseCounts.active} baux actifs · Cautions séquestrées`,
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'التزامات الإيجار والضمانات المالية' : 'Engagements Locatifs & Cautions Déposées'}
+          language={language}
+          primaryCard={{
+            label: isAr ? 'عقود الإيجار السارية' : 'Baux Actifs en Cours',
+            badgeText: isAr ? 'موثقة قانونياً' : 'Conformes & signés',
+            count: leaseCounts.active,
+            tone: 'emerald',
+            isActive: statusFilter === 'Active',
+            onToggle: () => setStatusFilter((prev) => (prev === 'Active' ? 'All' : 'Active')),
+          }}
+          secondaryCard={{
+            label: isAr ? 'تجديد < 30 يوم' : 'Échéances & Cautions',
+            badgeText: isAr ? 'ودائع ضامنة' : 'Avec caution séquestre',
+            count: leaseCounts.caution,
+            tone: 'terracotta',
+            isActive: statusFilter === 'Caution',
+            onToggle: () => setStatusFilter((prev) => (prev === 'Caution' ? 'All' : 'Caution')),
+          }}
+          darkCard={{
+            label: isAr ? 'الكتلة الإيجارية الشهرية' : 'Quittancement Mensuel',
+            badgeCount: totalDeposits,
+            badgePrefix: '',
+            badgeSuffix: '',
+            formatBadgeValue: (v) => formatMoney(v, businessCurrency),
+            valueCount: totalMonthlyRent,
+            valuePrefix: '',
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            caption: isAr ? `${leaseCounts.active} إيجار جاري` : `${leaseCounts.active} baux actifs · Cautions séquestrées`,
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'سجل عقود الإيجار والالتزامات' : 'Registre des Baux & Contrats de Location'}
+          ariaLabel={isAr ? 'سجل عقود الإيجار والالتزامات' : 'Registre des Baux & Contrats de Location'}
           liveRegionText={`${sortedLeases.length} ${isAr ? 'عقد' : 'baux'}`}
           language={language}
           searchQuery={searchQuery}
@@ -1279,5 +1284,6 @@ export const RealEstateLeasesView: React.FC<RealEstateLeasesViewProps> = ({ init
         pages={quittancePrintPage ? [quittancePrintPage] : []}
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

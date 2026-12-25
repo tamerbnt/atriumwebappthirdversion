@@ -79,7 +79,9 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisScope,
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -819,7 +821,8 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
   const activeBranchInfo = activeOrder ? resolveRecordBranch(activeOrder, branchesById, currentBranch, language) : null;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <ScreenHeaderBar
         icon={<Factory size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={isAr ? 'الإنتاج' : isEn ? 'Production' : 'Production'}
@@ -848,7 +851,7 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
       />
 
       {canViewQcTab && (
-        <BeadTabs
+        <BeadTabs calm
           value={workspaceTab}
           onValueChange={(val) => setWorkspaceTab(val as 'orders' | 'qc')}
           onTransitionSettle={workspaceTransition.notifySettled}
@@ -876,43 +879,45 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
         {settledWorkspaceTab === 'qc' && canViewQcTab ? (
           <ManufacturingQcView embedded />
         ) : (
-          <div className="space-y-6">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
-      <ScreenKpiBanner
-        heading={isAr ? 'مؤشرات خطوط الإنتاج والورشة' : 'Indicateurs de Cadence & Encours Atelier'}
-        language={language}
-        primaryCard={{
-          label: isAr ? 'أوامر تصنيع قيد الإنجاز' : 'Ordres en Cours Atelier',
-          badgeText: isAr ? 'دفعات نشطة' : 'Production active',
-          count: activeInProduction,
-          tone: 'terracotta',
-          isActive: filterStatus === 'InProduction',
-          onToggle: () => setFilterStatus((prev) => (prev === 'InProduction' ? 'All' : 'InProduction')),
-        }}
-        secondaryCard={{
-          label: isAr ? 'أوامر مكتملة ومعتمدة' : 'Ordres Terminés',
-          badgeText: isAr ? 'جاهز للتسليم' : 'Lots finalisés',
-          count: completedCount,
-          tone: 'emerald',
-          isActive: filterStatus === 'Completed',
-          onToggle: () => setFilterStatus((prev) => (prev === 'Completed' ? 'All' : 'Completed')),
-        }}
-        darkCard={{
-          label: isAr ? 'قيمة الإنتاج الإجمالية (ISO 9001)' : 'Encours Valorisé & Traçabilité',
-          badgeCount: orders.length,
-          badgePrefix: '',
-          badgeSuffix: isAr ? 'أمر' : 'OF',
-          valueCount: Math.round(totalValueInWork),
-          valuePrefix: '',
-          valueSuffix: ` ${businessCurrency}`,
-          formatValue: (v) => formatMoney(v, businessCurrency),
-          caption: isAr ? 'تتبع الأرقام التسلسلية والدفعات 100%' : 'N° de lots et traçabilité amont/aval',
-        }}
-      />
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdownFromBanner
+          heading={isAr ? 'مؤشرات خطوط الإنتاج والورشة' : 'Indicateurs de Cadence & Encours Atelier'}
+          language={language}
+          primaryCard={{
+            label: isAr ? 'أوامر تصنيع قيد الإنجاز' : 'Ordres en Cours Atelier',
+            badgeText: isAr ? 'دفعات نشطة' : 'Production active',
+            count: activeInProduction,
+            tone: 'terracotta',
+            isActive: filterStatus === 'InProduction',
+            onToggle: () => setFilterStatus((prev) => (prev === 'InProduction' ? 'All' : 'InProduction')),
+          }}
+          secondaryCard={{
+            label: isAr ? 'أوامر مكتملة ومعتمدة' : 'Ordres Terminés',
+            badgeText: isAr ? 'جاهز للتسليم' : 'Lots finalisés',
+            count: completedCount,
+            tone: 'emerald',
+            isActive: filterStatus === 'Completed',
+            onToggle: () => setFilterStatus((prev) => (prev === 'Completed' ? 'All' : 'Completed')),
+          }}
+          darkCard={{
+            label: isAr ? 'قيمة الإنتاج الإجمالية (ISO 9001)' : 'Encours Valorisé & Traçabilité',
+            badgeCount: orders.length,
+            badgePrefix: '',
+            badgeSuffix: isAr ? 'أمر' : 'OF',
+            valueCount: Math.round(totalValueInWork),
+            valuePrefix: '',
+            valueSuffix: ` ${businessCurrency}`,
+            formatValue: (v) => formatMoney(v, businessCurrency),
+            caption: isAr ? 'تتبع الأرقام التسلسلية والدفعات 100%' : 'N° de lots et traçabilité amont/aval',
+          }}
+        />
+      </ScreenHeaderKpisPortal>
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
-          title={isAr ? 'دليل أوامر التصنيع' : 'Ordres de Fabrication'}
+          ariaLabel={isAr ? 'دليل أوامر التصنيع' : 'Ordres de Fabrication'}
           liveRegionText={`${sortedOrders.length} ${isAr ? 'أمر' : 'OF'}`}
           language={language}
           searchQuery={searchQuery}
@@ -1971,5 +1976,6 @@ export const ManufacturingOrdersView: React.FC<ManufacturingOrdersViewProps> = (
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };

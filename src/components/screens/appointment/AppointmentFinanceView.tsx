@@ -45,6 +45,7 @@ import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import {
   ScreenHeaderBar,
   ScreenKpiBanner,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -598,12 +599,44 @@ export const AppointmentFinanceView: React.FC<AppointmentFinanceViewProps> = Rea
   }
 
   return (
-    <div className="w-full space-y-6 animate-in fade-in duration-200 relative">
+    <div className="w-full flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       {!embedded ? (
         <ScreenHeaderBar
           icon={<DollarSign size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={L('Finance', 'Finances', 'المالية')}
-          primaryAction={
+          kpis={
+          <ScreenKpisDropdownFromBanner
+        heading={L('Commissions & Profit Split', 'Synthèse Financière & Commissions', 'ملخص العمولات والأرباح')}
+        language={language}
+        primaryCard={{
+          label: L('Settled Payouts', 'Commissions Réglées', 'العمولات المدفوعة'),
+          badgeText: `↗ ${stylistPayouts.filter((p) => p.status !== 'Voided').length} ${L('slips', 'bordereaux', 'كشوفات')} · ${defaultCommissionPercent}%`,
+          count: metrics.paidCount,
+          tone: 'emerald',
+          isActive: selectedStatusFilter === 'Paid',
+          onToggle: () => setSelectedStatusFilter((p) => (p === 'Paid' ? 'All' : 'Paid')),
+        }}
+        secondaryCard={{
+          label: L('Pending Approval', 'Bordereaux en Attente', 'قيد الانتظار والاعتماد'),
+          badgeText: L('pending', 'en attente', 'قيد الانتظار'),
+          count: metrics.pendingCount,
+          tone: 'terracotta',
+          isActive: selectedStatusFilter === 'Pending',
+          onToggle: () => setSelectedStatusFilter((p) => (p === 'Pending' ? 'All' : 'Pending')),
+        }}
+        darkCard={{
+          label: L('Stylist Commissions Pool', 'Cagnotte Commissions Stylistes', 'مجموع العمولات المستحقة'),
+          badgePrefix: 'Net Salon: ',
+          badgeCount: metrics.netSalonProfit,
+          badgeSuffix: ` ${businessCurrency}`,
+          valuePrefix: '',
+          valueCount: metrics.totalCommissionsDue,
+          formatValue: (n) => formatMoney(n, businessCurrency),
+          caption: `${L('Cash', 'Espèces', 'نقداً')} ${formatMoney(metrics.cash, businessCurrency)} · BaridiMob ${formatMoney(metrics.baridiMob, businessCurrency)} · CIB ${formatMoney(metrics.cib, businessCurrency)}`,
+        }}
+      />
+        }
+        primaryAction={
             !isReadOnlyAuditor && commissionsEnabled
               ? {
                   label: L('Approve Pending', 'Valider les Commissions', 'اعتماد العمولات'),
@@ -645,38 +678,8 @@ export const AppointmentFinanceView: React.FC<AppointmentFinanceViewProps> = Rea
         )
       )}
 
-      <ScreenKpiBanner
-        heading={L('Commissions & Profit Split', 'Synthèse Financière & Commissions', 'ملخص العمولات والأرباح')}
-        language={language}
-        primaryCard={{
-          label: L('Settled Payouts', 'Commissions Réglées', 'العمولات المدفوعة'),
-          badgeText: `↗ ${stylistPayouts.filter((p) => p.status !== 'Voided').length} ${L('slips', 'bordereaux', 'كشوفات')} · ${defaultCommissionPercent}%`,
-          count: metrics.paidCount,
-          tone: 'emerald',
-          isActive: selectedStatusFilter === 'Paid',
-          onToggle: () => setSelectedStatusFilter((p) => (p === 'Paid' ? 'All' : 'Paid')),
-        }}
-        secondaryCard={{
-          label: L('Pending Approval', 'Bordereaux en Attente', 'قيد الانتظار والاعتماد'),
-          badgeText: L('pending', 'en attente', 'قيد الانتظار'),
-          count: metrics.pendingCount,
-          tone: 'terracotta',
-          isActive: selectedStatusFilter === 'Pending',
-          onToggle: () => setSelectedStatusFilter((p) => (p === 'Pending' ? 'All' : 'Pending')),
-        }}
-        darkCard={{
-          label: L('Stylist Commissions Pool', 'Cagnotte Commissions Stylistes', 'مجموع العمولات المستحقة'),
-          badgePrefix: 'Net Salon: ',
-          badgeCount: metrics.netSalonProfit,
-          badgeSuffix: ` ${businessCurrency}`,
-          valuePrefix: '',
-          valueCount: metrics.totalCommissionsDue,
-          formatValue: (n) => formatMoney(n, businessCurrency),
-          caption: `${L('Cash', 'Espèces', 'نقداً')} ${formatMoney(metrics.cash, businessCurrency)} · BaridiMob ${formatMoney(metrics.baridiMob, businessCurrency)} · CIB ${formatMoney(metrics.cib, businessCurrency)}`,
-        }}
-      />
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <div
           data-testid="salon-finance-depth-strip"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"
@@ -730,7 +733,7 @@ export const AppointmentFinanceView: React.FC<AppointmentFinanceViewProps> = Rea
       </ScreenPod>
 
       {!commissionsEnabled ? (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <EmptyState
             icon={<DollarSign size={20} strokeWidth={1.8} aria-hidden="true" />}
             title={L('Stylist Commissions Module Disabled', 'Module Commissions désactivé', 'وحدة العمولات معطلة')}
@@ -742,9 +745,9 @@ export const AppointmentFinanceView: React.FC<AppointmentFinanceViewProps> = Rea
           />
         </ScreenPod>
       ) : (
-        <ScreenPod>
+        <ScreenPod variant="plain">
           <ScreenCollectionToolbar
-            title={L('Stylist Payout Slips', 'Bordereaux de Commissions', 'كشوفات عمولات المصففات')}
+            ariaLabel={L('Stylist Payout Slips', 'Bordereaux de Commissions', 'كشوفات عمولات المصففات')}
             liveRegionText={`${sortedPayouts.length} bordereaux`}
             language={language}
             searchQuery={searchQuery}
