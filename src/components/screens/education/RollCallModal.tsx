@@ -204,7 +204,7 @@ export const RollCallModal: React.FC<RollCallModalProps> = ({
         className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[90dvh] overflow-hidden"
       >
         {/* Header */}
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] bg-[var(--pod)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--pod)]">
           <h2 className="t-card font-semibold text-[var(--ink)]">
             {t('edu_roll_call_title')}
           </h2>
@@ -218,7 +218,7 @@ export const RollCallModal: React.FC<RollCallModalProps> = ({
         </div>
 
         {/* Filters & Tally */}
-        <div className="shrink-0 px-6 py-3 border-b border-[var(--atr-divider)] bg-[var(--card)] flex flex-wrap items-center justify-between gap-3 t-cap">
+        <div className="shrink-0 px-6 py-3 bg-[var(--card)] flex flex-wrap items-center justify-between gap-3 t-cap">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 min-w-[260px]">
             <LabelSelect
               field="Cohort"
@@ -340,7 +340,7 @@ export const RollCallModal: React.FC<RollCallModalProps> = ({
           </div>
 
           {/* Action Footer */}
-          <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] flex items-center justify-end gap-2.5 bg-[var(--atr-pop)]">
+          <div className="shrink-0 px-6 py-4 flex items-center justify-end gap-2.5 bg-[var(--atr-pop)]">
             <Button
               tone="soft"
               size={40}

@@ -140,7 +140,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 		>
 			{shipment && (
 				<div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col">
-					<div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0">
+					<div className="flex items-center justify-between px-6 py-4 shrink-0">
 						<div className="flex items-center gap-2.5">
 							<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-semibold"><KeyRound size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 							<div>
@@ -149,7 +149,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 								</h3>
 								<p className="t-cap text-[var(--muted)]">
 									{'AWB: '}
-									<span className="tabular-nums font-semibold text-[var(--brand-text)]">{shipment.trackingCode}</span>
+									<span className="tabular-nums font-semibold text-[var(--ink)]">{shipment.trackingCode}</span>
 								</p>
 							</div>
 						</div>
@@ -157,12 +157,12 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 					</div>
 
 					<form id="logistics-stopdesk-form" onSubmit={handleSubmit} className="min-h-0 flex-1 overflow-y-auto px-6 py-5 space-y-4">
-						<div data-sq="card" data-sq-border="none" className="p-4 bg-amber-50 dark:bg-amber-950/30 flex items-center justify-between">
+						<div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--chip)] flex items-center justify-between">
 							<div className="flex items-center gap-2">
 								<span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)] dark:text-[var(--warn-fg)]"><Package size={20} strokeWidth={1.8} aria-hidden="true" /></span>
 								<div>
-									<span className="t-small text-amber-700 dark:text-amber-300 font-medium block">{isAr ? 'موقع الطرد على الرف' : 'Emplacement Rayonnage'}</span>
-									<span className="t-card font-semibold tabular-nums text-amber-900 dark:text-amber-200">{shipment.stopDeskShelfCode || 'RACK-A-01'}</span>
+									<span className="t-small text-[var(--muted)] font-medium block">{isAr ? 'موقع الطرد على الرف' : 'Emplacement Rayonnage'}</span>
+									<span className="t-card font-semibold tabular-nums text-[var(--ink)]">{shipment.stopDeskShelfCode || 'RACK-A-01'}</span>
 								</div>
 							</div>
 							<div className="text-end">
@@ -174,7 +174,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 							</div>
 						</div>
 
-						<div className="pt-1 pb-3 border-b border-[var(--atr-divider)] space-y-0.5">
+						<div className="pt-1 pb-3 space-y-0.5">
 							<div className="t-label font-semibold text-[var(--ink)]">{shipment.recipientName}</div>
 							<div className="t-cap text-[var(--muted)]">
 								{shipment.recipientPhone}
@@ -206,7 +206,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 									<button
 										type="button"
 										onClick={() => setShowManagerUnlock((v) => !v)}
-										className="text-[var(--brand-text)] hover:underline font-medium cursor-pointer"
+										className="text-[var(--ink)] hover:underline font-medium cursor-pointer"
 									>
 										{isAr ? 'تفويض المشرف' : 'Autorisation Superviseur'}
 									</button>
@@ -235,8 +235,8 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 						</div>
 
 						{showManagerUnlock && (
-							<div data-sq="card" className="p-3 bg-amber-50/70 dark:bg-amber-950/20 border border-amber-300 dark:border-amber-800 space-y-2">
-								<div className="flex items-center gap-1.5 t-cap font-semibold text-amber-800 dark:text-amber-200">
+							<div data-sq="card" className="p-3 bg-[var(--chip)] space-y-2">
+								<div className="flex items-center gap-1.5 t-cap font-semibold text-[var(--ink)]">
 									<AlertCircle size={20} strokeWidth={1.8} aria-hidden="true" />
 									<span>{isAr ? 'فك القفل الاستثنائي بواسطة المشرف' : 'Déblocage Superviseur Stop-Desk'}</span>
 								</div>
@@ -258,7 +258,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 						)}
 					</form>
 
-					<div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
+					<div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
 						<div className="flex items-center gap-4">
 							<div>
 								<span className="t-cap text-[var(--muted)] block">COD + Timbre</span>
@@ -268,7 +268,7 @@ export const StopDeskHandoverModal: React.FC<StopDeskHandoverModalProps> = ({ is
 							</div>
 							<div>
 								<span className="t-cap text-[var(--muted)] block">{isAr ? 'إجمالي المقبوض' : 'Net à Encaisser'}</span>
-								<span className="t-label font-semibold tabular-nums text-[var(--brand-text)]">
+								<span className="t-label font-semibold tabular-nums text-[var(--ink)]">
 									{formatMoney(totalToCollect, businessCurrency)}
 								</span>
 							</div>

@@ -301,9 +301,9 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
         data-sq-border="solid"
         className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
-            <div data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold">
+            <div data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold">
               <Stethoscope size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <h3 className="font-semibold t-label text-[var(--ink)]">
@@ -350,7 +350,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
             />
 
             {cnasEnabled && selectedPatObj?.hasChifa100PercentAld && (
-              <div data-sq="ctl" data-sq-border="none" className="px-3 py-2 bg-purple-500/10 text-purple-700 dark:text-purple-300 t-cap font-semibold">
+              <div data-sq="ctl" data-sq-border="none" className="px-3 py-2 bg-[var(--chip)] text-[var(--ink)] t-cap font-semibold">
                 {language === 'ar'
                   ? `إعفاء 100% أمراض مزمنة ALD — حصة المريض ${formatMoney(0, businessCurrency)}`
                   : `Exonération Chifa 100% ALD — Ticket modérateur à ${formatMoney(0, businessCurrency)}`}
@@ -398,7 +398,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
               />
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-[var(--atr-divider)]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3">
               <span className="t-small font-semibold text-[var(--ink)]">
                 {language === 'ar' ? 'درجة الإلحاح / الفرز' : 'Priorité Triage'}
               </span>
@@ -427,7 +427,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
             />
           </div>
 
-          <div className="pt-4 border-t border-[var(--atr-divider)] grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <LabelInput
               field="fee"
               width="100%"
@@ -453,7 +453,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
             />
           </div>
 
-          <div className="pt-4 border-t border-[var(--atr-divider)]">
+          <div className="pt-4">
             <button
               type="button"
               aria-expanded={showClinicalVitals}
@@ -540,7 +540,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
           </div>
         </form>
 
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] space-y-3">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] space-y-3">
           <div className="flex items-center justify-between gap-4 t-cap tabular-nums">
             <div className="flex items-center gap-3 text-[var(--muted)]">
               <span>
@@ -548,7 +548,7 @@ export const MedicalConsultationModal: React.FC<MedicalConsultationModalProps> =
               </span>
               {cnasEnabled && cnasShare > 0 && (
                 <span>
-                  CNAS: <strong className="text-[var(--brand-text)]">{formatMoney(cnasShare, businessCurrency)}</strong>
+                  CNAS: <strong className="text-[var(--ink)]">{formatMoney(cnasShare, businessCurrency)}</strong>
                 </span>
               )}
             </div>

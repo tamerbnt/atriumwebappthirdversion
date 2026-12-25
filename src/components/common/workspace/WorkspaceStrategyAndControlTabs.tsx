@@ -369,7 +369,7 @@ export const WorkspaceTasksTab: React.FC<{
   }, [priorityFilter, kindFilter, dueFilter, businessFilter, bizMap, language]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={stxt(language, 'Cross-Branch Tasks & Execution', 'Exécution & Tâches Multi-Sites', 'المهام عبر الفروع')}
         language={language}
@@ -821,7 +821,7 @@ export const WorkspaceMarketingTab: React.FC<{
   }, [categoryFilter, leadStageFilter, language]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={stxt(language, 'Group Marketing & Lead Funnels', 'Marketing & Acquisition Groupe', 'التسويق واستقطاب العملاء')}
         language={language}
@@ -1274,7 +1274,7 @@ export const WorkspaceGoalsTab: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={stxt(language, 'Strategic OKRs & Targets', 'Objectifs Stratégiques & Cibles', 'الأهداف الاستراتيجية')}
         language={language}
@@ -1549,7 +1549,7 @@ export const WorkspaceGoalsTab: React.FC<{
                     'Note de suivi hebdo...',
                     'ملاحظة المتابعة الأسبوعية...'
                   )}
-                  className="flex-1 min-w-[200px] h-8 px-3 t-small bg-[var(--tile)] border border-[var(--line)] text-[var(--ink)]"
+                  className="flex-1 min-w-[200px] h-9 px-3 rounded-lg t-small bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--text-3)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ink)_24%,transparent)] transition-shadow"
                 />
                 <AtriumButton
                   size="xs"
@@ -1865,7 +1865,7 @@ export const WorkspaceAlertsTab: React.FC<{
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={stxt(language, 'Operational Signals & Exceptions', 'Signaux & Gestion des Alertes', 'التنبيهات والمخالفات')}
         language={language}
@@ -1898,7 +1898,7 @@ export const WorkspaceAlertsTab: React.FC<{
         title={stxt(language, 'Live Branch Exception Signals', 'Signaux d’anomalie en direct', 'تنبيهات الفروع الفورية')}
         icon={<BellRing size={20} strokeWidth={1.8} aria-hidden="true" />}
         badge={
-          <span className="h-[var(--badge-h,22px)] px-2 rounded-full t-small inline-flex items-center bg-[var(--warn-bg)] text-[var(--warn-fg)] tabular-nums">
+          <span className="t-small text-[var(--text-3)] tabular-nums">
             {liveAnomalies.length}
           </span>
         }
@@ -1959,7 +1959,7 @@ export const WorkspaceAlertsTab: React.FC<{
                       }}
                       className={`sq-elev-card p-[var(--card-pad,18px)] flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
                         isOpenItem
-                          ? 'bg-[var(--atr-hl)] ring-1 ring-[var(--pri)]'
+                          ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
                           : 'bg-[var(--card)] hover:bg-[var(--hover)]'
                       }`}
                     >
@@ -1968,8 +1968,8 @@ export const WorkspaceAlertsTab: React.FC<{
                           <span
                             className={`inline-flex items-center justify-center shrink-0 mt-0.5 ${
                               anom.severity === 'critical'
-                                ? 'text-[var(--danger-fg)]'
-                                : 'text-[var(--warn-fg)]'
+                                ? 'text-[var(--atr-danger)]'
+                                : 'text-[var(--text-2)]'
                             }`}
                           >
                             <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
@@ -1982,16 +1982,16 @@ export const WorkspaceAlertsTab: React.FC<{
                           </div>
                         </div>
                         <span
-                          className={`h-6 px-2.5 rounded-full t-small font-semibold uppercase shrink-0 inline-flex items-center ${
+                          className={`t-small font-medium shrink-0 tabular-nums ${
                             anom.severity === 'critical'
-                              ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
-                              : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                              ? 'text-[var(--atr-danger)]'
+                              : 'text-[var(--text-2)]'
                           }`}
                         >
                           {anom.metricValue}
                         </span>
                       </div>
-                      <div className="pt-2 border-t border-[var(--atr-divider)] flex items-center justify-end">
+                      <div className="pt-2 flex items-center justify-end">
                         <AtriumButton
                           size="xs"
                           variant="outline"
@@ -2034,7 +2034,7 @@ export const WorkspaceAlertsTab: React.FC<{
                       }}
                       className={`px-4 py-3 flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
                         isOpenItem
-                          ? 'bg-[var(--atr-hl)] ring-1 ring-[var(--pri)]'
+                          ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
                           : 'bg-[var(--card)] hover:bg-[var(--hover)]'
                       }`}
                     >
@@ -2042,8 +2042,8 @@ export const WorkspaceAlertsTab: React.FC<{
                         <span
                           className={`inline-flex items-center justify-center shrink-0 ${
                             anom.severity === 'critical'
-                              ? 'text-[var(--danger-fg)]'
-                              : 'text-[var(--warn-fg)]'
+                              ? 'text-[var(--atr-danger)]'
+                              : 'text-[var(--text-2)]'
                           }`}
                         >
                           <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
@@ -2580,7 +2580,7 @@ export const WorkspaceReportsTab: React.FC<{
   ]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <DashboardPod
         title={stxt(
           language,
@@ -2976,7 +2976,7 @@ export const WorkspaceReportsTab: React.FC<{
                       data-sq="ctl-sm"
                       value={draft}
                       onChange={(e) => setTargetDrafts((p) => ({ ...p, [def.kpiCode]: e.target.value }))}
-                      className="w-36 h-8 px-2.5 t-small bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] tabular-nums"
+                      className="w-36 h-9 px-3 rounded-lg t-small bg-[var(--hover)] text-[var(--ink)] tabular-nums focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ink)_24%,transparent)] transition-shadow"
                     />
                     <AtriumButton
                       size="xs"
@@ -3311,7 +3311,7 @@ export const WorkspaceControlTab: React.FC<{
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-[var(--card-gap,12px)]">
         {/* Regional Manager Branch RBAC Pod */}
         <DashboardPod
@@ -3347,7 +3347,7 @@ export const WorkspaceControlTab: React.FC<{
                     </button>
                     <span
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-semibold leading-[16px] text-center flex items-center justify-center bg-[var(--pri)] text-[var(--on-pri)] tabular-nums"
+                      className="pointer-events-none absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full text-[10px] font-semibold leading-[16px] text-center flex items-center justify-center bg-[var(--ink)] text-[var(--card)] tabular-nums"
                     >
                       {archivedCount}
                     </span>
@@ -3393,7 +3393,7 @@ export const WorkspaceControlTab: React.FC<{
               </AtriumButton>
             </div>
 
-            <div className="pt-2 border-t border-[var(--atr-divider)]">
+            <div className="pt-3">
               {activeAssignments.length === 0 ? (
                 <EmptyState
                   variant="compact"
@@ -3443,8 +3443,8 @@ export const WorkspaceControlTab: React.FC<{
                           }}
                           className={`px-3.5 py-2.5 flex items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
                             isOpenItem
-                              ? 'bg-[var(--atr-hl)] ring-1 ring-[var(--pri)]'
-                              : 'bg-[var(--tile)] hover:bg-[var(--hover)]'
+                              ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+                              : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
                           }`}
                         >
                           <div className="min-w-0">
@@ -3481,7 +3481,7 @@ export const WorkspaceControlTab: React.FC<{
           title={stxt(language, 'Pending Owner Approvals', 'Approbations en attente', 'الموافقات المعلقة')}
           icon={<CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
           badge={
-            <span className="h-[var(--badge-h,22px)] px-2 rounded-full t-small inline-flex items-center bg-[var(--warn-bg)] text-[var(--warn-fg)] tabular-nums">
+            <span className="t-small text-[var(--text-3)] tabular-nums">
               {pendingApprovals.length}
             </span>
           }
@@ -3551,8 +3551,8 @@ export const WorkspaceControlTab: React.FC<{
                         }}
                         className={`px-3.5 py-3 flex flex-wrap items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
                           isOpenItem
-                            ? 'bg-[var(--atr-hl)] ring-1 ring-[var(--pri)]'
-                            : 'bg-[var(--tile)] hover:bg-[var(--hover)]'
+                            ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+                            : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -3661,7 +3661,7 @@ export const WorkspaceControlTab: React.FC<{
             rows={2}
           />
           {workspaceBranchVisits.length > 0 && (
-            <div className="pt-3 border-t border-[var(--atr-divider)]">
+            <div className="pt-4">
               <TabTransitionPanel
                 isSwitching={visitsTransition.isSwitching}
                 revealKey={visitsTransition.revealKey}
@@ -3697,8 +3697,8 @@ export const WorkspaceControlTab: React.FC<{
                         }}
                         className={`px-3.5 py-2.5 flex items-center justify-between gap-2.5 t-small cursor-pointer transition-colors ${
                           isOpenItem
-                            ? 'bg-[var(--atr-hl)] ring-1 ring-[var(--pri)]'
-                            : 'bg-[var(--tile)] hover:bg-[var(--hover)]'
+                            ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
+                            : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
                         }`}
                       >
                         <div className="min-w-0">
@@ -3708,7 +3708,11 @@ export const WorkspaceControlTab: React.FC<{
                           <div className="t-cap text-[var(--muted)] line-clamp-2">{v.summary}</div>
                         </div>
                         {v.auditScore != null && (
-                          <span className="h-6 px-2.5 rounded-full t-small font-bold tabular-nums inline-flex items-center bg-[var(--ok-bg)] text-[var(--ok-fg)] shrink-0">
+                          <span
+                            className={`t-small font-semibold tabular-nums shrink-0 ${
+                              v.auditScore >= 75 ? 'text-[var(--ok-fg)]' : 'text-[var(--text-2)]'
+                            }`}
+                          >
                             {v.auditScore}/100
                           </span>
                         )}

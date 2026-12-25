@@ -180,12 +180,12 @@ export const ContractorProjectModal: React.FC<ContractorProjectModalProps> = ({
         dir={isAr ? 'rtl' : 'ltr'}
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full flex flex-col max-h-[90dvh] overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 bg-orange-50 dark:bg-orange-950/40 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0"
+              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
             >
               <HardHat size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -245,8 +245,8 @@ export const ContractorProjectModal: React.FC<ContractorProjectModalProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
-              <div className="t-small font-semibold text-[var(--brand-text)]">
+            <div className="pt-4 space-y-3">
+              <div className="t-small font-semibold text-[var(--ink)]">
                 {isAr ? 'الصفقة والآجال التعاقدية' : 'Marché & Délais Contractuels'}
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 tabular-nums">
@@ -307,7 +307,7 @@ export const ContractorProjectModal: React.FC<ContractorProjectModalProps> = ({
               <FiscalDateWarningBanner dateIso={startDate} compact />
             </div>
 
-            <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+            <div className="pt-4 space-y-3">
               <button
                 type="button"
                 aria-expanded={showExecutionDetails}
@@ -386,7 +386,7 @@ export const ContractorProjectModal: React.FC<ContractorProjectModalProps> = ({
             </div>
           </div>
 
-          <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)]">
+          <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
             <Button type="button" tone="soft" size={40} onClick={onClose}>
               {isAr ? 'إلغاء' : 'Annuler'}
             </Button>

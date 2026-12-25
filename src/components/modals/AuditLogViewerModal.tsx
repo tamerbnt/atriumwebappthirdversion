@@ -109,7 +109,7 @@ export const AuditLogViewerModal: React.FC<AuditLogViewerModalProps> = ({ isOpen
     <Modal isOpen={isOpen} onClose={onClose} title={title} maxWidth="xl">
       <div dir={isAr ? 'rtl' : 'ltr'} className="flex flex-col gap-[var(--s4,16px)]">
         {/* Filter controls */}
-        <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px_auto] gap-[var(--s3,12px)] items-end pb-[var(--s3,12px)] border-b border-[var(--atr-line)]">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_200px_auto] gap-[var(--s3,12px)] items-end pb-[var(--s3,12px)]">
           <LabelInput
             label={isAr ? 'الجدول' : isFr ? 'Table' : 'Table'}
             value={tableFilter}
@@ -223,7 +223,7 @@ export const AuditLogViewerModal: React.FC<AuditLogViewerModalProps> = ({ isOpen
           <div
             data-sq="table"
             style={{ '--sq-stroke': 'var(--atr-line)' } as React.CSSProperties}
-            className="divide-y divide-[var(--atr-line)] bg-[var(--atr-card)]"
+            className="space-y-1 bg-[var(--atr-card)]"
           >
             {logs.map((entry) => {
               const isExpanded = expandedId === entry.id;
@@ -244,7 +244,7 @@ export const AuditLogViewerModal: React.FC<AuditLogViewerModalProps> = ({ isOpen
                         {entry.tableName}
                       </span>
                       <span aria-hidden="true" className="text-[var(--atr-ink-4)]">·</span>
-                      <span className="t-small font-semibold text-[var(--atr-acc-text)] shrink-0">
+                      <span className="t-small font-semibold text-[var(--ink)] shrink-0">
                         {entry.action}
                       </span>
                       {entry.recordId && (
@@ -262,7 +262,7 @@ export const AuditLogViewerModal: React.FC<AuditLogViewerModalProps> = ({ isOpen
                   </button>
 
                   {isExpanded && (
-                    <div className="px-[var(--s4,16px)] py-[var(--s3,12px)] bg-[var(--atr-soft)] border-t border-[var(--atr-line)] grid grid-cols-1 md:grid-cols-2 gap-[var(--s3,12px)]">
+                    <div className="px-[var(--s4,16px)] py-[var(--s3,12px)] bg-[var(--atr-soft)] grid grid-cols-1 md:grid-cols-2 gap-[var(--s3,12px)]">
                       <div className="flex flex-col gap-[var(--s1,4px)]">
                         <div className="t-small text-[var(--atr-ink-3)]">
                           {isAr ? 'البيانات السابقة' : isFr ? 'Avant (old_data)' : 'Before (old_data)'}

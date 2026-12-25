@@ -126,8 +126,8 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
       }
       maxWidth="md"
     >
-      <form dir={language === 'ar' ? 'rtl' : 'ltr'} onSubmit={handleSubmit} className="flex flex-col gap-[var(--s4)]">
-        <div className="space-y-[var(--s3)]">
+      <form dir={language === 'ar' ? 'rtl' : 'ltr'} onSubmit={handleSubmit} className="flex flex-col gap-6">
+        <div className="space-y-4">
           <LabelInput
             field="Prospect Name"
             label={`${t('modal_name', language)} *`}
@@ -139,7 +139,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
             required
           />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <LabelInput
               field="Phone Number"
               label={`${t('modal_phone', language)} *`}
@@ -165,7 +165,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
           </div>
         </div>
 
-        <div className="pt-[var(--s3)] border-t border-[var(--atr-divider)] grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3)]">
+        <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
           <LabelSelect
             field="InterestedPlan"
             label={`${terminology.plan}`}
@@ -206,7 +206,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
           />
         </div>
 
-        <div className="pt-[var(--s3)] border-t border-[var(--atr-divider)]">
+        <div className="pt-2">
           <button
             type="button"
             aria-expanded={showNotes}
@@ -214,7 +214,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
             className="w-full flex items-center justify-between gap-[var(--s3)] text-start py-[var(--s1)] cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="t-small font-semibold text-[var(--ink)] group-hover:text-[var(--brand-text)] transition-colors">
+              <div className="t-small font-semibold text-[var(--ink)] transition-colors">
                 {t('modal_notes', language)}
               </div>
               {!showNotes && (
@@ -230,7 +230,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
           </button>
 
           {showNotes && (
-            <div className="pt-[var(--s2)]">
+            <div className="pt-3">
               <LabelTextarea
                 field="Notes"
                 label={t('modal_notes', language)}
@@ -249,7 +249,7 @@ export const LeadModal: React.FC<LeadModalProps> = ({ isOpen, onClose, leadToEdi
           )}
         </div>
 
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex justify-end gap-[var(--s3)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,28px)] px-[var(--modal-pad,28px)] py-5 -mb-[var(--modal-pad,28px)] bg-[var(--atr-pop)] flex justify-end gap-3">
           <Button
             type="button"
             tone="soft"

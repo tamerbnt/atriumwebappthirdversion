@@ -604,12 +604,12 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               <span
                 className={`h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] inline-flex items-center t-small rounded-full ${
                   status === 'InChair'
-                    ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/70 dark:text-amber-300'
+                    ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
                     : status === 'Completed'
                     ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300'
                     : status === 'Cancelled' || status === 'NoShow'
                     ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/70 dark:text-rose-300'
-                    : 'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-300'
+                    : 'bg-[var(--chip)] text-[var(--ink)]'
                 }`}
               >
                 {status === 'InChair' ? `• ${t('dash_salon_in_chair', language)}` : localizeStatus(status, language)}
@@ -691,9 +691,9 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
         {isEditing && confirmingCancelForfeit && appointment && (
           <div
             data-sq="card"
-            className="p-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-300/60 dark:border-amber-700/50 space-y-3"
+            className="p-4 bg-[var(--chip)] rounded-[var(--r-card,12px)] space-y-3"
           >
-            <div className="flex items-start gap-2.5 text-amber-900 dark:text-amber-200">
+            <div className="flex items-start gap-2.5 text-[var(--ink)]">
               <AlertTriangle size={18} strokeWidth={2} className="shrink-0 mt-0.5" />
               <div className="space-y-1 t-small">
                 <p className="font-semibold">
@@ -808,8 +808,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               ) : (
                 <div
                   data-sq="card"
-                  style={{ '--sq-stroke': 'rgba(251,191,36,0.35)' } as React.CSSProperties}
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3,12px)] p-[var(--s3,12px)] bg-amber-50/50 dark:bg-amber-950/20"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 rounded-[var(--r-card,12px)] bg-[var(--chip)]"
                 >
                   <LabelInput
                     field="Walk-in Client Name"
@@ -1033,7 +1032,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               role="alert"
               data-testid="apt-allergy-alert"
               data-atr-advisory={allergyOverrideConfirmed ? 'true' : undefined}
-              className="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200 space-y-2"
+              className="p-4 rounded-xl bg-[var(--chip)] text-[var(--ink)] space-y-2"
             >
               <div className="flex items-center gap-2 t-small font-semibold">
                 <ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -1047,7 +1046,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
                   type="checkbox"
                   checked={allergyOverrideConfirmed}
                   onChange={(e) => setAllergyOverrideConfirmed(e.target.checked)}
-                  className="rounded accent-[var(--pri)]"
+                  className="rounded accent-[var(--ink)]"
                 />
                 <span>
                   {isEn
@@ -1060,7 +1059,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
 
           {/* Consent Warning when service requires consent */}
           {activeService?.requiresConsent && !hasConsentSigned && (
-            <div className="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-800 dark:text-indigo-200 t-small flex items-center gap-2">
+            <div className="p-3 rounded-xl bg-[var(--chip)] text-[var(--ink)] t-small flex items-center gap-2">
               <FileCheck2 size={20} strokeWidth={1.8} aria-hidden="true" />
               <span>
                 {isEn
@@ -1106,7 +1105,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
           </div>
 
           {/* Collapsible Channel, Deposit, Policy & Notes */}
-          <div className="border-t border-[var(--atr-divider)] pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
+          <div className=" pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
             <button
               type="button"
               data-sq="ctl"
@@ -1117,7 +1116,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
               className="w-full flex items-center justify-between gap-[var(--s3,12px)] p-[var(--s3,12px)] bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-[var(--s2,8px)] min-w-0">
-                <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--brand-text)] shrink-0" />
+                <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="t-small font-semibold text-[var(--ink)]">
                     {isAr ? 'القناة، العربون، سياسة الإلغاء والملاحظات' : isEn ? 'Deposit, Channel, Cutoff & Notes' : 'Acompte, Canal, Délai & Notes'}
@@ -1210,7 +1209,7 @@ export const AppointmentModal: React.FC<AppointmentModalProps> = ({
           </div>
 
           {/* Online Link & WhatsApp Quick Share + Pinned Submit */}
-          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)] border-t border-[var(--atr-divider)]">
+          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)]">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"

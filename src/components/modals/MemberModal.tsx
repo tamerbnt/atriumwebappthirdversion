@@ -616,7 +616,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
         className="relative w-full max-h-[90dvh] overflow-hidden flex flex-col bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)]"
       >
         {/* Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between gap-[var(--s4)] p-[var(--modal-pad,24px)] pb-[var(--s4)] border-b border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex items-center justify-between gap-[var(--s4)] p-[var(--modal-pad,24px)] pb-[var(--s4)] bg-[var(--atr-pop)]">
           <h3
             id="member-modal-title"
             className="t-dialog text-[var(--text-1)] truncate"
@@ -648,7 +648,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
           <div className="min-h-0 flex-1 overflow-y-auto p-[var(--modal-pad,24px)] flex flex-col gap-[var(--s5)]">
             {/* Section 1: Core Identification & Contact */}
             <div className="flex flex-col gap-[var(--s3)]">
-              <h4 className="t-small font-semibold text-[var(--brand-text)]">
+              <h4 className="t-small font-semibold text-[var(--ink)]">
                 {t('member_section_personal', language)}
               </h4>
 
@@ -720,7 +720,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                       formDirtyRef.current = true;
                       setConsentContact(e.target.checked);
                     }}
-                    className="w-4 h-4 accent-[var(--pri)] shrink-0"
+                    className="w-4 h-4 accent-[var(--ink)] shrink-0"
                   />
                   <span>
                     {language === 'ar'
@@ -735,8 +735,8 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
 
             {/* Section 2: Salon Morpho-Diagnostic OR Gym Membership Plan */}
             {isAppointmentCategory ? (
-              <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)] border-t border-[var(--atr-divider)]">
-                <h4 className="t-small font-semibold text-[var(--brand-text)]">
+              <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)]">
+                <h4 className="t-small font-semibold text-[var(--ink)]">
                   {language === 'ar'
                     ? 'الملف الجمالي والتفضيلات'
                     : language === 'en'
@@ -886,8 +886,8 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                 </div>
               </div>
             ) : (
-            <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)] border-t border-[var(--atr-divider)]">
-              <h4 className="t-small font-semibold text-[var(--brand-text)]">
+            <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)]">
+              <h4 className="t-small font-semibold text-[var(--ink)]">
                 {t('member_section_membership', language)}
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3)]">
@@ -987,7 +987,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                         : computedExpirationDate}
                     </span>
                   </div>
-                  <span className="font-semibold tabular-nums text-[var(--brand-text)]">
+                  <span className="font-semibold tabular-nums text-[var(--ink)]">
                     {formatMoney(selectedPlanPriceDzd, currency)}
                   </span>
                 </div>
@@ -1000,7 +1000,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                       type="checkbox"
                       checked={manualScheduleOverride}
                       onChange={(e) => setManualScheduleOverride(e.target.checked)}
-                      className="w-3.5 h-3.5 accent-[var(--pri)]"
+                      className="w-3.5 h-3.5 accent-[var(--ink)]"
                     />
                     <span>
                       {language === 'ar'
@@ -1100,7 +1100,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
 
             {/* Section 3: Collapsible Demographics, NFC Badge, Emergency & Notes */}
             {!allSecondaryFieldsHidden && (
-            <div className="flex flex-col gap-[var(--s4)] pt-[var(--s4)] border-t border-[var(--atr-divider)]">
+            <div className="flex flex-col gap-[var(--s4)] pt-[var(--s4)]">
               <button
                 type="button"
                 data-sq="ctl"
@@ -1111,7 +1111,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                 className="w-full flex items-center justify-between gap-[var(--s3)] p-[var(--s3)] bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-[var(--s3)] min-w-0">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                     <Shield size={16} strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="flex flex-col gap-0.5 min-w-0">
@@ -1227,7 +1227,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
                   )}
 
                   {!isFieldHidden('emergencyContact') && (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3)] pt-[var(--s3)] border-t border-[var(--atr-divider)]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s3)] pt-[var(--s3)]">
                     <LabelInput
                       field="EmergencyContact"
                       label={t('member_field_emergency_contact', language)}
@@ -1285,7 +1285,7 @@ export const MemberModal: React.FC<MemberModalProps> = React.memo(({
           </div>
 
           {/* Pinned Footer Actions */}
-          <div className="shrink-0 flex items-center justify-end gap-[var(--s3)] px-[var(--modal-pad,24px)] py-[var(--s4)] border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+          <div className="shrink-0 flex items-center justify-end gap-[var(--s3)] px-[var(--modal-pad,24px)] py-[var(--s4)] bg-[var(--atr-pop)]">
             <Button
               type="button"
               tone="soft"

@@ -530,7 +530,7 @@ export const TenantLifecycleModal: React.FC = () => {
   };
 
   const renderCredentialVerificationSection = (entityKind: 'business' | 'branch') => (
-    <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-3">
+    <div className="pt-[var(--s3,12px)] flex flex-col gap-3">
       <p className="text-xs text-[var(--muted)]">
         {entityKind === 'business'
           ? txt(
@@ -562,7 +562,7 @@ export const TenantLifecycleModal: React.FC = () => {
           required
           disabled={isSubmitting}
           prefix={
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
               <Mail size={16} strokeWidth={1.8} aria-hidden="true" />
             </span>
           }
@@ -583,7 +583,7 @@ export const TenantLifecycleModal: React.FC = () => {
           required
           disabled={isSubmitting}
           prefix={
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
               <Lock size={16} strokeWidth={1.8} aria-hidden="true" />
             </span>
           }
@@ -635,7 +635,7 @@ export const TenantLifecycleModal: React.FC = () => {
             </span>
           </div>
 
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+          <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
             <button
               type="button"
               onClick={() => setShowAdvancedTenantFields((v) => !v)}
@@ -710,7 +710,7 @@ export const TenantLifecycleModal: React.FC = () => {
             </p>
           )}
 
-          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-2.5">
+          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2.5">
             <AtriumButton variant="outline" disabled={isSubmitting} onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
             </AtriumButton>
@@ -754,7 +754,7 @@ export const TenantLifecycleModal: React.FC = () => {
             />
           </div>
           {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
-          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-2">
+          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
             <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
             </AtriumButton>
@@ -812,7 +812,7 @@ export const TenantLifecycleModal: React.FC = () => {
             />
           </div>
 
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+          <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
             <button
               type="button"
               onClick={() => setShowAdvancedTenantFields((v) => !v)}
@@ -886,7 +886,7 @@ export const TenantLifecycleModal: React.FC = () => {
             </p>
           )}
 
-          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-2.5">
+          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2.5">
             <AtriumButton variant="outline" disabled={isSubmitting} onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
             </AtriumButton>
@@ -956,7 +956,7 @@ export const TenantLifecycleModal: React.FC = () => {
             </div>
           )}
           {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
-          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-2.5">
+          <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2.5">
             <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
               {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
             </AtriumButton>
@@ -1046,7 +1046,7 @@ export const TenantLifecycleModal: React.FC = () => {
 
               {formError && <p role="alert" className="text-xs text-[var(--atr-danger)]">{formError}</p>}
 
-              <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex flex-wrap items-center justify-end gap-2.5">
+              <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-end gap-2.5">
                 <AtriumButton variant="outline" onClick={closeTenantLifecycleModal}>
                   {txt(language, 'Cancel', 'Annuler', 'إلغاء')}
                 </AtriumButton>

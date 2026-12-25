@@ -728,7 +728,7 @@ export const FeatureBlueprintModal: React.FC<FeatureBlueprintModalProps> = ({
         />
 
         {/* Modal Header */}
-        <div className="relative z-10 px-[var(--modal-pad,24px)] pt-[var(--modal-pad,24px)] pb-[var(--s4,16px)] border-b border-[var(--hero-line)] flex items-center justify-between gap-[var(--s4,16px)] shrink-0">
+        <div className="relative z-10 px-[var(--modal-pad,24px)] pt-[var(--modal-pad,24px)] pb-[var(--s4,16px)] flex items-center justify-between gap-[var(--s4,16px)] shrink-0">
           <h2 className="t-dialog font-medium text-[var(--hero-t)] truncate min-w-0">
             {data.title[language] || data.title.en}
           </h2>
@@ -758,7 +758,7 @@ export const FeatureBlueprintModal: React.FC<FeatureBlueprintModalProps> = ({
                   <div
                     data-sq="check"
                     data-sq-border="none"
-                    className="w-[var(--s6,24px)] h-[var(--s6,24px)] bg-[var(--atr-hl)] flex items-center justify-center text-[var(--logo)] t-small shrink-0 tabular-nums"
+                    className="w-[var(--s6,24px)] h-[var(--s6,24px)] bg-[var(--chip)] flex items-center justify-center text-[var(--logo)] t-small shrink-0 tabular-nums"
                   >
                     {idx + 1}
                   </div>
@@ -789,7 +789,7 @@ export const FeatureBlueprintModal: React.FC<FeatureBlueprintModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="relative z-10 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-t border-[var(--hero-line)] flex items-center justify-end gap-[var(--s3,12px)] bg-black/20 shrink-0">
+        <div className="relative z-10 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] flex items-center justify-end gap-[var(--s3,12px)] bg-black/20 shrink-0">
           <AtriumButton
             type="button"
             variant="secondary"

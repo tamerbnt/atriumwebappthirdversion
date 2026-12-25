@@ -202,12 +202,12 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
         className="relative w-full max-h-[90dvh] rounded-[var(--r-panel,28px)] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-css-pop)] text-[var(--ink)] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
             <div
               data-sq="tile"
               data-sq-border="solid"
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--atr-hl)] [--sq-stroke:var(--sq-css-ctl)] flex items-center justify-center text-[var(--brand-text)] shrink-0"
+              className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--chip)] [--sq-stroke:var(--sq-css-ctl)] flex items-center justify-center text-[var(--ink)] shrink-0"
             >
               <GitBranch size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -331,7 +331,7 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
                     onKeyDown={(e) => handleRadioKeyDown(e, idx)}
                     className={`w-full text-start p-[var(--s3,12px)] rounded-[var(--r-card,16px)] flex items-center gap-[var(--s3,12px)] transition-colors cursor-pointer disabled:opacity-50 ${
                       isSelected
-                        ? 'bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]'
+                        ? 'bg-[var(--chip)] [--sq-stroke:var(--pri)]'
                         : 'bg-[var(--card)] hover:bg-[var(--hover)] [--sq-stroke:var(--sq-css-card)]'
                     }`}
                   >
@@ -347,7 +347,7 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
                           {space.branchName}
                         </span>
                         {space.isMainBranch && (
-                          <span className="t-cap font-medium text-[var(--brand-text)] shrink-0">
+                          <span className="t-cap font-medium text-[var(--ink)] shrink-0">
                             {mtxt(language, 'Main', 'Principal', 'رئيسي')}
                           </span>
                         )}
@@ -383,7 +383,7 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
                     <div
                       className={`w-6 h-6 rounded-full shrink-0 flex items-center justify-center transition-colors border ${
                         isSelected
-                          ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+                          ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
                           : 'border-[var(--atr-divider)] bg-transparent text-transparent'
                       }`}
                       aria-hidden="true"
@@ -398,7 +398,7 @@ export const LoginSpaceSelectorModal: React.FC<LoginSpaceSelectorModalProps> = (
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s3,12px)] border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s2,8px)]">
+        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s3,12px)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s2,8px)]">
           <AtriumButton
             type="button"
             variant="secondary"

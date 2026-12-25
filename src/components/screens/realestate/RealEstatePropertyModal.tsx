@@ -248,10 +248,10 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
       ariaLabel={propertyToEdit ? 'Modifier le Bien & Passeport Foncier' : 'Nouveau Bien Immobilier & Passeport Cadastral'}
     >
       <div dir={language === 'ar' ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full max-h-[92dvh] overflow-hidden flex flex-col [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)]">
-        <div className="shrink-0 px-6 md:px-8 pt-6 pb-3 border-b border-[var(--atr-divider)] flex flex-col gap-3">
+        <div className="shrink-0 px-6 md:px-8 pt-6 pb-3 flex flex-col gap-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></div>
+              <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></div>
               <h3 className="font-semibold t-pod text-[var(--ink)]">
                 {propertyToEdit ? 'Modifier le Bien & Passeport Foncier' : 'Nouveau Bien Immobilier & Passeport Cadastral'}
               </h3>
@@ -323,8 +323,8 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
                 <LabelInput label="Adresse Exacte" value={address} onChange={setAddress} placeholder="Ex: Résidence Les Pins, Djenane El Malik" />
                 <LabelInput label="Commune, Wilaya" value={cityWilaya} onChange={setCityWilaya} placeholder="Ex: Hydra, Alger" />
               </div>
-              <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] space-y-3">
-                <div className="t-cap uppercase tracking-wide font-semibold text-[var(--brand-text)]">Coordonnées Propriétaire Mandant</div>
+              <div className="pt-[var(--s3,12px)] space-y-3">
+                <div className="t-cap uppercase tracking-wide font-semibold text-[var(--ink)]">Coordonnées Propriétaire Mandant</div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                   <LabelInput label="Nom du Propriétaire" value={ownerName} onChange={setOwnerName} />
                   <LabelInput label="Téléphone" value={ownerPhone} onChange={setOwnerPhone} />
@@ -336,12 +336,12 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
 
           {displayTab === 'cadastre' && (
             <>
-              <div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--atr-hl)] flex items-center justify-between">
+              <div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--chip)] flex items-center justify-between">
                 <div>
                   <div className="t-cap text-[var(--atr-ink-2)]">Niveau de Sécurité Juridique</div>
                   <div className="t-label font-semibold text-[var(--ink)] flex items-center gap-2">
                     <span>{titleStrength.labelFr}</span>
-                    <span className="t-cap tabular-nums text-[var(--brand-text)]">({titleStrength.score}/100)</span>
+                    <span className="t-cap tabular-nums text-[var(--ink)]">({titleStrength.score}/100)</span>
                   </div>
                 </div>
                 <div className="text-end">
@@ -377,7 +377,7 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
                   </div>
                 </div>
               </div>
-              <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-3">
+              <div className="pt-[var(--s3,12px)] flex flex-col gap-3">
                 <button
                   type="button"
                   aria-expanded={showCadastreRefs}
@@ -385,7 +385,7 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
                   className="flex items-center justify-between gap-2 w-full text-start cursor-pointer group"
                 >
                   <div className="flex flex-col min-w-0">
-                    <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--brand-text)] transition-colors">
+                    <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--ink)] transition-colors">
                       Références Livret Foncier & Cadastre
                     </span>
                     {!showCadastreRefs && (
@@ -420,8 +420,8 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
                 )}
               </div>
               {isIndivision && (
-                <div data-sq="card" data-sq-border="none" className="p-3 bg-amber-50 dark:bg-amber-950/30 space-y-2">
-                  <div className="t-small font-semibold text-amber-800 dark:text-amber-300">Spécificités Indivision & Héritage</div>
+                <div data-sq="card" data-sq-border="none" className="p-3 bg-[var(--chip)] space-y-2">
+                  <div className="t-small font-semibold text-[var(--ink)]">Spécificités Indivision & Héritage</div>
                   <LabelInput label="Numéro d'Enregistrement de la Fridha Notariée" value={fridhaNumber} onChange={setFridhaNumber} placeholder="Ex: FRIDHA-NOT-2025-0819" />
                 </div>
               )}
@@ -440,14 +440,14 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
 
           {displayTab === 'media' && (
             <>
-              <div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--atr-hl)] flex items-center justify-between">
+              <div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--chip)] flex items-center justify-between">
                 <div>
                   <div className="t-cap text-[var(--atr-ink-2)]">Score Diffusion Portails (Ouedkniss / Lkeria / Mubawab)</div>
                   <div className="t-label font-semibold text-[var(--ink)]">
                     {portalPreview.ready ? 'Prêt pour diffusion multi-portails' : `Champs manquants: ${portalPreview.missingFields.join(', ')}`}
                   </div>
                 </div>
-                <span className="t-pod font-semibold tabular-nums text-[var(--brand-text)]">
+                <span className="t-pod font-semibold tabular-nums text-[var(--ink)]">
                   {portalPreview.score}%
                 </span>
               </div>
@@ -476,7 +476,7 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
                           <button
                             type="button"
                             onClick={() => setFeaturedPhotoUrl(url)}
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--r-check,6px)] cursor-pointer ${featuredPhotoUrl === url ? 'bg-[var(--pri)]/15 text-[var(--brand-text)] font-semibold' : 'text-[var(--muted)]'}`}
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[var(--r-check,6px)] cursor-pointer ${featuredPhotoUrl === url ? 'bg-[var(--pri)]/15 text-[var(--ink)] font-semibold' : 'text-[var(--muted)]'}`}
                           >
                             <Star size={16} strokeWidth={2} aria-hidden="true" />
                             <span>{featuredPhotoUrl === url ? 'Principale' : 'Définir'}</span>
@@ -535,9 +535,9 @@ export const RealEstatePropertyModal: React.FC<RealEstatePropertyModalProps> = (
           </TabTransitionPanel>
         </form>
 
-        <div className="shrink-0 px-6 md:px-8 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-between gap-3">
+        <div className="shrink-0 px-6 md:px-8 py-4 bg-[var(--atr-pop)] flex items-center justify-between gap-3">
           {activeTab === 'general' ? (
-            <button type="button" onClick={() => setActiveTab('cadastre')} className="t-small text-[var(--brand-text)] font-semibold hover:underline cursor-pointer">Passer au Passeport Foncier →</button>
+            <button type="button" onClick={() => setActiveTab('cadastre')} className="t-small text-[var(--ink)] font-semibold hover:underline cursor-pointer">Passer au Passeport Foncier →</button>
           ) : (
             <button type="button" onClick={() => setActiveTab('general')} className="t-small text-[var(--atr-ink-2)] font-semibold hover:underline cursor-pointer">← Retour au Descriptif</button>
           )}

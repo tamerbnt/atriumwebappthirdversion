@@ -679,13 +679,13 @@ export const CommercialDocComposerModal: React.FC<CommercialDocComposerModalProp
 			ariaLabel={isEditDisplay ? t("trading_composer_edit_title") : t("trading_composer_title")}
 		>
 			<div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
-<div className="flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] bg-[var(--panel)] shrink-0">
+<div className="flex items-center justify-between px-6 py-4 bg-[var(--panel)] shrink-0">
 <div className="flex items-center gap-3">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/10 text-[var(--brand-text)] flex items-center justify-center font-semibold"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></div>
+<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/10 text-[var(--ink)] flex items-center justify-center font-semibold"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <div>
 <div className="flex items-center gap-2">
 <h2 className="t-pod font-semibold text-[var(--ink)]">{isEditDisplay ? t("trading_composer_edit_title") : t("trading_composer_title")}</h2>
-<span className="px-2 py-1 rounded-[var(--r-check,6px)] t-small tabular-nums font-medium bg-[var(--pri)]/15 text-[var(--brand-text)]">{generatedDocNumber}</span>
+<span className="px-2 py-1 rounded-[var(--r-check,6px)] t-small tabular-nums font-medium bg-[var(--pri)]/15 text-[var(--ink)]">{generatedDocNumber}</span>
 </div>
 </div>
 </div>
@@ -694,7 +694,7 @@ export const CommercialDocComposerModal: React.FC<CommercialDocComposerModalProp
 <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5 space-y-6 t-body">
 <FiscalDateWarningBanner dateIso={date} />
 {taxContext.isZeroTva && taxContext.regimeBannerText && (
-<div className="rounded-[12px] border border-sky-300/60 dark:border-sky-700/50 bg-sky-50/80 dark:bg-sky-950/30 px-3.5 py-2.5 t-cap text-sky-900 dark:text-sky-200">
+<div className="rounded-[12px] bg-[var(--chip)] px-4 py-3 t-cap text-[var(--ink)]">
 {taxContext.regimeBannerText}
 </div>
 )}
@@ -790,7 +790,7 @@ options={[
 										label: `${w.code} — ${w.name}`
 									}))} />
 <div className="mt-2 t-cap text-[var(--muted)] flex items-center gap-2">
-<span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+<span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
 <span>
 {selectedDepot?.address}
 {", "}
@@ -909,7 +909,7 @@ options={activeTradingFormules.map((f) => ({
 }))}
 />
 )}
-<button type="button" onClick={addItemRow} data-sq="ctl-sm" data-sq-border="none" className="inline-flex items-center gap-2 px-3 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--brand-text)] hover:bg-[var(--pri)]/20 transition-colors">
+<button type="button" onClick={addItemRow} data-sq="ctl-sm" data-sq-border="none" className="inline-flex items-center gap-2 px-3 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--ink)] hover:bg-[var(--pri)]/20 transition-colors">
 <Plus size={16} strokeWidth={2} aria-hidden="true" />
 <span>{t("trading_composer_add_line")}</span>
 </button>
@@ -917,7 +917,7 @@ options={activeTradingFormules.map((f) => ({
 </div>
 <div data-sq="table" data-sq-border="solid" className="overflow-x-auto bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)]">
 <table className="w-full min-w-[660px] text-start t-cap">
-<thead className="bg-[var(--pod)] border-b border-[var(--atr-divider)] text-[var(--muted)]">
+<thead className="bg-[var(--pod)] text-[var(--muted)]">
 <tr>
 <th className="py-2 px-3 w-[32%]">Article / Service</th>
 <th className="py-2 px-2 w-[10%]">Unité</th>
@@ -929,7 +929,7 @@ options={activeTradingFormules.map((f) => ({
 <th className="py-2 px-2 w-[5%] text-center" />
 </tr>
 </thead>
-<tbody className="divide-y divide-[var(--atr-divider)]">
+<tbody>
 {items.map((item: any, idx: number) => <tr key={item.id} className="hover:bg-[var(--hover)]">
 <td className="p-2 space-y-1.5">
 <LiveSelect
@@ -952,7 +952,7 @@ onChange={(val) => handleItemChange(idx, "description", val)}
 height={40}
 />
 {tierMetaByRow[idx]?.listName && (
-<div className="t-cap text-[var(--brand-text)] font-medium">
+<div className="t-cap text-[var(--ink)] font-medium">
 Tarif {tierMetaByRow[idx].tier} · {tierMetaByRow[idx].listName}
 </div>
 )}
@@ -981,10 +981,10 @@ options={[
 />
 </td>
 <td className="p-2 align-top">
-<input type="number" min="0.01" step="any" aria-label="Quantité" value={item.quantity} onChange={(e) => handleItemChange(idx, "quantity", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30 transition-colors" />
+<input type="number" min="0.01" step="any" aria-label="Quantité" value={item.quantity} onChange={(e) => handleItemChange(idx, "quantity", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30 transition-colors" />
 </td>
 <td className="p-2 align-top">
-<input type="number" min="0" step="any" aria-label="P.U. HT" value={item.unitPriceHt} onChange={(e) => handleItemChange(idx, "unitPriceHt", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30 transition-colors" />
+<input type="number" min="0" step="any" aria-label="P.U. HT" value={item.unitPriceHt} onChange={(e) => handleItemChange(idx, "unitPriceHt", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30 transition-colors" />
 </td>
 <td className="p-2 align-top">
 <LiveSelect
@@ -1002,7 +1002,7 @@ options={[
 />
 </td>
 <td className="p-2 align-top">
-<input type="number" min="0" max="100" aria-label="Remise %" value={item.discountPercent || 0} onChange={(e) => handleItemChange(idx, "discountPercent", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30 transition-colors" />
+<input type="number" min="0" max="100" aria-label="Remise %" value={item.discountPercent || 0} onChange={(e) => handleItemChange(idx, "discountPercent", parseFloat(e.target.value) || 0)} className="w-full h-8 t-cap rounded-[var(--r-check,6px)] border-0 bg-[var(--lbi-bg,var(--panel))] focus:bg-[var(--lbi-bg-focus,var(--card))] px-2 py-1 text-end tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30 transition-colors" />
 </td>
 <td className="p-2 text-end tabular-nums font-semibold text-[var(--ink)] align-top pt-3">{formatMoney(item.totalHt, businessCurrency)}</td>
 <td className="p-2 text-center align-top pt-2.5">
@@ -1017,11 +1017,11 @@ options={[
 <button type="button" onClick={() => setShowAdvancedOptions(!showAdvancedOptions)} className="w-full px-4 py-3 bg-[var(--panel)] flex items-center justify-between t-small font-semibold text-[var(--atr-ink-2)] hover:bg-[var(--hover)] transition-colors cursor-pointer">
 <div className="flex items-center gap-2">
 <span>{t("trading_composer_advanced_accordion")}</span>
-{(generalDiscountPercent > 0 || guaranteeRetentionPercent > 0 || isCashFiscalStampEnabled) && <span data-sq="ctl-sm" data-sq-border="none" className="px-2 py-0.5 t-cap bg-[var(--pri)]/15 text-[var(--brand-text)] tabular-nums">{t("trading_composer_options_active")}</span>}
+{(generalDiscountPercent > 0 || guaranteeRetentionPercent > 0 || isCashFiscalStampEnabled) && <span data-sq="ctl-sm" data-sq-border="none" className="px-2 py-0.5 t-cap bg-[var(--pri)]/15 text-[var(--ink)] tabular-nums">{t("trading_composer_options_active")}</span>}
 </div>
 {showAdvancedOptions ? <ChevronUp size={16} strokeWidth={2} aria-hidden="true" /> : <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />}
 </button>
-{showAdvancedOptions && <div className="p-4 bg-[var(--card)] space-y-4 border-t border-[var(--atr-divider)]">
+{showAdvancedOptions && <div className="p-4 bg-[var(--card)] space-y-4">
 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 <div>
 <LabelInput type="number" label={t("trading_composer_general_discount")} value={generalDiscountPercent} min={0} max={100} step={0.5} onChange={(val) => setGeneralDiscountPercent(parseFloat(val) || 0)} />
@@ -1102,7 +1102,7 @@ options={[
 </div>
 {calculations.timbreFiscal > 0 && <div>
 <span className="text-[var(--muted)] block t-cap">{t("trading_composer_fiscal_stamp")}</span>
-<span className="text-amber-600 font-semibold t-label">
+<span className="text-[var(--ink)] font-semibold t-label">
 +
 {formatMoney(calculations.timbreFiscal, businessCurrency)}
 </span>
@@ -1114,7 +1114,7 @@ options={[
 {guaranteeRetentionPercent}
 %)
 </span>
-<span className="text-blue-600 font-semibold t-label">
+<span className="text-[var(--ink)] font-semibold t-label">
 -
 {formatMoney(calculations.guaranteeRetentionAmount, businessCurrency)}
 </span>
@@ -1123,14 +1123,14 @@ options={[
 <span className="text-[var(--muted)] block t-cap">
 {language === "ar" ? "رصيد / مكافآت الولاء" : language === "en" ? "Loyalty / Wallet" : "Fidélité / Avoir"}
 </span>
-<span className="text-[var(--brand-text)] font-semibold t-label">
+<span className="text-[var(--ink)] font-semibold t-label">
 -
 {formatMoney(Math.min(calculations.netToPay, rewardsDraft.totalDiscountDzd), businessCurrency)}
 </span>
 </div>}
 <div data-sq="ctl-sm" data-sq-border="none" className="col-span-2 sm:col-span-1 p-2 bg-[var(--pri)]/10 sm:ms-auto w-full text-end">
-<span className="text-[var(--brand-text)] block t-small font-semibold">{t("trading_composer_net_to_pay")}</span>
-<span className="text-[var(--brand-text)] font-semibold t-card tabular-nums">{formatMoney(Math.max(0, calculations.netToPay - (!isEdit && docType !== "avoir" ? rewardsDraft.totalDiscountDzd : 0)), businessCurrency)}</span>
+<span className="text-[var(--ink)] block t-small font-semibold">{t("trading_composer_net_to_pay")}</span>
+<span className="text-[var(--ink)] font-semibold t-card tabular-nums">{formatMoney(Math.max(0, calculations.netToPay - (!isEdit && docType !== "avoir" ? rewardsDraft.totalDiscountDzd : 0)), businessCurrency)}</span>
 </div>
 </div>
 </div>
@@ -1170,7 +1170,7 @@ onChange={setOverrideReason}
 </div>
 )}
 </div>
-<div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--panel)] shrink-0">
+<div className="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-[var(--panel)] shrink-0">
 <div className="flex items-center gap-4 tabular-nums">
 <AtriumButton type="button" variant="ghost" onClick={onClose}>{t("trading_composer_btn_cancel")}</AtriumButton>
 <div className="hidden sm:flex items-baseline gap-2 border-s border-[var(--atr-divider)] ps-4">

@@ -225,7 +225,7 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
                 <div key={grp.id} className="space-y-1.5">
                   <div className="flex items-center justify-between t-small font-semibold text-[var(--muted)]">
                     <span className="flex items-center gap-1.5">
-                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                       {grp.name}
                     </span>
                     <span className="t-cap text-[var(--muted)]">
@@ -267,7 +267,7 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
           </div>
         )}
 
-        <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+        <div className="pt-3 space-y-3">
           {product.isWeighted ? (
             <LabelInput
               field="WeightKg"
@@ -277,7 +277,7 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
               min="0.01"
               value={weightInput}
               onChange={setWeightInput}
-              prefix={<span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scale size={20} strokeWidth={1.8} aria-hidden="true" /></span>}
+              prefix={<span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Scale size={20} strokeWidth={1.8} aria-hidden="true" /></span>}
               width="100%"
               height={40}
               corner={12}
@@ -354,7 +354,7 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
             <div className="t-cap text-[var(--muted)]">
               {L('Line Total', 'Total ligne', 'إجمالي السطر')}
             </div>
-            <div className="t-pod font-semibold text-[var(--brand-text)]">
+            <div className="t-pod font-semibold text-[var(--ink)]">
               {formatMoney(Math.round(unitPriceDzd * effectiveQty), businessCurrency)}
             </div>
           </div>
@@ -372,7 +372,7 @@ export const PosVariantModifierModal: React.FC<PosVariantModifierModalProps> = (
           </div>
         )}
 
-        <div className="sticky bottom-0 z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] -mb-[var(--modal-pad,24px)] py-3.5 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-3">
+        <div className="sticky bottom-0 z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] -mb-[var(--modal-pad,24px)] py-3.5 bg-[var(--atr-pop)] flex items-center justify-end gap-3">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {t('action_cancel')}
           </Button>

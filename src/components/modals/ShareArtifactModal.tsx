@@ -203,7 +203,7 @@ export const ShareArtifactModal: React.FC<ShareArtifactModalProps> = ({
         className="w-full max-w-[580px] max-h-[90dvh] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] shadow-2xl overflow-hidden flex flex-col"
       >
         {/* Pinned Header */}
-        <div className="shrink-0 flex items-center justify-between gap-3 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="min-w-0">
             <h2 className="t-dialog text-[var(--ink)] truncate m-0">{title}</h2>
             {subtitle && (
@@ -245,7 +245,7 @@ export const ShareArtifactModal: React.FC<ShareArtifactModalProps> = ({
           )}
 
           {/* Secondary File & Link Utilities */}
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-wrap items-center gap-[var(--s2,8px)]">
+          <div className="pt-[var(--s3,12px)] flex flex-wrap items-center gap-[var(--s2,8px)]">
             <AtriumButton
               variant="secondary"
               size="sm"
@@ -350,7 +350,7 @@ export const ShareArtifactModal: React.FC<ShareArtifactModalProps> = ({
         </div>
 
         {/* Pinned Distribution Footer */}
-        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-[var(--s2,8px)]">
+        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-[var(--s2,8px)]">
           <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
             <a
               href={whatsappHref}

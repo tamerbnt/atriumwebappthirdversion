@@ -280,9 +280,9 @@ export const MandateModal: React.FC<MandateModalProps> = ({
       ariaLabel="Nouveau Mandat d'Agence (Décret 09-18)"
     >
       <div dir={isAr ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full max-h-[92dvh] overflow-hidden flex flex-col bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] text-[var(--ink)]">
-        <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 md:px-8 py-4">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></div>
+            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"><FileText size={20} strokeWidth={1.8} aria-hidden="true" /></div>
             <div>
               <h2 className="t-dialog font-semibold">Nouveau Mandat d&apos;Agence (Décret 09-18)</h2>
             </div>
@@ -335,8 +335,8 @@ export const MandateModal: React.FC<MandateModalProps> = ({
           </div>
 
           {/* Owner Identity */}
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] space-y-3">
-            <div className="flex items-center gap-2 t-cap uppercase tracking-wide font-semibold text-[var(--brand-text)]">
+          <div className="pt-[var(--s3,12px)] space-y-3">
+            <div className="flex items-center gap-2 t-cap uppercase tracking-wide font-semibold text-[var(--ink)]">
               <ShieldCheck size={16} strokeWidth={1.8} aria-hidden="true" />
               <span>Identité Légale du Mandant (Propriétaire)</span>
             </div>
@@ -348,7 +348,7 @@ export const MandateModal: React.FC<MandateModalProps> = ({
           </div>
 
           {/* Financials & Schedule */}
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-[var(--s3,12px)] space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <LabelInput type="number" label={`Prix Demandé Mandant (${businessCurrency})`} value={askingPriceDzd} onChange={setAskingPriceDzd} required />
               <LabelSelect
@@ -397,7 +397,7 @@ export const MandateModal: React.FC<MandateModalProps> = ({
           </div>
 
           {/* Progressive Disclosure: Secondary ID details, Minimum Price, Co-Agent Split & Notes */}
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-3">
+          <div className="pt-[var(--s3,12px)] flex flex-col gap-3">
             <button
               type="button"
               aria-expanded={showMandateOptions}
@@ -405,7 +405,7 @@ export const MandateModal: React.FC<MandateModalProps> = ({
               className="flex items-center justify-between gap-2 w-full text-start cursor-pointer group"
             >
               <div className="flex flex-col min-w-0">
-                <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--brand-text)] transition-colors">
+                <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--ink)] transition-colors">
                   Clauses avancées, Co-Négociateur & Pièce CNI
                 </span>
                 {!showMandateOptions && (
@@ -471,14 +471,14 @@ export const MandateModal: React.FC<MandateModalProps> = ({
         </form>
 
         {/* Pinned Totals Strip + Submit Footer */}
-        <div className="shrink-0 px-6 md:px-8 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="shrink-0 px-6 md:px-8 py-4 bg-[var(--atr-pop)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"><Calculator size={18} strokeWidth={1.8} aria-hidden="true" /></div>
+            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0"><Calculator size={18} strokeWidth={1.8} aria-hidden="true" /></div>
             <div className="min-w-0">
               <div className="t-cap text-[var(--muted)] truncate">
                 HT <span className="tabular-nums">{formatMoney(commissionCalc.baseHt, businessCurrency)}</span> · TVA ({configuredTvaRate}%) <span className="tabular-nums">{formatMoney(commissionCalc.tva, businessCurrency)}</span>
               </div>
-              <div className="t-label font-bold tabular-nums text-[var(--brand-text)]">
+              <div className="t-label font-bold tabular-nums text-[var(--ink)]">
                 Total TTC : {formatMoney(commissionCalc.totalTtc, businessCurrency)}
               </div>
             </div>

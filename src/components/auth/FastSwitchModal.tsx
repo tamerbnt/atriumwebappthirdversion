@@ -739,7 +739,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
         {/* Top bar */}
         <div className="flex items-center justify-between mb-5">
           <div className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
-            <Lock className="w-3.5 h-3.5 text-[var(--pri)]" />
+            <Lock className="w-3.5 h-3.5 text-[var(--ink)]" />
             <span>{isSessionLocked ? copy.lockedTitle : copy.switchTitle}</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -867,7 +867,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
             }}
             className="space-y-3"
           >
-            <div className="flex items-center gap-2 text-xs font-medium text-[var(--pri)] mb-1">
+            <div className="flex items-center gap-2 text-xs font-medium text-[var(--ink)] mb-1">
               <Shield className="w-3.5 h-3.5" />
               <span>{copy.twoFaTitle}</span>
             </div>
@@ -1088,7 +1088,7 @@ export const FastSwitchModal: React.FC<FastSwitchModalProps> = ({ isOpen, onClos
         )}
 
         {/* Footer */}
-        <div className="mt-5 pt-4 border-t border-[var(--line)]/70 flex items-center justify-center">
+        <div className="mt-5 pt-4/70 flex items-center justify-center">
           <button
             type="button"
             onClick={() => {

@@ -192,9 +192,9 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
           dir={isAr ? 'rtl' : 'ltr'}
           className="bg-[var(--atr-pop)] text-[var(--ink)] w-full [--sq-stroke:var(--sq-stroke-pop)] overflow-hidden flex flex-col max-h-[92dvh]"
         >
-          <div className="px-5 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
+          <div className="px-5 py-4 flex items-center justify-between shrink-0">
             <div className="flex items-center gap-2.5">
-              <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--pri)]/12 text-[var(--brand-text)] flex items-center justify-center">
+              <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--pri)]/12 text-[var(--ink)] flex items-center justify-center">
                 <PenTool size={20} strokeWidth={1.8} aria-hidden="true" />
               </div>
               <div>
@@ -202,7 +202,7 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
                   {isAr ? 'توقيع وإثبات التسليم (POD)' : isEn ? 'Driver Proof of Delivery (POD)' : 'Preuve de Livraison Chauffeur (POD)'}
                 </h2>
                 <p className="t-cap text-[var(--muted)]">
-                  <span className="tabular-nums font-semibold text-[var(--brand-text)]">{shipment.trackingCode}</span>
+                  <span className="tabular-nums font-semibold text-[var(--ink)]">{shipment.trackingCode}</span>
                   {' · '}
                   {shipment.recipientName}
                 </p>
@@ -288,7 +288,7 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
                 <button
                   type="button"
                   onClick={handleClearCanvas}
-                  className="t-cap text-[var(--brand-text)] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="t-cap text-[var(--ink)] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
                   <span>{isAr ? 'مسح' : isEn ? 'Clear' : 'Effacer'}</span>
@@ -314,7 +314,7 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
               )}
             </div>
 
-            <div className="pt-2 border-t border-[var(--atr-divider)]">
+            <div className="pt-2">
               <button
                 type="button"
                 aria-expanded={showPodExtras}
@@ -345,9 +345,9 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
 
               {showPodExtras && (
                 <div className="pt-2.5 space-y-3">
-                  <div className="flex items-center justify-between gap-3 py-2 border-b border-[var(--atr-divider)]">
+                  <div className="flex items-center justify-between gap-3 py-2">
                     <div className="t-cap text-[var(--atr-ink-2)] flex items-center gap-2 min-w-0">
-                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+                      <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                         <MapPin size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
                       </span>
                       <span className="truncate">
@@ -377,7 +377,7 @@ export const LogisticsDriverPodModal: React.FC<LogisticsDriverPodModalProps> = (
             </div>
           </form>
 
-          <div className="shrink-0 px-5 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex justify-end gap-2">
+          <div className="shrink-0 px-5 py-4 bg-[var(--atr-pop)] flex justify-end gap-2">
             <AtriumButton type="button" variant="ghost" size="sm" onClick={onClose}>
               {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
             </AtriumButton>

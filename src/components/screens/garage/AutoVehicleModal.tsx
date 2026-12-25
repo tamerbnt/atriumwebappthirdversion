@@ -284,12 +284,12 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
         data-sq-border="solid"
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[92dvh] overflow-hidden flex flex-col"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"
+              className="w-10 h-10 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"
             >
               <Car size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -358,8 +358,8 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
           </div>
 
           {isFleet && (
-            <div className="border-t border-[var(--atr-divider)] pt-4 space-y-2.5">
-              <div className="flex items-center gap-2 t-small font-semibold text-[var(--brand-text)]">
+            <div className=" pt-4 space-y-2.5">
+              <div className="flex items-center gap-2 t-small font-semibold text-[var(--ink)]">
                 <Building2 size={18} strokeWidth={1.8} aria-hidden="true" />
                 <span>{isAr ? 'حساب أسطول الشركة المتعاقدة' : 'Compte Flotte Partenaire (Conventionné)'}</span>
               </div>
@@ -459,7 +459,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
             />
           </div>
 
-          <div className="border-t border-[var(--atr-divider)] pt-4 space-y-3">
+          <div className=" pt-4 space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <LabelInput
                 field="vehicleOwnerName"
@@ -497,7 +497,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
             />
           </div>
 
-          <div className="border-t border-[var(--atr-divider)] pt-3">
+          <div className=" pt-3">
             <button
               type="button"
               aria-expanded={showAdminDocs}
@@ -581,7 +581,7 @@ export const AutoVehicleModal: React.FC<AutoVehicleModalProps> = ({
           </div>
         </form>
 
-        <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {isAr ? 'إلغاء' : 'Annuler'}
           </Button>

@@ -145,9 +145,9 @@ export const RealEstateLeaseModal: React.FC<RealEstateLeaseModalProps> = ({
       ariaLabel={language === 'ar' ? 'تحرير عقد كراء جديد' : 'Nouveau Bail de Location'}
     >
       <div dir={language === 'ar' ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full max-h-[92dvh] overflow-hidden flex flex-col [--sq-stroke:var(--sq-stroke-pop)]">
-        <div className="shrink-0 flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2">
-            <div data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"><Key size={20} strokeWidth={1.8} aria-hidden="true" /></div>
+            <div data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"><Key size={20} strokeWidth={1.8} aria-hidden="true" /></div>
             <h3 className="font-semibold t-label text-[var(--ink)]">{language === 'ar' ? 'تحرير عقد كراء جديد' : 'Nouveau Bail de Location'}</h3>
           </div>
           <button type="button" onClick={onClose} aria-label="Fermer" data-sq="ctl-sm" data-sq-border="none" className="w-8 h-8 flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"><X size={16} strokeWidth={2} aria-hidden="true" /></button>
@@ -158,7 +158,7 @@ export const RealEstateLeaseModal: React.FC<RealEstateLeaseModalProps> = ({
             <LabelInput label={language === 'ar' ? 'اسم المستأجر' : 'Locataire (Preneur)'} value={tenantName} onChange={setTenantName} placeholder="Ex: Anis Belhadj" required />
             <LabelInput label={language === 'ar' ? 'هاتف المستأجر' : 'Téléphone'} value={tenantPhone} onChange={setTenantPhone} placeholder="0555..." />
           </div>
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-[var(--s3,12px)] space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <LabelInput label={language === 'ar' ? 'تاريخ بداية العقد' : 'Date de début'} type="date" value={startDate} onChange={setStartDate} />
               <LabelInput label={language === 'ar' ? 'تاريخ نهاية العقد' : "Date d'échéance"} type="date" value={endDate} onChange={setEndDate} />
@@ -180,7 +180,7 @@ export const RealEstateLeaseModal: React.FC<RealEstateLeaseModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-3">
+          <div className="pt-[var(--s3,12px)] flex flex-col gap-3">
             <button
               type="button"
               aria-expanded={showIndexation}
@@ -188,7 +188,7 @@ export const RealEstateLeaseModal: React.FC<RealEstateLeaseModalProps> = ({
               className="flex items-center justify-between gap-2 w-full text-start cursor-pointer group"
             >
               <div className="flex flex-col min-w-0">
-                <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--brand-text)] transition-colors">
+                <span className="t-cap uppercase tracking-wide text-[var(--ink)] font-semibold group-hover:text-[var(--ink)] transition-colors">
                   {language === 'ar' ? 'مراجعة الإيجار التلقائية' : 'Clause d’indexation & révision'}
                 </span>
                 {!showIndexation && (
@@ -240,7 +240,7 @@ export const RealEstateLeaseModal: React.FC<RealEstateLeaseModalProps> = ({
             )}
           </div>
         </form>
-        <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
           <AtriumButton type="button" variant="secondary" onClick={onClose}>{language === 'ar' ? 'إلغاء' : 'Annuler'}</AtriumButton>
           <AtriumButton type="submit" form="real-estate-lease-form" variant="primary" icon={<Key size={16} strokeWidth={2} aria-hidden="true" />}>{language === 'ar' ? 'تحرير العقد' : 'Établir le Contrat'}</AtriumButton>
         </div>

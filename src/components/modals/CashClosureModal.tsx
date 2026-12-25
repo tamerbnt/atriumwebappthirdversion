@@ -140,14 +140,14 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
               className="p-[var(--s3,12px)] bg-[var(--card)] flex flex-col gap-[var(--s1,4px)]"
             >
               <span className="t-cap text-[var(--muted)]">{isAr ? 'رسوم الطابع' : isEn ? 'Stamp Tax' : 'Timbre Fiscal'}</span>
-              <span className="t-label font-semibold text-amber-600 dark:text-amber-400 tabular-nums">{formatMoney(closure.totalTimbreAccruedDzd || 0, businessCurrency)}</span>
+              <span className="t-label font-semibold text-[var(--ink)] tabular-nums">{formatMoney(closure.totalTimbreAccruedDzd || 0, businessCurrency)}</span>
             </div>
             <div
               data-sq="card"
               className="p-[var(--s3,12px)] bg-[var(--card)] flex flex-col gap-[var(--s1,4px)]"
             >
               <span className="t-cap text-[var(--muted)]">{isAr ? 'المتوقع' : isEn ? 'Expected' : 'Théorique'}</span>
-              <span className="t-label font-semibold text-[var(--brand-text)] tabular-nums">{formatMoney(closure.theoreticalCashDzd || 0, businessCurrency)}</span>
+              <span className="t-label font-semibold text-[var(--ink)] tabular-nums">{formatMoney(closure.theoreticalCashDzd || 0, businessCurrency)}</span>
             </div>
           </div>
         </div>
@@ -157,9 +157,9 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
           data-sq="card"
           className="p-[var(--card-pad,20px)] bg-[var(--card)] flex flex-col gap-[var(--s4,16px)]"
         >
-          <div className="flex items-center justify-between pb-[var(--s3,12px)] border-b border-[var(--atr-divider)]">
+          <div className="flex items-center justify-between pb-[var(--s3,12px)]">
             <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Coins size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Coins size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               {isAr ? 'عد الأوراق' : isEn ? 'Cash Count' : 'Comptage Billets'}
             </span>
             <span className={`t-small font-semibold tabular-nums ${isBalanced ? 'text-[var(--ok-fg)]' : 'text-[var(--atr-danger)]'}`}>
@@ -207,7 +207,7 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
         </div>
 
         {/* Progressive Closing Notes (Auto-opens on variance > 500 DA) */}
-        <div className="border-t border-[var(--atr-divider)] pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
+        <div className=" pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
           <button
             type="button"
             data-sq="ctl"
@@ -218,7 +218,7 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
             className="w-full flex items-center justify-between gap-[var(--s3,12px)] p-[var(--s3,12px)] bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-[var(--s2,8px)] min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                 <FileText size={16} strokeWidth={2} aria-hidden="true" />
               </span>
               <span className="t-small font-semibold text-[var(--ink)] truncate">
@@ -274,7 +274,7 @@ export const CashClosureModal: React.FC<CashClosureModalProps> = ({
         </div>
 
         {/* Pinned Sticky Footer */}
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-[var(--s2,8px)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s2,8px)]">
           <Button tone="soft" onClick={onClose} type="button">
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </Button>

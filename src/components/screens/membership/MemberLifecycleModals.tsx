@@ -216,12 +216,12 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
         data-testid="member-freeze-modal"
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] grid place-items-center shrink-0"
+              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
             >
               {isFrozen ? <PlayCircle size={18} strokeWidth={1.8} aria-hidden="true" /> : <PauseCircle size={18} strokeWidth={1.8} aria-hidden="true" />}
             </div>
@@ -267,7 +267,7 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
                 </span>
                 <b className="tabular-nums text-[var(--ink)]">{resumePreview.actualFrozenDays}d</b>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[var(--atr-divider)]">
+              <div className="flex justify-between pt-2">
                 <span className="text-[var(--muted)]">
                   {pickL(locale, 'Extended expiry', 'Nouvelle échéance', 'تاريخ الانتهاء الجديد')}
                 </span>
@@ -360,9 +360,9 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
                 <div
                   data-sq="card"
                   data-sq-border="solid"
-                  className="bg-amber-50/90 dark:bg-amber-950/35 [--sq-stroke:#FCD34D] p-3.5 space-y-2.5"
+                  className="bg-[var(--chip)] [--sq-stroke:transparent] p-3.5 space-y-2.5"
                 >
-                  <div className="flex items-start gap-2 text-amber-900 dark:text-amber-200 t-small">
+                  <div className="flex items-start gap-2 text-[var(--ink)] t-small">
                     <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" />
                     <span>
                       {pickL(
@@ -378,7 +378,7 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
                       type="checkbox"
                       checked={allowActiveOverride}
                       onChange={(e) => setAllowActiveOverride(e.target.checked)}
-                      className="rounded accent-[var(--pri)]"
+                      className="rounded accent-[var(--ink)]"
                     />
                     <span>
                       {pickL(
@@ -426,7 +426,7 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
           )}
 
           {memberHistory.length > 0 && (
-            <div className="space-y-1.5 pt-2 border-t border-[var(--atr-divider)]">
+            <div className="space-y-1.5 pt-2">
               <div className="t-cap font-semibold text-[var(--muted)]">
                 {pickL(locale, 'Freeze Audit History', 'Historique des gels', 'سجل التجميد')}
               </div>
@@ -452,7 +452,7 @@ export const MemberFreezeModal: React.FC<MemberFreezeModalProps> = ({
           )}
 
         </form>
-        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {pickL(locale, 'Cancel', 'Annuler', 'إلغاء')}
           </Button>
@@ -581,12 +581,12 @@ export const MemberPlanSwitchModal: React.FC<MemberPlanSwitchModalProps> = ({
         data-testid="member-plan-switch-modal"
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] grid place-items-center shrink-0"
+              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
             >
               <ArrowRightLeft size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -646,13 +646,13 @@ export const MemberPlanSwitchModal: React.FC<MemberPlanSwitchModalProps> = ({
                   {formatMoney(centimesToDzd(preview.newPlanPriceCentimes), currency)}
                 </b>
               </div>
-              <div className="flex justify-between pt-2 border-t border-[var(--atr-divider)]">
+              <div className="flex justify-between pt-2">
                 <span className="font-semibold text-[var(--ink)]">
                   {preview.netDeltaCentimes >= 0
                     ? pickL(locale, 'Net balance to charge', 'Différence à régler', 'الفرق المستحق')
                     : pickL(locale, 'Net credit avoir', 'Avoir en faveur adhérent', 'رصيد فائض للعضو')}
                 </span>
-                <b className="tabular-nums text-[var(--brand-text)]">
+                <b className="tabular-nums text-[var(--ink)]">
                   {formatMoney(centimesToDzd(Math.abs(preview.netDeltaCentimes)), currency)}
                 </b>
               </div>
@@ -740,7 +740,7 @@ export const MemberPlanSwitchModal: React.FC<MemberPlanSwitchModalProps> = ({
           )}
 
         </form>
-        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {pickL(locale, 'Cancel', 'Annuler', 'إلغاء')}
           </Button>
@@ -855,12 +855,12 @@ export const MemberSessionRefundModal: React.FC<MemberSessionRefundModalProps> =
         data-testid="member-session-refund-modal"
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] grid place-items-center shrink-0"
+              className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
             >
               <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -928,7 +928,7 @@ export const MemberSessionRefundModal: React.FC<MemberSessionRefundModalProps> =
                   </span>
                   <b className="tabular-nums text-[var(--ink)]">{preview.remainingAfterRefund}</b>
                 </div>
-                <div className="flex justify-between pt-2 border-t border-[var(--atr-divider)] font-semibold">
+                <div className="flex justify-between pt-2 font-semibold">
                   <span className="text-[var(--ink)]">{pickL(locale, 'Net Refund', 'Net à rembourser', 'الصافي للاسترداد')}</span>
                   <b className="tabular-nums text-[var(--ok-fg)]">
                     {formatMoney(centimesToDzd(preview.netRefundCentimes), currency)}
@@ -991,7 +991,7 @@ export const MemberSessionRefundModal: React.FC<MemberSessionRefundModalProps> =
           )}
 
         </form>
-        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {pickL(locale, 'Cancel', 'Annuler', 'إلغاء')}
           </Button>

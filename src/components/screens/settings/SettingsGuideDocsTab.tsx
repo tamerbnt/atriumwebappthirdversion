@@ -463,11 +463,11 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
       {/* Header — Home screen typography, spacing, and monochrome surface rules */}
       <div className="flex flex-col gap-[var(--card-gap,12px)]">
         <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s4,16px)] min-w-0">
-          <div className="flex flex-col gap-1 min-w-0 text-start">
+          <div className="flex flex-col gap-[var(--s2,8px)] min-w-0 text-start">
             <h2 className="text-[clamp(1.375rem,1.9vw,1.625rem)] font-semibold leading-[1.18] rtl:leading-[1.28] tracking-[-0.02em] normal-case text-[var(--ink)] truncate">
               {pack?.overviewTitle[language] || headingCopy.title}
             </h2>
-            <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[60ch]">
+            <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[60ch]">
               {headingCopy.subtitle}
             </p>
           </div>
@@ -495,11 +495,11 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
           data-sq-mask="css"
           className="rounded-[var(--r-panel,24px)] bg-[var(--card)] border border-[var(--line)] px-4 sm:px-5 py-4 flex items-center justify-between gap-[var(--s3,12px)]"
         >
-          <div className="flex flex-col gap-0.5 min-w-0 text-start">
+          <div className="flex flex-col gap-1.5 min-w-0 text-start">
             <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
               {headingCopy.dotsLabel}
             </div>
-            <div className="text-[14px] font-normal leading-[1.45] text-[var(--muted)] truncate">
+            <div className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] truncate">
               {headingCopy.dotsDesc}
             </div>
           </div>
@@ -531,16 +531,16 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                 key={mission.moduleId}
                 className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="flex flex-col gap-1 min-w-0 text-start">
+                <div className="flex flex-col gap-2 min-w-0 text-start">
                   <div className="flex items-baseline gap-2.5 min-w-0">
-                    <span className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
+                    <span className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)] truncate">
                       {mission.title[language] || mission.title.fr}
                     </span>
                     <span className="text-[12px] font-medium text-[var(--muted)] shrink-0">
                       {mission.moduleLabel[language] || mission.moduleLabel.fr}
                     </span>
                   </div>
-                  <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[65ch]">
+                  <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
                     {mission.body[language] || mission.body.fr}
                   </p>
                 </div>
@@ -614,7 +614,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
             <div
               role="tablist"
               aria-label={shortcutCopy.title}
-              className="flex flex-wrap items-center gap-1 p-1 rounded-[10px] bg-[var(--chip)] border border-[var(--line)]"
+              className="flex flex-wrap items-center gap-0.5 p-[3px] rounded-[10px] bg-[rgba(118,118,128,0.11)] dark:bg-[rgba(118,118,128,0.24)]"
             >
               {shortcutCopy.scopes.map((sc) => {
                 const active = shortcutScope === sc.id;
@@ -625,10 +625,10 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setShortcutScope(sc.id)}
-                    className={`px-2.5 h-[28px] rounded-[8px] text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                    className={`px-3 h-[30px] rounded-[8px] text-[13px] whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                       active
-                        ? 'bg-[var(--ink)] text-[var(--card)]'
-                        : 'text-[var(--muted)] hover:text-[var(--ink)]'
+                        ? 'bg-white dark:bg-[#3A3A3C] text-[var(--ink)] font-semibold shadow-[0_2px_5px_rgba(0,0,0,0.08),0_0.5px_1px_rgba(0,0,0,0.06)]'
+                        : 'text-[rgba(23,19,15,0.62)] dark:text-[rgba(255,255,255,0.62)] font-medium hover:text-[var(--ink)]'
                     }`}
                   >
                     {sc.label}
@@ -662,7 +662,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                   key={shortcut.id}
                   className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                 >
-                  <div className="min-w-0 flex flex-col gap-0.5 text-start">
+                  <div className="min-w-0 flex flex-col gap-1.5 text-start">
                     <div className="flex items-baseline gap-2 min-w-0">
                       <span className="text-[14.5px] font-medium leading-[1.35] text-[var(--ink)] truncate">
                         {getShortcutLocalizedText(shortcut.label, language)}
@@ -671,7 +671,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
                         {shortcutCopy.scopeBadge[shortcut.scope]}
                       </span>
                     </div>
-                    <span className="text-[13.5px] leading-[1.45] text-[var(--muted)]">
+                    <span className="text-[13.5px] leading-[1.5] text-[var(--muted)]">
                       {getShortcutLocalizedText(shortcut.description, language)}
                     </span>
                   </div>
@@ -709,23 +709,23 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
             {docs.map((doc) => (
               <div
                 key={doc.id}
-                className="py-4 flex flex-col gap-1 min-w-0 text-start"
+                className="py-5 flex flex-col gap-2 min-w-0 text-start"
               >
-                <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
+                <div className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
                   {doc.title}
                 </div>
-                <p className="text-[14px] font-normal leading-[1.48] text-[var(--muted)] max-w-[65ch]">
+                <p className="text-[14px] font-normal leading-[1.52] text-[var(--muted)] max-w-[65ch]">
                   {doc.summary}
                 </p>
-                <p className="text-[13px] font-normal leading-[1.4] text-[var(--muted)] pt-0.5">
+                <p className="text-[13px] font-normal leading-[1.45] text-[var(--muted)] pt-0.5">
                   {doc.detail}
                 </p>
               </div>
             ))}
           </div>
 
-          <div className="pt-4 border-t border-[var(--line)] flex flex-col gap-2.5 text-start">
-            <div className="text-[14.5px] font-medium leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
+          <div className="pt-5 border-t border-[var(--line)] flex flex-col gap-3 text-start">
+            <div className="text-[14.5px] font-semibold leading-[1.35] tracking-[-0.01em] text-[var(--ink)]">
               {headingCopy.tourStepsTitle}
             </div>
             <div className="flex flex-wrap gap-2">

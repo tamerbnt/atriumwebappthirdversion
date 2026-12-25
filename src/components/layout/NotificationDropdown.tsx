@@ -43,6 +43,8 @@ import { calculatePopoverPlacement } from '../../utils/atriumSprings';
 import { checkReducedMotion } from '../ui/kinetic/kineticMotion';
 import { playSelectionSound } from '../../utils/soundEngine';
 import { t } from '../../utils/i18n';
+import { LiveSegmentedControl } from '../ui/live/LiveSegmentedControl';
+import { BeadTabs } from '../ui/live/BeadTabs';
 import {
   NOTIFICATION_DROPDOWN_Z_INDEX,
   NOTIFICATION_POPOVER_ATTR,
@@ -80,7 +82,7 @@ const ICON_BY_TYPE: Record<string, LucideIcon> = {
 const ICON_COLOR_BY_TYPE: Record<string, string> = {
   success: 'text-[var(--ok-fg)]',
   error: 'text-[var(--atr-danger)]',
-  warning: 'text-[var(--atr-warn)]',
+  warning: 'text-[var(--text-2)]',
   info: 'text-[var(--text-2)]',
 };
 
@@ -375,7 +377,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
       transition={panelTransition}
-      className="fixed w-[416px] max-w-[calc(100vw-24px)] sq-elev-pop pointer-events-auto outline-none font-sans"
+      className="fixed w-[416px] max-w-[calc(100vw-24px)] pointer-events-auto outline-none font-sans"
       style={{
         position: 'fixed',
         top: `${coords.top}px`,
@@ -384,14 +386,10 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
         transformOrigin: coords.origin,
       }}
     >
-      <div
-        data-sq="panel"
-        data-sq-border="solid"
-        className="rounded-[var(--r-panel,28px)] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] overflow-hidden flex flex-col"
-      >
-        {/* Header: Title, unboxed unread summary, Inbox/History segmented control */}
-        <div className="px-[var(--s4,16px)] pt-[var(--s3,12px)] pb-[var(--s2,8px)] border-b border-[var(--atr-divider)] flex items-center justify-between gap-2">
-          <div className="min-w-0 flex flex-col">
+      <div className="atr-topbar-dropdown overflow-hidden flex flex-col">
+        {/* Header: Title, unboxed unread summary, unified neutral switcher */}
+        <div className="px-5 pt-5 pb-2.5 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex flex-col gap-0.5">
             <span className="t-label font-semibold text-[var(--ink)] truncate">
               {t('notif_title', language)}
             </span>
@@ -400,7 +398,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
               {unreadAlertsCount > 0 && (
                 <>
                   <span aria-hidden="true"> · </span>
-                  <span className="text-[var(--atr-warn)]">
+                  <span className="text-[var(--text-2)]">
                     {t('notif_alerts_summary', language, { count: String(unreadAlertsCount) })}
                   </span>
                 </>
@@ -408,85 +406,53 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
             </span>
           </div>
 
-          <div
-            role="tablist"
+          <LiveSegmentedControl
+            variant="neutral"
+            size="sm"
             aria-label={t('notif_title', language)}
-            className="flex items-center gap-0.5 p-0.5 rounded-[10px] bg-[var(--chip)] shrink-0"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'inbox'}
-              data-no-liquid=""
-              onClick={() => {
-                playSelectionSound();
-                setActiveTab('inbox');
-              }}
-              className={`px-2.5 py-1 rounded-[8px] t-cap font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors ${
-                activeTab === 'inbox'
-                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
-                  : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <Inbox size={13} strokeWidth={2} aria-hidden="true" />
-              <span>{t('notif_tab_inbox', language)}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'history'}
-              data-no-liquid=""
-              onClick={() => {
-                playSelectionSound();
-                setActiveTab('history');
-              }}
-              className={`px-2.5 py-1 rounded-[8px] t-cap font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors ${
-                activeTab === 'history'
-                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
-                  : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-              }`}
-            >
-              <History size={13} strokeWidth={2} aria-hidden="true" />
-              <span>{t('notif_tab_history', language)}</span>
-            </button>
-          </div>
+            value={activeTab}
+            onValueChange={(val) => {
+              playSelectionSound();
+              setActiveTab(val === 'history' ? 'history' : 'inbox');
+            }}
+            className="shrink-0"
+            options={[
+              { value: 'inbox', label: t('notif_tab_inbox', language) },
+              { value: 'history', label: t('notif_tab_history', language) },
+            ]}
+          />
         </div>
 
-        {/* Category Filter & Bulk Actions Bar */}
-        <div className="px-[var(--s4,16px)] py-[var(--s2,8px)] border-b border-[var(--atr-divider)] flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1 overflow-x-auto">
-            {filterOptions.map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                data-no-liquid=""
-                onClick={() => {
-                  playSelectionSound();
-                  setCategoryFilter(opt.id);
-                }}
-                className={`px-2 py-1 rounded-[8px] t-cap whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                  categoryFilter === opt.id
-                    ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
-                    : 'text-[var(--text-2)] hover:text-[var(--ink)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+        {/* Category Underline Tabs & Quiet Bulk Actions */}
+        <div className="px-5 pb-1.5 flex items-center justify-between gap-3">
+          <div className="min-w-0 flex-1 overflow-hidden">
+            <BeadTabs
+              calm
+              variant="compact"
+              aria-label={t('notif_title', language)}
+              value={categoryFilter}
+              onValueChange={(val) => {
+                setCategoryFilter(val as CategoryFilter);
+              }}
+              options={filterOptions.map((opt) => ({
+                value: opt.id,
+                label: opt.label,
+              }))}
+            />
           </div>
 
           {hasUnfilteredItems && !confirmingClear && (
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0 pb-0.5">
               {activeTab === 'inbox' && unreadCount > 0 && (
                 <button
                   type="button"
                   data-no-liquid=""
                   onClick={handleMarkAllRead}
-                  className="t-cap text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] hover:underline flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                  className="t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
                   title={t('notif_mark_all_read', language)}
+                  aria-label={t('notif_mark_all_read', language)}
                 >
-                  <CheckCheck size={14} strokeWidth={2} aria-hidden="true" />
-                  <span className="hidden sm:inline">{t('notif_mark_all_read', language)}</span>
+                  <CheckCheck size={15} strokeWidth={1.9} aria-hidden="true" />
                 </button>
               )}
               <button
@@ -505,15 +471,15 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                     : t('notif_clear_history', language)
                 }
               >
-                <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
+                <Trash2 size={14} strokeWidth={1.9} aria-hidden="true" />
               </button>
             </div>
           )}
         </div>
 
-        {/* Inline Confirmation Strip for Clear Actions */}
+        {/* Inline Confirmation Inset Strip for Clear Actions */}
         {confirmingClear && (
-          <div className="px-[var(--s4,16px)] py-2 bg-[var(--chip)] border-b border-[var(--atr-divider)] flex items-center justify-between gap-2">
+          <div className="mx-3.5 my-1.5 px-3.5 py-2.5 rounded-[14px] bg-[var(--chip)] flex items-center justify-between gap-2">
             <span className="t-cap text-[var(--ink)] font-medium truncate">
               {activeTab === 'inbox'
                 ? t('notif_confirm_clear_inbox', language)
@@ -524,7 +490,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                 type="button"
                 data-no-liquid=""
                 onClick={() => setConfirmingClear(false)}
-                className="px-2.5 py-1 rounded-[8px] t-cap text-[var(--text-2)] hover:text-[var(--ink)] cursor-pointer"
+                className="px-2 py-1 rounded-[8px] t-cap text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer transition-colors"
               >
                 {t('notif_cancel', language)}
               </button>
@@ -532,7 +498,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                 type="button"
                 data-no-liquid=""
                 onClick={handleConfirmClear}
-                className="px-2.5 py-1 rounded-[8px] t-cap font-semibold bg-[var(--atr-danger)] text-white cursor-pointer"
+                className="px-2 py-1 rounded-[8px] t-cap font-semibold text-[var(--atr-danger)] hover:bg-[var(--hover)] cursor-pointer transition-colors"
               >
                 {t('notif_confirm', language)}
               </button>
@@ -541,16 +507,16 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
         )}
 
         {/* Scrollable Notification Rows List (intentionally omits no-scrollbar so Atrium fluid scrollbar renders) */}
-        <div className="flex flex-col max-h-[380px] overflow-y-auto divide-y divide-[var(--atr-divider)]">
+        <div className="flex flex-col gap-0.5 px-2.5 py-1.5 max-h-[380px] overflow-y-auto">
           {filteredNotifications.length === 0 ? (
-            <div className="px-[var(--s4,16px)] py-10 flex flex-col items-center text-center gap-2">
+            <div className="px-4 py-10 flex flex-col items-center text-center gap-2">
               <span className="w-10 h-10 rounded-[12px] bg-[var(--chip)] flex items-center justify-center text-[var(--text-2)]">
                 {categoryFilter !== 'all' ? (
-                  <RotateCcw size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <RotateCcw size={18} strokeWidth={1.85} aria-hidden="true" />
                 ) : activeTab === 'inbox' ? (
-                  <Inbox size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <Inbox size={18} strokeWidth={1.85} aria-hidden="true" />
                 ) : (
-                  <History size={18} strokeWidth={1.8} aria-hidden="true" />
+                  <History size={18} strokeWidth={1.85} aria-hidden="true" />
                 )}
               </span>
               <p className="t-label font-semibold text-[var(--ink)]">
@@ -560,7 +526,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                   ? t('notif_empty_inbox', language)
                   : t('notif_empty_history', language)}
               </p>
-              <p className="t-cap text-[var(--text-3)] max-w-[280px]">
+              <p className="t-cap text-[var(--text-3)] max-w-[260px] leading-[1.45]">
                 {categoryFilter !== 'all'
                   ? t('notif_empty_inbox_desc', language)
                   : activeTab === 'inbox'
@@ -572,7 +538,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                   type="button"
                   data-no-liquid=""
                   onClick={() => setCategoryFilter('all')}
-                  className="mt-1 px-3 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--ink)] t-cap font-medium cursor-pointer hover:opacity-90"
+                  className="mt-1 px-3 py-1.5 rounded-[10px] text-[var(--ink)] hover:bg-[var(--hover)] t-cap font-semibold cursor-pointer transition-colors"
                 >
                   {t('notif_reset_filters', language)}
                 </button>
@@ -594,8 +560,12 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
               return (
                 <div
                   key={notif.id}
-                  className={`transition-colors ${
-                    isUnread ? 'bg-[var(--card)]' : 'bg-transparent hover:bg-[var(--chip)]/50'
+                  className={`rounded-[14px] transition-colors ${
+                    isExpanded
+                      ? 'bg-[var(--hover)]/65'
+                      : isUnread
+                      ? 'hover:bg-[var(--hover)]/75'
+                      : 'opacity-80 hover:opacity-100 hover:bg-[var(--hover)]/60'
                   }`}
                 >
                   {/* Collapsed clickable header */}
@@ -604,17 +574,17 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                     data-no-liquid=""
                     aria-expanded={isExpanded}
                     onClick={() => handleToggleExpand(notif)}
-                    className="w-full text-start px-[var(--s4,16px)] py-3 flex items-start gap-3 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-[-2px]"
+                    className="w-full text-start px-2.5 py-3 flex items-start gap-3 cursor-pointer rounded-[14px]"
                   >
                     <span className={`mt-0.5 shrink-0 ${iconColor}`}>
-                      <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+                      <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
                     </span>
 
-                    <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                    <div className="flex-1 min-w-0 flex flex-col gap-1">
                       <div className="flex items-center justify-between gap-2 min-w-0">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <span
-                            className={`t-label truncate ${
+                            className={`t-label leading-[1.3] truncate ${
                               isUnread
                                 ? 'font-semibold text-[var(--ink)]'
                                 : 'font-normal text-[var(--text-1)]'
@@ -629,7 +599,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                           )}
                         </div>
 
-                        <div className="flex items-center gap-1.5 shrink-0">
+                        <div className="flex items-center gap-1 shrink-0">
                           <time
                             dateTime={new Date(ts).toISOString()}
                             title={formatNotificationExactTime(ts, language)}
@@ -638,7 +608,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                             {formatNotificationRelativeTime(ts, language)}
                           </time>
                           <ChevronDown
-                            size={14}
+                            size={13}
                             strokeWidth={2}
                             aria-hidden="true"
                             className={`text-[var(--text-3)] transition-transform duration-150 ${
@@ -649,7 +619,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                       </div>
 
                       {!isExpanded && (
-                        <p className="t-cap text-[var(--text-2)] line-clamp-2 break-words">
+                        <p className="t-cap text-[var(--text-2)] leading-[1.45] line-clamp-2 break-words">
                           {notif.message}
                         </p>
                       )}
@@ -666,7 +636,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                           {isUnread && (
                             <>
                               <span aria-hidden="true">·</span>
-                              <span className="font-semibold text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]">
+                              <span className="font-semibold text-[var(--ink)]">
                                 {t('notif_status_unread', language)}
                               </span>
                             </>
@@ -678,8 +648,8 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
 
                   {/* Expanded Accordion Details */}
                   {isExpanded && (
-                    <div className="px-[var(--s4,16px)] pb-3 ps-[46px] flex flex-col gap-2.5">
-                      <p className="t-small text-[var(--text-1)] leading-relaxed whitespace-pre-wrap break-words">
+                    <div className="pe-3 pb-3 ps-[40px] flex flex-col gap-2.5">
+                      <p className="t-small text-[var(--text-1)] leading-[1.52] whitespace-pre-wrap break-words">
                         {notif.message}
                       </p>
 
@@ -702,7 +672,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
 
                       {/* Occurrence Log when grouped (count > 1) */}
                       {count > 1 && occurrences.length > 0 && (
-                        <div className="pt-2 border-t border-[var(--atr-divider)] flex flex-col gap-1.5">
+                        <div className="pt-2 flex flex-col gap-1.5">
                           <span className="t-cap font-semibold text-[var(--text-2)] tabular-nums">
                             {t('notif_occurrences', language, { count: String(count) })}
                           </span>
@@ -724,14 +694,14 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                         </div>
                       )}
 
-                      {/* Action Row */}
+                      {/* Action Row — clean no-fill icon/text controls */}
                       <div className="pt-1 flex flex-wrap items-center gap-2">
                         {nav.allowed && (
                           <button
                             type="button"
                             data-no-liquid=""
                             onClick={(e) => handleOpenNav(notif, e)}
-                            className="px-3 py-1.5 rounded-[10px] bg-[var(--pri)] text-[var(--on-pri)] t-cap font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer hover:opacity-90"
+                            className="py-1 px-2 -ms-2 rounded-[8px] text-[var(--ink)] hover:bg-[var(--hover)] t-cap font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <span>{nav.label}</span>
                             <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
@@ -742,7 +712,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                           type="button"
                           data-no-liquid=""
                           onClick={(e) => handleToggleRead(notif, e)}
-                          className="px-2.5 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--text-1)] t-cap flex items-center gap-1 whitespace-nowrap cursor-pointer hover:opacity-85"
+                          className="py-1 px-2 rounded-[8px] text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] t-cap font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
                         >
                           {notif.read ? (
                             <>
@@ -762,7 +732,7 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                             type="button"
                             data-no-liquid=""
                             onClick={(e) => handleArchive(notif, e)}
-                            className="px-2.5 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--text-2)] hover:text-[var(--ink)] t-cap flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
+                            className="py-1 px-2 rounded-[8px] text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] t-cap font-medium flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
                           >
                             <Archive size={13} strokeWidth={1.9} aria-hidden="true" />
                             <span>{t('notif_archive', language)}</span>
@@ -777,8 +747,8 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
           )}
         </div>
 
-        {/* Footer Links: Full History (always accessible) + Reminder Rules or App Preferences */}
-        <div className="px-[var(--s4,16px)] py-[var(--s2,8px)] border-t border-[var(--atr-divider)] flex items-center justify-between gap-2">
+        {/* Footer Links: Clean borderless neutral links */}
+        <div className="px-5 pt-3 pb-4 flex items-center justify-between gap-3">
           <button
             type="button"
             data-no-liquid=""
@@ -788,9 +758,9 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
               setScreen('history');
               onClose();
             }}
-            className="t-small font-medium text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+            className="t-small font-semibold text-[var(--ink)] hover:opacity-70 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-opacity"
           >
-            <History size={15} strokeWidth={2} aria-hidden="true" />
+            <History size={14} strokeWidth={2} aria-hidden="true" />
             <span>{t('notif_view_full_history', language)}</span>
           </button>
 
@@ -803,9 +773,9 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                 openSettingsTabAction('reminders');
                 onClose();
               }}
-              className="t-small text-[var(--text-2)] hover:text-[var(--ink)] hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <Bell size={15} strokeWidth={1.9} aria-hidden="true" />
+              <Bell size={14} strokeWidth={1.9} aria-hidden="true" />
               <span>{t('notif_reminder_rules', language)}</span>
             </button>
           ) : (
@@ -817,9 +787,9 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                 setScreen('preferences');
                 onClose();
               }}
-              className="t-small text-[var(--text-2)] hover:text-[var(--ink)] hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <Bell size={15} strokeWidth={1.9} aria-hidden="true" />
+              <Bell size={14} strokeWidth={1.9} aria-hidden="true" />
               <span>{t('notif_app_preferences', language)}</span>
             </button>
           )}

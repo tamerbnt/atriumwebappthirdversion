@@ -670,7 +670,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
         )}
 
         {/* Due Date & Time */}
-        <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-2.5">
+        <div className="pt-4 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
             <span className="t-cap font-semibold text-[var(--text-2)] flex items-center gap-1.5">
               <Calendar size={18} strokeWidth={1.8} aria-hidden="true" />
@@ -729,10 +729,10 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
         )}
 
         {shiftMode !== 'team_pool' && (
-          <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-2.5">
+          <div className="pt-4 flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span className="t-small font-semibold text-[var(--ink)]">
                   {L(
                     'Assign Staff Members (One or Many)',
@@ -740,7 +740,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
                     'إسناد لموظف واحد أو أكثر'
                   )}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap font-bold tabular-nums">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--chip)] text-[var(--ink)] t-cap font-bold tabular-nums">
                   {selectedStaffIds.length}
                 </span>
               </div>
@@ -829,7 +829,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
                       <span
                         className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border transition-colors ${
                           isSelected
-                            ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+                            ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
                             : 'border-[var(--atr-divider)] bg-transparent text-transparent'
                         }`}
                       >
@@ -844,7 +844,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
         )}
 
         {/* Progressive Disclosure: Checklist Steps & Linked Record */}
-        <div className="pt-4 border-t border-[var(--atr-divider)]">
+        <div className="pt-4">
           <button
             type="button"
             data-no-liquid="true"
@@ -948,7 +948,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
               </div>
 
               {/* Linked Record */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s2,8px)] pt-3 border-t border-[var(--atr-divider)]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s2,8px)] pt-3">
                 <LabelSelect
                   label={L('Linked Record', 'Élément lié', 'سجل مرتبط')}
                   value={linkType}
@@ -978,7 +978,7 @@ export const QuickTaskModal: React.FC<QuickTaskModalProps> = ({ onTaskCreated })
           )}
         </div>
 
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-3.5 -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-between">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-3.5 -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-between">
           <span className="t-cap text-[var(--text-3)] flex items-center gap-1.5">
             <Users size={18} strokeWidth={1.8} aria-hidden="true" />
             <Link2 size={18} strokeWidth={1.8} aria-hidden="true" />

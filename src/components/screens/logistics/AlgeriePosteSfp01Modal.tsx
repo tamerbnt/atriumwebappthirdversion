@@ -86,12 +86,12 @@ export const AlgeriePosteSfp01Modal: React.FC<AlgeriePosteSfp01ModalProps> = ({
         className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 shrink-0">
           <div className="flex items-center gap-2.5">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center font-semibold"
+              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold"
             >
               <Building2 size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -130,7 +130,7 @@ export const AlgeriePosteSfp01Modal: React.FC<AlgeriePosteSfp01ModalProps> = ({
               <span className="t-cap text-[var(--muted)] block">
                 {isAr ? 'إجمالي مستحقات الدفعة' : 'Total Net à Verser'}
               </span>
-              <span className="t-pod font-semibold tabular-nums text-[var(--brand-text)]">
+              <span className="t-pod font-semibold tabular-nums text-[var(--ink)]">
                 {formatMoney(totalNet, businessCurrency)}
               </span>
             </div>
@@ -176,7 +176,7 @@ export const AlgeriePosteSfp01Modal: React.FC<AlgeriePosteSfp01ModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)] shrink-0">
           <AtriumButton
             variant="outline"
             size="sm"

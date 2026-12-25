@@ -475,9 +475,9 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
         data-sq-border="solid"
         className="w-full bg-[var(--atr-pop)] text-[var(--ink)] flex flex-col max-h-[92dvh] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] shrink-0 bg-[var(--atr-pop)]">
+        <div className="flex items-center justify-between px-6 py-4 shrink-0 bg-[var(--atr-pop)]">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0">
+            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0">
               <FileText size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <h2 className="t-dialog text-[var(--ink)] truncate">
@@ -508,7 +508,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
         <div className="p-6 overflow-y-auto space-y-5 flex-1 min-h-0">
           <FiscalDateWarningBanner dateIso={docDate} />
           {taxContext.isZeroTva && taxContext.regimeBannerText && (
-            <div className="rounded-[12px] border border-sky-500/30 bg-sky-500/10 px-3.5 py-2.5 t-cap text-sky-900 dark:text-sky-200">
+            <div className="rounded-[12px] bg-[var(--chip)] px-4 py-3 t-cap text-[var(--ink)]">
               {taxContext.regimeBannerText}
             </div>
           )}
@@ -556,7 +556,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
           </div>
 
           {/* Client Essential + Progressive Fiscal Details */}
-          <div className="space-y-3 pt-1 border-t border-[var(--atr-divider)] pt-4">
+          <div className="space-y-3 pt-1 pt-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-end">
               <LabelInput
                 label={isAr ? 'العميل / المستفيد *' : isEn ? 'Party / Client *' : 'Client / Tiers *'}
@@ -575,7 +575,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
                 className="w-full h-[40px] px-3 flex items-center justify-between gap-2 bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2 min-w-0">
-                  <Building2 size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--brand-text)] shrink-0" />
+                  <Building2 size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
                   <span className="t-small font-medium text-[var(--ink)] truncate">
                     {isAr ? 'المعرفات الجبائية والعنوان' : isEn ? 'Fiscal IDs & Address' : 'NIF, RC & Adresse'}
                   </span>
@@ -626,7 +626,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
           </div>
 
           {currency !== 'DZD' && (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 rounded-xl bg-[var(--chip)]">
               <LabelInput
                 label={isAr ? `سعر الصرف (${currency} → DZD)` : `Taux de change (${currency} → DZD)`}
                 type="number"
@@ -793,7 +793,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
           </div>
 
           {/* Collapsible Settlement Terms, Discounts, Promotions & Attachments */}
-          <div className="border-t border-[var(--atr-divider)] pt-4 space-y-3">
+          <div className=" pt-4 space-y-3">
             <button
               type="button"
               data-sq="ctl"
@@ -804,7 +804,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
               className="w-full flex items-center justify-between gap-3 p-3 bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--brand-text)] shrink-0" />
+                <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
                 <div className="flex flex-col gap-0.5 min-w-0">
                   <span className="t-small font-semibold text-[var(--ink)]">
                     {isAr
@@ -927,7 +927,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
         </div>
 
         {/* Pinned Totals Focal Strip */}
-        <div className="shrink-0 px-6 py-3 bg-[var(--pod)] border-t border-[var(--atr-divider)] grid grid-cols-2 sm:grid-cols-5 gap-3 tabular-nums t-cap">
+        <div className="shrink-0 px-6 py-3 bg-[var(--pod)] grid grid-cols-2 sm:grid-cols-5 gap-3 tabular-nums t-cap">
           <div>
             <div className="text-[var(--muted)]">Total HT</div>
             <div className="t-label font-semibold">{formatMoney(centimesToDzd(totals.totalHtFinalCentimes))}</div>
@@ -946,7 +946,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
           </div>
           <div>
             <div className="text-[var(--muted)]">{isAr ? 'الصافي للدفع' : isEn ? 'Net Payable' : 'Net à Payer'}</div>
-            <div className="t-label font-semibold text-[var(--brand-text)]">
+            <div className="t-label font-semibold text-[var(--ink)]">
               {formatMoney(
                 Math.max(
                   0,
@@ -956,7 +956,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
               )}
             </div>
             {!editingDraft && docType !== 'avoir' && rewardsDraft.totalDiscountDzd > 0 && (
-              <div className="text-[11px] font-medium text-[var(--brand-text)]">
+              <div className="text-[11px] font-medium text-[var(--ink)]">
                 -{formatMoney(Math.min(centimesToDzd(totals.netToPayCentimes), rewardsDraft.totalDiscountDzd))}
               </div>
             )}
@@ -964,7 +964,7 @@ export const UnifiedInvoiceComposerModal: React.FC<UnifiedInvoiceComposerModalPr
         </div>
 
         {/* Pinned Footer CTA Bar */}
-        <div className="flex flex-wrap items-center justify-end gap-2 px-6 py-3.5 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] shrink-0">
+        <div className="flex flex-wrap items-center justify-end gap-2 px-6 py-3.5 bg-[var(--atr-pop)] shrink-0">
           <AtriumButton type="button" variant="ghost" size="sm" onClick={onClose}>
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </AtriumButton>

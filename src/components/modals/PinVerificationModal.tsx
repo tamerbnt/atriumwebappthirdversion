@@ -144,7 +144,7 @@ export const PinVerificationModal: React.FC<PinVerificationModalProps> = ({
           {/* Header with Close */}
           <div className="flex items-center justify-between gap-[var(--s2)]">
             <div className="w-[var(--seg-m-h,32px)]" />
-            <div data-sq="tile-lg" data-sq-border="none" className="w-[var(--tile-lg,48px)] h-[var(--tile-lg,48px)] bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center">
+            <div data-sq="tile-lg" data-sq-border="none" className="w-[var(--tile-lg,48px)] h-[var(--tile-lg,48px)] bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center">
               <Lock size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <button
@@ -205,7 +205,7 @@ export const PinVerificationModal: React.FC<PinVerificationModalProps> = ({
                     isError
                       ? 'bg-rose-500/12 text-[var(--atr-danger)]'
                       : hasDigit
-                      ? 'bg-[var(--atr-hl)] text-[var(--brand-text)]'
+                      ? 'bg-[var(--chip)] text-[var(--ink)]'
                       : 'bg-[var(--hover)] text-[var(--muted)]'
                   }`}
                 >

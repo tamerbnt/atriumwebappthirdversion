@@ -157,20 +157,20 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
 
   const renderStatusIcon = () => {
     if (activeToast.syncStatus === "saving") {
-      return <Loader2 size={20} strokeWidth={1.8} aria-hidden="true" className="animate-spin" />;
+      return <Loader2 size={17} strokeWidth={2} aria-hidden="true" className="animate-spin" />;
     }
     if (activeToast.syncStatus === "local") {
-      return <HardDriveUpload size={20} strokeWidth={1.8} aria-hidden="true" />;
+      return <HardDriveUpload size={17} strokeWidth={1.9} aria-hidden="true" />;
     }
     if (activeToast.syncStatus === "conflict") {
-      return <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />;
+      return <AlertTriangle size={17} strokeWidth={1.9} aria-hidden="true" />;
     }
     if (activeToast.syncStatus === "error") {
-      return <AlertOctagon size={20} strokeWidth={1.8} aria-hidden="true" />;
+      return <AlertOctagon size={17} strokeWidth={1.9} aria-hidden="true" />;
     }
 
     if (activeToast.opId === "network_health" && activeToast.type === "warning") {
-      return <Wifi size={20} strokeWidth={1.8} aria-hidden="true" />;
+      return <Wifi size={17} strokeWidth={1.9} aria-hidden="true" />;
     }
 
     switch (activeToast.type) {
@@ -214,7 +214,7 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
             {renderStatusIcon()}
           </span>
 
-          {/* Col 1: Message Text + Inline Sync State */}
+          {/* Col 1: Message Text + Inline Sync State (zero fill, subtle middle dot) */}
           <span className="atrium-toast-msg flex items-center gap-1.5" title={displayMessage}>
             <span className="truncate">{displayMessage}</span>
             {syncTag && (
@@ -222,7 +222,8 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
                 className="atrium-sync-tag tabular-nums"
                 data-sync-status={activeToast.syncStatus || "none"}
               >
-                {syncTag}
+                <span aria-hidden="true" className="opacity-50">·</span>
+                <span>{syncTag}</span>
               </span>
             )}
           </span>
@@ -281,14 +282,20 @@ export const ToastStack: React.FC<ToastStackProps> = ({ className = "", suppress
           </button>
         </div>
 
-        {/* Row 1: Burning Fuse Bar (pauses while still saving to cloud) */}
-        {isUndo && !isSaving && (
+        {/* Row 1: Calm bottom progress / saving loader */}
+        {isSaving ? (
           <div className="atrium-fuse-track" aria-hidden="true">
-            <div
-              className={`atrium-fuse-bar ${activeToast.isPaused ? "paused" : ""}`}
-              style={{ animationDuration: `${durationMs}ms` }}
-            />
+            <div className="atrium-fuse-bar is-indeterminate" />
           </div>
+        ) : (
+          isUndo && (
+            <div className="atrium-fuse-track" aria-hidden="true">
+              <div
+                className={`atrium-fuse-bar ${activeToast.isPaused ? "paused" : ""}`}
+                style={{ animationDuration: `${durationMs}ms` }}
+              />
+            </div>
+          )
         )}
       </div>
     </aside>

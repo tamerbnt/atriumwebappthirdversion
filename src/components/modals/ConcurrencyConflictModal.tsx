@@ -142,9 +142,9 @@ export const ConcurrencyConflictModal: React.FC = () => {
       {activeConflict && (
       <div dir={isAr ? 'rtl' : 'ltr'} className="flex flex-col gap-[var(--s4,16px)]">
         {/* Inline conflict metadata */}
-        <div className="flex flex-wrap items-center justify-between gap-[var(--s2,8px)] pb-[var(--s3,12px)] border-b border-[var(--atr-line)] t-cap text-[var(--atr-ink-3)]">
+        <div className="flex flex-wrap items-center justify-between gap-[var(--s2,8px)] pb-[var(--s3,12px)] t-cap text-[var(--atr-ink-3)]">
           <div className="flex flex-wrap items-center gap-[var(--s2,8px)]">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--atr-acc)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
             <span className="t-small font-semibold text-[var(--atr-ink)]">
               {activeConflict.entityLabel || activeConflict.entityType || activeConflict.table}
             </span>
@@ -153,7 +153,7 @@ export const ConcurrencyConflictModal: React.FC = () => {
               {isAr ? 'نسختك' : isFr ? 'Votre base' : 'Your Base'} v{activeConflict.expectedVersion}
             </span>
             <span aria-hidden="true">·</span>
-            <span className="tabular-nums text-[var(--atr-acc-text)] font-semibold">
+            <span className="tabular-nums text-[var(--ink)] font-semibold">
               {isAr ? 'نسخة الخادم' : isFr ? 'Serveur' : 'Server'} v{activeConflict.serverVersion}
             </span>
             <span aria-hidden="true">·</span>
@@ -185,7 +185,7 @@ export const ConcurrencyConflictModal: React.FC = () => {
           <div
             data-sq="table"
             style={{ '--sq-stroke': 'var(--atr-line)' } as React.CSSProperties}
-            className="overflow-hidden bg-[var(--hover)] divide-y divide-[var(--atr-line)]"
+            className="overflow-hidden bg-[var(--hover)] space-y-1"
           >
             {diffRows.map((row) => {
               const picked = selectedSourceByField[row.key] || 'local';
@@ -229,7 +229,7 @@ export const ConcurrencyConflictModal: React.FC = () => {
         )}
 
         {/* Resolution actions (pinned sticky footer) */}
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)]">
           <AtriumButton
             type="button"
             variant="secondary"

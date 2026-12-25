@@ -338,12 +338,12 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
         className="relative w-full max-h-[92dvh] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-css-pop)] text-[var(--ink)] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
             <div
               data-sq="tile"
               data-sq-border="solid"
-              className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--atr-hl)] [--sq-stroke:var(--sq-css-ctl)] flex items-center justify-center text-[var(--brand-text)] shrink-0"
+              className="w-[var(--tile,40px)] h-[var(--tile,40px)] bg-[var(--chip)] [--sq-stroke:var(--sq-css-ctl)] flex items-center justify-center text-[var(--ink)] shrink-0"
             >
               {pending2faName ? (
                 <KeyRound size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -397,14 +397,14 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
               <div
                 data-sq="ctl-sm"
                 data-sq-border="none"
-                className="w-8 h-8 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"
+                className="w-8 h-8 rounded-full bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0"
                 aria-hidden="true"
               >
                 <ArrowIcon size={15} strokeWidth={2} />
               </div>
 
               <div className="min-w-0 flex flex-col gap-[2px]">
-                <span className="t-cap text-[var(--brand-text)] font-medium flex items-center gap-[4px]">
+                <span className="t-cap text-[var(--ink)] font-medium flex items-center gap-[4px]">
                   <GitBranch size={14} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
                   <span className="truncate">{mtxt(language, 'Destination', 'Cible', 'الوجهة')}</span>
                 </span>
@@ -414,7 +414,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
             </div>
 
             {(contextTitle || targetCurrency) && (
-              <div className="pt-[var(--s2,8px)] border-t border-[var(--atr-divider)] flex flex-wrap items-center justify-between gap-[var(--s2,8px)] t-cap text-[var(--muted)]">
+              <div className="pt-[var(--s2,8px)] flex flex-wrap items-center justify-between gap-[var(--s2,8px)] t-cap text-[var(--muted)]">
                 <span className="truncate">
                   {contextTitle ||
                     mtxt(language, 'Target workspace', 'Espace cible', 'مساحة العمل المستهدفة')}
@@ -439,7 +439,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
                   <strong className="text-[var(--ink)] font-medium">{currentUser.email}</strong>
                 </span>
               </div>
-              <span className="inline-flex items-center h-[var(--pill-h,22px)] px-[var(--pill-px,8px)] rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap shrink-0">
+              <span className="inline-flex items-center h-[var(--pill-h,22px)] px-[var(--pill-px,8px)] rounded-full bg-[var(--chip)] text-[var(--ink)] t-cap shrink-0">
                 {currentUser.role}
               </span>
             </div>
@@ -481,7 +481,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
                 autoFocus
                 disabled={isSubmitting}
                 prefix={
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                     <KeyRound size={18} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                 }
@@ -506,7 +506,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
                 autoFocus
                 disabled={isSubmitting}
                 prefix={
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                     <Mail size={18} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                 }
@@ -527,7 +527,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
                 disableAutofill
                 disabled={isSubmitting}
                 prefix={
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                     <Lock size={18} strokeWidth={1.8} aria-hidden="true" />
                   </span>
                 }
@@ -539,7 +539,7 @@ export const WorkspaceSwitchConfirmModal: React.FC<WorkspaceSwitchConfirmModalPr
         </div>
 
         {/* Footer */}
-        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s3,12px)] border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s2,8px)]">
+        <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s3,12px)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s2,8px)]">
           {pending2faName ? (
             <AtriumButton
               type="button"

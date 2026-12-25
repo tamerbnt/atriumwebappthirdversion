@@ -1,8 +1,9 @@
 import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { AlertCircle, Eye, EyeOff } from "lucide-react";
+import { AlertCircle, Calendar, Eye, EyeOff } from "lucide-react";
 import { enqueueLabelWrite, enqueueLabelReadWrite, cancelLabelGeometryTask } from "./labelGeometryQueue";
 import { squircleNotchedRingPaths, squirclePath } from "@/atrium/motion/shapes";
 import { useErrorShake } from "../../hooks/useErrorShake";
+import { CalendarPopover, formatDisplayDate } from "./CalendarPopover";
 
 /* ══ Label input ══════════════════════════════════════════
    A field whose label is its placeholder until you are in it.
@@ -133,6 +134,8 @@ export function LabelInput({
   const isEmailField = !type && (resolvedField ? resolvedField.toLowerCase().includes("email") : label.toLowerCase().includes("email"));
 
   const [focus, setFocus] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const dateBtnRef = useRef<HTMLButtonElement | null>(null);
   const [internalValue, setInternalValue] = useState("");
   const [show, setShow] = useState(false);
   const [flip, setFlip] = useState(0);
@@ -141,6 +144,7 @@ export function LabelInput({
 
   const [quiet] = useState(() => showcase && typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
 
+  const isDatePicker = type === "date";
   const isDateTime =
     type === "date" ||
     type === "time" ||
@@ -168,7 +172,16 @@ export function LabelInput({
     isRtl,
   });
 
-  const up = focus || isDateTime || (value !== undefined && value !== null && String(value).length > 0);
+  const isFocused = focus || calendarOpen;
+  const up = isFocused || isDateTime || (value !== undefined && value !== null && String(value).length > 0);
+  const docLocale: 'fr' | 'en' | 'ar' =
+    hasArabic || (typeof document !== "undefined" && (document.documentElement.lang || "").toLowerCase().startsWith("ar"))
+      ? "ar"
+      : typeof document !== "undefined" && (document.documentElement.lang || "").toLowerCase().startsWith("en")
+      ? "en"
+      : "fr";
+  const formattedDate = isDatePicker ? formatDisplayDate(String(value ?? ""), docLocale) : "";
+  const datePlaceholder = docLocale === "en" ? "MM/DD/YYYY" : docLocale === "ar" ? "DD/MM/YYYY" : "JJ/MM/AAAA";
 
   const H = height;
   const r = clamp(corner, 0, H / 2);
@@ -327,7 +340,7 @@ export function LabelInput({
       ref={boxRef}
       className={`lbi flex flex-col gap-[var(--s1,4px)] ${className}`}
       data-up={Boolean(up)}
-      data-focus={focus}
+      data-focus={isFocused}
       data-filled={Boolean(value !== undefined && value !== null && String(value).length > 0)}
       data-has-prefix={Boolean(prefix)}
       data-invalid={isErrorActive}
@@ -375,48 +388,112 @@ export function LabelInput({
           </div>
         )}
 
-        <input
-          ref={setInputRefs}
-          id={id}
-          name={name}
-          data-testid={testId}
-          className="lbi-field"
-          data-flip={flip % 2}
-          type={isSecret && !show ? "password" : isSecret ? "text" : type || (isEmailField ? "email" : "text")}
-          value={value !== undefined ? String(value) : ""}
-          onChange={handleInputChange}
-          onFocus={(e) => {
-            setFocus(true);
-            explicitOnFocus?.(e);
-          }}
-          onBlur={(e) => {
-            setFocus(false);
-            explicitOnBlur?.(e);
-          }}
-          onKeyDown={onKeyDown}
-          autoComplete={disableAutofill ? (isSecret ? "new-password" : "off") : autoComplete}
-          data-lpignore={disableAutofill ? "true" : undefined}
-          data-1p-ignore={disableAutofill ? "true" : undefined}
-          data-form-type={disableAutofill ? "other" : undefined}
-          spellCheck={false}
-          disabled={disabled}
-          autoFocus={autoFocus}
-          required={required}
-          aria-invalid={isErrorActive || undefined}
-          aria-describedby={isErrorVisible ? resolvedErrorId : undefined}
-          min={min}
-          max={max}
-          step={step}
-          inputMode={quiet ? "none" : inputMode}
-          style={{
-            paddingLeft: isRtl ? (isSecret ? 48 : suffix ? 44 : (prefix ? 38 : initialPaths.lx)) : (prefix ? 38 : initialPaths.lx),
-            paddingRight: isRtl ? (prefix ? 38 : (isSecret ? 48 : suffix ? 44 : initialPaths.lx)) : (isSecret ? 48 : suffix ? 44 : initialPaths.lx),
-            textAlign: isRtl ? "right" : "left",
-            ...(initialPaths.bg ? { clipPath: `path('${initialPaths.bg}')` } : {}),
-          }}
-        />
+        {isDatePicker ? (
+          <>
+            {name && <input type="hidden" name={name} value={value !== undefined ? String(value) : ""} />}
+            <button
+              ref={dateBtnRef}
+              id={id}
+              type="button"
+              data-no-liquid="true"
+              data-testid={testId}
+              disabled={disabled}
+              aria-haspopup="dialog"
+              aria-expanded={calendarOpen}
+              aria-invalid={isErrorActive || undefined}
+              aria-describedby={isErrorVisible ? resolvedErrorId : undefined}
+              onClick={() => {
+                if (disabled) return;
+                setCalendarOpen((prev) => !prev);
+              }}
+              onFocus={() => setFocus(true)}
+              onBlur={() => {
+                if (!calendarOpen) setFocus(false);
+              }}
+              className="lbi-field flex items-center justify-between cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              style={{
+                paddingLeft: isRtl ? 38 : (prefix ? 38 : initialPaths.lx),
+                paddingRight: isRtl ? (prefix ? 38 : initialPaths.lx) : 38,
+                textAlign: isRtl ? "right" : "left",
+                fontVariantNumeric: "tabular-nums",
+                ...(initialPaths.bg ? { clipPath: `path('${initialPaths.bg}')` } : {}),
+              }}
+            >
+              <span className={formattedDate ? "text-[var(--text-1,var(--ink))] truncate" : "text-[var(--muted)] truncate"}>
+                {formattedDate || datePlaceholder}
+              </span>
+            </button>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 rtl:right-auto rtl:left-3 top-1/2 -translate-y-1/2 z-10 flex items-center text-[var(--muted)]"
+            >
+              <Calendar size={15} strokeWidth={1.9} />
+            </span>
+            <CalendarPopover
+              anchor={dateBtnRef.current}
+              open={calendarOpen}
+              value={value !== undefined ? String(value) : ""}
+              min={min !== undefined ? String(min) : undefined}
+              max={max !== undefined ? String(max) : undefined}
+              locale={docLocale}
+              isRtl={isRtl}
+              onSelect={(iso) => {
+                cancelShake();
+                if (controlledValue === undefined) {
+                  setInternalValue(iso);
+                }
+                onChange?.(iso);
+              }}
+              onRequestClose={() => {
+                setCalendarOpen(false);
+                setFocus(false);
+              }}
+            />
+          </>
+        ) : (
+          <input
+            ref={setInputRefs}
+            id={id}
+            name={name}
+            data-testid={testId}
+            className="lbi-field"
+            data-flip={flip % 2}
+            type={isSecret && !show ? "password" : isSecret ? "text" : type || (isEmailField ? "email" : "text")}
+            value={value !== undefined ? String(value) : ""}
+            onChange={handleInputChange}
+            onFocus={(e) => {
+              setFocus(true);
+              explicitOnFocus?.(e);
+            }}
+            onBlur={(e) => {
+              setFocus(false);
+              explicitOnBlur?.(e);
+            }}
+            onKeyDown={onKeyDown}
+            autoComplete={disableAutofill ? (isSecret ? "new-password" : "off") : autoComplete}
+            data-lpignore={disableAutofill ? "true" : undefined}
+            data-1p-ignore={disableAutofill ? "true" : undefined}
+            data-form-type={disableAutofill ? "other" : undefined}
+            spellCheck={false}
+            disabled={disabled}
+            autoFocus={autoFocus}
+            required={required}
+            aria-invalid={isErrorActive || undefined}
+            aria-describedby={isErrorVisible ? resolvedErrorId : undefined}
+            min={min}
+            max={max}
+            step={step}
+            inputMode={quiet ? "none" : inputMode}
+            style={{
+              paddingLeft: isRtl ? (isSecret ? 48 : suffix ? 44 : (prefix ? 38 : initialPaths.lx)) : (prefix ? 38 : initialPaths.lx),
+              paddingRight: isRtl ? (prefix ? 38 : (isSecret ? 48 : suffix ? 44 : initialPaths.lx)) : (isSecret ? 48 : suffix ? 44 : initialPaths.lx),
+              textAlign: isRtl ? "right" : "left",
+              ...(initialPaths.bg ? { clipPath: `path('${initialPaths.bg}')` } : {}),
+            }}
+          />
+        )}
 
-        {suffix && !isSecret && (
+        {suffix && !isSecret && !isDatePicker && (
           <div className="absolute right-3 rtl:right-auto rtl:left-3 top-1/2 -translate-y-1/2 z-10 flex items-center text-[var(--text-2)] dark:text-[var(--text-dark-2)]">
             {suffix}
           </div>

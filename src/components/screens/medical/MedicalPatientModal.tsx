@@ -195,12 +195,12 @@ export const MedicalPatientModal: React.FC<MedicalPatientModalProps> = ({
         data-sq-border="solid"
         className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5">
             <div
               data-sq="ctl-sm"
               data-sq-border="none"
-              className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center font-semibold"
+              className="w-8 h-8 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center font-semibold"
             >
               <UserPlus size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -301,7 +301,7 @@ export const MedicalPatientModal: React.FC<MedicalPatientModalProps> = ({
           </div>
 
           {cnasEnabled && (
-            <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+            <div className="pt-4 space-y-3">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <LabelInput
                   field="chifaCardNumber"
@@ -345,7 +345,7 @@ export const MedicalPatientModal: React.FC<MedicalPatientModalProps> = ({
             </div>
           )}
 
-          <div className="pt-4 border-t border-[var(--atr-divider)]">
+          <div className="pt-4">
             <button
               type="button"
               aria-expanded={showClinicalBackground}
@@ -430,7 +430,7 @@ export const MedicalPatientModal: React.FC<MedicalPatientModalProps> = ({
           </div>
         </form>
 
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {language === 'ar' ? 'إلغاء' : 'Annuler'}
           </Button>

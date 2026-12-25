@@ -93,7 +93,7 @@ export const CategoryDetailsModal: React.FC<CategoryDetailsModalProps> = ({
           className="relative w-full max-h-[90dvh] rounded-[var(--r-panel,28px)] bg-[var(--hero)] text-[var(--hero-t)] flex flex-col overflow-hidden"
         >
           {/* V7 Obsidian Illustrated Header */}
-          <div className="relative shrink-0 overflow-hidden border-b border-[var(--hero-line)]">
+          <div className="relative shrink-0 overflow-hidden">
             <V7ModalHaloArtwork
               category={displayCategory}
               accentHex={details.emblemSpec.accentHex}
@@ -303,7 +303,7 @@ export const CategoryDetailsModal: React.FC<CategoryDetailsModalProps> = ({
           </div>
 
           {/* Modal Footer */}
-          <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-t border-[var(--hero-line)] bg-black/25 flex items-center justify-between gap-[var(--s3,12px)]">
+          <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] bg-black/25 flex items-center justify-between gap-[var(--s3,12px)]">
             <AtriumButton type="button" variant="secondary" size="md" onClick={onClose}>
               {isAr ? 'إغلاق' : isFr ? 'Fermer' : 'Close'}
             </AtriumButton>

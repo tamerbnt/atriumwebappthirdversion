@@ -579,7 +579,7 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
               index={3}
               title={L('Assigned Team (Multi-Staff)', 'Équipe assignée (Multi-membres)', 'الفريق المكلف')}
               action={
-                <span className="px-2 py-0.5 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap font-bold tabular-nums">
+                <span className="px-2 py-0.5 rounded-full bg-[var(--chip)] text-[var(--ink)] t-cap font-bold tabular-nums">
                   {assignedIds.size}
                 </span>
               }
@@ -618,7 +618,7 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                         <span
                           className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border ${
                             isAssigned
-                              ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+                              ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
                               : 'border-[var(--atr-divider)] text-transparent'
                           }`}
                         >

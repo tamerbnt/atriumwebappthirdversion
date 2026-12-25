@@ -227,9 +227,9 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
         dir={isAr ? 'rtl' : 'ltr'}
         className="bg-[var(--atr-pop)] w-full flex flex-col max-h-[90dvh] overflow-hidden [--sq-stroke:var(--sq-stroke-pop)]"
       >
-        <div className="shrink-0 px-6 py-4 flex items-center justify-between border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold">
+            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold">
               <Factory size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <div>
@@ -297,7 +297,7 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
               className={`p-4 t-cap flex items-start gap-3 transition-all ${
                 stockCheck.canFulfill
                   ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300'
-                  : 'bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
+                  : 'bg-[var(--chip)] text-[var(--ink)]'
               }`}
             >
               {stockCheck.canFulfill ? (
@@ -322,7 +322,7 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
             </div>
           </div>
 
-          <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-4 space-y-3">
             <LabelSelect
               field="ofStation"
               label={isAr ? 'محطة أو خط التشغيل' : "Poste / Ligne d'assemblage"}
@@ -347,7 +347,7 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
               aria-expanded={showRoutingDetails}
               className="w-full flex items-center justify-between gap-2 py-2 text-start cursor-pointer group"
             >
-              <span className="t-cap font-semibold text-[var(--brand-text)] group-hover:underline">
+              <span className="t-cap font-semibold text-[var(--ink)] group-hover:underline">
                 {isAr
                   ? 'تفاصيل العميل، أجر القطعة والتعليمات الفنية'
                   : 'Client, tarif pièce & instructions atelier (optionnel)'}
@@ -408,7 +408,7 @@ export const ManufacturingOrderModal: React.FC<ManufacturingOrderModalProps> = (
           </div>
         </form>
 
-        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-2">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {isAr ? 'إلغاء' : 'Annuler'}
           </Button>

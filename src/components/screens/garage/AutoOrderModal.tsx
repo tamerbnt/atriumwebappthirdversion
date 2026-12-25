@@ -307,9 +307,9 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
   return (
 <KineticModalShell isOpen={isOpen} onClose={onClose} maxWidthClass="max-w-4xl" zIndexClass="z-[9990]" scrimClassName="bg-black/60">
 <div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[92dvh] flex flex-col overflow-hidden">
-<div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+<div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)]">
 <div className="flex items-center gap-3 min-w-0">
-<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0"><Car size={20} strokeWidth={1.8} aria-hidden="true" /></div>
+<div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0"><Car size={20} strokeWidth={1.8} aria-hidden="true" /></div>
 <div className="min-w-0">
 <h3 className="font-semibold t-dialog text-[var(--ink)] truncate">
 {language === "ar" ? "استلام مركبة جديدة وأمر تصليح (OR)" : "Fiche d'Entrée Atelier & Ordre de Réparation"}
@@ -318,7 +318,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 </div>
 <button type="button" onClick={onClose} aria-label={language === "ar" ? "إغلاق" : "Fermer"} className="w-8 h-8 rounded-full flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer shrink-0"><X size={16} strokeWidth={2} aria-hidden="true" /></button>
 </div>
-<div className="shrink-0 px-6 pt-3 pb-1 border-b border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+<div className="shrink-0 px-6 pt-3 pb-1 bg-[var(--atr-pop)]">
 <BeadTabs calm
   variant="compact"
   value={activeTab}
@@ -374,7 +374,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 </div>
 <div>
 <span className="text-[var(--muted)] block">{language === "ar" ? "الحساب" : "Type Compte"}</span>
-<span className="font-semibold text-[var(--brand-text)]">{activeVehicle.isFleet ? `Flotte: ${activeVehicle.fleetName}` : "Particulier"}</span>
+<span className="font-semibold text-[var(--ink)]">{activeVehicle.isFleet ? `Flotte: ${activeVehicle.fleetName}` : "Particulier"}</span>
 </div>
 </div>}
 </div>
@@ -416,7 +416,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
   corner={12}
 />
 </div>
-<div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+<div className="pt-4 space-y-3">
 <button
   type="button"
   aria-expanded={showAccessories}
@@ -446,7 +446,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 <span className="t-cap text-[var(--muted)]">
 {language === "ar" ? "تأكيد الجرد عند الاستلام" : "Pointage contradictoire à l'entrée"}
 </span>
-<div data-sq="ctl-sm" data-sq-border="none" className="flex items-center gap-2 t-cap text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 px-3 py-1.5">
+<div data-sq="ctl-sm" data-sq-border="none" className="flex items-center gap-2 t-cap text-[var(--ink)] bg-[var(--chip)] px-3 py-1.5">
 <span>{language === "ar" ? "المركبة غير نظيفة (فحص مشروط)" : "Véhicule très sale (réserve carrosserie)"}</span>
 <LiveSwitch checked={isVehicleDirty} onCheckedChange={setIsVehicleDirty} />
 </div>
@@ -619,7 +619,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 />
 <LabelSelect field="orderTechnician" label={language === "ar" ? "الميكانيكي المكلف" : "Technicien responsable"} value={technician} onChange={setTechnician} options={technicianOptions} width="100%" height={40} corner={12} />
 </div>
-<div className="pt-4 border-t border-[var(--atr-divider)] space-y-2">
+<div className="pt-4 space-y-2">
 <button
   type="button"
   aria-expanded={showProtocol}
@@ -659,8 +659,8 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 </div>
 </div>}
 {displayTab === "signature" && <div className="space-y-4 animate-in fade-in">
-<div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--atr-hl)] space-y-2">
-<div className="flex items-center gap-2 t-label font-semibold text-[var(--brand-text)]">
+<div data-sq="card" data-sq-border="none" className="p-4 bg-[var(--chip)] space-y-2">
+<div className="flex items-center gap-2 t-label font-semibold text-[var(--ink)]">
 <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
 <span>
 {language === "ar" ? "عقد استلام وحراسة قانونية (المادة 581 من القانون المدني)" : "Conditions Contradictoires de Dépôt & Garde (Art. 581 Code Civil)"}
@@ -669,7 +669,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 <p className="t-cap text-[var(--atr-ink-2)] leading-relaxed">
 {language === "ar" ? "يصرح الزبون ومسؤول الاستقبال بصحة فحص الهيكل، مستوى الوقود والعداد المدونين أعلاه. الورشة مسؤولة عن حراسة المركبة طيلة فترة التصليح ضمن حدود الأضرار المبينة في هذا الأمر." : "Le propriétaire et le chef d'atelier attestent de l'exactitude de l'état descriptif, du kilométrage et de la jauge carburant consignés ci-dessus. L'atelier assume la garde juridique du véhicule dans les strictes limites de la présente fiche d'entrée."}
 </p>
-<p className="t-cap text-[var(--brand-text)] font-medium tabular-nums pt-1 border-t border-[var(--atr-divider)]">
+<p className="t-cap text-[var(--ink)] font-medium tabular-nums pt-1">
 {language === "ar"
   ? `ضمان الورشة على القطع واليد العاملة: ${warrantyDays} يوماً أو ${warrantyKm.toLocaleString()} كلم (أيهما أسبق).`
   : `Garantie atelier pièces & main-d'œuvre : ${warrantyDays} jours ou ${warrantyKm.toLocaleString()} km (au premier terme atteint).`}
@@ -678,7 +678,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 <div data-sq="card" data-sq-border="none" className="p-5 bg-[var(--panel)] space-y-4">
 <div className="flex items-center justify-between">
 <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-2">
-<span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><PenTool size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+<span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><PenTool size={20} strokeWidth={1.8} aria-hidden="true" /></span>
 {language === "ar" ? "توقيع الزبون على الشاشة أو إقرار الاستلام" : "Signature client sur écran & accord contradictoire"}
 </span>
 {isClientSigned && <span className="t-small text-emerald-600 font-semibold flex items-center gap-1">
@@ -704,7 +704,7 @@ export const AutoOrderModal: React.FC<AutoOrderModalProps> = ({
 </div>}
 </TabTransitionPanel>
 </div>
-<div className="shrink-0 flex items-center justify-between px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+<div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)]">
 <div className="flex items-center gap-2">
 {activeTab !== "intake" && <Button type="button" tone="soft" size={40} onClick={() => {
 								if (activeTab === "walkaround") setActiveTab("intake");

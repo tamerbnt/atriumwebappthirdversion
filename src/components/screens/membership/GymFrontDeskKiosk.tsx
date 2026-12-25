@@ -805,7 +805,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
         ) : kioskTabTransition.settledTab === 'day_passes' ? (
           <div data-testid="gym-day-passes-log" className="flex flex-col gap-6">
             <ScreenPod variant="plain">
-              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--atr-divider)]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
                 <div className="relative flex-1 min-w-[220px] max-w-md">
                   <Search size={16} className="absolute start-3 top-1/2 -translate-y-1/2 text-[var(--muted)]" aria-hidden="true" />
                   <input
@@ -813,7 +813,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                     value={dayPassSearch}
                     onChange={(e) => setDayPassSearch(e.target.value)}
                     placeholder={isRtl ? 'بحث بالاسم أو رقم التذكرة...' : language === 'en' ? 'Search ticket #, visitor, or phone...' : 'Rechercher n° ticket, visiteur ou téléphone...'}
-                    className="w-full h-10 ps-9 pe-3 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30"
+                    className="w-full h-10 ps-9 pe-3 rounded-xl bg-[var(--panel)] border border-[var(--line)] text-sm text-[var(--ink)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30"
                   />
                 </div>
                 <span className="t-cap text-[var(--muted)] tabular-nums">
@@ -831,7 +831,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                   />
                 </div>
               ) : (
-                <div className="divide-y divide-[var(--atr-divider)]">
+                <div className="space-y-1">
                   {filteredWalkInTickets.map((tk) => {
                     const totalDzd = Number(tk.amountDzd || 0) + Number(tk.timbreFiscalDzd || 0);
                     const isVoided = tk.status === 'voided';
@@ -867,7 +867,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
-                          <span className={`t-label font-semibold tabular-nums ${isInactive ? 'line-through text-[var(--muted)]' : 'text-[var(--brand-text)]'}`}>
+                          <span className={`t-label font-semibold tabular-nums ${isInactive ? 'line-through text-[var(--muted)]' : 'text-[var(--ink)]'}`}>
                             {formatMoney(totalDzd, currency)}
                           </span>
                           <Button
@@ -935,9 +935,9 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                 ref={setSearchAnchorEl}
                 data-sq="card"
                 data-sq-border="none"
-                className="flex items-center gap-3 h-14 px-4 bg-[var(--panel)] focus-within:bg-[var(--card)] focus-within:ring-2 focus-within:ring-[var(--pri)]/30 transition-all"
+                className="flex items-center gap-3 h-14 px-4 bg-[var(--panel)] focus-within:bg-[var(--card)] focus-within:ring-2 focus-within:ring-[var(--ink)]/30 transition-all"
               >
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scan size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Scan size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                 <input
                   id="barcodeInput"
                   ref={inputRef}
@@ -1008,7 +1008,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                     className={`${popoverClasses.item} w-full text-start p-3 disabled:opacity-60 flex items-center justify-between gap-3`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-[var(--chip)] flex items-center justify-center font-semibold t-small text-[var(--brand-text)] shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-[var(--chip)] flex items-center justify-center font-semibold t-small text-[var(--ink)] shrink-0">
                         {m.fullName.charAt(0)}
                       </div>
                       <div className="min-w-0">
@@ -1041,7 +1041,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                   lastCheckInResult.status === 'Granted'
                     ? 'bg-emerald-50/90 dark:bg-emerald-950/30 [--sq-stroke:#6EE7B7] dark:[--sq-stroke:#065F46]'
                     : lastCheckInResult.status === 'Warning_Expiring'
-                    ? 'bg-amber-50/90 dark:bg-amber-950/30 [--sq-stroke:#FCD34D] dark:[--sq-stroke:#92400E]'
+                    ? 'bg-[var(--chip)] [--sq-stroke:transparent]'
                     : 'bg-rose-50/90 dark:bg-rose-950/30 [--sq-stroke:#FDA4AF] dark:[--sq-stroke:#9F1239]'
                 }`}
               >
@@ -1053,7 +1053,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                       lastCheckInResult.status === 'Granted'
                         ? 'bg-emerald-600 text-white'
                         : lastCheckInResult.status === 'Warning_Expiring'
-                        ? 'bg-amber-500 text-white'
+                        ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
                         : 'bg-rose-600 text-white'
                     }`}
                   >
@@ -1075,7 +1075,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                           lastCheckInResult.status === 'Granted'
                             ? 'bg-emerald-200/80 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200'
                             : lastCheckInResult.status === 'Warning_Expiring'
-                            ? 'bg-amber-200/80 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200'
+                            ? 'bg-[var(--hover)] text-[var(--ink)]'
                             : 'bg-rose-200/80 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200'
                         }`}
                       >
@@ -1106,13 +1106,13 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                             );
                             setIsPinOverrideOpen(true);
                           }}
-                          className="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white t-cap font-semibold cursor-pointer transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-[var(--ink)] hover:opacity-85 text-[var(--atr-pop)] t-cap font-semibold cursor-pointer transition-opacity"
                         >
                           {isRtl ? 'تجاوز PIN المدير' : language === 'en' ? 'PIN Override' : 'Forcer par PIN'}
                         </button>
                       )}
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3 pt-3 border-t border-[var(--atr-divider)] t-cap">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-3 pt-3 t-cap">
                       <div>
                         <span className="text-[var(--muted)] block t-cap">
                           {isRtl ? 'الاشتراك' : 'Formule'}
@@ -1165,9 +1165,9 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
         </div>
 
         <ScreenPod variant="plain" className="flex flex-col h-[520px]">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--atr-divider)]">
+          <div className="flex items-center justify-between gap-2 pb-3">
             <h2 className="t-card font-semibold tracking-[-0.018em] rtl:tracking-normal text-[var(--ink)] flex items-center gap-2 min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
               <span className="truncate">{isRtl ? 'سجل الدخول اللحظي' : 'Journal des Passages Direct'}</span>
             </h2>
             <div className="flex items-center gap-2 shrink-0">
@@ -1216,7 +1216,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                         log.accessStatus === 'Granted'
                           ? 'bg-emerald-500'
                           : log.accessStatus === 'Warning_Expiring'
-                          ? 'bg-amber-500'
+                          ? 'bg-[var(--ink)]'
                           : 'bg-rose-500'
                       }`}
                     />
@@ -1243,7 +1243,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                         log.accessStatus === 'Granted'
                           ? 'text-emerald-600 dark:text-emerald-400'
                           : log.accessStatus === 'Warning_Expiring'
-                          ? 'text-amber-600 dark:text-amber-400'
+                          ? 'text-[var(--ink)]'
                           : 'text-rose-600 dark:text-rose-400'
                       }`}
                     >
@@ -1294,7 +1294,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
           inspectedLog?.accessStatus === 'Granted'
             ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
             : inspectedLog?.accessStatus === 'Warning_Expiring'
-            ? 'bg-amber-100/80 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300'
+            ? 'bg-[var(--chip)] text-[var(--ink)]'
             : 'bg-rose-100/80 dark:bg-rose-950/50 text-[var(--atr-danger)] dark:text-rose-300'
         }
         tabs={[
@@ -1419,12 +1419,12 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
           data-sq-border="solid"
           className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[92dvh] flex flex-col overflow-hidden"
         >
-              <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+              <div className="shrink-0 flex items-center justify-between px-6 py-4">
                 <div className="flex items-center gap-2.5 min-w-0">
                   <div
                     data-sq="tile"
                     data-sq-border="none"
-                    className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--atr-acc-text)] flex items-center justify-center shrink-0"
+                    className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0"
                   >
                     <Ticket size={18} strokeWidth={1.8} aria-hidden="true" />
                   </div>
@@ -1465,7 +1465,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                   onChange={setWalkInPhone}
                   placeholder="0550 12 34 56"
                 />
-                <div className="pt-4 border-t border-[var(--atr-divider)] space-y-2">
+                <div className="pt-4 space-y-2">
                   <label className="block t-cap font-semibold text-[var(--muted)]">
                     {isRtl ? `مبلغ الحصة (${currency})` : `Tarif de la séance (${currency})`}
                   </label>
@@ -1492,7 +1492,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                     onChange={setWalkInAmount}
                   />
                 </div>
-                <div className="pt-4 border-t border-[var(--atr-divider)] space-y-1.5">
+                <div className="pt-4 space-y-1.5">
                   <label className="block t-cap font-semibold text-[var(--muted)]">
                     {isRtl ? 'طريقة الدفع' : 'Mode de Paiement'}
                   </label>
@@ -1522,7 +1522,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                       type="checkbox"
                       checked={applyTimbreFiscal}
                       onChange={(e) => setApplyTimbreFiscal(e.target.checked)}
-                      className="w-4 h-4 accent-[var(--pri)]"
+                      className="w-4 h-4 accent-[var(--ink)]"
                     />
                   </label>
                 )}
@@ -1534,20 +1534,20 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                     </span>
                   </div>
                   {dayPassPreview.timbreDzd > 0 && (
-                    <div className="flex justify-between text-amber-600 dark:text-amber-400">
+                    <div className="flex justify-between text-[var(--muted)]">
                       <span>{isRtl ? 'طابع المادة 317' : 'Timbre Art. 317'}</span>
                       <span className="tabular-nums font-semibold">+{formatMoney(dayPassPreview.timbreDzd, currency)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between pt-1 border-t border-[var(--atr-divider)] font-semibold text-[var(--ink)]">
+                  <div className="flex justify-between pt-1 font-semibold text-[var(--ink)]">
                     <span>{isRtl ? 'الإجمالي' : 'Total'}</span>
-                    <span className="tabular-nums text-[var(--brand-text)]">
+                    <span className="tabular-nums text-[var(--ink)]">
                       {formatMoney(dayPassPreview.totalDzd, currency)}
                     </span>
                   </div>
                 </div>
               </form>
-              <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex justify-end gap-2">
+              <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex justify-end gap-2">
                 <Button
                   type="button"
                   tone="soft"
@@ -1637,7 +1637,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
             data-sq-border="solid"
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
-            <div className="shrink-0 px-6 py-4 border-b border-[var(--atr-divider)]">
+            <div className="shrink-0 px-6 py-4">
               <h3 className="t-card font-semibold text-[var(--ink)]">
                 {dayPassActionModal.mode === 'refund'
                   ? isRtl ? 'استرجاع تذكرة الحصة' : language === 'en' ? 'Refund Day Pass' : 'Rembourser le Pass'
@@ -1667,7 +1667,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
                 required
               />
             </form>
-            <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+            <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
               <Button type="button" tone="soft" size={40} onClick={() => setDayPassActionModal(null)}>
                 {isRtl ? 'إغلاق' : language === 'en' ? 'Cancel' : 'Fermer'}
               </Button>
@@ -1734,7 +1734,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
           data-sq-border="solid"
           className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
-          <div className="shrink-0 px-6 py-4 border-b border-[var(--atr-divider)]">
+          <div className="shrink-0 px-6 py-4">
             <h3 className="t-card font-semibold text-[var(--ink)]">
               {isRtl ? 'سبب التجاوز الاستثنائي' : language === 'en' ? 'Override Reason Required' : 'Motif de dérogation requis'}
             </h3>
@@ -1752,7 +1752,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
               required
             />
           </form>
-          <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+          <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
             <Button
               type="button"
               tone="soft"

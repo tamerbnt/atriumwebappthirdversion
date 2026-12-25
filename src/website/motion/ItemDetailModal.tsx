@@ -97,7 +97,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
       if (item.kind === 'team') {
         return (
           <div
-            className="relative px-6 py-6 flex items-center gap-4 border-b"
+            className="relative px-7 py-6 flex items-center gap-4"
             style={{
               backgroundColor: 'var(--site-alt, #F4EDE5)',
               borderColor: 'var(--site-line, #E4DCD5)',
@@ -293,7 +293,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               </div>
               {item.perks.length > 0 && (
                 <ul
-                  className="space-y-2 pt-3 border-t"
+                  className="space-y-2 pt-4"
                   style={{ borderColor: 'var(--site-line, #E4DCD5)' }}
                 >
                   {item.perks.map((perk, idx) => (
@@ -332,7 +332,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               )}
               {item.tiers && item.tiers.length > 0 && (
                 <div
-                  className="pt-3 border-t space-y-2"
+                  className="pt-4 space-y-2"
                   style={{ borderColor: 'var(--site-line, #E4DCD5)' }}
                 >
                   <div
@@ -395,7 +395,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
         </div>
 
         <div
-          className="px-6 py-4 border-t flex flex-wrap items-center justify-between gap-3 shrink-0"
+          className="px-7 py-5 flex flex-wrap items-center justify-between gap-3 shrink-0"
           style={{
             borderColor: 'var(--site-line, #E4DCD5)',
             backgroundColor: 'var(--site-alt, #F4EDE5)',

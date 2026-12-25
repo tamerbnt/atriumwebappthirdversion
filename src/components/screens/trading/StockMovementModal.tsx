@@ -226,9 +226,9 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
     >
       <div dir={isRtl ? 'rtl' : 'ltr'} data-sq="panel" data-sq-border="solid" className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] bg-[var(--panel)] shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 bg-[var(--panel)] shrink-0">
           <div className="flex items-center gap-3">
-            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/10 text-[var(--brand-text)] flex items-center justify-center font-semibold">
+            <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[var(--pri)]/10 text-[var(--ink)] flex items-center justify-center font-semibold">
               <Boxes size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <div>
@@ -293,7 +293,7 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
           </div>
 
           {/* Depots & Reason */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-[var(--atr-divider)]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
             <div>
               <LabelSelect
                 label={type === 'transfert' ? t('trading_stock_depot_source') : t('trading_stock_depot_concerned')}
@@ -373,7 +373,7 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
                 onClick={addItemRow}
                 data-sq="ctl-sm"
                 data-sq-border="none"
-                className="inline-flex items-center gap-1 px-2.5 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--brand-text)] hover:bg-[var(--pri)]/20 transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1 t-small font-medium bg-[var(--pri)]/10 text-[var(--ink)] hover:bg-[var(--pri)]/20 transition-colors"
               >
                 <Plus size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{t('trading_stock_add_item')}</span>
@@ -442,7 +442,7 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
           </div>
 
           {/* Notes */}
-          <div className="pt-2 border-t border-[var(--atr-divider)]">
+          <div className="pt-2">
             <LabelInput
               label={t('trading_stock_observations')}
               placeholder="Ex: Entrée suite à livraison BR-2026-0028"
@@ -453,7 +453,7 @@ export const StockMovementModal: React.FC<StockMovementModalProps> = ({
         </form>
 
         {/* Pinned Total Valuation & Footer Actions */}
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
           <div className="t-cap tabular-nums">
             <span className="text-[var(--muted)] block">{t('trading_stock_est_valuation')}</span>
             <span className="text-[var(--ink)] font-semibold t-label">

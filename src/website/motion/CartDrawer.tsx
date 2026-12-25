@@ -61,7 +61,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
         style={{ padding: '24px' }}
       >
         <div
-          className="flex items-center justify-between w-full pb-3 border-b"
+          className="flex items-center justify-between w-full pb-4"
           style={{ borderColor: 'var(--site-line, #E4DCD5)' }}
         >
           <div className="flex items-center gap-2 font-semibold text-base">
@@ -144,7 +144,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
         {items.length > 0 && (
           <div
-            className="w-full pt-3 border-t space-y-2 text-sm"
+            className="w-full pt-4 space-y-2 text-sm"
             style={{ borderColor: 'var(--site-line, #E4DCD5)' }}
           >
             <div className="flex justify-between opacity-80">

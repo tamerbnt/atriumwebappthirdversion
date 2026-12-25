@@ -690,13 +690,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         dir={language === 'ar' ? 'rtl' : 'ltr'}
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
-        <div className="px-6 py-5 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
+        <div className="px-6 py-5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <h2 className="t-dialog font-semibold text-[var(--ink)] text-start">
               {bookingToEdit ? t('venue_modal_edit_title') : t('venue_modal_new_title')}
             </h2>
             {durationMeta.spansMultipleDays && (
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-cap font-semibold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full t-cap font-semibold bg-[var(--chip)] text-[var(--ink)]">
                 <CalendarRange size={20} strokeWidth={1.8} aria-hidden="true" />
                 {t('venue_depth_overnight_badge')}
               </span>
@@ -852,7 +852,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {/* Section 2: Renter & Event Details */}
-          <div className="space-y-4 pt-4 border-t border-[var(--atr-divider)]">
+          <div className="space-y-4 pt-4">
             <h3 className="t-small font-semibold text-[var(--muted)]">
               {t('venue_modal_sec_renter')}
             </h3>
@@ -948,7 +948,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   onChange={(val) => setAttendeeCount(Number(val) || 1)}
                 />
                 {selectedUnit?.capacity && attendeeCount > selectedUnit.capacity && (
-                  <p className="t-cap text-amber-500 mt-1">
+                  <p className="t-cap text-[var(--muted)] mt-1">
                     Exceeds nominal space capacity ({selectedUnit.capacity} max).
                   </p>
                 )}
@@ -1015,7 +1015,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {/* Section 3: Add-on Equipment & Services (Progressive Disclosure) */}
-          <div className="pt-4 border-t border-[var(--atr-divider)]">
+          <div className="pt-4">
             <button
               type="button"
               onClick={() => setShowAddonsDisclosure((prev) => !prev)}
@@ -1122,7 +1122,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           </div>
 
           {/* Section 4: Caution, Pricing Rules, Wedding Schedule & Signature */}
-          <div className="space-y-4 pt-4 border-t border-[var(--atr-divider)]">
+          <div className="space-y-4 pt-4">
             <h3 className="t-small font-semibold text-[var(--muted)]">
               {t('venue_modal_sec_financials')}
             </h3>
@@ -1256,7 +1256,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                   </span>
                 </div>
               )}
-              <div className="flex justify-between font-semibold text-[var(--ink)] pt-2 border-t border-[var(--atr-divider)]">
+              <div className="flex justify-between font-semibold text-[var(--ink)] pt-2">
                 <span>{t('venue_modal_calc_total')}</span>
                 <span className="t-body tabular-nums">
                   {formatCurrencyAmount(totalAmount, selectedUnit?.currency)}
@@ -1266,7 +1266,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 <span>{t('venue_voucher_balance_due')}</span>
                 <span
                   className={`font-semibold tabular-nums ${
-                    balanceDue > 0 ? 'text-amber-600' : 'text-emerald-600'
+                    balanceDue > 0 ? 'text-[var(--ink)]' : 'text-emerald-600'
                   }`}
                 >
                   {formatCurrencyAmount(balanceDue, selectedUnit?.currency)}
@@ -1275,7 +1275,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
             </div>
 
             {/* Contract, Staged Schedule & Signature (Progressive Disclosure) */}
-            <div className="pt-4 border-t border-[var(--atr-divider)]">
+            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => setShowContractDisclosure((prev) => !prev)}
@@ -1402,7 +1402,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                           <button
                             type="button"
                             onClick={() => setContractSignatureData('')}
-                            className="text-[var(--muted)] hover:text-[var(--brand-text)] cursor-pointer"
+                            className="text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
                           >
                             {t('venue_depth_clear_sig')}
                           </button>
@@ -1444,7 +1444,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           />
         </form>
 
-        <div className="px-6 py-4 border-t border-[var(--atr-divider)] flex items-center justify-end gap-3 shrink-0 bg-[var(--atr-pop)]">
+        <div className="px-6 py-4 flex items-center justify-end gap-3 shrink-0 bg-[var(--atr-pop)]">
           <AtriumButton type="button" variant="secondary" onClick={onClose}>
             {t('action_cancel')}
           </AtriumButton>

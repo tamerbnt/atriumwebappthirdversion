@@ -767,7 +767,7 @@ const TopBarInner: React.FC<TopBarProps> = ({
             ref={taskButtonRef}
             icon={<CheckSquare size={16} strokeWidth={2} aria-hidden="true" />}
             badge={openUserTasksCount > 0 ? (openUserTasksCount > 9 ? '9+' : openUserTasksCount) : null}
-            tone={tasksOpen ? 'accent' : 'ghost'}
+            tone={tasksOpen ? 'soft' : 'ghost'}
             shape="squircle"
             data-sq="bar-ctl"
             onClick={toggleTasksMenu}
@@ -795,7 +795,7 @@ const TopBarInner: React.FC<TopBarProps> = ({
           <LiveIconButton
             icon={<Bell size={16} strokeWidth={2} aria-hidden="true" />}
             badge={unreadNotificationCount > 0 ? (unreadNotificationCount > 9 ? '9+' : unreadNotificationCount) : null}
-            tone={notificationsOpen ? 'accent' : 'ghost'}
+            tone={notificationsOpen ? 'soft' : 'ghost'}
             shape="squircle"
             data-sq="bar-ctl"
             onClick={toggleNotifications}

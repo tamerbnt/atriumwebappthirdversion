@@ -338,12 +338,12 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
         data-sq-border="solid"
         className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-9 h-9 shrink-0 bg-[var(--pri)]/15 text-[var(--brand-text)] flex items-center justify-center"
+              className="w-9 h-9 shrink-0 bg-[var(--pri)]/15 text-[var(--ink)] flex items-center justify-center"
             >
               <Scale size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -404,7 +404,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
             />
           </div>
 
-          <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-3 space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <LabelInput
                 label={isAr ? 'اسم الموكل (فرنسية) *' : 'Nom du Client (Français) *'}
@@ -428,7 +428,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
             />
           </div>
 
-          <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-3 space-y-3">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <LabelInput
                 label={isAr ? 'الطرف الخصم' : 'Partie Adverse'}
@@ -458,7 +458,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
             </div>
           </div>
 
-          <div className="pt-3 border-t border-[var(--atr-divider)]">
+          <div className="pt-3">
             <button
               type="button"
               aria-expanded={showAdvancedMatter}
@@ -467,7 +467,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
             >
               <div className="min-w-0">
                 <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                  <Shield size={16} strokeWidth={1.8} aria-hidden="true" className="text-[var(--brand-text)] shrink-0" />
+                  <Shield size={16} strokeWidth={1.8} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
                   <span>
                     {isAr
                       ? 'العناوين بالعربية، السرية وبوابة الموكل'
@@ -543,7 +543,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
                         type="checkbox"
                         checked={isArbitration}
                         onChange={(e) => setIsArbitration(e.target.checked)}
-                        className="rounded border-stone-300 accent-[var(--pri)] text-[var(--pri)]"
+                        className="rounded border-stone-300 accent-[var(--ink)] text-[var(--ink)]"
                       />
                       <span>{isAr ? 'ملف تحكيم تجاري / دولي' : 'Procédure Arbitrale (CCI / CACI)'}</span>
                     </label>
@@ -553,7 +553,7 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
                         type="checkbox"
                         checked={portalEnabled}
                         onChange={(e) => setPortalEnabled(e.target.checked)}
-                        className="rounded border-stone-300 accent-[var(--pri)] text-[var(--pri)]"
+                        className="rounded border-stone-300 accent-[var(--ink)] text-[var(--ink)]"
                       />
                       <span className="inline-flex items-center gap-1">
                         <Globe size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -637,14 +637,14 @@ export const LegalMatterModal: React.FC<LegalMatterModalProps> = ({
           />
         </form>
 
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
           <div className="t-small tabular-nums">
             {hasValidRetainer ? (
               <span className="text-[var(--muted)]">
                 {isAr
                   ? `التسبيق الافتراضي (${defaultRetainerPercent}%): `
                   : `Provision (${defaultRetainerPercent}%): `}
-                <strong className="text-[var(--brand-text)]">
+                <strong className="text-[var(--ink)]">
                   {formatMoney(Math.round(parsedRetainerNum * (defaultRetainerPercent / 100)), businessCurrency)}
                 </strong>
               </span>

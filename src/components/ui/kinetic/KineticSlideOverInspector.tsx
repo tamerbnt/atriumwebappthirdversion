@@ -61,7 +61,7 @@ function KineticSlideOverInspectorInner<T>({
   title,
   subtitle,
   avatarText,
-  avatarColor = 'var(--pri)',
+  avatarColor = 'var(--chip)',
   branchName,
   categoryLabel,
   statusLabel,
@@ -704,7 +704,10 @@ function KineticSlideOverInspectorInner<T>({
                 data-sq="card"
                 data-sq-border="none"
                 className="pav relative w-12 h-12 grid place-items-center t-label font-semibold select-none"
-                style={{ backgroundColor: avatarColor, color: avatarColor === 'var(--pri)' ? 'var(--on-pri)' : '#FFFFFF' }}
+                style={{
+                  backgroundColor: avatarColor === 'var(--pri)' ? 'var(--chip)' : avatarColor,
+                  color: avatarColor === 'var(--pri)' || avatarColor === 'var(--chip)' ? 'var(--ink)' : '#FFFFFF',
+                }}
                 aria-hidden="true"
               >
                 {avatarText}
@@ -733,12 +736,12 @@ function KineticSlideOverInspectorInner<T>({
               )}
               {branchName && (
                 <span className="pill inline-flex items-center gap-[var(--pill-gap,6px)] h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small bg-[var(--chip)] text-[var(--ink)]">
-                  <span className="w-[var(--pill-dot,6px)] h-[var(--pill-dot,6px)] rounded-full bg-[var(--pri)]" />
+                  <span className="w-[var(--pill-dot,6px)] h-[var(--pill-dot,6px)] rounded-full bg-[var(--muted)]" />
                   {branchName}
                 </span>
               )}
               {categoryLabel && (
-                <span className="pill inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small bg-[var(--atr-hl)] text-[var(--brand-text)]">
+                <span className="pill inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small bg-[var(--chip)] text-[var(--muted)]">
                   {categoryLabel}
                 </span>
               )}
@@ -760,7 +763,7 @@ function KineticSlideOverInspectorInner<T>({
                   disabled={!hasPrev}
                   onClick={() => handleStep(-1)}
                   aria-label="Previous"
-                  className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--atr-hl)] transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--hover)] transition-colors cursor-pointer"
                 >
                   <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -770,7 +773,7 @@ function KineticSlideOverInspectorInner<T>({
                   disabled={!hasNext}
                   onClick={() => handleStep(1)}
                   aria-label="Next"
-                  className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--atr-hl)] transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] disabled:opacity-40 disabled:cursor-not-allowed hover:not-disabled:bg-[var(--hover)] transition-colors cursor-pointer"
                 >
                   <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -808,7 +811,7 @@ function KineticSlideOverInspectorInner<T>({
                     ? 'Agrandir'
                     : 'Expand'
                 }
-                className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] hover:bg-[var(--atr-hl)] transition-colors cursor-pointer"
+                className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
               >
                 {isExpanded ? (
                   <Minimize2 size={16} strokeWidth={2} aria-hidden="true" />
@@ -823,7 +826,7 @@ function KineticSlideOverInspectorInner<T>({
               data-no-liquid="true"
               onClick={onClose}
               aria-label={resolvedCloseLabel}
-              className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] hover:bg-[var(--atr-hl)] transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-full border-0 bg-[var(--chip)] grid place-items-center text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
             >
               <X size={16} strokeWidth={2} aria-hidden="true" />
             </button>

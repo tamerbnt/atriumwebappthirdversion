@@ -43,7 +43,6 @@ import { BeadTabs } from '../../ui/live/BeadTabs';
 import { LiveSelect } from '../../ui/live/LiveSelect';
 import { DashboardPod } from '../dashboard/DashboardPod';
 import { DashboardMetricCard } from '../dashboard/DashboardMetricCard';
-import { DarkEspressoCard } from '../dashboard/DarkEspressoCard';
 import {
   ScreenKpiBanner,
   ScreenPod,
@@ -473,23 +472,14 @@ export const WorkspaceCustomersTab: React.FC<{
   }, [leadSourceFilter, leadBranchFilter, bizBranches, language]);
 
   return (
-    <div className="space-y-6">
-      {/* Isolated Scope Controls Pod */}
-      <DashboardPod
-        title={otxt(
-          language,
-          'Isolated Business Customer Scope',
-          'Périmètre Client Isolé par Établissement',
-          'نطاق العملاء المعزول لكل منشأة'
-        )}
-        icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
-      >
-        <div
-          data-sq="card"
-          data-sq-border="solid"
-          className="sq-elev-card bg-[var(--card)] p-[var(--card-pad,16px)] flex flex-wrap items-center justify-between gap-3"
-        >
-          <div className="flex flex-wrap items-center gap-3">
+    <div className="space-y-8">
+      {/* Isolated Business Scope strip — calm borderless inline controls */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
+          <div className="flex items-center gap-2.5">
+            <span className="t-small text-[var(--text-3)] whitespace-nowrap">
+              {otxt(language, 'Customer scope', 'Périmètre client', 'نطاق العملاء')}
+            </span>
             <LiveSelect
               tone="soft"
               size="md"
@@ -501,36 +491,33 @@ export const WorkspaceCustomersTab: React.FC<{
                 label: b.displayName || b.name,
               }))}
             />
-            <div
-              data-sq="ctl"
-              data-sq-border="solid"
-              className="h-10 px-3.5 bg-[var(--tile)] flex items-center gap-2.5"
-            >
-              <span className="t-small font-medium text-[var(--ink)]">
-                {otxt(language, 'Consolidate branches (per-person)', 'Regrouper par personne', 'دمج فروع نفس النشاط')}
-              </span>
-              <LiveSwitch checked={perPersonView} onCheckedChange={setPerPersonView} />
-            </div>
           </div>
 
-          {baseRows.some((r) => r.strictPrivacySealed) && (
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-small"
-              title={otxt(
-                language,
-                'Strict professional secrecy enabled: sensitive contact details are masked in cross-branch Workspace view.',
-                'Secret professionnel activé : coordonnées sensibles masquées dans la vue consolidée.',
-                'السر المهني مفعل: تم إخفاء بيانات الاتصال الحساسة في العرض الموحد.'
-              )}
-            >
-              <Lock size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-              <span>
-                {otxt(language, 'Privacy sealed', 'Secret pro actif', 'السر المهني مفعل')}
-              </span>
-            </div>
-          )}
+          <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <span className="t-small font-medium text-[var(--ink)]">
+              {otxt(language, 'Consolidate branches (per-person)', 'Regrouper par personne', 'دمج فروع نفس النشاط')}
+            </span>
+            <LiveSwitch checked={perPersonView} onCheckedChange={setPerPersonView} />
+          </label>
         </div>
-      </DashboardPod>
+
+        {baseRows.some((r) => r.strictPrivacySealed) && (
+          <div
+            className="inline-flex items-center gap-1.5 text-[var(--text-2)] t-small"
+            title={otxt(
+              language,
+              'Strict professional secrecy enabled: sensitive contact details are masked in cross-branch Workspace view.',
+              'Secret professionnel activé : coordonnées sensibles masquées dans la vue consolidée.',
+              'السر المهني مفعل: تم إخفاء بيانات الاتصال الحساسة في العرض الموحد.'
+            )}
+          >
+            <Lock size={14} strokeWidth={1.8} aria-hidden="true" className="shrink-0 text-[var(--text-3)]" />
+            <span>
+              {otxt(language, 'Privacy sealed', 'Secret pro actif', 'السر المهني مفعل')}
+            </span>
+          </div>
+        )}
+      </div>
 
       <BeadTabs
         value={subView}
@@ -562,7 +549,7 @@ export const WorkspaceCustomersTab: React.FC<{
       >
       {displaySubView === 'customers' && (
         <>
-          <div className="space-y-6">
+          <div className="space-y-8">
           <ScreenKpiBanner
             heading={otxt(
               language,
@@ -1020,13 +1007,13 @@ export const WorkspaceCustomersTab: React.FC<{
               label={otxt(language, 'Open Balance Accounts', 'Soldes à recouvrer', 'حسابات بأرصدة مفتوحة')}
               value={withBalanceCount}
               badgeText={otxt(language, 'Follow-up needed', 'À relancer', 'يتطلب متابعة')}
-              badgeVariant={withBalanceCount > 0 ? 'amber' : 'neutral'}
+              badgeVariant="neutral"
             />
-            <DarkEspressoCard
+            <DashboardMetricCard
               label={otxt(language, 'Prospects & Trial Pipeline', 'Prospects / Essais', 'العملاء المحتملون')}
               value={bizLeads.length}
               badgeText={activeBiz?.displayName || activeBiz?.name || 'CRM'}
-              badgeVariant="orange"
+              badgeVariant="neutral"
               subtext={otxt(language, 'Active registrations funnel', 'Tunnel d’inscription actif', 'قائمة التسجيلات')}
             />
           </div>
@@ -1050,11 +1037,11 @@ export const WorkspaceCustomersTab: React.FC<{
               badgeText={otxt(language, 'Active Opt-In', 'Opt-in actif', 'مفعّل')}
               badgeVariant="green"
             />
-            <DarkEspressoCard
+            <DashboardMetricCard
               label="Email Opt-In"
               value={baseRows.filter((r) => r.consentEmail && !r.optOutAll).length}
               badgeText={`${baseRows.filter((r) => r.optOutAll).length} opt-out`}
-              badgeVariant="amber"
+              badgeVariant="neutral"
             />
           </div>
         </DashboardPod>
@@ -1358,7 +1345,7 @@ export const WorkspaceSalesTab: React.FC<{
   }, [businessFilter, docTypeFilter, branchFilter, businesses, brMap, docTypeLabel]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={otxt(language, 'Group Sales & Tickets', 'Ventes & Facturation Groupe', 'المبيعات والفواتير')}
         language={language}
@@ -1855,7 +1842,7 @@ export const WorkspaceFinanceTab: React.FC<{
   const overdueTotal = aging.d60 + aging.d90;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={otxt(language, 'Group Treasury & Aging', 'Trésorerie & Balance Âgée', 'الخزينة وأعمار الذمم')}
         language={language}
@@ -1904,19 +1891,19 @@ export const WorkspaceFinanceTab: React.FC<{
             label={otxt(language, '31–60 Days', '31–60 jours', '31–60 يوم')}
             value={fmtAmt(aging.d30, displayCurrency)}
             badgeText={otxt(language, 'Follow-up', 'À suivre', 'للمتابعة')}
-            badgeVariant={aging.d30 > 0 ? 'amber' : 'neutral'}
+            badgeVariant="neutral"
           />
           <DashboardMetricCard
             label={otxt(language, '61–90 Days', '61–90 jours', '61–90 يوم')}
             value={fmtAmt(aging.d60, displayCurrency)}
             badgeText={otxt(language, 'Attention', 'Attention', 'تنبيه')}
-            badgeVariant={aging.d60 > 0 ? 'amber' : 'neutral'}
+            badgeVariant="neutral"
           />
-          <DarkEspressoCard
+          <DashboardMetricCard
             label={otxt(language, '>90 Days Overdue', '>90 jours', '+90 يوم متأخرة')}
             value={fmtAmt(aging.d90, displayCurrency)}
             badgeText={otxt(language, 'Critical bucket', 'Critique', 'حرج')}
-            badgeVariant="red"
+            badgeVariant={aging.d90 > 0 ? 'red' : 'neutral'}
           />
         </div>
       </DashboardPod>
@@ -2325,7 +2312,7 @@ export const WorkspaceStockTab: React.FC<{
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={otxt(language, 'Group Inventory & Transfers', 'Stocks & Transferts Inter-Sites', 'المخزون والتحويلات')}
         language={language}
@@ -2834,7 +2821,7 @@ export const WorkspaceStaffTab: React.FC<{
   }, [roleFilter, businessFilter, branchFilter, contactFilter, bizMap, brMap, language]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <ScreenKpiBanner
         heading={otxt(language, 'Group Team & Payroll Health', 'Équipes & Paie Consolidées', 'الفريق ومسير الرواتب')}
         language={language}

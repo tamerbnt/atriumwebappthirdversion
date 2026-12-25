@@ -219,9 +219,9 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
         className="w-full bg-[var(--atr-pop)] text-[var(--ink)] flex flex-col max-h-[92dvh] overflow-hidden"
       >
         {/* Sticky Header */}
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4 bg-[var(--atr-pop)]">
           <div className="flex items-center gap-3 min-w-0">
-            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center shrink-0">
+            <div data-sq="tile" data-sq-border="none" className="w-9 h-9 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center shrink-0">
               <Wallet size={18} strokeWidth={1.8} aria-hidden="true" />
             </div>
             <h2 className="t-dialog text-[var(--ink)] truncate">
@@ -239,14 +239,14 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
         </div>
 
         {/* Sticky Focal Party & Net Due Strip */}
-        <div data-sq="panel" className="shrink-0 px-6 py-3 bg-[var(--pod)] border-b border-[var(--atr-divider)] flex items-center justify-between gap-3">
+        <div data-sq="panel" className="shrink-0 px-6 py-3 bg-[var(--pod)] flex items-center justify-between gap-3">
           <div className="min-w-0">
             <span className="t-cap text-[var(--muted)] block">{isAr ? 'العميل / العضو' : isEn ? 'Party' : 'Tiers'}</span>
             <span className="t-small font-semibold text-[var(--ink)] truncate block">{partyName}</span>
           </div>
           <div className="text-end shrink-0 tabular-nums">
             <span className="t-cap text-[var(--muted)] block">{isAr ? 'صافي التحصيل' : isEn ? 'Net to Collect' : 'Net à encaisser'}</span>
-            <span className="t-card font-semibold text-[var(--brand-text)]">{formatMoney(netCashToCollectDzd, businessCurrency)}</span>
+            <span className="t-card font-semibold text-[var(--ink)]">{formatMoney(netCashToCollectDzd, businessCurrency)}</span>
           </div>
         </div>
 
@@ -298,7 +298,7 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
             )}
 
             {isInstrument && netCashToCollectDzd > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 rounded-xl bg-[var(--chip)]">
                 <LabelInput
                   label={isAr ? 'رقم الصك *' : isEn ? 'Instrument # *' : 'N° Chèque / Effet *'}
                   value={instrumentNumber}
@@ -322,7 +322,7 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
             )}
 
             {/* Collapsible Document Allocation & Reference Notes */}
-            <div className="border-t border-[var(--atr-divider)] pt-3 space-y-3">
+            <div className=" pt-3 space-y-3">
               <button
                 type="button"
                 data-sq="ctl"
@@ -332,7 +332,7 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
                 className="w-full flex items-center justify-between gap-3 p-3 bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2 min-w-0">
-                  <FileSpreadsheet size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--brand-text)] shrink-0" />
+                  <FileSpreadsheet size={16} strokeWidth={2} aria-hidden="true" className="text-[var(--ink)] shrink-0" />
                   <span className="t-small font-semibold text-[var(--ink)] truncate">
                     {openInvoices.length > 0
                       ? isAr
@@ -411,7 +411,7 @@ export const UnifiedPaymentModal: React.FC<UnifiedPaymentModalProps> = ({
           </div>
 
           {/* Pinned Footer */}
-          <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-3.5 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+          <div className="shrink-0 flex items-center justify-end gap-2 px-6 py-3.5 bg-[var(--atr-pop)]">
             <AtriumButton type="button" variant="ghost" size="sm" onClick={onClose}>
               {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
             </AtriumButton>

@@ -364,12 +364,12 @@ WHERE account_id = '${accountId || '<account_uuid>'}'
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
+        <div className="px-6 py-5 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-purple-50 dark:bg-purple-950/50 flex items-center justify-center text-purple-600 dark:text-purple-400"
+              className="w-10 h-10 bg-[var(--chip)] flex items-center justify-center text-[var(--ink)]"
             >
               <Cloud size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -550,7 +550,7 @@ WHERE account_id = '${accountId || '<account_uuid>'}'
           <div
             data-sq="card"
             data-sq-border="none"
-            className="p-4 bg-purple-50/60 dark:bg-purple-950/25"
+            className="p-4 bg-[var(--chip)]"
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -568,7 +568,7 @@ WHERE account_id = '${accountId || '<account_uuid>'}'
                 disabled={isLoading}
                 data-sq="ctl"
                 data-sq-border="none"
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white t-small font-semibold transition-colors shrink-0 flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2 bg-[var(--ink)] hover:opacity-85 text-[var(--atr-pop)] t-small font-semibold transition-opacity shrink-0 flex items-center gap-2 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -658,7 +658,7 @@ WHERE account_id = '${accountId || '<account_uuid>'}'
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0 bg-[var(--atr-pop)]">
+        <div className="px-6 py-4 flex items-center justify-between gap-3 shrink-0 bg-[var(--atr-pop)]">
           <span className="t-cap text-[var(--muted)]">
             All app reservations are saved both locally in browser storage & synced to Supabase
           </span>

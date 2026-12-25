@@ -1143,15 +1143,15 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 1 } as React.CSSProperties}>
                     <h3>{L('Subscription', 'Abonnement', 'الاشتراك')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Membership plan', 'Formule d’abonnement', 'باقة الاشتراك')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums text-end">{planName}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Expiration date', 'Date d’échéance', 'تاريخ الانتهاء')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums text-end">{memberExp || L('Not specified', 'Non spécifiée', 'غير محدد')}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Days remaining', 'Jours restants', 'الأيام المتبقية')}</span>
                         <span
                           className="font-medium tabular-nums text-end"
@@ -1198,7 +1198,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 2 } as React.CSSProperties}>
                     <h3>{L('Contact & access', 'Contact & accès', 'الاتصال والدخول')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)] flex items-center gap-2.5">
                           <Phone size={16} strokeWidth={1.75} aria-hidden="true" />
                           {L('Phone', 'Téléphone', 'الهاتف')}
@@ -1269,7 +1269,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                         />
                       </div>
 
-                      <div className="pt-3 border-t border-[var(--atr-divider)] space-y-2.5">
+                      <div className="pt-3 space-y-2.5">
                         <div className="flex items-center gap-2 text-[12.5px] font-medium text-[var(--muted)]">
                           <Users size={15} strokeWidth={1.75} aria-hidden="true" />
                           <span>{L('Family / Couple Pack ID', 'Groupe Famille / Couple', 'كود باقة العائلة')}</span>
@@ -1350,11 +1350,11 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                   <section style={{ '--k': 0 } as React.CSSProperties}>
                     <h3>{L('Badge & turnstile', 'Badge & portique', 'البطاقة والبوابة')}</h3>
                     <div data-sq="card" data-sq-border="none" className="card bg-[var(--panel)] px-4 sm:px-5 py-1 border-0">
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Badge', 'Badge', 'البطاقة')}</span>
                         <span className="font-medium text-[var(--ink)] tabular-nums">NFC-{activeMember.id.slice(0, 8).toUpperCase()}</span>
                       </div>
-                      <div className="kv flex justify-between items-center gap-3 py-3 border-b border-[var(--atr-divider)] text-[14px] leading-[1.35]">
+                      <div className="kv flex justify-between items-center gap-3 py-3 text-[14px] leading-[1.35]">
                         <span className="text-[var(--muted)]">{L('Status', 'Statut', 'الحالة')}</span>
                         <span className={`inline-flex items-center gap-1.5 text-[13.5px] font-medium ${statusTextCls}`}>
                           <i className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
@@ -1415,7 +1415,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={log.id}
-                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35]"
+                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35]"
                             >
                               <span>
                                 <span className="font-medium text-[var(--ink)] block">
@@ -1537,7 +1537,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={doc.id}
-                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35] gap-2"
+                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35] gap-2"
                             >
                               <span className="min-w-0">
                                 <span className="font-medium text-[var(--ink)] block truncate">
@@ -1584,7 +1584,7 @@ export const MemberSlideOverInspector: React.FC<MemberSlideOverInspectorProps> =
                           return (
                             <div
                               key={inv.id}
-                              className="li flex justify-between items-center py-3 border-b last:border-b-0 border-[var(--atr-divider)] text-[14px] leading-[1.35] gap-2"
+                              className="li flex justify-between items-center py-3 border-b-0 text-[14px] leading-[1.35] gap-2"
                             >
                               <span>
                                 <span className="font-medium text-[var(--ink)] block">{label}</span>

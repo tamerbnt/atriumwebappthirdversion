@@ -320,12 +320,12 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
         className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--atr-divider)] px-6 py-4 shrink-0">
+        <div className="flex items-center justify-between px-6 py-4 shrink-0">
           <div className="flex items-center gap-2.5">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] flex items-center justify-center font-semibold"
+              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold"
             >
               <Package size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -402,10 +402,10 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
                           : phoneValidation.operator === 'Djezzy'
                           ? 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300'
                           : phoneValidation.operator === 'Ooredoo'
-                          ? 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300'
+                          ? 'bg-[var(--chip)] text-[var(--ink)]'
                           : phoneValidation.operator === 'Fixe'
-                          ? 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300'
-                          : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                          ? 'bg-[var(--hover)] text-[var(--ink)]'
+                          : 'bg-[var(--chip)] text-[var(--ink)]'
                       }`}
                     >
                       {phoneValidation.valid ? phoneValidation.operator : 'Format Invalide'}
@@ -437,7 +437,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
             <div
               data-sq="ctl"
               data-sq-border="solid"
-              className="flex items-start gap-2.5 p-3 bg-amber-50 dark:bg-amber-950/30 border-0 [--sq-stroke:#FDE68A] dark:[--sq-stroke:rgba(146,64,14,0.6)] text-amber-800 dark:text-amber-300 t-cap"
+              className="flex items-start gap-2.5 p-3 bg-[var(--chip)] border-0 [--sq-stroke:transparent] text-[var(--ink)] t-cap"
             >
               <AlertCircle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" />
               <span>
@@ -449,7 +449,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
           )}
 
           {/* Primary Weight & COD Essentials */}
-          <div className="pt-3 border-t border-[var(--atr-divider)] grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
             <LabelInput
               label={isAr ? 'الوزن الفعلي (kg)' : 'Poids Réel (kg)'}
               type="number"
@@ -458,7 +458,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
               value={weightKg}
               onChange={setWeightKg}
               suffix={
-                <span className="t-cap text-[var(--brand-text)] font-semibold tabular-nums whitespace-nowrap">
+                <span className="t-cap text-[var(--ink)] font-semibold tabular-nums whitespace-nowrap">
                   Facturé: {tariffCalc.billableWeightKg} kg
                 </span>
               }
@@ -474,7 +474,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
           </div>
 
           {/* Progressive Disclosure: Volumetric Dimensions & Fragile Handling */}
-          <div className="pt-2 border-t border-[var(--atr-divider)]">
+          <div className="pt-2">
             <button
               type="button"
               aria-expanded={showVolumetricOptions}
@@ -532,7 +532,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
                     {volumetricDetails.usedVolumetric ? (isAr ? ' (حجمي)' : ' (Volumétrique retenu)') : ''}
                   </span>
                 </div>
-                <label className="flex items-center justify-between gap-3 pt-2 border-t border-[var(--atr-divider)] cursor-pointer select-none">
+                <label className="flex items-center justify-between gap-3 pt-2 cursor-pointer select-none">
                   <span className="t-cap font-medium text-[var(--ink)]">
                     {isAr
                       ? `معاملة خاصة (طرد قابل للكسر / هش +${formatMoney(effectiveRule.fragileHandlingSurchargeDzd, businessCurrency)})`
@@ -542,7 +542,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
                     type="checkbox"
                     checked={isFragile}
                     onChange={(e) => setIsFragile(e.target.checked)}
-                    className="w-4 h-4 accent-[var(--pri)] cursor-pointer"
+                    className="w-4 h-4 accent-[var(--ink)] cursor-pointer"
                   />
                 </label>
               </div>
@@ -551,7 +551,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
         </form>
 
         {/* Pinned Footer with Focal COD Breakdown & Primary CTA */}
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-4">
             <div>
               <span className="t-cap text-[var(--muted)] block">
@@ -571,7 +571,7 @@ export const LogisticsShipmentModal: React.FC<LogisticsShipmentModalProps> = ({
               <span className="t-cap text-[var(--muted)] block">
                 {isAr ? 'الصافي عند التسليم' : 'Net Client Porte'}
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--brand-text)]">
+              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
                 {formatMoney(tariffCalc.totalRecipientPayableDzd, businessCurrency)}
               </span>
             </div>

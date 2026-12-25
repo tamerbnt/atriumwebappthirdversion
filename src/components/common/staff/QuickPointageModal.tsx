@@ -127,7 +127,7 @@ export const QuickPointageModal: React.FC<QuickPointageModalProps> = ({
         )}
 
         {/* Quick Click Staff Members list */}
-        <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s2,8px)]">
+        <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s2,8px)]">
           <div className="t-small text-[var(--muted)]">
             {isAr ? 'تسجيل سريع' : isEn ? 'Quick Log' : 'Pointage Rapide'}
           </div>
@@ -153,7 +153,7 @@ export const QuickPointageModal: React.FC<QuickPointageModalProps> = ({
                     </div>
                   </div>
                 </div>
-                <span className="t-btn text-[var(--brand-text)] shrink-0 flex items-center gap-[var(--s1,4px)]">
+                <span className="t-btn text-[var(--ink)] shrink-0 flex items-center gap-[var(--s1,4px)]">
                   <span>{punchType === 'in' ? (isAr ? 'دخول' : isEn ? 'In' : 'Entrée') : (isAr ? 'خروج' : isEn ? 'Out' : 'Sortie')}</span>
                   <ArrowRight size={20} strokeWidth={1.8} aria-hidden="true" className="rtl:rotate-180" />
                 </span>

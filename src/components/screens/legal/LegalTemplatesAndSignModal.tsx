@@ -316,7 +316,7 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
         data-sq-border="solid"
         className="w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] overflow-hidden flex flex-col"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-2.5 min-w-0">
             <div
               data-sq="tile"
@@ -410,13 +410,13 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
               type="checkbox"
               checked={portalShared}
               onChange={(e) => setPortalShared(e.target.checked)}
-              className="rounded border-stone-300 accent-[var(--pri)]"
+              className="rounded border-stone-300 accent-[var(--ink)]"
             />
             <span>{t('legal_depth_share_client_portal', language)}</span>
           </label>
 
           {mode === 'template' ? (
-            <div className="pt-3 border-t border-[var(--atr-divider)] space-y-4">
+            <div className="pt-3 space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <LabelSelect
                   label={t('legal_depth_choose_template', language)}
@@ -460,7 +460,7 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
                 {renderedPreview.rendered}
               </pre>
 
-              <div className="pt-3 border-t border-[var(--atr-divider)] space-y-2">
+              <div className="pt-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="t-small font-semibold text-[var(--ink)]">
                     {t('legal_depth_signature_pad_label', language)}
@@ -469,7 +469,7 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
                     <button
                       type="button"
                       onClick={() => setPaths(['M 24 72 Q 80 30 140 68 T 245 58'])}
-                      className="t-cap font-semibold text-[var(--brand-text)] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
+                      className="t-cap font-semibold text-[var(--ink)] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {t('legal_depth_signature_paraph_quick', language)}
                     </button>
@@ -507,8 +507,8 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
               </div>
             </div>
           ) : (
-            <div className="pt-3 border-t border-[var(--atr-divider)] space-y-4">
-              <label className="block border border-dashed border-[var(--atr-divider)] rounded-[var(--r-ctl,12px)] p-6 text-center cursor-pointer hover:border-[var(--pri)] bg-[var(--panel)] transition-colors">
+            <div className="pt-3 space-y-4">
+              <label className="block border border-dashed border-[var(--atr-divider)] rounded-[var(--r-ctl,12px)] p-6 text-center cursor-pointer hover:border-[var(--ink)] bg-[var(--panel)] transition-colors">
                 <input
                   type="file"
                   accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.txt"
@@ -546,7 +546,7 @@ export const LegalTemplatesAndSignModal: React.FC<LegalTemplatesAndSignModalProp
           )}
         </div>
 
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2">
           <AtriumButton variant="secondary" type="button" onClick={onClose}>
             {t('cancel', language)}
           </AtriumButton>

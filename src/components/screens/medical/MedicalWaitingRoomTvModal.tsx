@@ -159,7 +159,7 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
         className="w-full h-full bg-[#0C0C0E] text-white flex flex-col font-sans select-none overflow-hidden"
       >
       {/* Top TV Header Bar */}
-      <div className="h-20 bg-[#141416] border-b border-white/10 px-8 flex items-center justify-between shrink-0">
+      <div className="h-20 bg-[#141416] px-8 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-4">
           <div
             data-sq="tile-lg"
@@ -186,7 +186,7 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
           style={{ '--sq-stroke': 'rgba(255, 255, 255, 0.12)' } as React.CSSProperties}
           className="flex items-center gap-3 px-5 py-2 bg-white/5"
         >
-          <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+          <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Clock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
           <div className="t-kpi-m uppercase tabular-nums text-white">
             {currentTime.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
           </div>
@@ -347,7 +347,7 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
                   className="mt-8 p-6 bg-white/5 flex items-center justify-between backdrop-blur-md"
                 >
                   <div>
-                    <span className="t-small text-[var(--brand-text)] font-semibold block mb-1">
+                    <span className="t-small text-[var(--ink)] font-semibold block mb-1">
                       Veuillez vous présenter au
                     </span>
                     <div className="t-kpi-m uppercase text-white tracking-wide tabular-nums">
@@ -356,7 +356,7 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
                   </div>
 
                   <div className="flex items-center gap-4 text-right">
-                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ArrowRight size={20} strokeWidth={1.8} aria-hidden="true" className="animate-pulse" /></span>
+                    <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><ArrowRight size={20} strokeWidth={1.8} aria-hidden="true" className="animate-pulse" /></span>
                     <div>
                       <span className="t-cap text-white/60 block">Médecin Praticien</span>
                       <div className="t-dialog font-semibold text-white">
@@ -432,12 +432,12 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
           className="col-span-5 flex flex-col justify-between bg-[#141416] p-6"
         >
           <div>
-            <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
+            <div className="flex items-center justify-between pb-4 mb-4">
               <div className="flex items-center gap-2">
                 <div
                   data-sq="ctl-sm"
                   data-sq-border="none"
-                  className="w-8 h-8 bg-[var(--pri)]/20 text-[var(--brand-text)] flex items-center justify-center font-semibold"
+                  className="w-8 h-8 bg-[var(--pri)]/20 text-[var(--ink)] flex items-center justify-center font-semibold"
                 >
                   <Clock size={20} strokeWidth={1.8} aria-hidden="true" />
                 </div>
@@ -540,7 +540,7 @@ export const MedicalWaitingRoomTvModal: React.FC<MedicalWaitingRoomTvModalProps>
       </div>
 
       {/* Bottom Ticker Marquee */}
-      <div className="h-10 bg-[#0D9488]/15 border-t border-[#0D9488]/30 px-8 flex items-center justify-between t-small text-[#14B8A6] font-medium shrink-0">
+      <div className="h-10 bg-white/5 px-8 flex items-center justify-between t-small text-white/70 font-medium shrink-0">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><Sparkles size={20} strokeWidth={1.8} aria-hidden="true" /></span>
           <span>Informations Polyclinique:</span>

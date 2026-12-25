@@ -206,11 +206,11 @@ export const ScfManualEntryModal: React.FC<ScfManualEntryModalProps> = ({
         className="w-full bg-[var(--atr-pop)] text-[var(--ink)] [--sq-stroke:var(--sq-stroke-pop)] max-h-[92dvh] flex flex-col overflow-hidden"
       >
         {/* Pinned Header */}
-        <div className="shrink-0 flex items-center justify-between gap-3 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between gap-3 px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
           <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0">
             <div
               data-sq="tile"
-              className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--atr-hl)] flex items-center justify-center text-[var(--brand-text)] shrink-0"
+              className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--chip)] flex items-center justify-center text-[var(--ink)] shrink-0"
             >
               <Scale size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -295,7 +295,7 @@ export const ScfManualEntryModal: React.FC<ScfManualEntryModalProps> = ({
             </div>
 
             {/* Double-Entry Lines */}
-            <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+            <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
               <div className="flex items-center justify-between">
                 <span className="t-small font-semibold text-[var(--ink)]">
                   {isAr ? 'أسطر القيد' : isEn ? 'Journal Lines' : 'Lignes comptables'}
@@ -387,7 +387,7 @@ export const ScfManualEntryModal: React.FC<ScfManualEntryModalProps> = ({
           </div>
 
           {/* Pinned Equilibrium Readout + Actions */}
-          <div className="shrink-0 border-t border-[var(--atr-divider)] bg-[var(--pod)] px-[var(--modal-pad,24px)] py-[var(--s3,12px)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)] tabular-nums">
+          <div className="shrink-0 bg-[var(--pod)] px-[var(--modal-pad,24px)] py-[var(--s3,12px)] flex flex-wrap items-center justify-between gap-[var(--s3,12px)] tabular-nums">
             <div className="flex flex-wrap items-center gap-[var(--s4,16px)] t-small">
               <span>
                 <span className="text-[var(--muted)] me-1.5">

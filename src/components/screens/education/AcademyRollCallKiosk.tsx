@@ -431,7 +431,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
                 data-sq="ctl"
                 data-sq-border="solid"
                 onClick={() => setIsPinModalOpen(true)}
-                className="h-10 px-4 [--sq-stroke:#fcd34d] dark:[--sq-stroke:#b45309] bg-amber-50 dark:bg-amber-950/30 text-amber-800 dark:text-amber-300 t-small font-semibold flex items-center gap-2 hover:bg-amber-100 cursor-pointer"
+                className="h-10 px-4 [--sq-stroke:transparent] bg-[var(--chip)] text-[var(--ink)] t-small font-semibold flex items-center gap-2 hover:bg-[var(--hover)] cursor-pointer"
               >
                 <Unlock size={16} strokeWidth={2} aria-hidden="true" />
                 <span>{isRtl ? 'إلغاء القفل (PIN)' : 'Déverrouiller (PIN)'}</span>
@@ -492,7 +492,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
               className="bg-[var(--pod)] p-4 grid grid-cols-2 sm:grid-cols-4 gap-3 t-cap"
             >
               <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BookOpen size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><BookOpen size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>
                 <div>
                   <span className="t-cap text-[var(--muted)] block">
                     {isRtl ? 'الفوج / الدورة' : 'Promotion'}
@@ -616,8 +616,8 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     : status === 'absent'
                     ? 'bg-rose-50/50 dark:bg-rose-950/20 [--sq-stroke:#fda4af] dark:[--sq-stroke:rgba(136,19,55,0.6)]'
                     : status === 'late'
-                    ? 'bg-amber-50/50 dark:bg-amber-950/20 [--sq-stroke:#fcd34d] dark:[--sq-stroke:rgba(120,53,15,0.6)]'
-                    : 'bg-blue-50/50 dark:bg-blue-950/20 [--sq-stroke:#93c5fd] dark:[--sq-stroke:rgba(30,58,138,0.6)]'
+                    ? 'bg-[var(--chip)] [--sq-stroke:transparent]'
+                    : 'bg-[var(--hover)] [--sq-stroke:transparent]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3 mb-3">
@@ -686,8 +686,8 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     onClick={() => handleSetStatus(student.id, 'late')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
                       status === 'late'
-                        ? 'bg-amber-600 text-white'
-                        : 'text-[var(--atr-ink-2)] hover:text-amber-600'
+                        ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
+                        : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
                     }`}
                     title={isRtl ? 'متأخر' : 'En retard'}
                   >
@@ -702,8 +702,8 @@ export const AcademyRollCallKiosk: React.FC = () => {
                     onClick={() => handleSetStatus(student.id, 'excused')}
                     className={`h-9 t-small font-semibold transition-all flex items-center justify-center gap-1 cursor-pointer disabled:cursor-not-allowed ${
                       status === 'excused'
-                        ? 'bg-blue-600 text-white'
-                        : 'text-[var(--atr-ink-2)] hover:text-blue-600'
+                        ? 'bg-[var(--ink)] text-[var(--atr-pop)]'
+                        : 'text-[var(--atr-ink-2)] hover:text-[var(--ink)]'
                     }`}
                     title={isRtl ? 'غياب مبرر' : 'Excusé'}
                   >
@@ -713,7 +713,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
                 </div>
 
               {status === 'absent' && (
-                <div className="mt-3 pt-2.5 border-t border-rose-200/60 dark:border-rose-900/40 flex items-center justify-between t-cap text-rose-700 dark:text-rose-300">
+                <div className="mt-3 pt-2.5 flex items-center justify-between t-cap text-rose-700 dark:text-rose-300">
                   <span className="truncate">
                     {student.guardianName
                       ? `${student.guardianRelation || 'Tuteur'}: ${student.guardianName}`
@@ -813,7 +813,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
             data-sq-border="solid"
             className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
           >
-            <div className="shrink-0 flex items-center gap-2.5 px-6 py-4 border-b border-[var(--atr-divider)]">
+            <div className="shrink-0 flex items-center gap-2.5 px-6 py-4">
               <div
                 data-sq="tile"
                 data-sq-border="none"
@@ -845,7 +845,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
                 </p>
               </div>
             </div>
-            <div className="shrink-0 flex justify-end gap-2.5 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+            <div className="shrink-0 flex justify-end gap-2.5 px-6 py-4 bg-[var(--atr-pop)]">
               <Button
                 type="button"
                 tone="soft"
@@ -899,7 +899,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
           data-sq-border="solid"
           className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
-          <div className="shrink-0 px-6 py-4 border-b border-[var(--atr-divider)]">
+          <div className="shrink-0 px-6 py-4">
             <h3 className="t-card font-semibold text-[var(--ink)]">
               {isRtl ? 'سبب إلغاء القفل' : isEn ? 'Audit Reason for Unlock' : 'Motif de déverrouillage'}
             </h3>
@@ -920,7 +920,7 @@ export const AcademyRollCallKiosk: React.FC = () => {
               />
             </div>
           </form>
-          <div className="shrink-0 flex justify-end gap-2 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)]">
+          <div className="shrink-0 flex justify-end gap-2 px-6 py-4 bg-[var(--atr-pop)]">
             <Button type="button" tone="soft" size={40} onClick={() => setIsUnlockReasonModalOpen(false)}>
               {isRtl ? 'إلغاء' : 'Annuler'}
             </Button>

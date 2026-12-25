@@ -99,11 +99,11 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
           className="bg-[var(--atr-pop)] text-[var(--ink)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
           {/* Sticky Header */}
-          <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-b border-[var(--atr-divider)]">
+          <div className="shrink-0 flex items-center justify-between gap-[var(--s3,12px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)]">
             <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0">
               <div
                 data-sq="tile"
-                className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--atr-hl)] text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] grid place-items-center shrink-0"
+                className="w-[var(--tile-md,40px)] h-[var(--tile-md,40px)] bg-[var(--chip)] text-[var(--ink)] dark:text-[var(--ink)] grid place-items-center shrink-0"
               >
                 <GitMerge size={20} strokeWidth={1.8} aria-hidden="true" />
               </div>
@@ -156,7 +156,7 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setSwapped((v) => !v)}
-                  className="t-small font-semibold text-[var(--brand-text)] dark:text-[var(--brand-on-dark)] hover:underline cursor-pointer"
+                  className="t-small font-semibold text-[var(--ink)] dark:text-[var(--ink)] hover:underline cursor-pointer"
                 >
                   {L('Swap source / target', 'Inverser source / cible', 'تبديل المصدر والهدف')}
                 </button>
@@ -183,7 +183,7 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
             </div>
 
             {plan.mergedTarget.optOutAll && (
-              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-[var(--ink)] t-small">
+              <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[var(--chip)] text-[var(--ink)] t-small">
                 <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--warn-fg)]"><ShieldAlert size={18} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>
                   {L(
@@ -195,7 +195,7 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
               </div>
             )}
 
-            <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+            <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
               <LabelInput
                 field="crmMergeReason"
                 label={L('Audit Reason', 'Motif de fusion (audit)', 'سبب الدمج (التدقيق)')}
@@ -204,7 +204,7 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
                 height={40}
               />
               <div className="flex items-center gap-2 t-cap text-[var(--muted)]">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)] dark:text-[var(--brand-on-dark)]"><AlertTriangle size={16} strokeWidth={1.8} aria-hidden="true" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)] dark:text-[var(--ink)]"><AlertTriangle size={16} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>
                   {L(
                     'An immutable audit log entry is recorded for this merge.',
@@ -217,7 +217,7 @@ export const CrmPartyMergeModal: React.FC<CrmPartyMergeModalProps> = ({
           </div>
 
           {/* Pinned Footer */}
-          <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex justify-end gap-[var(--s3,12px)]">
+          <div className="shrink-0 px-[var(--modal-pad,24px)] py-[var(--s4,16px)] bg-[var(--atr-pop)] flex justify-end gap-[var(--s3,12px)]">
             <Button type="button" tone="soft" size={40} onClick={onClose}>
               {L('Cancel', 'Annuler', 'إلغاء')}
             </Button>

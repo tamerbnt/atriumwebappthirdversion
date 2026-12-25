@@ -228,12 +228,12 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
         dir={isAr ? 'rtl' : 'ltr'}
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full flex flex-col max-h-[90dvh] overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-blue-500/15 text-blue-600 flex items-center justify-center font-semibold shrink-0"
+              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
             >
               <Milk size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -270,9 +270,9 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
                   {formatMoney(estimatedCollectionValue, businessCurrency)}
                 </span>
               </div>
-              <div className="flex justify-between items-center pt-1 border-t border-emerald-500/20">
+              <div className="flex justify-between items-center pt-2">
                 <span className="font-semibold">Subvention ONIL ({onilSubsidyRate} {businessCurrency}/L) :</span>
-                <span className="tabular-nums font-semibold t-label text-[var(--brand-text)]">
+                <span className="tabular-nums font-semibold t-label text-[var(--ink)]">
                   + {formatMoney(subsidy.subsidyAmountDzd, businessCurrency)}
                 </span>
               </div>
@@ -347,7 +347,7 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
                   className={`p-3 flex items-center gap-2 t-cap ${
                     isTempOutOfRange
                       ? 'bg-red-500/10 text-red-800 dark:text-red-300'
-                      : 'bg-amber-500/10 text-amber-800 dark:text-amber-300'
+                      : 'bg-[var(--chip)] text-[var(--ink)]'
                   }`}
                 >
                   <span className={`inline-flex items-center justify-center shrink-0 ${isTempOutOfRange ? 'text-[var(--danger-fg)]' : 'text-[var(--warn-fg)]'}`}><Thermometer size={20} strokeWidth={1.8} aria-hidden="true" /></span>
@@ -377,12 +377,12 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
               )}
             </div>
 
-            <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+            <div className="pt-4 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="t-small font-semibold text-[var(--ink)]">
                   {isAr ? 'عزل الحليب المعالج بالمضادات الحيوية' : 'Exclusion Sanitaire & Laiterie'}
                 </span>
-                <span className="t-cap text-amber-600 font-medium tabular-nums">
+                <span className="t-cap text-[var(--muted)] font-medium tabular-nums">
                   {lockedCows.length} {isAr ? 'أبقار قيد السحب' : 'vache(s) sous traitement'}
                   {lockedCows.length > 0 && ` · ${compliance.activeWithholdingSessionsRemaining} ${isAr ? 'حلبات متبقية' : isEn ? 'session(s) left' : 'traite(s) restantes'}`}
                 </span>
@@ -451,7 +451,7 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
               )}
             </div>
 
-            <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+            <div className="pt-4 space-y-3">
               <button
                 type="button"
                 aria-expanded={showQualityAndSlip}
@@ -523,7 +523,7 @@ export const AgriMilkingModal: React.FC<AgriMilkingModalProps> = ({
             </div>
           </div>
 
-          <div className="shrink-0 flex items-center justify-end gap-2.5 px-6 py-4 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)]">
+          <div className="shrink-0 flex items-center justify-end gap-2.5 px-6 py-4 bg-[var(--atr-pop)]">
             <Button tone="soft" size={40} onClick={onClose} type="button">
               {isAr ? 'إغلاق' : 'Fermer'}
             </Button>

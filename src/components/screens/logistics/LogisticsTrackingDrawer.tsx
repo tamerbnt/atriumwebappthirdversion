@@ -184,7 +184,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
     >
       <div className="bg-[var(--pod)] text-[var(--ink)] border-s border-[var(--atr-divider)] w-full max-w-lg h-full flex flex-col shadow-2xl overflow-hidden font-[family-name:var(--font-ui)]">
         {/* Calm two-tier header */}
-        <div className="px-5 sm:px-6 pt-4 pb-5 border-b border-[var(--atr-divider)] bg-[var(--card)] shrink-0">
+        <div className="px-5 sm:px-6 pt-4 pb-5 bg-[var(--card)] shrink-0">
           <div className="flex items-center justify-between gap-3 mb-4">
             <span className="text-[12px] font-medium text-[var(--muted)] tabular-nums">
               {shareCode}
@@ -193,7 +193,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
               type="button"
               onClick={onClose}
               aria-label={isAr ? 'إغلاق' : isEn ? 'Close' : 'Fermer'}
-              className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--atr-hl)] transition-colors cursor-pointer shrink-0"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-[var(--chip)] text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer shrink-0"
             >
               <X size={15} strokeWidth={2} aria-hidden="true" />
             </button>
@@ -272,7 +272,7 @@ export const LogisticsTrackingDrawer: React.FC<LogisticsTrackingDrawerProps> = (
             <h3 className="text-[13px] font-semibold tracking-[-0.01em] text-[var(--ink)]">
               {isAr ? 'مسار الشحنة الزمني' : isEn ? 'Parcel journey' : 'Chronologie d’acheminement'}
             </h3>
-            <div className="bg-[var(--card)] rounded-[14px] divide-y divide-[var(--atr-divider)] overflow-hidden">
+            <div className="bg-[var(--card)] rounded-[14px] space-y-1 overflow-hidden">
               {steps.map((step, i) => (
                 <div
                   key={`${step.code}_${i}`}

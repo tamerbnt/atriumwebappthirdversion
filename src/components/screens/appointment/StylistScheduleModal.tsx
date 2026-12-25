@@ -190,7 +190,7 @@ export const StylistScheduleModal: React.FC<StylistScheduleModalProps> = ({
               data-sq="card"
               className="p-3 bg-[var(--panel)] space-y-2 max-h-[280px] overflow-y-auto"
             >
-              <div className="flex items-center gap-2 t-small font-semibold text-[var(--ink)] pb-1 border-b border-[var(--atr-divider)]">
+              <div className="flex items-center gap-2 t-small font-semibold text-[var(--ink)] pb-1">
                 <Clock size={20} strokeWidth={1.8} aria-hidden="true" />
                 <span>{isAr ? 'ساعات العمل الأسبوعية والراحة' : isEn ? 'Weekly Hours & Break Window' : 'Horaires hebdomadaires & Pause'}</span>
               </div>
@@ -200,14 +200,14 @@ export const StylistScheduleModal: React.FC<StylistScheduleModalProps> = ({
                 return (
                   <div
                     key={dayIdx}
-                    className="grid grid-cols-[120px_1fr] sm:grid-cols-[135px_auto_1fr] items-center gap-2 py-1.5 border-b border-[var(--atr-divider)] last:border-b-0"
+                    className="grid grid-cols-[120px_1fr] sm:grid-cols-[135px_auto_1fr] items-center gap-2 py-1.5 last:border-b-0"
                   >
                     <label className="flex items-center gap-2 t-small font-medium text-[var(--ink)] cursor-pointer">
                       <input
                         type="checkbox"
                         checked={cfg.enabled}
                         onChange={(e) => updateDay(dayIdx, { enabled: e.target.checked })}
-                        className="rounded border-black/20 accent-[var(--pri)]"
+                        className="rounded border-black/20 accent-[var(--ink)]"
                       />
                       <span>{dayName}</span>
                     </label>
@@ -258,7 +258,7 @@ export const StylistScheduleModal: React.FC<StylistScheduleModalProps> = ({
               })}
             </div>
 
-            <div className="pt-4 border-t border-[var(--atr-divider)]">
+            <div className="pt-4">
               <button
                 type="button"
                 onClick={() => setShowTimeOffDisclosure((prev) => !prev)}
@@ -268,7 +268,7 @@ export const StylistScheduleModal: React.FC<StylistScheduleModalProps> = ({
                 <div className="min-w-0 flex items-center gap-2">
                   <CalendarOff size={18} strokeWidth={1.8} aria-hidden="true" className="text-[var(--muted)] shrink-0" />
                   <div className="min-w-0">
-                    <span className="t-small font-semibold text-[var(--ink)] group-hover:text-[var(--brand-text)] transition-colors block">
+                    <span className="t-small font-semibold text-[var(--ink)] group-hover:text-[var(--ink)] transition-colors block">
                       {isAr ? 'فترات الغياب والعطلة' : isEn ? 'Vacations & Time-Off Ranges' : 'Congés & Indisponibilités'}
                     </span>
                     {!showTimeOffDisclosure && (
@@ -359,7 +359,7 @@ export const StylistScheduleModal: React.FC<StylistScheduleModalProps> = ({
           </>
         )}
 
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-3.5 -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2 border-t border-[var(--atr-divider)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-3.5 -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
           <Button type="button" tone="soft" onClick={onClose}>
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </Button>

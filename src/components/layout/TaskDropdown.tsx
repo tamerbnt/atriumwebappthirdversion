@@ -33,6 +33,7 @@ import { normalizeBusinessCategory } from '../../utils/staffRules';
 import { playSelectionSound } from '../../utils/soundEngine';
 import { checkReducedMotion } from '../ui/kinetic/kineticMotion';
 import { calculatePopoverPlacement } from '../../utils/atriumSprings';
+import { LiveSegmentedControl } from '../ui/live/LiveSegmentedControl';
 import type {
   AtriumTask,
   StaffMember,
@@ -533,17 +534,14 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
     };
   };
 
-  const priorityDotClass = (priority: TaskPriority, isDone: boolean): string => {
-    if (isDone) return 'bg-[var(--text-3)]/40';
+  const priorityLabel = (priority: TaskPriority, lang: SupportedLanguage): string | null => {
     switch (priority) {
       case 'urgent':
-        return 'bg-rose-500';
+        return lang === 'ar' ? 'عاجلة' : lang === 'fr' ? 'Urgent' : 'Urgent';
       case 'high':
-        return 'bg-[var(--brand-accent)]';
-      case 'normal':
-        return 'bg-emerald-500/80';
+        return lang === 'ar' ? 'مهمة' : lang === 'fr' ? 'Prioritaire' : 'High';
       default:
-        return 'bg-[var(--text-3)]/50';
+        return null;
     }
   };
 
@@ -564,85 +562,55 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
       ref={containerRef}
       role="dialog"
       aria-label={L('Current tasks', 'Tâches en cours', 'المهام الحالية')}
-      initial={reducedMotion ? false : { opacity: 0, y: -8, scale: 0.965 }}
+      initial={reducedMotion ? false : { opacity: 0, y: -8, scale: 0.97 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.965 }}
+      exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.97 }}
       transition={panelTransition}
-      className="tst fixed z-[99999] w-[396px] max-w-[calc(100vw-24px)] sq-elev-pop pointer-events-auto select-none outline-none font-sans"
+      className="fixed z-[99999] w-[400px] max-w-[calc(100vw-24px)] pointer-events-auto select-none outline-none font-sans"
       style={{
         position: 'fixed',
         top: `${coords.top}px`,
         left: `${coords.left}px`,
         zIndex: 99999,
         transformOrigin: coords.origin,
-        '--tst-r': '16px',
-      } as React.CSSProperties}
+      }}
     >
-      <div
-        data-sq="panel"
-        data-sq-border="solid"
-        className="rounded-[var(--r-panel,28px)] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] overflow-hidden flex flex-col"
-      >
-        {/* Header: Active user scope + Open count + Filter toggle */}
-        <div className="flex items-center justify-between gap-2 px-[var(--s4,16px)] pt-[var(--s3,12px)] pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
-          <div className="flex items-center gap-2 min-w-0">
-            <span
-              data-sq="check"
-              data-sq-border="none"
-              className="w-6 h-6 rounded-[6px] bg-[var(--pri)] text-[var(--on-pri)] flex items-center justify-center text-[11px] font-semibold shrink-0"
-            >
-              {(resolution.actorDisplayName || 'U').charAt(0).toUpperCase()}
+      <div className="atr-topbar-dropdown overflow-hidden flex flex-col">
+        {/* Header: Title, quiet metadata & unified neutral switcher */}
+        <div className="flex items-center justify-between gap-3 px-5 pt-5 pb-3">
+          <div className="flex flex-col gap-0.5 min-w-0">
+            <span className="t-label font-semibold text-[var(--ink)] truncate">
+              {L('Tasks', 'Tâches', 'المهام')}
+              <span className="font-normal text-[var(--text-3)]"> · {firstName}</span>
             </span>
-            <div className="flex flex-col min-w-0">
-              <span className="t-label font-semibold text-[var(--ink)] truncate">
-                {L('Tasks', 'Tâches', 'المهام')} · {firstName}
-              </span>
-              <span className="t-cap text-[var(--muted)] tabular-nums">
-                {resolution.openCount}{' '}
-                {L('remaining', 'en cours', 'قيد الإنجاز')}
-                {resolution.doneTodayCount > 0
-                  ? ` · ${resolution.doneTodayCount} ${L('done', 'terminées', 'منجزة')}`
-                  : ''}
-              </span>
-            </div>
+            <span className="t-cap text-[var(--text-3)] tabular-nums truncate">
+              {resolution.openCount}{' '}
+              {L('remaining', 'en cours', 'قيد الإنجاز')}
+              {resolution.doneTodayCount > 0
+                ? ` · ${resolution.doneTodayCount} ${L('done', 'terminées', 'منجزة')}`
+                : ''}
+            </span>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0 bg-[var(--chip)] p-0.5 rounded-[10px]">
-            <button
-              type="button"
-              data-no-liquid=""
-              onClick={() => {
-                playSelectionSound();
-                setFilterMode('all');
-              }}
-              className={`px-2 py-1 rounded-[8px] t-cap font-medium transition-colors cursor-pointer ${
-                filterMode === 'all'
-                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              {L('All', 'Toutes', 'الكل')}
-            </button>
-            <button
-              type="button"
-              data-no-liquid=""
-              onClick={() => {
-                playSelectionSound();
-                setFilterMode('open');
-              }}
-              className={`px-2 py-1 rounded-[8px] t-cap font-medium transition-colors cursor-pointer ${
-                filterMode === 'open'
-                  ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
-                  : 'text-[var(--muted)] hover:text-[var(--ink)]'
-              }`}
-            >
-              {L('Active', 'À faire', 'الحالية')}
-            </button>
-          </div>
+          <LiveSegmentedControl
+            variant="neutral"
+            size="sm"
+            aria-label={L('Filter tasks', 'Filtrer les tâches', 'تصفية المهام')}
+            value={filterMode}
+            onValueChange={(val) => {
+              playSelectionSound();
+              setFilterMode(val === 'open' ? 'open' : 'all');
+            }}
+            className="shrink-0"
+            options={[
+              { value: 'all', label: L('All', 'Toutes', 'الكل') },
+              { value: 'open', label: L('Active', 'À faire', 'الحالية') },
+            ]}
+          />
         </div>
 
-        {/* Task List */}
-        <div className="flex flex-col gap-[var(--s2,8px)] p-[var(--s3,12px)] max-h-[380px] overflow-y-auto">
+        {/* Task List (borderless rows, whitespace & typography separation) */}
+        <div className="flex flex-col gap-1 px-2.5 py-1 max-h-[380px] overflow-y-auto">
           <AnimatePresence mode="popLayout" initial={false}>
             {orderedTasks.length === 0 ? (
               <motion.div
@@ -651,21 +619,25 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: reducedMotion ? 0 : 0.16 }}
-                className="tst-toast-item h-[var(--list-row-min-h,60px)] t-label text-[var(--ink)]"
-                data-kind="success"
-                data-sq="card"
-                data-sq-border="solid"
+                className="px-4 py-10 flex flex-col items-center text-center gap-2"
               >
-                <span className="tst-icon shrink-0">
-                  <CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" />
+                <span className="w-10 h-10 rounded-[12px] bg-[var(--chip)] flex items-center justify-center text-[var(--ok-fg)]">
+                  <CheckCircle2 size={18} strokeWidth={1.85} aria-hidden="true" />
                 </span>
-                <span>
+                <p className="t-label font-semibold text-[var(--ink)]">
                   {L(
                     'All caught up for now',
                     'Aucune tâche en attente',
                     'لا توجد مهام حالية'
                   )}
-                </span>
+                </p>
+                <p className="t-cap text-[var(--text-3)] max-w-[260px] leading-[1.45]">
+                  {L(
+                    'New assigned tasks will appear here as they come in.',
+                    'Les prochaines tâches assignées apparaîtront ici.',
+                    'ستظهر المهام الجديدة المسندة إليك هنا.'
+                  )}
+                </p>
               </motion.div>
             ) : (
               orderedTasks.map((task) => {
@@ -675,21 +647,20 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                 const doneSteps = task.checklist.filter((c) => c.done).length;
                 const isExpanded = expandedTaskIds.has(task.id);
                 const isPool = task.assignees.length === 0;
+                const elevatedPriority = !isDone ? priorityLabel(task.priority, language) : null;
 
                 return (
                   <motion.div
                     key={task.id}
                     layout={!reducedMotion}
-                    initial={reducedMotion ? false : { opacity: 0, y: -6, scale: 0.97 }}
+                    initial={reducedMotion ? false : { opacity: 0, y: -6, scale: 0.98 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
+                    exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
                     transition={itemTransition}
-                    data-sq="card"
-                    data-sq-border="solid"
-                    className={`rounded-[var(--r-card,16px)] border border-[var(--sq-stroke-row)] transition-colors ${
+                    className={`rounded-[14px] transition-colors ${
                       isDone
-                        ? 'bg-[var(--chip)] opacity-80'
-                        : 'bg-[var(--panel)] hover:bg-[var(--hover)]'
+                        ? 'opacity-65 hover:opacity-85 hover:bg-[var(--hover)]/60'
+                        : 'hover:bg-[var(--hover)]/75'
                     }`}
                   >
                     <div
@@ -702,20 +673,18 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                           handleToggleTaskDone(task);
                         }
                       }}
-                      className="flex items-start gap-[var(--s3,12px)] px-[var(--s3,12px)] py-[10px] cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded-[var(--r-card,16px)]"
+                      className="flex items-start gap-3 px-2.5 py-3 cursor-pointer rounded-[14px]"
                     >
-                      {/* Animated Squircle Checkbox */}
+                      {/* Calm Neutral Checkbox */}
                       <motion.span
                         whileTap={reducedMotion ? undefined : { scale: 0.86 }}
                         transition={{ type: 'spring', stiffness: 520, damping: 24 }}
                         aria-checked={isDone}
                         role="checkbox"
-                        data-sq="check"
-                        data-sq-border="none"
-                        className={`mt-0.5 w-5 h-5 rounded-[6px] grid place-items-center shrink-0 border transition-colors ${
+                        className={`mt-0.5 w-[18px] h-[18px] rounded-[6px] grid place-items-center shrink-0 transition-colors ${
                           isDone
-                            ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)] shadow-2xs'
-                            : 'bg-[var(--card)] border-[var(--sq-stroke-ctl-hover)] text-transparent hover:border-[var(--pri)]'
+                            ? 'bg-[var(--ink)] text-[var(--card)] border border-[var(--ink)]'
+                            : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_26%,transparent)] text-transparent hover:border-[var(--ink)]'
                         }`}
                       >
                         <AnimatePresence initial={false}>
@@ -732,75 +701,92 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                               }
                               className="grid place-items-center"
                             >
-                              <Check size={16} strokeWidth={2.4} data-icon-role="checklist-check" aria-hidden="true" />
+                              <Check size={12} strokeWidth={2.75} data-icon-role="checklist-check" aria-hidden="true" />
                             </motion.span>
                           )}
                         </AnimatePresence>
                       </motion.span>
 
-                      {/* Title & Metadata */}
-                      <div className="flex-1 min-w-0 flex flex-col gap-1">
-                        <div className="flex items-center justify-between gap-2 min-w-0">
-                          <span
-                            className={`t-label font-medium truncate transition-colors ${
-                              isDone
-                                ? 'line-through text-[var(--muted)]'
-                                : 'text-[var(--ink)]'
-                            }`}
-                          >
-                            {task.title}
-                          </span>
-                          <span
-                            className={`w-1.5 h-1.5 rounded-full shrink-0 ${priorityDotClass(
-                              task.priority,
-                              isDone
-                            )}`}
-                            title={task.priority}
-                          />
-                        </div>
+                      {/* Title & Quiet Unboxed Metadata */}
+                      <div className="flex-1 min-w-0 flex flex-col gap-1.5">
+                        <span
+                          className={`t-label leading-[1.35] truncate transition-colors ${
+                            isDone
+                              ? 'line-through text-[var(--text-3)] font-normal'
+                              : 'text-[var(--ink)] font-medium'
+                          }`}
+                        >
+                          {task.title}
+                        </span>
 
-                        <div className="flex items-center flex-wrap gap-2 t-cap text-[var(--muted)]">
+                        <div className="flex items-center flex-wrap gap-x-1.5 gap-y-1 t-cap text-[var(--text-3)]">
                           <span
                             className={`inline-flex items-center gap-1 tabular-nums ${
                               due.isOverdue
-                                ? 'text-rose-600 dark:text-rose-400 font-medium'
+                                ? 'text-[var(--atr-danger)] font-medium'
                                 : ''
                             }`}
                           >
                             {due.isOverdue ? (
-                              <AlertCircle size={16} strokeWidth={2} aria-hidden="true" />
+                              <AlertCircle size={12} strokeWidth={2} aria-hidden="true" />
                             ) : (
-                              <Clock size={16} strokeWidth={2} aria-hidden="true" />
+                              <Clock size={12} strokeWidth={1.85} aria-hidden="true" />
                             )}
                             {due.label}
                           </span>
 
+                          {elevatedPriority && (
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span
+                                className={
+                                  task.priority === 'urgent'
+                                    ? 'text-[var(--atr-danger)] font-medium'
+                                    : 'text-[var(--text-2)] font-medium'
+                                }
+                              >
+                                {elevatedPriority}
+                              </span>
+                            </>
+                          )}
+
                           {isPool && (
-                            <span className="px-1.5 py-0.5 rounded-[6px] bg-[var(--chip)] text-[10px] font-medium text-[var(--ink)]">
-                              {L('Pool', 'Équipe', 'الفريق')}
-                            </span>
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <span className="text-[var(--text-2)]">
+                                {L('Pool', 'Équipe', 'الفريق')}
+                              </span>
+                            </>
                           )}
 
                           {hasChecklist && (
-                            <button
-                              type="button"
-                              data-no-liquid=""
-                              onClick={(e) => toggleExpanded(task.id, e)}
-                              className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[6px] bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--muted)] tabular-nums cursor-pointer transition-colors"
-                              title={L('Show checklist', 'Afficher les étapes', 'عرض الخطوات')}
-                            >
-                              <ListChecks size={16} strokeWidth={2} aria-hidden="true" />
-                              <span>
-                                {doneSteps}/{task.checklist.length}
-                              </span>
-                              <ChevronDown size={16} strokeWidth={2} aria-hidden="true" className={`transition-transform duration-150 ${ isExpanded ? 'rotate-180' : '' }`} />
-                            </button>
+                            <>
+                              <span aria-hidden="true">·</span>
+                              <button
+                                type="button"
+                                data-no-liquid=""
+                                onClick={(e) => toggleExpanded(task.id, e)}
+                                className="inline-flex items-center gap-1 text-[var(--text-2)] hover:text-[var(--ink)] tabular-nums cursor-pointer transition-colors"
+                                title={L('Show checklist', 'Afficher les étapes', 'عرض الخطوات')}
+                              >
+                                <ListChecks size={12} strokeWidth={1.9} aria-hidden="true" />
+                                <span>
+                                  {doneSteps}/{task.checklist.length}
+                                </span>
+                                <ChevronDown
+                                  size={12}
+                                  strokeWidth={2}
+                                  aria-hidden="true"
+                                  className={`transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}`}
+                                />
+                              </button>
+                            </>
                           )}
                         </div>
                       </div>
                     </div>
 
-                    {/* Expandable Checklist Sub-steps */}
+                    {/* Expandable Checklist Sub-steps (no divider line, clean indent) */}
                     <AnimatePresence initial={false}>
                       {hasChecklist && isExpanded && (
                         <motion.div
@@ -814,7 +800,7 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                           }
                           className="overflow-hidden"
                         >
-                          <div className="px-[var(--s3,12px)] pb-[10px] ps-[44px] flex flex-col gap-1 border-t border-[var(--atr-divider)] pt-2">
+                          <div className="ps-[40px] pe-3 pb-3 pt-0.5 flex flex-col gap-2">
                             {task.checklist.map((step) => (
                               <button
                                 key={step.id}
@@ -823,22 +809,22 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                                 onClick={(e) =>
                                   handleToggleChecklistItem(task, step.id, e)
                                 }
-                                className="flex items-center gap-2 py-0.5 text-left rtl:text-right cursor-pointer group/step"
+                                className="flex items-center gap-2.5 py-0.5 text-left rtl:text-right cursor-pointer group/step"
                               >
                                 <span
-                                  className={`w-3.5 h-3.5 rounded-[4px] grid place-items-center shrink-0 border transition-colors ${
+                                  className={`w-[15px] h-[15px] rounded-[5px] grid place-items-center shrink-0 transition-colors ${
                                     step.done
-                                      ? 'bg-[var(--ok-fg)] border-[var(--ok-fg)] text-[var(--on-pri)]'
-                                      : 'bg-[var(--card)] border-[var(--sq-stroke-ctl-hover)] text-transparent group-hover/step:border-[var(--ok-fg)]'
+                                      ? 'bg-[var(--ok-fg)] text-white border border-[var(--ok-fg)]'
+                                      : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_24%,transparent)] text-transparent group-hover/step:border-[var(--ink)]'
                                   }`}
                                 >
-                                  <Check size={16} strokeWidth={2} aria-hidden="true" />
+                                  <Check size={10} strokeWidth={2.75} aria-hidden="true" />
                                 </span>
                                 <span
-                                  className={`t-cap truncate ${
+                                  className={`t-cap leading-[1.4] truncate ${
                                     step.done
-                                      ? 'line-through text-[var(--muted)]'
-                                      : 'text-[var(--ink)]'
+                                      ? 'line-through text-[var(--text-3)]'
+                                      : 'text-[var(--text-2)] group-hover/step:text-[var(--ink)]'
                                   }`}
                                 >
                                   {step.label}
@@ -856,8 +842,8 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
           </AnimatePresence>
         </div>
 
-        {/* Footer */}
-        <div className="px-[var(--s3,12px)] py-[var(--s2,8px)] border-t border-[var(--atr-divider)] flex items-center justify-between gap-2">
+        {/* Footer: Clean borderless neutral links */}
+        <div className="px-5 pt-3 pb-4 flex items-center justify-between gap-3">
           <button
             type="button"
             data-no-liquid=""
@@ -865,9 +851,9 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
               onClose();
               openQuickTaskModal();
             }}
-            className="t-small font-medium text-[var(--brand-text)] hover:underline flex items-center gap-1.5 cursor-pointer"
+            className="t-small font-semibold text-[var(--ink)] hover:opacity-70 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-opacity"
           >
-            <Plus size={16} strokeWidth={2} aria-hidden="true" />
+            <Plus size={14} strokeWidth={2.2} aria-hidden="true" />
             <span>{L('New task', 'Nouvelle tâche', 'مهمة جديدة')}</span>
           </button>
 
@@ -879,11 +865,11 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                 setScreen('tasks');
                 onClose();
               }}
-              className="t-small font-medium text-[var(--muted)] hover:text-[var(--ink)] hover:underline flex items-center gap-1 cursor-pointer"
+              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
             >
-              <CheckSquare size={16} strokeWidth={2} aria-hidden="true" />
+              <CheckSquare size={14} strokeWidth={1.9} aria-hidden="true" />
               <span>{L('All tasks', 'Toutes les tâches', 'كل المهام')}</span>
-              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
+              <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
             </button>
           )}
         </div>

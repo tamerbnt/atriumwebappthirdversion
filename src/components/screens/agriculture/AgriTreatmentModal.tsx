@@ -246,12 +246,12 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
         dir={isAr ? 'rtl' : 'ltr'}
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full flex flex-col max-h-[90dvh] overflow-hidden"
       >
-        <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[var(--atr-divider)]">
+        <div className="shrink-0 flex items-center justify-between px-6 py-4">
           <div className="flex items-center gap-3 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-amber-500/15 text-amber-600 flex items-center justify-center font-semibold shrink-0"
+              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] flex items-center justify-center font-semibold shrink-0"
             >
               <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -281,7 +281,7 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
           >
             <div className="flex items-center justify-between mb-2">
               <span className="t-small font-semibold text-[var(--atr-ink-2)] flex items-center gap-2">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Zap size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Zap size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 {isAr ? 'مواد معتمدة ومطابقة لوزارة الفلاحة (INPV)' : 'Produits Homologués INPV Algérie (Pré-remplissage 1-clic)'}
               </span>
             </div>
@@ -423,7 +423,7 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
             data-sq="card"
             data-sq-border="solid"
             style={{ '--sq-stroke': 'rgba(245, 158, 11, 0.35)' } as React.CSSProperties}
-            className="p-3 bg-amber-500/10 flex items-start gap-2 t-cap text-amber-800 dark:text-amber-300"
+            className="p-3 bg-[var(--chip)] flex items-start gap-2 t-cap text-[var(--ink)]"
           >
             <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--warn-fg)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" /></span>
             <div>
@@ -484,7 +484,7 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
             />
           </div>
 
-          <div className="pt-4 border-t border-[var(--atr-divider)] space-y-3">
+          <div className="pt-4 space-y-3">
             <button
               type="button"
               aria-expanded={showOperatorAndNotes}
@@ -552,7 +552,7 @@ export const AgriTreatmentModal: React.FC<AgriTreatmentModalProps> = ({
           </div>
           </div>
 
-          <div className="shrink-0 flex items-center justify-end gap-2.5 px-6 py-4 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)]">
+          <div className="shrink-0 flex items-center justify-end gap-2.5 px-6 py-4 bg-[var(--atr-pop)]">
             <Button tone="soft" size={40} onClick={onClose} type="button">
               {isAr ? 'إلغاء' : 'Annuler'}
             </Button>

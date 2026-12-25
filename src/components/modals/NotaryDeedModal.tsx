@@ -183,14 +183,14 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
 
         {/* Deed Core & Valuation */}
         <div className="flex flex-col gap-[var(--s3,12px)]">
-          <div className="flex items-center justify-between gap-[var(--s3,12px)] pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
+          <div className="flex items-center justify-between gap-[var(--s3,12px)] pb-[var(--s2,8px)]">
             <div className="flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><BookOpen size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><BookOpen size={18} strokeWidth={1.8} aria-hidden="true" /></span>
               <span className="t-small font-semibold text-[var(--ink)]">
                 {isAr ? 'معلومات العقد الأساسية' : isEn ? 'Deed Identity & Valuation' : 'Nature & Montant de l’Acte'}
               </span>
             </div>
-            <span className="t-small font-semibold text-[var(--brand-text)] tabular-nums">
+            <span className="t-small font-semibold text-[var(--ink)] tabular-nums">
               {repertoireNumber}
             </span>
           </div>
@@ -246,7 +246,7 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
         </div>
 
         {/* Contracting Parties */}
-        <div className="pt-[var(--s4,16px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+        <div className="pt-[var(--s4,16px)] flex flex-col gap-[var(--s3,12px)]">
           <span className="t-small font-semibold text-[var(--ink)]">
             {isAr ? 'الأطراف والهوية' : isEn ? 'Contracting Parties' : 'Parties & Identité'}
           </span>
@@ -282,7 +282,7 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
 
         {/* Progressive Disclosure: Cadastral References */}
         {(actType === 'vente_immobiliere' || actType === 'donation') && (
-          <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+          <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
             <button
               type="button"
               onClick={() => setShowCadastre((v) => !v)}
@@ -320,14 +320,14 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
 
         {/* Focal Fee Breakdown */}
         <div data-sq="panel" className="p-[var(--pod-pad,14px)] bg-[var(--pod)] flex flex-col gap-[var(--card-gap,12px)]">
-          <div className="flex items-center justify-between pb-[var(--s2,8px)] border-b border-[var(--atr-divider)]">
+          <div className="flex items-center justify-between pb-[var(--s2,8px)]">
             <div className="flex items-center gap-[var(--icon-text-gap,8px)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Scale size={18} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Scale size={18} strokeWidth={1.8} aria-hidden="true" /></span>
               <span className="t-small font-semibold text-[var(--ink)]">
                 {isAr ? 'التعريفة والرسوم' : isEn ? 'Fees & Taxes (Décret 08-243)' : 'Tarifs & Taxes'}
               </span>
             </div>
-            <span className="t-label font-semibold tabular-nums text-[var(--brand-text)]">
+            <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
               {isAr ? 'الإجمالي' : isEn ? 'Total' : 'Provision Total'}: {formatMoney(tariff.totalProvisionClientDzd, businessCurrency)}
             </span>
           </div>
@@ -353,7 +353,7 @@ export const NotaryDeedModal: React.FC<NotaryDeedModalProps> = ({
         </div>
 
         {/* Sticky Footer */}
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex justify-end gap-[var(--s2,8px)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex justify-end gap-[var(--s2,8px)]">
           <AtriumButton variant="secondary" onClick={onClose} type="button">
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </AtriumButton>

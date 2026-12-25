@@ -395,7 +395,7 @@ export const SalonCheckoutModal: React.FC<SalonCheckoutModalProps> = ({
           dir={isAr ? 'rtl' : 'ltr'}
           className="bg-[var(--atr-pop)] border-0 [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
-          <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
+          <div className="px-6 py-4 flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <Scissors size={18} strokeWidth={1.8} className="text-[var(--brand)] shrink-0" />
               <h3 className="t-card font-semibold text-[var(--ink)] truncate">
@@ -426,7 +426,7 @@ export const SalonCheckoutModal: React.FC<SalonCheckoutModalProps> = ({
               data-sq-border="none"
               className="bg-[var(--panel)] border-0 p-4 t-cap space-y-2"
             >
-              <div className="flex justify-between gap-2 font-medium text-[var(--ink)] pb-2 border-b border-[var(--atr-divider)]">
+              <div className="flex justify-between gap-2 font-medium text-[var(--ink)] pb-2">
                 <span className="truncate">{activeApt.clientName}</span>
                 <span className="text-[var(--muted)] truncate">{activeApt.serviceName}</span>
               </div>
@@ -499,14 +499,14 @@ export const SalonCheckoutModal: React.FC<SalonCheckoutModalProps> = ({
                 </div>
               )}
               {timbreAmt > 0 && (
-                <div className="flex justify-between text-amber-600 font-medium tabular-nums">
+                <div className="flex justify-between text-[var(--muted)] font-medium tabular-nums">
                   <span>{L('Timbre Art. 317', 'Timbre Art. 317', 'طابع المادة 317')}</span>
                   <span>+{formatMoney(timbreAmt, currency)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-[var(--atr-divider)] font-semibold t-label">
+              <div className="flex justify-between pt-2 font-semibold t-label">
                 <span>{L('Net Payable', 'Net à encaisser', 'الصافي للدفع')}</span>
-                <span className="text-[var(--brand-text)] tabular-nums">
+                <span className="text-[var(--ink)] tabular-nums">
                   {formatMoney(totalWithTimbreDzd, currency)}
                 </span>
               </div>
@@ -725,7 +725,7 @@ export const SalonCheckoutModal: React.FC<SalonCheckoutModalProps> = ({
             />
           </div>
 
-          <div className="px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
+          <div className="px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
             <Button type="button" tone="soft" size={40} onClick={onClose}>
               {L('Cancel', 'Annuler', 'إلغاء')}
             </Button>

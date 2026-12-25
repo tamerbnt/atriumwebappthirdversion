@@ -54,7 +54,7 @@ export const BeadTabs = React.memo(
       onValueChange,
       onChange,
       variant = 'default',
-      calm = false,
+      calm = true,
       onTransitionSettle,
       onTabHover,
       'aria-label': ariaLabel,

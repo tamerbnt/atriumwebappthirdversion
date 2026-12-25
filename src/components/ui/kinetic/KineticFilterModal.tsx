@@ -200,7 +200,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
       <div
         data-sq="panel"
         data-sq-border="solid"
-        className="relative w-full max-h-[min(620px,calc(100dvh-24px))] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-4 flex flex-col gap-4 text-[var(--ink)] overflow-hidden select-none"
+        className="relative w-full max-h-[min(620px,calc(100dvh-24px))] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-5 flex flex-col gap-5 text-[var(--ink)] overflow-hidden select-none"
         style={{
           boxShadow:
             '0 18px 42px -12px rgba(23, 19, 15, 0.16), 0 4px 12px -4px rgba(23, 19, 15, 0.08)',
@@ -216,7 +216,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
               type="button"
               data-no-liquid="true"
               onClick={onResetFilters}
-              className="text-[13px] font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--pri)] rounded-[6px] px-1 shrink-0"
+              className="text-[13px] font-medium leading-[1.3] text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-[var(--ink)] rounded-[6px] px-1 shrink-0"
             >
               {resetLabel}
             </button>
@@ -272,7 +272,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                         e.stopPropagation();
                         savedFilters.onDelete(item.id);
                       }}
-                      className={`w-[22px] h-[22px] rounded-[7px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-opacity opacity-65 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--pri)] ${
+                      className={`w-[22px] h-[22px] rounded-[7px] inline-flex items-center justify-center shrink-0 cursor-pointer transition-opacity opacity-65 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-[var(--ink)] ${
                         item.isActive ? 'text-[var(--card)]' : 'text-[var(--muted)] hover:text-[var(--ink)]'
                       }`}
                     >
@@ -375,7 +375,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                     cancelSave();
                   }
                 }}
-                className="w-full h-[38px] px-3 rounded-[12px] bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--muted)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--pri)]"
+                className="w-full h-[38px] px-3 rounded-[12px] bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--muted)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[13.5px] font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/30"
               />
               {saveError && (
                 <p
@@ -400,7 +400,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                   tone="accent"
                   size={38}
                   data-testid="filter-save-confirm-btn"
-                  className="flex-1 justify-center rounded-[12px] [--r:12px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em]"
+                  className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em]"
                 >
                   <span>{saveLabel}</span>
                 </BrandedAtriumButton>
@@ -426,7 +426,7 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
                 tone="accent"
                 size={38}
                 onClick={onClose}
-                className="flex-1 justify-center rounded-[12px] [--r:12px] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em] tabular-nums"
+                className="flex-1 justify-center rounded-[12px] [--r:12px] [--pri:var(--ink)] [--pri-h:color-mix(in_srgb,var(--ink)_86%,var(--atr-pop))] [--on-pri:var(--atr-pop)] [font-family:var(--font-ui)] rtl:[font-family:'Cairo',var(--font-ui)] text-[14px] font-semibold tracking-[-0.005em] tabular-nums"
               >
                 <span>
                   {isAr

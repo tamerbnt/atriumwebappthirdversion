@@ -299,7 +299,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
               {L('Order Channel', 'Canal de commande', 'قناة الطلب')}
             </span>
             {tableLabel && (
-              <span className="t-cap font-semibold text-[var(--brand-text)]">
+              <span className="t-cap font-semibold text-[var(--ink)]">
                 {tableLabel}
               </span>
             )}
@@ -324,7 +324,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
             className="p-3 bg-[var(--chip)] space-y-2.5"
           >
             <div className="flex items-center gap-1.5 t-small font-semibold text-[var(--ink)]">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Truck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Truck size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               <span>{L('Delivery Dispatch Details', 'Détails de livraison', 'بيانات التوصيل')}</span>
             </div>
             <LabelInput
@@ -387,13 +387,13 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
               </div>
             )}
           </div>
-          <span className="t-kpi-m font-semibold text-[var(--brand-text)] shrink-0">
+          <span className="t-kpi-m font-semibold text-[var(--ink)] shrink-0">
             {formatMoney(payableDzd, businessCurrency)}
           </span>
         </div>
 
         {/* Tip, Promotions & Loyalty Disclosure */}
-        <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+        <div className="pt-3 space-y-3">
           <button
             type="button"
             aria-expanded={showTipAndPromos}
@@ -470,7 +470,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
                     value={tipInput || ''}
                     onChange={(e) => setTipInput(Math.max(0, parseFloat(e.target.value) || 0))}
                     placeholder={L(`Custom (${businessCurrency})`, `Autre (${businessCurrency})`, 'مبلغ آخر')}
-                    className="w-24 h-8 px-2.5 t-cap rounded-[var(--r-ctl-sm,10px)] bg-[var(--chip)] tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30"
+                    className="w-24 h-8 px-2.5 t-cap rounded-[var(--r-ctl-sm,10px)] bg-[var(--chip)] tabular-nums text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30"
                   />
                 </div>
               </div>
@@ -542,7 +542,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
             />
 
             {singleMethod === 'Credit' && !hasCustomerSelected && (
-              <div className="p-2.5 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-300/60 t-cap text-amber-800 dark:text-amber-200">
+              <div className="p-2.5 rounded-lg bg-[var(--chip)] t-cap text-[var(--ink)]">
                 {L(
                   'Tip: select a customer on the register or enter phone below to track this Carnet entry cleanly.',
                   'Conseil : sélectionnez un client ou saisissez son téléphone pour le suivi Carnet de dettes.',
@@ -560,7 +560,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setTenderedInput(payableDzd.toString())}
-                    className="t-small font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
+                    className="t-small font-semibold text-[var(--ink)] hover:underline cursor-pointer"
                   >
                     {t('shop_exact_cash_btn', { amount: formatMoney(payableDzd, businessCurrency) })}
                   </button>
@@ -706,10 +706,10 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
         )}
 
         {usesCash && !hasOpenCashSession && (
-          <div className="rounded-xl border border-amber-300/70 dark:border-amber-700/60 bg-amber-50/90 dark:bg-amber-950/30 p-3 flex flex-wrap items-center justify-between gap-2.5">
+          <div className="rounded-xl bg-[var(--chip)] p-3 flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex items-start gap-2 min-w-0 flex-1">
               <span className="inline-flex items-center justify-center shrink-0 mt-0.5 text-[var(--warn-fg)] dark:text-[var(--warn-fg)]"><AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0 mt-0.5" /></span>
-              <div className="t-small text-amber-900 dark:text-amber-200 leading-snug">
+              <div className="t-small text-[var(--ink)] leading-snug">
                 {L(
                   'Open a cash drawer session before completing a cash checkout.',
                   'Ouvrez une session de caisse avant de valider un paiement en espèces.',
@@ -725,7 +725,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
                 aria-label={L('Opening Float', 'Fond initial', 'الرصيد الافتتاحي')}
                 value={quickFloatInput}
                 onChange={(e) => setQuickFloatInput(e.target.value)}
-                className="w-24 h-8 px-2.5 t-small tabular-nums font-semibold rounded-[var(--r-ctl-sm,10px)] border border-amber-300 dark:border-amber-700 bg-[var(--card)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--pri)]/30"
+                className="w-24 h-8 px-2.5 t-small tabular-nums font-semibold rounded-[var(--r-ctl-sm,10px)] border border-[var(--atr-line)] bg-[var(--card)] text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--ink)]/30"
               />
               <Button
                 type="button"
@@ -743,7 +743,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
           </div>
         )}
 
-        <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+        <div className="pt-3 space-y-3">
           <button
             type="button"
             aria-expanded={showStaffAndNotes}
@@ -813,7 +813,7 @@ export const PosSplitTipModal: React.FC<PosSplitTipModalProps> = ({
           )}
         </div>
 
-        <div className="sticky bottom-0 z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] -mb-[var(--modal-pad,24px)] py-3.5 bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-3">
+        <div className="sticky bottom-0 z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] -mb-[var(--modal-pad,24px)] py-3.5 bg-[var(--atr-pop)] flex items-center justify-end gap-3">
           <Button type="button" tone="soft" size={40} onClick={onClose}>
             {t('action_cancel')}
           </Button>

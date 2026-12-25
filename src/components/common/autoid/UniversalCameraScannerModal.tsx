@@ -284,7 +284,7 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
       >
         <div className="flex items-center justify-between px-5 py-3.5 bg-[var(--hero)] text-[var(--hero-t)] shrink-0">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-on-dark)]"><QrCode size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+            <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><QrCode size={20} strokeWidth={1.8} aria-hidden="true" /></span>
             <span className="t-small font-semibold truncate">
               {title ||
                 L(
@@ -403,7 +403,7 @@ export const UniversalCameraScannerModal: React.FC<UniversalCameraScannerModalPr
               {recentScans.map((ev) => (
                 <div
                   key={ev.id}
-                  className="flex items-center justify-between text-xs gap-2 py-1 border-b border-[var(--line)] last:border-b-0"
+                  className="flex items-center justify-between text-xs gap-2 py-1 last:border-b-0"
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="inline-flex items-center justify-center shrink-0 text-[var(--ok-fg)]"><CheckCircle2 size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" /></span>

@@ -184,12 +184,12 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
         className="bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-6 py-4 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             <div
               data-sq="tile"
               data-sq-border="none"
-              className="w-10 h-10 bg-[var(--atr-hl)] text-[var(--brand-text)] grid place-items-center shrink-0"
+              className="w-10 h-10 bg-[var(--chip)] text-[var(--ink)] grid place-items-center shrink-0"
             >
               <Settings2 size={20} strokeWidth={1.8} aria-hidden="true" />
             </div>
@@ -340,9 +340,9 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
             />
 
             {/* Schedule & Recurrence */}
-            <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-3">
+            <div className="pt-4 flex flex-col gap-3">
               <div className="flex items-center gap-2 t-small font-semibold text-[var(--ink)]">
-                <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><CalendarClock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><CalendarClock size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                 <span>{L('Recurrence & Schedule', 'Planification & Récurrence', 'الجدول والتكرار')}</span>
               </div>
 
@@ -396,10 +396,10 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
             </div>
 
             {/* Steps Builder */}
-            <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-2.5">
+            <div className="pt-4 flex flex-col gap-2.5">
               <div className="flex items-center justify-between">
                 <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><ListChecks size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><ListChecks size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                   <span>{L('Checklist Steps *', 'Étapes de contrôle *', 'خطوات الروتين *')}</span>
                 </span>
                 <span className="t-cap text-[var(--muted)] tabular-nums">{steps.length}</span>
@@ -458,10 +458,10 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
             </div>
 
             {/* Default Assigned Staff (Multi-Staff) */}
-            <div className="pt-4 border-t border-[var(--atr-divider)] flex flex-col gap-2.5">
+            <div className="pt-4 flex flex-col gap-2.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="t-small font-semibold text-[var(--ink)] flex items-center gap-1.5">
-                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+                  <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Users size={20} strokeWidth={1.8} aria-hidden="true" /></span>
                   <span>{L('Default Staff Assignment', 'Équipe par défaut', 'الفريق الافتراضي')}</span>
                 </span>
                 <Segmented
@@ -509,7 +509,7 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
                           <span
                             className={`w-5 h-5 rounded-md grid place-items-center shrink-0 border ${
                               checked
-                                ? 'bg-[var(--pri)] border-[var(--pri)] text-[var(--on-pri)]'
+                                ? 'bg-[var(--pri)] border-[var(--ink)] text-[var(--on-pri)]'
                                 : 'border-[var(--atr-divider)] text-transparent'
                             }`}
                           >
@@ -527,7 +527,7 @@ export const RoutineConfigModal: React.FC<RoutineConfigModalProps> = ({
         </div>
 
         {/* Pinned Footer */}
-        <div className="px-6 py-3.5 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div className="px-6 py-3.5 bg-[var(--atr-pop)] flex flex-wrap items-center justify-between gap-2 shrink-0">
           <div>
             {selectedId !== 'new' && !isReadOnly && (
               <Button

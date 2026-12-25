@@ -158,7 +158,7 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
 			ariaLabel="Nouveau Rendez-vous Médical"
 		>
 			<div data-sq="panel" data-sq-border="solid" className="bg-[var(--atr-pop)] w-full [--sq-stroke:var(--sq-stroke-pop)] flex flex-col max-h-[92dvh] overflow-hidden">
-        <div className="shrink-0 px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between bg-[var(--panel)]">
+        <div className="shrink-0 px-6 py-4 flex items-center justify-between bg-[var(--panel)]">
           <div className="flex items-center gap-3">
             <div data-sq="tile" data-sq-border="none" className="w-10 h-10 bg-[#0D9488]/15 text-[#0D9488] flex items-center justify-center font-semibold">
               <Calendar size={20} strokeWidth={1.8} aria-hidden="true" />
@@ -229,7 +229,7 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
             <LabelInput field="reason" width="100%" height={40} corner={12} label="Motif du Rendez-vous" value={reason} onChange={setReason} placeholder="ex: Bilan annuel, Consultation cardiologique" />
           </div>
 
-          <div className="pt-4 border-t border-[var(--atr-divider)]">
+          <div className="pt-4">
             <button
               type="button"
               aria-expanded={showBookingOptions}
@@ -269,7 +269,7 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3 border-t border-[var(--atr-divider)]">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-3">
                   <div>
                     <span className="t-small font-semibold text-[var(--ink)] block">Niveau de Priorité</span>
                     <span className="t-cap text-[var(--muted)]">Normal ou Prioritaire</span>
@@ -285,9 +285,9 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
                   />
                 </div>
 
-                <div className="pt-3 border-t border-[var(--atr-divider)] space-y-2">
+                <div className="pt-3 space-y-2">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="t-small font-semibold text-amber-700 dark:text-amber-400">Sur-réservation d'urgence (Bypass de conflit)</span>
+                    <span className="t-small font-semibold text-[var(--ink)]">Sur-réservation d'urgence (Bypass de conflit)</span>
                     <LiveSwitch checked={isEmergencyBypass} onCheckedChange={setIsEmergencyBypass} aria-label="Sur-réservation d'urgence" />
                   </div>
                   {isEmergencyBypass && (
@@ -301,7 +301,7 @@ export const MedicalAppointmentModal: React.FC<MedicalAppointmentModalProps> = (
           </div>
         </form>
 
-        <div className="shrink-0 px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2">
+        <div className="shrink-0 px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2">
           <Button tone="soft" size={40} type="button" onClick={onClose}>Annuler</Button>
           <Button tone="accent" size={40} type="submit" form="med-apt-form" leading={<Check size={16} strokeWidth={2} aria-hidden="true" />}>
             Confirmer le Rendez-vous

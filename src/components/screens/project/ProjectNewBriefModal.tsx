@@ -420,7 +420,7 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
 
         {/* Section 1: Client & Brief Scope */}
         <div className="flex flex-col gap-[var(--s3)]">
-          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--brand-text)]">
+          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--ink)]">
             <Briefcase size={18} strokeWidth={1.8} aria-hidden="true" />
             <span>
               {localizeText(
@@ -480,8 +480,8 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
         </div>
 
         {/* Section 2: Enveloppes Budgétaires & Échéancier */}
-        <div className="flex flex-col gap-[var(--s3)] border-t border-[var(--atr-divider)] pt-[var(--s4)]">
-          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--brand-text)]">
+        <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)]">
+          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--ink)]">
             <Wallet size={18} strokeWidth={1.8} aria-hidden="true" />
             <span>
               {localizeText(
@@ -568,8 +568,8 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
         </div>
 
         {/* Section 3: Équipe Agence Responsable */}
-        <div className="flex flex-col gap-[var(--s3)] border-t border-[var(--atr-divider)] pt-[var(--s4)]">
-          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--brand-text)]">
+        <div className="flex flex-col gap-[var(--s3)] pt-[var(--s4)]">
+          <div className="flex items-center gap-[var(--s2)] t-small font-semibold text-[var(--ink)]">
             <UserCheck size={18} strokeWidth={1.8} aria-hidden="true" />
             <span>
               {localizeText(
@@ -603,7 +603,7 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
         </div>
 
         {/* Section 4: Collapsible Governance & Currency Settings */}
-        <div className="border-t border-[var(--atr-divider)] pt-[var(--s4)] flex flex-col gap-[var(--s3)]">
+        <div className=" pt-[var(--s4)] flex flex-col gap-[var(--s3)]">
           <button
             type="button"
             data-sq="ctl"
@@ -613,7 +613,7 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
             className="w-full flex items-center justify-between gap-[var(--s3)] p-[var(--s3)] bg-[var(--chip)] hover:bg-[var(--hover)] text-start transition-colors cursor-pointer"
           >
             <div className="flex items-center gap-[var(--s3)] min-w-0">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]">
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]">
                 <SlidersHorizontal size={16} strokeWidth={2} aria-hidden="true" />
               </span>
               <div className="flex flex-col gap-0.5 min-w-0">
@@ -716,7 +716,7 @@ export const ProjectNewBriefModal: React.FC<ProjectNewBriefModalProps> = ({
         </div>
 
         {/* Sticky Footer matching StaffModal */}
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex items-center justify-end gap-[var(--s3)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex items-center justify-end gap-[var(--s3)]">
           <Button type="button" tone="soft" onClick={onClose}>
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </Button>

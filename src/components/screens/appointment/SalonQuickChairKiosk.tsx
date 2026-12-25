@@ -1027,7 +1027,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
           </h2>
           <div className="flex items-center gap-2 shrink-0">
             <span className="t-small font-medium text-[var(--muted)] flex items-center gap-2">
-              <span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
+              <span className="inline-flex items-center justify-center shrink-0 text-[var(--ink)]"><Building2 size={20} strokeWidth={1.8} aria-hidden="true" /></span>
               {resolveRecordBranch({}, branchesById, currentBranch, language).name}
             </span>
             <ListAdvancedMenuButton
@@ -1075,9 +1075,9 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                       <span
                         className={`t-small font-semibold px-2.5 py-1 rounded-full ${
                           active.stage === 'waiting'
-                            ? 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300'
+                            ? 'bg-[var(--chip)] text-[var(--ink)]'
                             : active.stage === 'in_progress'
-                            ? 'bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-blue-300'
+                            ? 'bg-[var(--hover)] text-[var(--ink)]'
                             : 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300'
                         }`}
                       >
@@ -1101,11 +1101,11 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                     }}
                     className="w-full text-left rtl:text-right cursor-pointer"
                   >
-                    <h3 className="t-label font-semibold text-[var(--ink)] mb-1 hover:text-[var(--brand-text)] transition-colors">{ws.name}</h3>
+                    <h3 className="t-label font-semibold text-[var(--ink)] mb-1 hover:text-[var(--ink)] transition-colors">{ws.name}</h3>
                     {isOccupied ? (
                       <div className="mt-4 space-y-2 t-cap">
                         <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-full bg-[var(--pri)]/10 text-[var(--brand-text)] flex items-center justify-center font-semibold shrink-0">
+                          <div className="w-7 h-7 rounded-full bg-[var(--pri)]/10 text-[var(--ink)] flex items-center justify-center font-semibold shrink-0">
                             <User size={16} strokeWidth={2} aria-hidden="true" />
                           </div>
                           <span className="font-semibold text-[var(--ink)] truncate">{active.clientName}</span>
@@ -1122,7 +1122,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                         </div>
                         <div className="flex items-center justify-between pt-1 font-semibold">
                           <span>{isRtl ? 'السعر' : 'Tarif'} :</span>
-                          <span className="text-[var(--brand-text)] tabular-nums t-body">
+                          <span className="text-[var(--ink)] tabular-nums t-body">
                             {formatMoney(getStationPriceDzd(active), businessCurrency)}
                           </span>
                         </div>
@@ -1156,7 +1156,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                   </button>
                 </div>
 
-                <div className="pt-4 border-t border-[var(--atr-divider)]">
+                <div className="pt-4">
                   {isReadOnlyAuditor ? (
                     <span className="t-cap text-[var(--muted)] block text-center py-1.5">
                       {isRtl ? 'وضع القراءة فقط' : language === 'en' ? 'Read-only mode' : 'Lecture seule'}
@@ -1170,7 +1170,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                         data-sq-border="none"
                         className={`flex-1 py-2 px-3 t-small font-semibold transition-all flex items-center justify-center gap-2 cursor-pointer ${
                           active.stage === 'waiting'
-                            ? 'bg-blue-600 hover:bg-blue-700 text-white'
+                            ? 'bg-[var(--ink)] hover:opacity-85 text-[var(--atr-pop)]'
                             : active.stage === 'in_progress'
                             ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
                             : 'bg-[var(--pri)] hover:bg-[var(--pri-h)] text-[var(--on-pri)]'
@@ -1214,7 +1214,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                       }}
                       data-sq="ctl"
                       data-sq-border="none"
-                      className="w-full py-2 px-3 bg-[var(--chip)] hover:bg-[var(--hover)] t-small font-semibold text-[var(--atr-ink-2)] hover:text-[var(--brand-text)] transition-all flex items-center justify-center gap-1 cursor-pointer"
+                      className="w-full py-2 px-3 bg-[var(--chip)] hover:bg-[var(--hover)] t-small font-semibold text-[var(--atr-ink-2)] hover:text-[var(--ink)] transition-all flex items-center justify-center gap-1 cursor-pointer"
                     >
                       <Plus size={16} strokeWidth={2} aria-hidden="true" />
                       <span>{isRtl ? 'إسناد زبون' : 'Assigner'}</span>
@@ -1406,7 +1406,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                 dir={isRtl ? 'rtl' : 'ltr'}
                 className="bg-[var(--atr-pop)] border-0 [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
               >
-                <div className="px-6 py-4 border-b border-[var(--atr-divider)] shrink-0">
+                <div className="px-6 py-4 shrink-0">
                   <h3 className="t-card font-semibold text-[var(--ink)] text-start">
                     {isRtl ? 'تحصيل فاتورة الصالون' : 'Encaissement Express Salon'}
                   </h3>
@@ -1417,7 +1417,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                     data-sq-border="none"
                     className="bg-[var(--panel)] border-0 p-4 t-cap space-y-2"
                   >
-                    <div className="flex justify-between font-medium text-[var(--ink)] pb-2 border-b border-[var(--atr-divider)]">
+                    <div className="flex justify-between font-medium text-[var(--ink)] pb-2">
                       <span>{retainedCheckoutStation.clientName}</span>
                       <span className="text-[var(--muted)]">{retainedCheckoutStation.serviceName}</span>
                     </div>
@@ -1456,14 +1456,14 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                       </div>
                     )}
                     {timbreAmt > 0 && (
-                      <div className="flex justify-between text-amber-600 font-medium tabular-nums">
+                      <div className="flex justify-between text-[var(--muted)] font-medium tabular-nums">
                         <span>{isRtl ? 'طابع المادة 317' : 'Timbre Art. 317'}</span>
                         <span>+{formatMoney(timbreAmt, businessCurrency)}</span>
                       </div>
                     )}
-                    <div className="flex justify-between pt-2 border-t border-[var(--atr-divider)] font-semibold t-label">
+                    <div className="flex justify-between pt-2 font-semibold t-label">
                       <span>{isRtl ? 'الإجمالي' : 'Total Net'}</span>
-                      <span className="text-[var(--brand-text)] tabular-nums">
+                      <span className="text-[var(--ink)] tabular-nums">
                         {formatMoney(netAfterRewards + timbreAmt, businessCurrency)}
                       </span>
                     </div>
@@ -1577,7 +1577,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                     ]}
                   />
                 </div>
-                <div className="px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
+                <div className="px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
                   <Button
                     type="button"
                     tone="soft"
@@ -1618,7 +1618,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
           dir={isRtl ? 'rtl' : 'ltr'}
           className="bg-[var(--atr-pop)] border-0 [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[85dvh] flex flex-col overflow-hidden"
         >
-          <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
+          <div className="px-6 py-4 flex items-center justify-between shrink-0">
             <h3 className="t-card font-semibold text-[var(--ink)]">
               {isRtl ? 'إدارة محطات الصالون' : language === 'en' ? 'Manage Salon Chairs' : 'Gestion des Postes & Fauteuils'}
             </h3>
@@ -1653,7 +1653,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
                 setEditingWsId(null);
                 setWsNameInput('');
               }}
-              className="space-y-3 pb-4 border-b border-[var(--atr-divider)]"
+              className="space-y-3 pb-4"
             >
               <LabelInput
                 field="WorkstationName"
@@ -1753,7 +1753,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
           dir={isRtl ? 'rtl' : 'ltr'}
           className="bg-[var(--atr-pop)] border-0 [--sq-stroke:var(--sq-stroke-pop)] w-full max-h-[90dvh] flex flex-col overflow-hidden"
         >
-          <div className="px-6 py-4 border-b border-[var(--atr-divider)] flex items-center justify-between shrink-0">
+          <div className="px-6 py-4 flex items-center justify-between shrink-0">
             <h3 className="t-card font-semibold text-[var(--ink)] text-start">
               {isRtl ? 'تسكين زبون' : 'Installer un Client au Fauteuil'}
             </h3>
@@ -1836,7 +1836,7 @@ export const SalonQuickChairKiosk: React.FC = React.memo(() => {
               }))}
             />
           </form>
-          <div className="px-6 py-4 border-t border-[var(--atr-divider)] bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
+          <div className="px-6 py-4 bg-[var(--atr-pop)] flex items-center justify-end gap-2 shrink-0">
             <Button
               type="button"
               tone="soft"

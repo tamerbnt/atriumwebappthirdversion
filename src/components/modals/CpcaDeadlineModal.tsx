@@ -160,7 +160,7 @@ export const CpcaDeadlineModal: React.FC<CpcaDeadlineModalProps> = ({
         <div
           data-sq="card"
           style={{ '--sq-stroke': 'rgba(245,158,11,0.28)' } as React.CSSProperties}
-          className="px-[var(--s3,12px)] py-[var(--s2,8px)] bg-amber-500/10 text-amber-900 dark:text-amber-200 flex items-center gap-[var(--s2,8px)]"
+          className="px-[var(--s3,12px)] py-[var(--s2,8px)] bg-[var(--chip)] text-[var(--ink)] flex items-center gap-[var(--s2,8px)]"
         >
           <span className="inline-flex items-center justify-center shrink-0 text-[var(--warn-fg)]"><AlertTriangle size={18} strokeWidth={1.8} aria-hidden="true" /></span>
           <p className="t-cap">
@@ -237,7 +237,7 @@ export const CpcaDeadlineModal: React.FC<CpcaDeadlineModalProps> = ({
         </div>
 
         {/* Progressive Disclosure: Bailiff, Court Chamber & Notes */}
-        <div className="pt-[var(--s3,12px)] border-t border-[var(--atr-divider)] flex flex-col gap-[var(--s3,12px)]">
+        <div className="pt-[var(--s3,12px)] flex flex-col gap-[var(--s3,12px)]">
           <button
             type="button"
             onClick={() => setShowCourtDetails((v) => !v)}
@@ -329,7 +329,7 @@ export const CpcaDeadlineModal: React.FC<CpcaDeadlineModalProps> = ({
                 className="p-[var(--s3,12px)] bg-[var(--card)] col-span-2 flex flex-col gap-[var(--s1,4px)]"
               >
                 <span className="t-cap text-[var(--muted)]">{isAr ? 'تاريخ الانتهاء' : isEn ? 'Final Due' : 'Expiration Finale'}</span>
-                <span className="t-label font-semibold text-[var(--brand-text)] tabular-nums">
+                <span className="t-label font-semibold text-[var(--ink)] tabular-nums">
                   {new Date(preview.terminalExpiryDate).toLocaleDateString('fr-DZ', {
                     weekday: 'short',
                     year: 'numeric',
@@ -342,7 +342,7 @@ export const CpcaDeadlineModal: React.FC<CpcaDeadlineModalProps> = ({
             </div>
 
             {preview.isRolledOver && (
-              <p className="t-cap text-amber-700 dark:text-amber-300 px-[var(--s1,4px)]">
+              <p className="t-cap text-[var(--muted)] px-[var(--s1,4px)]">
                 {preview.rolloverReason}
               </p>
             )}
@@ -350,7 +350,7 @@ export const CpcaDeadlineModal: React.FC<CpcaDeadlineModalProps> = ({
         )}
 
         {/* Sticky Footer */}
-        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] border-t border-[var(--atr-divider)] flex justify-end gap-[var(--s2,8px)]">
+        <div className="sticky bottom-[-24px] z-10 -mx-[var(--modal-pad,24px)] px-[var(--modal-pad,24px)] py-[var(--s4,16px)] -mb-[var(--modal-pad,24px)] bg-[var(--atr-pop)] flex justify-end gap-[var(--s2,8px)]">
           <AtriumButton variant="secondary" onClick={onClose} type="button">
             {isAr ? 'إلغاء' : isEn ? 'Cancel' : 'Annuler'}
           </AtriumButton>

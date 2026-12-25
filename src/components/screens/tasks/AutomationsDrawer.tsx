@@ -130,7 +130,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
       {/* Slide-over panel */}
       <aside className="relative z-10 w-full max-w-[540px] h-full bg-[var(--panel)] border-s border-[var(--line)] shadow-[0_24px_64px_rgba(15,15,20,0.18)] flex flex-col animate-in slide-in-from-end duration-200">
         {/* Header */}
-        <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-[var(--line)] shrink-0">
+        <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 shrink-0">
           <div className="min-w-0">
             <h2 className="text-[19px] font-semibold tracking-[-0.02em] text-[var(--ink)] flex items-center gap-2.5">
               <ShieldAlert size={18} strokeWidth={1.8} className="text-[var(--muted)] shrink-0" aria-hidden="true" />
@@ -168,7 +168,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
         </header>
 
         {/* Controls row */}
-        <div className="px-6 py-4 flex flex-col gap-3 border-b border-[var(--line)] shrink-0">
+        <div className="px-6 py-4 flex flex-col gap-3 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <LiveSegmentedControl
               size="md"
@@ -253,7 +253,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
               )}
             />
           ) : (
-            <div className="flex flex-col divide-y divide-[var(--line)]">
+            <div className="flex flex-col gap-1">
               {filteredRules.map((rule) => {
                 const isExpanded = expandedRuleId === rule.id;
                 const logs = runLogs.filter((l) => l.ruleId === rule.id).slice(0, 5);
@@ -362,7 +362,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               onCheckedChange={(v) => onUpdateRule(rule.id, { dryRun: v })}
                             />
                           </div>
-                          <div className="pt-3 border-t border-[var(--line)]">
+                          <div className="pt-3">
                             <LabelInput
                               type="number"
                               disabled={isReadOnly}
@@ -375,7 +375,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               }
                             />
                           </div>
-                          <div className="pt-2 border-t border-[var(--line)] flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--muted)] tabular-nums">
+                          <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[var(--muted)] tabular-nums">
                             <span>
                               {L('Lead offset', 'Échéance', 'المهلة')}: +{rule.ruleConfig.dueOffsetHours}h
                             </span>
@@ -399,7 +399,7 @@ export const AutomationsDrawer: React.FC<AutomationsDrawerProps> = ({
                               )}
                             </p>
                           ) : (
-                            <div className="flex flex-col divide-y divide-[var(--line)] rounded-[12px] bg-[var(--hover)]/40 px-3">
+                            <div className="flex flex-col gap-1 rounded-[12px] bg-[var(--hover)]/40 px-3">
                               {logs.map((log) => (
                                 <div
                                   key={log.id}

@@ -96,7 +96,7 @@ export const LiveSegmentedControl = React.memo(forwardRef<HTMLDivElement, LiveSe
       style,
       'aria-label': ariaLabel,
       fullWidth = false,
-      variant = 'default',
+      variant = 'neutral',
     },
     ref
   ) {
