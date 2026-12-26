@@ -944,7 +944,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   }
 
   return (
-    <div className="flex flex-col gap-[var(--ph-mb,24px)] animate-in fade-in duration-200">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200">
       <input
         ref={fileInputRef}
         type="file"

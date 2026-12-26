@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { formatChartValue, getDefaultChartStrings } from '../math';
+import { buildPreviewDonutSegments, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { DonutChartProps, DonutSegment } from '../types';
 
 const DONUT_PALETTE = [
@@ -38,10 +39,24 @@ export const DonutChart: React.FC<DonutChartProps> = React.memo(
     otherLabel,
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
+    const effectiveSegments = useMemo(() => {
+      const positive = (segments || []).filter((s) => Number.isFinite(s.value) && s.value > 0);
+      if (positive.length > 0 || !previewEnabled || state === 'loading' || state === 'error') {
+        return positive;
+      }
+      return buildPreviewDonutSegments({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: segments || [],
+        locale,
+        format,
+      });
+    }, [segments, previewEnabled, state, testId, title, filter?.value, locale, format]);
+
     const processed = useMemo(() => {
-      const cleaned = (segments || [])
+      const cleaned = effectiveSegments
         .filter((s) => Number.isFinite(s.value) && s.value > 0)
         .sort((a, b) => b.value - a.value);
 
@@ -79,10 +94,13 @@ export const DonutChart: React.FC<DonutChartProps> = React.memo(
       });
 
       return { slices, total };
-    }, [segments, maxSlices, otherLabel, locale]);
+    }, [effectiveSegments, maxSlices, otherLabel, locale]);
 
-    const isEmpty = state === 'ready' && processed.slices.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      processed.slices.length > 0
+    );
 
     const activeSlice =
       activeIdx !== null && processed.slices[activeIdx] ? processed.slices[activeIdx] : null;

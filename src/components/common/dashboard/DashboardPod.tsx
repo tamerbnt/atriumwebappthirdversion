@@ -49,7 +49,7 @@ export const DashboardPod: React.FC<DashboardPodProps> = ({
     <section
       data-pod-id={resolvedId}
       style={orderStyle}
-      className={`relative bg-transparent p-0 flex flex-col justify-start gap-[var(--s4,16px)] min-w-0 ${className}`}
+      className={`relative bg-transparent p-0 flex flex-col justify-start gap-3 sm:gap-4 min-w-0 ${className}`}
     >
       <div
         data-guide-target={headerGuideTarget}

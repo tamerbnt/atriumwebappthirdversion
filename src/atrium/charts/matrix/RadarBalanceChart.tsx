@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { getDefaultChartStrings } from '../math';
+import { buildPreviewRadarAxes, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { RadarBalanceChartProps } from '../types';
 
 const RINGS = [25, 50, 75, 100];
@@ -27,23 +28,34 @@ export const RadarBalanceChart: React.FC<RadarBalanceChartProps> = React.memo(
     unit = '%',
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
-    const safeAxes = useMemo(
-      () =>
-        (axes || []).map((a) => ({
-          ...a,
-          value: Math.max(0, Math.min(100, Number.isFinite(a.value) ? a.value : 0)),
-          benchmark:
-            typeof a.benchmark === 'number' && Number.isFinite(a.benchmark)
-              ? Math.max(0, Math.min(100, a.benchmark))
-              : undefined,
-        })),
-      [axes]
-    );
+    const safeAxes = useMemo(() => {
+      const cleaned = (axes || []).map((a) => ({
+        ...a,
+        value: Math.max(0, Math.min(100, Number.isFinite(a.value) ? a.value : 0)),
+        benchmark:
+          typeof a.benchmark === 'number' && Number.isFinite(a.benchmark)
+            ? Math.max(0, Math.min(100, a.benchmark))
+            : undefined,
+      }));
+      const hasData = cleaned.length >= 3 && cleaned.some((a) => a.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return cleaned;
+      }
+      return buildPreviewRadarAxes({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: cleaned,
+        locale,
+      });
+    }, [axes, previewEnabled, state, testId, title, filter?.value, locale]);
 
-    const isEmpty = state === 'ready' && safeAxes.length < 3;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      safeAxes.length >= 3
+    );
 
     const hasBenchmark = useMemo(
       () => safeAxes.some((a) => typeof a.benchmark === 'number'),

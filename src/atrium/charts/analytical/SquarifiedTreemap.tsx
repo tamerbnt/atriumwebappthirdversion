@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { computeSquarifiedTreemap, formatChartValue } from '../math';
+import { buildPreviewTreemap, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { SquarifiedTreemapProps } from '../types';
 
 const TREEMAP_PALETTE = [
@@ -36,11 +37,25 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
     unit,
     showLegend = true,
   }) => {
+    const previewEnabled = useChartPreview();
     const [activeId, setActiveId] = useState<string | null>(null);
+
+    const effectiveItems = useMemo(() => {
+      const hasData = (items || []).some((i) => Number.isFinite(i.value) && i.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return items || [];
+      }
+      return buildPreviewTreemap({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: items || [],
+        locale,
+        format,
+      });
+    }, [items, previewEnabled, state, testId, title, filter?.value, locale, format]);
 
     const rects = useMemo(() => {
       if (variant === 'split') {
-        const clean = (items || [])
+        const clean = effectiveItems
           .filter((i) => Number.isFinite(i.value) && i.value > 0)
           .sort((a, b) => b.value - a.value);
         const total = clean.reduce((s, i) => s + i.value, 0);
@@ -99,11 +114,14 @@ export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(
           }),
         ];
       }
-      return computeSquarifiedTreemap(items || [], 100, 100, ratio);
-    }, [items, ratio, variant]);
+      return computeSquarifiedTreemap(effectiveItems, 100, 100, ratio);
+    }, [effectiveItems, ratio, variant]);
 
-    const isEmpty = state === 'ready' && rects.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      rects.length > 0
+    );
 
     const activeRect = rects.find((r) => r.id === activeId) || null;
     const ariaSummary = `${title}: ${rects

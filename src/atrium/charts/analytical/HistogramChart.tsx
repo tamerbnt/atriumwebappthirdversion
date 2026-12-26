@@ -9,6 +9,7 @@ import {
   getDefaultChartStrings,
   niceScale,
 } from '../math';
+import { buildPreviewHistogram, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { HistogramChartProps } from '../types';
 
 export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
@@ -38,20 +39,27 @@ export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const plotRef = useRef<HTMLDivElement>(null);
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
     const activeIdxRef = useRef<number | null>(null);
     activeIdxRef.current = activeIdx;
 
-    const safeBins = useMemo(
-      () =>
-        (bins || []).map((b, idx) => ({
-          id: b.id || `bin-${idx}`,
-          label: b.label,
-          value: Math.max(0, Number.isFinite(b.value) ? b.value : 0),
-        })),
-      [bins]
-    );
+    const safeBins = useMemo(() => {
+      const cleaned = (bins || []).map((b, idx) => ({
+        id: b.id || `bin-${idx}`,
+        label: b.label,
+        value: Math.max(0, Number.isFinite(b.value) ? b.value : 0),
+      }));
+      const hasData = cleaned.some((b) => b.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return cleaned;
+      }
+      return buildPreviewHistogram({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: cleaned,
+      });
+    }, [bins, previewEnabled, state, testId, title, filter?.value]);
 
     const metrics = useMemo(() => {
       const total = safeBins.reduce((s, b) => s + b.value, 0);
@@ -79,9 +87,11 @@ export const HistogramChart: React.FC<HistogramChartProps> = React.memo(
       setActiveIdx(idx);
     }, []);
 
-    const isEmpty =
-      state === 'ready' && (safeBins.length === 0 || metrics.total <= 0);
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      safeBins.length > 0 && metrics.total > 0
+    );
 
     const onKeyDown = useChartKeyboardScrub(
       safeBins.length,

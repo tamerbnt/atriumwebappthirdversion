@@ -7,6 +7,7 @@ import {
   getDefaultChartStrings,
   niceScale,
 } from '../math';
+import { buildPreviewWaterfall, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { WaterfallChartProps } from '../types';
 
 export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
@@ -32,10 +33,24 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
     legendLabels,
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
+    const effectiveSteps = useMemo(() => {
+      const hasData = (steps || []).some((s) => Number.isFinite(s.value) && s.value !== 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return steps || [];
+      }
+      return buildPreviewWaterfall({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: steps || [],
+        locale,
+        format,
+      });
+    }, [steps, previewEnabled, state, testId, title, filter?.value, locale, format]);
+
     const processed = useMemo(() => {
-      if (!steps || steps.length === 0) {
+      if (effectiveSteps.length === 0) {
         return {
           bars: [],
           scale: niceScale(0, 100),
@@ -45,7 +60,7 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
       }
 
       let running = 0;
-      const bars = steps.map((step, idx) => {
+      const bars = effectiveSteps.map((step, idx) => {
         const val = Number.isFinite(step.value) ? step.value : 0;
         let start = 0;
         let end = val;
@@ -81,10 +96,13 @@ export const WaterfallChart: React.FC<WaterfallChartProps> = React.memo(
       const basisVal = Math.abs(bars[shareBasisIndex]?.end || 0);
 
       return { bars, scale, closingTotal, basisVal };
-    }, [steps, shareBasisIndex]);
+    }, [effectiveSteps, shareBasisIndex]);
 
-    const isEmpty = state === 'ready' && processed.bars.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      processed.bars.length > 0
+    );
 
     const activeBar =
       activeIdx !== null && processed.bars[activeIdx] ? processed.bars[activeIdx] : null;

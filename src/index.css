@@ -712,9 +712,9 @@ html[data-atr-motion='off']::view-transition-new(*) {
     --color-accent-light: var(--atr-hl);
 
     --atr-liq-btn-bg: var(--rail);
-    --atr-liq-btn-body: var(--pri);
-    --atr-liq-btn-liq: var(--panel);
-    --atr-liq-btn-t1: var(--on-pri);
+    --atr-liq-btn-body: var(--atr-lb-body);
+    --atr-liq-btn-liq: var(--atr-lb-liq);
+    --atr-liq-btn-t1: var(--atr-lb-t1);
     --atr-liq-btn-t2: var(--ink);
     --atr-liq-btn-shadow: var(--atr-shadow-pop);
 
@@ -3587,7 +3587,7 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   /* Contextual tone mapping */
   [data-atr-tone="accent"],
   .btn-primary {
-    --q: var(--hover);
+    --q: color-mix(in srgb, var(--ink) 86%, var(--card));
   }
 
   [data-atr-tone="success"] {
@@ -3597,11 +3597,11 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   [data-atr-tone="soft"],
   [data-atr-tone="secondary"],
   .btn-secondary {
-    --q: var(--hover);
+    --q: color-mix(in srgb, var(--ink) 12%, transparent);
   }
 
   [data-atr-tone="ghost"] {
-    --q: var(--atr-ghost-hover, rgba(23, 19, 15, 0.055));
+    --q: color-mix(in srgb, var(--ink) 6%, transparent);
   }
 
   [data-atr-liquid] > *:not([data-atr-lq]):not([data-sq-stroke]):not(.absolute):not(.fixed):not(.sticky),
@@ -3643,7 +3643,7 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
 }
 
 /* Button Tones */
-.v { --b: var(--pri); --ob: var(--on-pri); --q: var(--pri-h); }
+.v { --b: var(--ink); --ob: var(--card); --q: color-mix(in srgb, var(--ink) 86%, var(--card)); }
 .b { --b: transparent; --ob: var(--btn-outline-fg, var(--ink)); --q: var(--btn-outline-hover, var(--tile)); border-color: var(--btn-outline-bdr, var(--ink)); }
 .g { --b: var(--tile); --ob: var(--ink); --q: var(--hover); border-color: var(--line); }
 .u { --b: var(--ok-bg); --ob: var(--ok-fg); --q: var(--atr-okq); }
@@ -3773,9 +3773,9 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   position: absolute;
   inset: var(--seg-inset, 3px);
   z-index: 0;
-  background: #FFFFFF;
+  background: var(--seg-thumb, var(--card));
   border-radius: var(--r-thumb, 8px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--seg-thumb-shadow, 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06));
   clip-path: inset(0 100% 0 0);
   transform: translateZ(0);
   pointer-events: none;
@@ -3863,9 +3863,9 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
 }
 .e:disabled { opacity: 0.4; cursor: not-allowed; }
 .d:not([data-live]) .e[aria-checked=true] {
-  background: #FFFFFF;
-  color: var(--ink);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  background: var(--seg-thumb, var(--card));
+  color: var(--seg-active-fg, var(--ink));
+  box-shadow: var(--seg-thumb-shadow, 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06));
 }
 /* Neutral Apple-style segmented control variant (opt-in via variant="neutral") */
 .d.seg-neutral,
@@ -3874,9 +3874,9 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   --seg-inset: 3px;
   --r: 10px;
   --r-thumb: 8px;
-  --sq-css-ctl: rgba(0, 0, 0, 0.035);
-  --sq-stroke: rgba(0, 0, 0, 0.035);
-  background: rgba(118, 118, 128, 0.11);
+  --sq-css-ctl: var(--ctl-track-stroke);
+  --sq-stroke: var(--ctl-track-stroke);
+  background: var(--seg-track);
 }
 .d.seg-neutral .seg-blob-shadow {
   position: absolute;
@@ -3888,7 +3888,7 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
 .d.seg-neutral .s {
   position: absolute;
   inset: var(--seg-inset, 3px);
-  background: #FFFFFF;
+  background: var(--seg-thumb);
   border-radius: var(--r-thumb, 8px);
 }
 .d.seg-neutral .e {
@@ -3900,14 +3900,14 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   line-height: 1;
   font-weight: 500;
   letter-spacing: -0.008em;
-  color: rgba(23, 19, 15, 0.62);
+  color: var(--seg-fg);
   transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .d.seg-neutral .e:hover:not([aria-checked="true"]):not(:disabled) {
-  color: var(--ink);
+  color: var(--seg-active-fg);
 }
 .d.seg-neutral .e[aria-checked="true"] {
-  color: var(--ink);
+  color: var(--seg-active-fg);
   font-weight: 600;
 }
 .d.seg-neutral .e:focus-visible {
@@ -3915,66 +3915,34 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   outline-offset: 1px;
 }
 .d.seg-neutral:not([data-live]) .e[aria-checked="true"] {
-  background: #FFFFFF;
-  color: var(--ink);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
-}
-[data-theme="dark"] .d.seg-neutral,
-[data-atrium-theme="dark"] .d.seg-neutral,
-.dark .d.seg-neutral {
-  --sq-css-ctl: rgba(255, 255, 255, 0.07);
-  --sq-stroke: rgba(255, 255, 255, 0.07);
-  background: rgba(118, 118, 128, 0.24);
+  background: var(--seg-thumb);
+  color: var(--seg-active-fg);
+  box-shadow: var(--seg-thumb-shadow);
 }
 [data-theme="dark"] .d.seg-neutral .seg-blob-shadow,
 [data-atrium-theme="dark"] .d.seg-neutral .seg-blob-shadow,
 .dark .d.seg-neutral .seg-blob-shadow {
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.36)) drop-shadow(0 0.5px 1px rgba(0, 0, 0, 0.26));
 }
-[data-theme="dark"] .d.seg-neutral .s,
-[data-atrium-theme="dark"] .d.seg-neutral .s,
-.dark .d.seg-neutral .s {
-  background: #3A3A3C;
-}
-[data-theme="dark"] .d.seg-neutral .e,
-[data-atrium-theme="dark"] .d.seg-neutral .e,
-.dark .d.seg-neutral .e {
-  color: rgba(255, 255, 255, 0.62);
-}
-[data-theme="dark"] .d.seg-neutral .e:hover:not([aria-checked="true"]):not(:disabled),
-[data-atrium-theme="dark"] .d.seg-neutral .e:hover:not([aria-checked="true"]):not(:disabled),
-.dark .d.seg-neutral .e:hover:not([aria-checked="true"]):not(:disabled),
-[data-theme="dark"] .d.seg-neutral .e[aria-checked="true"],
-[data-atrium-theme="dark"] .d.seg-neutral .e[aria-checked="true"],
-.dark .d.seg-neutral .e[aria-checked="true"] {
-  color: #FFFFFF;
-}
-[data-theme="dark"] .d.seg-neutral:not([data-live]) .e[aria-checked="true"],
-[data-atrium-theme="dark"] .d.seg-neutral:not([data-live]) .e[aria-checked="true"],
-.dark .d.seg-neutral:not([data-live]) .e[aria-checked="true"] {
-  background: #3A3A3C;
-  color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.36), 0 0.5px 1px rgba(0, 0, 0, 0.26);
-}
 
 /* Unified neutral fill for collection toolbar tool controls (matches .d.seg-neutral) */
 [data-guide-target="toolbar-root"] .sek .sek-skin,
 [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin {
-  background: rgba(118, 118, 128, 0.11);
+  background: var(--ctl-track);
   border-radius: 10px;
   --sek-r: 10px;
-  --sq-css-ctl: rgba(0, 0, 0, 0.035);
-  --sq-stroke: rgba(0, 0, 0, 0.035);
+  --sq-css-ctl: var(--ctl-track-stroke);
+  --sq-stroke: var(--ctl-track-stroke);
   box-shadow: none;
 }
 [data-guide-target="toolbar-root"] .sek:not([data-open="true"]) .sek-skin:hover,
 [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin:hover {
-  background: rgba(118, 118, 128, 0.17);
+  background: var(--ctl-track-h);
   box-shadow: none;
   --sk: 1;
 }
 [data-guide-target="toolbar-root"] .sek .sek-lens-btn {
-  color: rgba(23, 19, 15, 0.62);
+  color: var(--ctl-track-fg);
 }
 [data-guide-target="toolbar-root"] .sek:hover .sek-lens-btn,
 [data-guide-target="toolbar-root"] .sek[data-open="true"] .sek-lens-btn {
@@ -3988,104 +3956,30 @@ html[data-atr-motion='off'] .atrium-toast-card.is-open {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  --b: rgba(118, 118, 128, 0.11);
-  --q: rgba(118, 118, 128, 0.17);
-  --ob: rgba(23, 19, 15, 0.68);
-  --sq-css-ctl: rgba(0, 0, 0, 0.035);
-  --sq-stroke: rgba(0, 0, 0, 0.035);
-  background: rgba(118, 118, 128, 0.11);
-  color: rgba(23, 19, 15, 0.68);
+  --b: var(--ctl-track);
+  --q: var(--ctl-track-h);
+  --ob: var(--ctl-track-fg);
+  --sq-css-ctl: var(--ctl-track-stroke);
+  --sq-stroke: var(--ctl-track-stroke);
+  background: var(--ctl-track);
+  color: var(--ctl-track-fg);
   transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"]:hover,
 [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"]:hover {
-  --b: rgba(118, 118, 128, 0.17);
+  --b: var(--ctl-track-h);
   --ob: var(--ink);
-  background: rgba(118, 118, 128, 0.17);
+  background: var(--ctl-track-h);
   color: var(--ink);
 }
 [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][aria-expanded="true"],
 [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][data-active="true"],
 [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][aria-expanded="true"],
 [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][data-active="true"] {
-  --b: rgba(118, 118, 128, 0.22);
+  --b: var(--ctl-track-on);
   --ob: var(--ink);
-  background: rgba(118, 118, 128, 0.22);
+  background: var(--ctl-track-on);
   color: var(--ink);
-}
-
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek .sek-skin,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek .sek-skin,
-.dark [data-guide-target="toolbar-root"] .sek .sek-skin,
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin,
-.dark [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin {
-  background: rgba(118, 118, 128, 0.24);
-  --sq-css-ctl: rgba(255, 255, 255, 0.07);
-  --sq-stroke: rgba(255, 255, 255, 0.07);
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek:not([data-open="true"]) .sek-skin:hover,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek:not([data-open="true"]) .sek-skin:hover,
-.dark [data-guide-target="toolbar-root"] .sek:not([data-open="true"]) .sek-skin:hover,
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin:hover,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin:hover,
-.dark [data-guide-target="toolbar-root"] .sek[data-variant="ghost"]:not([data-open="true"]) .sek-skin:hover {
-  background: rgba(118, 118, 128, 0.34);
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek .sek-lens-btn,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek .sek-lens-btn,
-.dark [data-guide-target="toolbar-root"] .sek .sek-lens-btn {
-  color: rgba(255, 255, 255, 0.62);
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek:hover .sek-lens-btn,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek:hover .sek-lens-btn,
-.dark [data-guide-target="toolbar-root"] .sek:hover .sek-lens-btn,
-[data-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-open="true"] .sek-lens-btn,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] .sek[data-open="true"] .sek-lens-btn,
-.dark [data-guide-target="toolbar-root"] .sek[data-open="true"] .sek-lens-btn {
-  color: #FFFFFF;
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"],
-.dark [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"],
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"],
-.dark [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"] {
-  --b: rgba(118, 118, 128, 0.24);
-  --q: rgba(118, 118, 128, 0.34);
-  --ob: rgba(255, 255, 255, 0.72);
-  --sq-css-ctl: rgba(255, 255, 255, 0.07);
-  --sq-stroke: rgba(255, 255, 255, 0.07);
-  background: rgba(118, 118, 128, 0.24);
-  color: rgba(255, 255, 255, 0.72);
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"]:hover,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"]:hover,
-.dark [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"]:hover,
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"]:hover,
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"]:hover,
-.dark [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"]:hover {
-  --b: rgba(118, 118, 128, 0.34);
-  --ob: #FFFFFF;
-  background: rgba(118, 118, 128, 0.34);
-  color: #FFFFFF;
-}
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][aria-expanded="true"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][aria-expanded="true"],
-.dark [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][aria-expanded="true"],
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][data-active="true"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][data-active="true"],
-.dark [data-guide-target="toolbar-root"] [data-guide-target="toolbar-filters"] button[data-sq="ctl"][data-active="true"],
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][aria-expanded="true"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][aria-expanded="true"],
-.dark [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][aria-expanded="true"],
-[data-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][data-active="true"],
-[data-atrium-theme="dark"] [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][data-active="true"],
-.dark [data-guide-target="toolbar-root"] [data-toolbar-tools="true"] button[data-sq="ctl"][data-active="true"] {
-  --b: rgba(118, 118, 128, 0.38);
-  --ob: #FFFFFF;
-  background: rgba(118, 118, 128, 0.38);
-  color: #FFFFFF;
 }
 @media (forced-colors: active) {
   .s { display: none; }
@@ -7401,6 +7295,8 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --pri: var(--ink);
   --pri-h: color-mix(in srgb, var(--ink) 84%, var(--card));
   --on-pri: var(--card);
+  --on-ok: var(--card);
+  --on-danger: var(--card);
   --atr-acc: var(--ink);
   --atr-onacc: var(--card);
   --atr-acc-text: var(--ink);
@@ -7438,13 +7334,15 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --atr-sw-on-knob: var(--card);
   --atr-sw-off-bg: color-mix(in srgb, var(--ink) 12%, transparent);
   --atr-sw-off-border: transparent;
-  --atr-sw-off-knob: #ffffff;
+  --atr-sw-off-knob: var(--card);
   --atr-sw-track-shadow: none;
   accent-color: var(--ink);
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm {
   --on-pri: var(--card);
+  --on-ok: var(--card);
+  --on-danger: var(--card);
   --atr-onacc: var(--card);
   --ok-fg: var(--text-3);
   --danger-fg: var(--ink);
@@ -7452,9 +7350,9 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --sq-stroke-pod: transparent;
   --atr-sw-on-bg: var(--ink);
   --atr-sw-on-border: var(--ink);
-  --atr-sw-on-knob: #18181b;
-  --atr-sw-off-bg: rgba(255, 255, 255, 0.16);
-  --atr-sw-off-knob: #ffffff;
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 16%, transparent);
+  --atr-sw-off-knob: var(--ink);
 }
 
 /* Text-only calm tabs inside Workspace */
@@ -7464,28 +7362,20 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 
 /* Keep every segmented control calm & monochrome inside Workspace */
 .atr-ws-calm .d {
-  background: color-mix(in srgb, var(--ink) 7%, transparent);
-}
-
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .d {
-  background: rgba(118, 118, 128, 0.24);
+  background: var(--seg-track);
 }
 
 .atr-ws-calm .d .s {
-  background: var(--card);
-}
-
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .d .s {
-  background: #3a3a3c;
+  background: var(--seg-thumb);
 }
 
 .atr-ws-calm .d .e {
-  color: var(--text-2);
+  color: var(--seg-fg);
 }
 
 .atr-ws-calm .d .e:hover:not([aria-checked='true']):not(:disabled),
 .atr-ws-calm .d .e[aria-checked='true'] {
-  color: var(--ink);
+  color: var(--seg-active-fg);
 }
 
 /* Flatten double-nested DashboardPod & ScreenPod into airy editorial sections */
@@ -7831,11 +7721,17 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   opacity: 0 !important;
 }
 
-/* Ensure generous airy vertical spacing across all tab root stacks */
+/* Ensure generous airy vertical spacing across all tab root stacks matching Clients screen */
 .atr-ws-calm [data-transition-panel] > .space-y-6 {
   display: flex;
   flex-direction: column;
-  gap: var(--pod-gap, 24px);
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .atr-ws-calm [data-transition-panel] > .space-y-6 {
+    gap: 32px;
+  }
 }
 
 .atr-ws-calm [data-transition-panel] > .space-y-6 > * {
@@ -7913,22 +7809,57 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --ax-okbg: transparent;
   --ax-badbg: transparent;
   --ax-waffle-off: color-mix(in srgb, var(--ink) 8%, transparent);
-  --ax-th: var(--card);
+  --ax-th: var(--seg-thumb);
   --ax-tick-off: color-mix(in srgb, var(--ink) 12%, transparent);
   --ax-es-fg: color-mix(in srgb, var(--ink) 38%, transparent);
   --ax-es-bg: transparent;
   --ax-shadow-h: none;
+  --on-ok: var(--card);
+  --on-danger: var(--card);
+  /* Monochrome Apple-neutral toggles & switches */
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 12%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--card);
+  --atr-sw-track-shadow: none;
   accent-color: var(--ink);
+}
+
+/* Reusable neutral monochrome toggle scope (safe inside portaled modals) */
+.atr-sw-neutral {
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 12%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--card);
+  --atr-sw-track-shadow: none;
+  accent-color: var(--ink);
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-sw-neutral,
+.atr-sw-neutral[data-atrium-theme='dark'] {
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 16%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--ink);
+  --atr-sw-track-shadow: none;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm,
 .atr-dash-calm[data-atrium-theme='dark'] {
   --on-pri: var(--card);
+  --on-ok: var(--card);
+  --on-danger: var(--card);
   --atr-onacc: var(--card);
   --ok-fg: var(--text-2);
   --danger-fg: var(--ink);
   --danger-solid: color-mix(in srgb, var(--ink) 38%, var(--card));
-  --ax-soft: rgba(255, 255, 255, 0.06);
+  --ax-soft: color-mix(in srgb, var(--ink) 6%, transparent);
   --ax-c1: var(--ink);
   --ax-tc1: var(--app);
   --ax-c3: color-mix(in srgb, var(--ink) 30%, var(--app));
@@ -7940,11 +7871,18 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --ax-on-c5: var(--ink);
   --ax-on-c6: var(--app);
   --ax-ok: color-mix(in srgb, var(--ink) 60%, var(--app));
-  --ax-waffle-off: rgba(255, 255, 255, 0.08);
-  --ax-th: #2c2c2e;
-  --ax-tick-off: rgba(255, 255, 255, 0.12);
-  --ax-es-fg: rgba(255, 255, 255, 0.34);
+  --ax-waffle-off: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ax-th: var(--seg-thumb);
+  --ax-tick-off: color-mix(in srgb, var(--ink) 12%, transparent);
+  --ax-es-fg: color-mix(in srgb, var(--ink) 34%, transparent);
   --ax-es-bg: transparent;
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 16%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--ink);
+  --atr-sw-track-shadow: none;
 }
 
 /* Calm monochrome card surface (even for legacy surface="dark") matching Home cards */
@@ -8049,34 +7987,24 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 /* Calm monochrome segmented controls inside dashboards */
 .atr-dash-calm .d,
 .atr-dash-calm .ax-seg {
-  background: color-mix(in srgb, var(--ink) 6%, transparent);
-}
-
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .d,
-.atr-dash-calm[data-atrium-theme='dark'] .d {
-  background: rgba(118, 118, 128, 0.22);
+  background: var(--seg-track);
 }
 
 .atr-dash-calm .d .s,
 .atr-dash-calm .ax-seg-th {
-  background: var(--card);
+  background: var(--seg-thumb);
   box-shadow: none !important;
-}
-
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .d .s,
-.atr-dash-calm[data-atrium-theme='dark'] .d .s {
-  background: #3a3a3c;
 }
 
 .atr-dash-calm .d .e,
 .atr-dash-calm .ax-seg-btn {
-  color: var(--text-2);
+  color: var(--seg-fg);
 }
 
 .atr-dash-calm .d .e:hover:not([aria-checked='true']):not(:disabled),
 .atr-dash-calm .d .e[aria-checked='true'],
 .atr-dash-calm .ax-seg-btn[aria-pressed='true'] {
-  color: var(--ink);
+  color: var(--seg-active-fg);
 }
 
 /* Calm help "?" trigger */
@@ -8152,3 +8080,122 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 .atr-dash-calm .atr-bead-tl[data-calm='true']::after {
   opacity: 0 !important;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   GLOBAL CALM MONOCHROME SYSTEM
+   Unifies primary buttons, toggles, badges, sidebar numbering/indicators,
+   liquid controls, checkboxes, and focus rings across Settings and every
+   screen in both light & dark modes (all 38 palettes).
+   Semantic danger/error/success tokens remain untouched globally.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root,
+html[data-pal],
+html[data-theme],
+html[data-atrium-theme],
+html[data-pal][data-theme],
+html[data-pal][data-mode],
+[data-pal],
+[data-pal][data-theme='light'],
+[data-pal][data-mode='light'],
+[data-pal]:not([data-theme='dark']):not([data-mode='dark']),
+[data-theme='light'] [data-pal]:not([data-theme='dark']) {
+  /* Monochrome primary / accent / highlight tokens */
+  --pri: var(--ink);
+  --pri-h: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --on-pri: var(--card);
+  --atr-acc: var(--ink);
+  --atr-onacc: var(--card);
+  --atr-accq: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --atr-acc-text: var(--ink);
+  --atr-hl: color-mix(in srgb, var(--ink) 8%, transparent);
+  --brand-text: var(--ink);
+  --brand-on-dark: var(--ink);
+  --brand-fill: var(--ink);
+  --brand-accent: var(--ink);
+  --focus-ring: color-mix(in srgb, var(--ink) 48%, transparent);
+  --color-accent: var(--ink);
+  --color-accent-hover: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --color-accent-dim: color-mix(in srgb, var(--ink) 8%, transparent);
+  --color-accent-light: color-mix(in srgb, var(--ink) 8%, transparent);
+
+  /* Monochrome Apple-neutral toggles & switches (global, light mode) */
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 12%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--card);
+  --atr-sw-track-shadow: none;
+  --atr-sw-liquid: color-mix(in srgb, var(--ink) 86%, var(--card));
+  accent-color: var(--ink);
+
+  /* Neutral badges & sidebar active/numbering indicators (dark rails) */
+  --badge-bg: var(--ink);
+  --badge-fg: var(--card);
+  --nav-act: #FFFFFF;
+  --nav-act-t: #0A0A0A;
+  --atr-side-active: #FFFFFF;
+  --sb-badge-bg: rgba(255, 255, 255, 0.16);
+  --sb-badge-fg: #FFFFFF;
+}
+
+/* Dark mode toggle knob/track refinement across all palettes */
+:root[data-theme='dark'],
+:root[data-atrium-theme='dark'],
+:root.dark,
+html[data-pal][data-theme='dark'],
+html[data-pal][data-mode='dark'],
+html[data-pal].dark,
+[data-theme='dark'] [data-pal]:not([data-theme='light']),
+[data-atrium-theme='dark'] [data-pal]:not([data-theme='light']),
+.dark [data-pal]:not([data-theme='light']) {
+  --pri: var(--ink);
+  --pri-h: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --on-pri: var(--card);
+  --atr-acc: var(--ink);
+  --atr-onacc: var(--card);
+  --atr-accq: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --atr-acc-text: var(--ink);
+  --atr-hl: color-mix(in srgb, var(--ink) 12%, transparent);
+  --brand-text: var(--ink);
+  --brand-on-dark: var(--ink);
+  --brand-fill: var(--ink);
+  --brand-accent: var(--ink);
+  --focus-ring: color-mix(in srgb, var(--ink) 52%, transparent);
+  --atr-sw-on-bg: var(--ink);
+  --atr-sw-on-border: var(--ink);
+  --atr-sw-on-knob: var(--card);
+  --atr-sw-off-bg: color-mix(in srgb, var(--ink) 16%, transparent);
+  --atr-sw-off-border: transparent;
+  --atr-sw-off-knob: var(--ink);
+  --atr-sw-track-shadow: none;
+  --atr-sw-liquid: color-mix(in srgb, var(--ink) 86%, var(--card));
+  --badge-bg: var(--ink);
+  --badge-fg: var(--card);
+  --nav-act: #FFFFFF;
+  --nav-act-t: #0A0A0A;
+  --atr-side-active: #FFFFFF;
+  --sb-badge-bg: rgba(255, 255, 255, 0.16);
+  --sb-badge-fg: #FFFFFF;
+}
+
+/* Light translucent mesh rails (cotton, mist, peach in light mode) keep crisp dark neutral contrast */
+[data-theme='cotton'][data-mode='light'],
+[data-pal='cotton'][data-theme='light'],
+[data-pal='cotton'][data-mode='light'],
+[data-pal='cotton']:not([data-theme='dark']):not([data-mode='dark']),
+[data-theme='mist'][data-mode='light'],
+[data-pal='mist'][data-theme='light'],
+[data-pal='mist'][data-mode='light'],
+[data-pal='mist']:not([data-theme='dark']):not([data-mode='dark']),
+[data-theme='peach'][data-mode='light'],
+[data-pal='peach'][data-theme='light'],
+[data-pal='peach'][data-mode='light'],
+[data-pal='peach']:not([data-theme='dark']):not([data-mode='dark']) {
+  --nav-act: #141416;
+  --nav-act-t: #FFFFFF;
+  --atr-side-active: #141416;
+  --sb-badge-bg: rgba(20, 20, 22, 0.10);
+  --sb-badge-fg: #141416;
+}
+

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { getDefaultChartStrings } from '../math';
+import { buildPreviewWaffle, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { CapacityWaffleProps } from '../types';
 
 const WAFFLE_DOTS = Array.from({ length: 100 }, (_, idx) => {
@@ -40,19 +41,33 @@ export const CapacityWaffle: React.FC<CapacityWaffleProps> = React.memo(
     unitLabel = '%',
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
     const metrics = useMemo(() => {
-      const safeCap = Math.max(0, Number.isFinite(capacity) ? capacity : 0);
-      const safeOcc = Math.max(0, Number.isFinite(occupied) ? occupied : 0);
+      const rawCap = Math.max(0, Number.isFinite(capacity) ? capacity : 0);
+      const rawOcc = Math.max(0, Number.isFinite(occupied) ? occupied : 0);
+      const needsPreview =
+        previewEnabled &&
+        state !== 'loading' &&
+        state !== 'error' &&
+        (rawCap <= 0 || rawOcc <= 0);
+      const sampled = needsPreview
+        ? buildPreviewWaffle({ seedKey: `${testId || title}:${filter?.value || ''}`, capacity: rawCap })
+        : null;
+      const safeCap = sampled ? sampled.capacity : rawCap;
+      const safeOcc = sampled ? sampled.occupied : rawOcc;
       const ratio = safeCap > 0 ? Math.min(1, safeOcc / safeCap) : 0;
       const filledDots = Math.round(ratio * 100);
       const pct = Math.round(ratio * 100);
       return { safeCap, safeOcc, filledDots, pct };
-    }, [occupied, capacity]);
+    }, [occupied, capacity, previewEnabled, state, testId, title, filter?.value]);
 
-    const isEmpty = state === 'ready' && metrics.safeCap <= 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      metrics.safeCap > 0
+    );
 
     const previewPct = hoverIndex !== null ? hoverIndex + 1 : metrics.pct;
 

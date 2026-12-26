@@ -337,7 +337,7 @@
 }
 
 .groupDotActive {
-  background: var(--nav-act, var(--pri));
+  background: var(--atr-side-ink, #FFFFFF);
   opacity: 1;
 }
 
@@ -440,7 +440,7 @@
 
 .activeBlob {
   z-index: 2;
-  --pill-bg: var(--nav-act, var(--pri));
+  --pill-bg: var(--nav-act, #FFFFFF);
 }
 
 .pillCapL {
@@ -551,18 +551,18 @@
 }
 
 .list:not([data-live]) .item[aria-current='page'] {
-  background: var(--nav-act, var(--pri));
-  color: var(--nav-act-t, var(--on-pri));
+  background: var(--nav-act, #FFFFFF);
+  color: var(--nav-act-t, #0A0A0A);
 }
 
 .list[data-live='true'] .item[aria-current='page'] {
   background: transparent;
-  color: var(--nav-act-t, var(--on-pri));
+  color: var(--nav-act-t, #0A0A0A);
 }
 
 .item[aria-current='page'] .lab,
 .item[aria-current='page'] .ico {
-  color: var(--nav-act-t, var(--on-pri));
+  color: var(--nav-act-t, #0A0A0A);
 }
 
 .ico {
@@ -592,14 +592,14 @@
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: var(--pri);
+  background: var(--atr-side-ink, #FFFFFF);
   box-shadow: 0 0 0 1.5px var(--rail);
   pointer-events: none;
 }
 
 .item[aria-current='page'] .missionDot {
-  background: var(--nav-act-t, var(--on-pri, #ffffff));
-  box-shadow: 0 0 0 1.5px var(--atr-side-active, var(--pri));
+  background: var(--nav-act-t, #0A0A0A);
+  box-shadow: 0 0 0 1.5px var(--nav-act, #FFFFFF);
 }
 
 .lab {
@@ -624,7 +624,7 @@
   pointer-events: none;
 }
 
-/* Badge: yellow pill #F5B83D with #1A1715 ink, 12px/600, padding 1 7, ends at 24px from edge */
+/* Badge: neutral monochrome pill, 12px/600, padding 1 7, ends at 24px from edge */
 .badge {
   position: relative;
   z-index: 2;
@@ -640,9 +640,14 @@
   font-weight: 600;
   line-height: 16px;
   font-variant-numeric: tabular-nums;
-  background: var(--sb-badge-bg, #F5B83D);
-  color: var(--sb-badge-fg, #1A1715);
+  background: var(--sb-badge-bg, rgba(255, 255, 255, 0.16));
+  color: var(--sb-badge-fg, var(--atr-side-ink, #FFFFFF));
   opacity: clamp(0, (var(--open) - 0.5) * 2.4, 1);
+}
+
+.item[aria-current='page'] .badge {
+  background: color-mix(in srgb, var(--nav-act-t, #0A0A0A) 14%, transparent);
+  color: var(--nav-act-t, #0A0A0A);
 }
 
 /* Bottom client identity & switcher slot: pinned to bottom via margin-top:auto, #3A342F hairline */
@@ -741,8 +746,8 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--pri);
-  color: var(--on-pri);
+  background: var(--ink);
+  color: var(--card);
   display: grid;
   place-items: center;
   cursor: pointer;

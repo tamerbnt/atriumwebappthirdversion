@@ -3,6 +3,7 @@ import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { clientToSvgX, useChartKeyboardScrub, useIsRtl } from '../hooks';
 import { formatChartValue, getDefaultChartStrings, smoothSplinePath } from '../math';
+import { buildPreviewKpiData, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { KpiSparkCardProps } from '../types';
 
 export const KpiSparkCard: React.FC<KpiSparkCardProps> = React.memo(
@@ -36,36 +37,63 @@ export const KpiSparkCard: React.FC<KpiSparkCardProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const uid = useId();
     const svgRef = useRef<SVGSVGElement>(null);
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
     const activeIdxRef = useRef<number | null>(null);
     activeIdxRef.current = activeIdx;
 
-    const safeSeries = useMemo(
-      () =>
-        (series || []).filter(
-          (pt) => Number.isFinite(pt.value)
-        ),
+    const rawSeries = useMemo(
+      () => (series || []).filter((pt) => Number.isFinite(pt.value)),
       [series]
     );
 
-    const isEmpty = state === 'ready' && !Number.isFinite(value) && safeSeries.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const needsPreview =
+      previewEnabled &&
+      state !== 'loading' &&
+      state !== 'error' &&
+      ((!Number.isFinite(value) && rawSeries.length === 0) ||
+        ((!Number.isFinite(value) || value === 0) && rawSeries.every((pt) => pt.value === 0)));
+
+    const previewData = useMemo(
+      () =>
+        needsPreview
+          ? buildPreviewKpiData({
+              seedKey: testId || title,
+              locale,
+              format,
+              periodKey: filter?.value || rangeLabel,
+              higherIsBetter,
+            })
+          : null,
+      [needsPreview, testId, title, locale, format, filter?.value, rangeLabel, higherIsBetter]
+    );
+
+    const effectiveValue = previewData ? previewData.value : value;
+    const effectivePreviousValue = previewData ? previewData.previousValue : previousValue;
+    const effectiveDeltaPercent = previewData ? previewData.deltaPercent : deltaPercent;
+    const safeSeries = previewData ? previewData.series : rawSeries;
+
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      Number.isFinite(effectiveValue) || safeSeries.length > 0
+    );
 
     const computedDelta = useMemo(() => {
-      if (typeof deltaPercent === 'number' && Number.isFinite(deltaPercent)) {
-        return deltaPercent;
+      if (typeof effectiveDeltaPercent === 'number' && Number.isFinite(effectiveDeltaPercent)) {
+        return effectiveDeltaPercent;
       }
       if (
-        typeof previousValue === 'number' &&
-        Number.isFinite(previousValue) &&
-        previousValue !== 0
+        typeof effectivePreviousValue === 'number' &&
+        Number.isFinite(effectivePreviousValue) &&
+        effectivePreviousValue !== 0
       ) {
-        return ((value - previousValue) / Math.abs(previousValue)) * 100;
+        return ((effectiveValue - effectivePreviousValue) / Math.abs(effectivePreviousValue)) * 100;
       }
       return undefined;
-    }, [deltaPercent, previousValue, value]);
+    }, [effectiveDeltaPercent, effectivePreviousValue, effectiveValue]);
 
     const geom = useMemo(() => {
       const W = 260;
@@ -134,7 +162,7 @@ export const KpiSparkCard: React.FC<KpiSparkCardProps> = React.memo(
         ? activeIdx
         : null;
 
-    const displayedValue = clampedIdx !== null ? geom.pts[clampedIdx].raw.value : value;
+    const displayedValue = clampedIdx !== null ? geom.pts[clampedIdx].raw.value : effectiveValue;
     const displayedLabel = clampedIdx !== null ? geom.pts[clampedIdx].raw.label : rangeLabel;
 
     const formattedHeadline = formatChartValue(displayedValue, {
@@ -184,7 +212,7 @@ export const KpiSparkCard: React.FC<KpiSparkCardProps> = React.memo(
       setScrubIdx(idx);
     };
 
-    const ariaSummary = `${title}: ${formatChartValue(value, { locale, format, currency, unit })}${
+    const ariaSummary = `${title}: ${formatChartValue(effectiveValue, { locale, format, currency, unit })}${
       computedDelta !== undefined
         ? `, ${computedDelta >= 0 ? '+' : ''}${computedDelta.toFixed(1)}%`
         : ''

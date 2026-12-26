@@ -383,7 +383,7 @@ export const InspectorBigStat: React.FC<{
               : `wide w-full h-[var(--btn-h,40px)] border-0 rounded-[var(--r-ctl,12px)] t-btn font-semibold cursor-pointer transition-opacity hover:opacity-92 ${
                   action.tone === 'dark'
                     ? 'bg-[var(--hero)] text-[var(--hero-t)]'
-                    : 'bg-[var(--pri)] text-[var(--on-pri)]'
+                    : 'bg-[var(--ink)] text-[var(--card)]'
                 }`
           }
         >

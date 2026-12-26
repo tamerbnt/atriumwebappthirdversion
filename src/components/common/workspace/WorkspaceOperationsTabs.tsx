@@ -456,7 +456,7 @@ export const WorkspaceCustomersTab: React.FC<{
   }, [leadSourceFilter, leadBranchFilter, bizBranches, language]);
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
       {baseRows.some((r) => r.strictPrivacySealed) && (
         <div className="flex items-center">
           <div
@@ -506,7 +506,7 @@ export const WorkspaceCustomersTab: React.FC<{
       >
       {displaySubView === 'customers' && (
         <>
-          <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+          <div className="flex flex-col gap-6 sm:gap-8">
 
           <ScreenPod>
             <ScreenCollectionToolbar
@@ -1263,7 +1263,7 @@ export const WorkspaceSalesTab: React.FC<{
   }, [businessFilter, docTypeFilter, branchFilter, businesses, brMap, docTypeLabel]);
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -1725,7 +1725,7 @@ export const WorkspaceFinanceTab: React.FC<{
   const overdueTotal = aging.d60 + aging.d90;
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <DashboardPod
         title={otxt(language, 'Receivables Aging & Treasury', 'Balance Âgée & Trésorerie', 'أعمار الذمم والخزينة')}
       >
@@ -2175,7 +2175,7 @@ export const WorkspaceStockTab: React.FC<{
   };
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       {multiBranchBusinesses.length > 0 && (
         <DashboardPod
@@ -2650,7 +2650,7 @@ export const WorkspaceStaffTab: React.FC<{
   }, [roleFilter, businessFilter, branchFilter, contactFilter, bizMap, brMap, language]);
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <ScreenPod>
         <ScreenCollectionToolbar

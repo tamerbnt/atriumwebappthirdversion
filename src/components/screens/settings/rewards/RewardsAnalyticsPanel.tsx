@@ -14,6 +14,7 @@ import {
 import { centimesToDzd } from '../../../../utils/money';
 import { formatMoney } from '../../../../utils/rules';
 import { AtriumButton } from '../../../ui/AtriumButton';
+import { DashboardMetricsCard } from '../../../common/dashboard';
 
 interface RewardsAnalyticsPanelProps {
   language: SupportedLanguage;
@@ -84,36 +85,38 @@ export const RewardsAnalyticsPanel: React.FC<RewardsAnalyticsPanelProps> = ({
   return (
     <div className="flex flex-col gap-[var(--s4,16px)]">
       {/* KPI Overview */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-[var(--s2,8px)]">
-        <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
-          <div className="t-cap text-[var(--muted)]">{L('Active Wallets', 'Portefeuilles actifs', 'المحافظ النشطة')}</div>
-          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">{wallets.length}</div>
-        </div>
-        <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
-          <div className="t-cap text-[var(--muted)]">{L('Prepaid Cash Avoir', 'Avoir Cash Déposé', 'الرصيد المسبق الدفع')}</div>
-          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
-            {formatMoney(centimesToDzd(metrics.totalPrepaidAvoirCentimes), currency)}
-          </div>
-        </div>
-        <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
-          <div className="t-cap text-[var(--muted)]">{L('Promo Liability (SCF)', 'Engagement Fidélité', 'الالتزام الترويجي')}</div>
-          <div className="t-kpi-m font-bold tabular-nums text-[var(--brand-text)]">
-            {formatMoney(centimesToDzd(metrics.outstandingLiabilityCentimes), currency)}
-          </div>
-        </div>
-        <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
-          <div className="t-cap text-[var(--muted)]">{L('Points / Vouchers', 'Points / Bons', 'النقاط / القسائم')}</div>
-          <div className="t-kpi-m font-bold tabular-nums text-[var(--ink)]">
-            {metrics.totalPoints.toLocaleString('en-US')} pts · {metrics.activeVouchersCount}
-          </div>
-        </div>
-        <div data-sq="card" className="p-3 bg-[var(--card)] border border-[var(--line)]">
-          <div className="t-cap text-[var(--muted)]">{L('Total Redeemed', 'Total Utilisé', 'إجمالي المستبدل')}</div>
-          <div className="t-kpi-m font-bold tabular-nums text-[var(--ok-fg)]">
-            {formatMoney(centimesToDzd(metrics.totalRedeemedCentimes), currency)}
-          </div>
-        </div>
-      </div>
+      <DashboardMetricsCard
+        data-testid="rewards-analytics-kpi-card"
+        items={[
+          {
+            id: 'active-wallets',
+            label: L('Active Wallets', 'Portefeuilles actifs', 'المحافظ النشطة'),
+            value: wallets.length,
+          },
+          {
+            id: 'prepaid-avoir',
+            label: L('Prepaid Cash Avoir', 'Avoir Cash Déposé', 'الرصيد المسبق الدفع'),
+            value: formatMoney(centimesToDzd(metrics.totalPrepaidAvoirCentimes), currency),
+          },
+          {
+            id: 'promo-liability',
+            label: L('Promo Liability (SCF)', 'Engagement Fidélité', 'الالتزام الترويجي'),
+            value: formatMoney(centimesToDzd(metrics.outstandingLiabilityCentimes), currency),
+            valueClassName: 'text-[var(--brand-text)]',
+          },
+          {
+            id: 'points-vouchers',
+            label: L('Points / Vouchers', 'Points / Bons', 'النقاط / القسائم'),
+            value: `${metrics.totalPoints.toLocaleString('en-US')} pts · ${metrics.activeVouchersCount}`,
+          },
+          {
+            id: 'total-redeemed',
+            label: L('Total Redeemed', 'Total Utilisé', 'إجمالي المستبدل'),
+            value: formatMoney(centimesToDzd(metrics.totalRedeemedCentimes), currency),
+            valueClassName: 'text-[var(--ok-fg)]',
+          },
+        ]}
+      />
 
       {/* Expiring Lots & Pre-Notice Dispatch */}
       <div data-sq="card" className="p-[var(--s4,16px)] bg-[var(--card)] border border-[var(--line)] flex flex-col gap-[var(--s3,12px)]">

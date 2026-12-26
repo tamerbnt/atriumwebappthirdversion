@@ -9,6 +9,7 @@ import {
   getDefaultChartStrings,
   niceScale,
 } from '../math';
+import { buildPreviewStackedBuckets, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { StackedBarChartProps } from '../types';
 
 const DEFAULT_SERIES_COLORS = ['var(--ax-c1)', 'var(--ax-c3)', 'var(--ax-c4)', 'var(--ax-c5)'];
@@ -47,6 +48,7 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const plotRef = useRef<HTMLDivElement>(null);
 
     const [internalPeriodId, setInternalPeriodId] = useState<string>(
@@ -79,15 +81,54 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
       return periods.find((p) => p.id === resolvedPeriodId) || periods[0];
     }, [periods, resolvedPeriodId]);
 
-    const activeBuckets = currentPeriod ? currentPeriod.buckets : buckets || [];
+    const rawBuckets = currentPeriod ? currentPeriod.buckets : buckets || [];
+    const rawHasData = useMemo(
+      () =>
+        series.length > 0 &&
+        rawBuckets.some(
+          (b) =>
+            (typeof b.cancelled === 'number' && b.cancelled > 0) ||
+            series.some((s) => (b.values[s.id] || 0) > 0)
+        ),
+      [rawBuckets, series]
+    );
+    const needsPreview =
+      previewEnabled && state !== 'loading' && state !== 'error' && !rawHasData;
+
+    const previewBuckets = useMemo(
+      () =>
+        needsPreview
+          ? buildPreviewStackedBuckets({
+              seedKey: testId || title,
+              series,
+              locale,
+              format,
+              periodKey: currentPeriod?.id || filter?.value,
+            })
+          : null,
+      [needsPreview, testId, title, series, locale, format, currentPeriod?.id, filter?.value]
+    );
+
+    const activeBuckets = previewBuckets || rawBuckets;
+    const effectiveSeriesInput = useMemo(
+      () =>
+        series.length > 0 || !needsPreview
+          ? series
+          : [
+              { id: 's1', label: locale === 'ar' ? 'نشط' : locale === 'en' ? 'Active' : 'Actif' },
+              { id: 's2', label: locale === 'ar' ? 'أخرى' : locale === 'en' ? 'Other' : 'Autres' },
+            ],
+      [series, needsPreview, locale]
+    );
+
     const activeSeries = useMemo(
       () =>
-        series.map((s, idx) => ({
+        effectiveSeriesInput.map((s, idx) => ({
           ...s,
           color: s.color || DEFAULT_SERIES_COLORS[idx % DEFAULT_SERIES_COLORS.length],
           hidden: !!hiddenIds[s.id],
         })),
-      [series, hiddenIds]
+      [effectiveSeriesInput, hiddenIds]
     );
 
     const visibleSeries = useMemo(() => activeSeries.filter((s) => !s.hidden), [activeSeries]);
@@ -96,8 +137,11 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
       [activeBuckets]
     );
 
-    const isEmpty = state === 'ready' && (activeBuckets.length === 0 || series.length === 0);
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      activeBuckets.length > 0 && effectiveSeriesInput.length > 0
+    );
 
     const metrics = useMemo(() => {
       const totals = activeBuckets.map((b) =>
@@ -121,7 +165,7 @@ export const StackedBarChart: React.FC<StackedBarChartProps> = React.memo(
     );
 
     const headline =
-      currentPeriod?.headlineValue !== undefined
+      !previewBuckets && currentPeriod?.headlineValue !== undefined
         ? currentPeriod.headlineValue
         : metrics.sumTotal;
 

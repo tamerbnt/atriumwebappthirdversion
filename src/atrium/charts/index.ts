@@ -21,6 +21,7 @@ export {
 // Primitives
 export { ChartCard } from './primitives/ChartCard';
 export type { ChartCardProps } from './primitives/ChartCard';
+export { ChartPreviewProvider, useChartPreview } from './preview';
 export { ChartInfoPopover } from './primitives/ChartInfoPopover';
 export type { ChartInfoPopoverProps } from './primitives/ChartInfoPopover';
 export { RollingDigits } from './primitives/RollingDigits';

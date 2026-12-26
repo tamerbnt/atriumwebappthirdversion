@@ -131,7 +131,7 @@ export const StaffHeaderTray: React.FC<StaffHeaderTrayProps> = React.memo(({
   ) : undefined;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <ScreenHeaderBar
         icon={headerIcon || <Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={resolvedPageTitle}

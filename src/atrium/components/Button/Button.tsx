@@ -255,7 +255,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     (shape !== 'squircle' && (Boolean(iconOnly) || /\b!?rounded-full\b/.test(className || '')));
   const isCompact = size === 'sm' || (typeof size === 'number' && size <= 34);
   const sqToken = isCapsule ? undefined : isCompact ? 'ctl-sm' : 'ctl';
-  const sqBorder = isCapsule ? undefined : tone === 'outline' || tone === 'soft' ? 'solid' : 'none';
+  const sqBorder = isCapsule ? undefined : tone === 'outline' ? 'solid' : 'none';
 
   return (
     <button

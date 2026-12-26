@@ -326,7 +326,7 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
             <button
               type="button"
               onClick={handleClearHistory}
-              className="px-3.5 py-1.5 rounded-[10px] bg-[var(--atr-danger)] text-white t-small font-semibold cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[10px] bg-[var(--atr-danger)] text-[var(--on-danger)] t-small font-semibold cursor-pointer"
             >
               {t('notif_confirm', language)}
             </button>

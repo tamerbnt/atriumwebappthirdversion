@@ -106,14 +106,14 @@ export class SegBody implements Body {
       this.blob.style.clipPath = clip;
       this.lastClip = clip;
     }
-    // each label turns from ink to on-accent exactly as far as the blob has covered it
+    // each label turns from inactive neutral ink to active ink as the neutral thumb covers it
     const l = this.L.x;
     const r = this.W - this.R.x;
     for (let k = 0; k < this.opts.length; k++) {
       const a = this.geo[k];
       const w = a[1] - a[0];
       const ov = w > 0 ? clamp((Math.min(r, a[1]) - Math.max(l, a[0])) / w, 0, 1) : 0;
-      const col = `color-mix(in srgb, var(--on-pri) ${f(ov * 100)}%, var(--text-1, var(--atr-ink)))`;
+      const col = `color-mix(in srgb, var(--seg-active-fg, var(--ink)) ${f(ov * 100)}%, var(--seg-fg, var(--text-2, var(--ink))))`;
       if (col !== this.lastColors[k]) {
         this.opts[k].style.color = col;
         this.lastColors[k] = col;

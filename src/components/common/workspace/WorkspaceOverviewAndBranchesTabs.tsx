@@ -707,7 +707,7 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
   );
 
   return (
-    <div className="flex flex-col gap-10">
+    <div className="flex flex-col gap-6 sm:gap-8">
       {/* Row 1: Calm Executive Hero — 3 primary numbers + 1 quiet secondary strip */}
       <section
         data-atrium-theme={theme === 'dark' ? 'dark' : 'light'}
@@ -1326,7 +1326,7 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
         </section>
 
         {/* Right: Receivables Aging + Needs Attention */}
-        <aside className="flex flex-col gap-9 min-w-0">
+        <aside className="flex flex-col gap-6 sm:gap-8 min-w-0">
           {agingSummary && (
             <section
               aria-label={wtxt(
@@ -2168,7 +2168,7 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
   );
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <ScreenPod>
         <ScreenCollectionToolbar

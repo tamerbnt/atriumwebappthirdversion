@@ -1,11 +1,20 @@
 import React from 'react';
 import { AppTheme, SupportedLanguage } from '../../../types/index';
-import { ChartLocale, ChartSurface } from '@/atrium';
+import { ChartLocale, ChartPreviewProvider, ChartSurface } from '@/atrium';
 import { OfflineRetryBanner } from '../OfflineRetryBanner';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { DashboardLayoutProvider, useDashboardLayout } from './DashboardLayoutContext';
 import { DashboardCustomizeDrawer } from './DashboardCustomizeDrawer';
 import { useTranslation } from '../../../utils/useTranslation';
+
+const DashboardPreviewScope: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const layout = useDashboardLayout();
+  return (
+    <ChartPreviewProvider enabled={layout?.previewMockData ?? false}>
+      {children}
+    </ChartPreviewProvider>
+  );
+};
 
 const DashboardHiddenEmptyNotice: React.FC = () => {
   const layout = useDashboardLayout();
@@ -78,17 +87,18 @@ export const DashboardBentoFrame: React.FC<DashboardBentoFrameProps> = ({
   calm = true,
   children,
 }) => {
-  const banner = (
-    <div style={calm ? { order: -20 } : undefined}>
-      <OfflineRetryBanner
-        isOffline={isOffline}
-        isTimedOut={isTimedOut}
-        isSyncing={isSyncing}
-        lastSyncedAt={lastSyncedAt}
-        onRetry={onRetry}
-      />
-    </div>
-  );
+  const banner =
+    isOffline || isTimedOut ? (
+      <div style={calm ? { order: -20 } : undefined}>
+        <OfflineRetryBanner
+          isOffline={isOffline}
+          isTimedOut={isTimedOut}
+          isSyncing={isSyncing}
+          lastSyncedAt={lastSyncedAt}
+          onRetry={onRetry}
+        />
+      </div>
+    ) : null;
 
   return (
     <div
@@ -97,14 +107,16 @@ export const DashboardBentoFrame: React.FC<DashboardBentoFrameProps> = ({
       data-testid={testId}
       className={
         calm
-          ? `atr-dash-calm ax-scope flex flex-col gap-[var(--section-gap,32px)] animate-in fade-in duration-200 text-[var(--ink)] ${className}`
-          : `ax-scope flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200 ${className}`
+          ? `atr-dash-calm ax-scope flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 text-[var(--ink)] ${className}`
+          : `ax-scope flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 ${className}`
       }
     >
       {calm ? (
         <DashboardLayoutProvider dashboardKey={testId || 'default-dashboard'}>
-          {banner}
-          {children}
+          <DashboardPreviewScope>
+            {banner}
+            {children}
+          </DashboardPreviewScope>
           <DashboardHiddenEmptyNotice />
           <DashboardCustomizeDrawer />
         </DashboardLayoutProvider>

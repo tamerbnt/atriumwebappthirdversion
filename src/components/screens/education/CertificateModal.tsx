@@ -502,7 +502,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
               </div>
 
               <div className="text-center space-y-4 relative z-10">
-                <div className="inline-flex items-center justify-center p-3 rounded-full bg-[#FCEEE8] text-[var(--brand-text)] mb-1">
+                <div className="inline-flex items-center justify-center p-3 rounded-full bg-[var(--chip)] text-[var(--brand-text)] mb-1">
                   <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
                 </div>
 
@@ -533,7 +533,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({
                 </div>
 
                 {activeCert.honors && (
-                  <div className="inline-block t-small font-semibold px-3 py-1 rounded-full bg-[#FCEEE8] text-[var(--brand-text)]">
+                  <div className="inline-block t-small font-semibold px-3 py-1 rounded-full bg-[var(--chip)] text-[var(--brand-text)]">
                     {activeCert.honors} · {t('edu_cert_final_score')} {activeCert.averageGradeScore}%
                   </div>
                 )}

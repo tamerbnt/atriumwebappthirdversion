@@ -4,6 +4,7 @@ import { ChartSegmented } from '../primitives/ChartSegmented';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { useIsRtl } from '../hooks';
 import { formatChartValue, getDefaultChartStrings } from '../math';
+import { buildPreviewGaugeMetrics, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { RadialGaugeProps } from '../types';
 
 const TOTAL_TICKS = 36;
@@ -31,18 +32,35 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
+
+    const effectiveMetrics = useMemo(() => {
+      const hasData = (metrics || []).some((m) => Number.isFinite(m.value) && m.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return metrics || [];
+      }
+      return buildPreviewGaugeMetrics({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: metrics || [],
+        locale,
+      });
+    }, [metrics, previewEnabled, state, testId, title, filter?.value, locale]);
+
     const [internalMetricId, setInternalMetricId] = useState<string>(
-      () => activeMetricId || metrics?.[0]?.id || ''
+      () => activeMetricId || effectiveMetrics[0]?.id || ''
     );
     const resolvedId = activeMetricId ?? internalMetricId;
 
     const activeMetric = useMemo(() => {
-      if (!metrics || metrics.length === 0) return null;
-      return metrics.find((m) => m.id === resolvedId) || metrics[0];
-    }, [metrics, resolvedId]);
+      if (effectiveMetrics.length === 0) return null;
+      return effectiveMetrics.find((m) => m.id === resolvedId) || effectiveMetrics[0];
+    }, [effectiveMetrics, resolvedId]);
 
-    const isEmpty = state === 'ready' && !activeMetric;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      Boolean(activeMetric)
+    );
 
     const pct = useMemo(() => {
       if (!activeMetric || !Number.isFinite(activeMetric.value)) return 0;
@@ -50,8 +68,11 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
     }, [activeMetric]);
 
     const metricOptions = useMemo(
-      () => (metrics.length > 1 ? metrics.map((m) => ({ id: m.id, label: m.label })) : undefined),
-      [metrics]
+      () =>
+        effectiveMetrics.length > 1
+          ? effectiveMetrics.map((m) => ({ id: m.id, label: m.label }))
+          : undefined,
+      [effectiveMetrics]
     );
 
     const handleMetricChange = useCallback(
@@ -111,7 +132,7 @@ export const RadialGauge: React.FC<RadialGaugeProps> = React.memo(
         emptyMessage={emptyMessage}
         errorMessage={errorMessage}
         onRetry={onRetry}
-        filter={metrics.length <= 1 ? filter : undefined}
+        filter={effectiveMetrics.length <= 1 ? filter : undefined}
         ariaSummary={ariaSummary}
         className={className}
         data-testid={testId}

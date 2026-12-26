@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { formatChartValue, getDefaultChartStrings } from '../math';
+import { buildPreviewBullets, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { BulletChartProps } from '../types';
 
 export const BulletChart: React.FC<BulletChartProps> = React.memo(
@@ -27,12 +28,24 @@ export const BulletChart: React.FC<BulletChartProps> = React.memo(
     targetLegendLabel,
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
+    const effectiveItems = useMemo(() => {
+      const hasData = (items || []).some((it) => Number.isFinite(it.value) && it.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return items || [];
+      }
+      return buildPreviewBullets({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: items || [],
+        locale,
+        format,
+      });
+    }, [items, previewEnabled, state, testId, title, filter?.value, locale, format]);
+
     const processed = useMemo(() => {
-      const clean = (items || []).filter(
-        (it) => Number.isFinite(it.value)
-      );
+      const clean = effectiveItems.filter((it) => Number.isFinite(it.value));
       if (clean.length === 0) return { rows: [], maxDomain: 100, hasAnyTarget: false };
 
       const maxRaw = Math.max(
@@ -73,10 +86,13 @@ export const BulletChart: React.FC<BulletChartProps> = React.memo(
       });
 
       return { rows, maxDomain, hasAnyTarget };
-    }, [items]);
+    }, [effectiveItems]);
 
-    const isEmpty = state === 'ready' && processed.rows.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      processed.rows.length > 0
+    );
 
     const ariaSummary = `${title}: ${processed.rows.length} ${strings.indicatorsWord}`;
 

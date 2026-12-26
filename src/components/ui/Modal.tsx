@@ -34,6 +34,7 @@ interface ModalProps {
   triggerRef?: React.RefObject<HTMLElement | null>;
   originElement?: HTMLElement | null;
   isPrintModal?: boolean;
+  closeOnEscape?: boolean;
 }
 
 export const Modal: React.FC<ModalProps> = ({
@@ -48,6 +49,7 @@ export const Modal: React.FC<ModalProps> = ({
   triggerRef,
   originElement,
   isPrintModal = false,
+  closeOnEscape = true,
 }) => {
   const widthClasses: Record<NonNullable<ModalProps['maxWidth']>, string> = {
     sm: 'max-w-md',
@@ -67,6 +69,7 @@ export const Modal: React.FC<ModalProps> = ({
       triggerRef={triggerRef}
       originElement={originElement}
       isPrintModal={isPrintModal}
+      closeOnEscape={closeOnEscape}
       maxWidthClass={isPrintModal ? `${widthClasses[maxWidth]} print:max-w-none` : widthClasses[maxWidth]}
       zIndexClass="z-[9990]"
       scrimClassName={isPrintModal ? 'print:p-0 print:bg-white print:static print:z-auto' : undefined}

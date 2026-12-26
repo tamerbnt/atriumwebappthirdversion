@@ -321,7 +321,7 @@ export const WorkspaceTasksTab: React.FC<{
   }, [priorityFilter, kindFilter, dueFilter, businessFilter, bizMap, language]);
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -740,7 +740,7 @@ export const WorkspaceMarketingTab: React.FC<{
   }, [categoryFilter, leadStageFilter, language]);
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -1136,7 +1136,7 @@ export const WorkspaceGoalsTab: React.FC<{
   };
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <DashboardPod
         title={stxt(language, 'New OKR / Target', 'Nouvel objectif', 'هدف جديد')}
@@ -1673,7 +1673,7 @@ export const WorkspaceAlertsTab: React.FC<{
   );
 
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+    <div className="flex flex-col gap-6 sm:gap-8">
 
       <DashboardPod
         title={stxt(language, 'Live Branch Exception Signals', 'Signaux d’anomalie en direct', 'تنبيهات الفروع الفورية')}

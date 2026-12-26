@@ -1033,7 +1033,7 @@ export const MedicalQueueView: React.FC<MedicalQueueViewProps> = ({ initialTab }
                           if (cons.status === 'InWaitingQueue') handleStartExam(cons);
                           else handleFinishExam(cons);
                         }}
-                        className="px-2.5 py-1 bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold hover:bg-[#b0674b] transition-colors cursor-pointer"
+                        className="px-2.5 py-1 bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold hover:bg-[var(--pri-h)] transition-colors cursor-pointer"
                       >
                         {cons.status === 'InWaitingQueue'
                           ? 'Appeler'

@@ -898,7 +898,7 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
                               }
                               className={`px-2.5 py-1 rounded-md t-cap font-medium border cursor-pointer transition-colors ${
  checked
- ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] border-[var(--pri)]'
  : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
  }`}
                             >
@@ -1065,7 +1065,7 @@ export const PromotionsSettingsPanel: React.FC<PromotionsSettingsPanelProps> = (
                         }
                         className={`px-2 py-1 rounded-md t-cap font-medium border cursor-pointer transition-colors ${
  selected
- ? 'bg-[var(--pri)] text-white border-[var(--pri)]'
+ ? 'bg-[var(--pri)] text-[var(--on-pri)] border-[var(--pri)]'
  : 'bg-[var(--card)] text-[var(--ink)] border-[var(--line)] hover:bg-[var(--hover)]'
  }`}
                       >

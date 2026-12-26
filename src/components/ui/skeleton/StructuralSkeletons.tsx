@@ -406,7 +406,7 @@ export const SkeletonSchedulerView: React.FC<SkeletonSchedulerViewProps> = ({
   actionBtnWidth = 175,
 }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading schedule roster">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading schedule roster">
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut}
@@ -758,7 +758,7 @@ const SkeletonDashboardShell: React.FC<SkeletonDashboardShellProps> = ({
   children,
 }) => (
   <div
-    className="flex flex-col gap-[var(--section-gap,32px)] animate-in fade-in duration-200"
+    className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200"
     role="status"
     aria-label={ariaLabel}
   >
@@ -810,7 +810,7 @@ export const SkeletonPosRegister: React.FC<SkeletonPosRegisterProps> = ({
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading POS register">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading POS register">
       <OfflineRetryBanner
         isOffline={isOffline}
         isTimedOut={isTimedOut}
@@ -940,7 +940,7 @@ export const SkeletonCalendarTimeline: React.FC<SkeletonCalendarTimelineProps> =
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading calendar timetable">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading calendar timetable">
       <OfflineRetryBanner isOffline={isOffline} isTimedOut={isTimedOut} onRetry={onRetry} />
       <SkeletonPageHeader hasViewToggle hasFacility hasActionBtn />
 
@@ -1030,7 +1030,7 @@ export const SkeletonKanbanPipeline: React.FC<SkeletonKanbanPipelineProps> = ({
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading kanban pipeline">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading kanban pipeline">
       <OfflineRetryBanner isOffline={isOffline} isTimedOut={isTimedOut} lastSyncedAt={lastSyncedAt} onRetry={onRetry} />
       <SkeletonPageHeader hasActionBtn />
 
@@ -1095,7 +1095,7 @@ export const SkeletonFinanceAudit: React.FC<SkeletonFinanceAuditProps> = ({
   onRetry,
 }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading finance overview">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading finance overview">
       <OfflineRetryBanner isOffline={isOffline} isTimedOut={isTimedOut} lastSyncedAt={lastSyncedAt} onRetry={onRetry} />
       <SkeletonPageHeader hasFacility hasActionBtn actionBtnWidth={170} />
 
@@ -1174,7 +1174,7 @@ export const SkeletonCollectionScreen: React.FC<SkeletonCollectionScreenProps> =
       className={
         calm
           ? 'flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200'
-          : 'flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200'
+          : 'flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200'
       }
       role="status"
       aria-label="Loading collection view"
@@ -1570,7 +1570,7 @@ export const SkeletonAnalytics: React.FC<{
   onRetry?: () => Promise<void> | void;
 }> = ({ isOffline, isTimedOut, lastSyncedAt, onRetry }) => {
   return (
-    <div className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200" role="status" aria-label="Loading analytics">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200" role="status" aria-label="Loading analytics">
       <OfflineRetryBanner isOffline={isOffline} isTimedOut={isTimedOut} lastSyncedAt={lastSyncedAt} onRetry={onRetry} />
       <SkeletonPageHeader hasFacility hasActionBtn actionBtnWidth={140} />
 
@@ -1636,7 +1636,7 @@ export const SkeletonHomeView: React.FC<{
       data-skeleton="true"
       aria-busy="true"
       aria-label="Loading home screen"
-      className="ax-scope min-h-full flex flex-col gap-[var(--pod-gap,24px)] min-w-0 animate-in fade-in duration-200"
+      className="ax-scope min-h-full flex flex-col gap-6 sm:gap-8 min-w-0 animate-in fade-in duration-200"
     >
       <span className="sr-only">Loading home screen...</span>
       <OfflineRetryBanner
@@ -1663,7 +1663,7 @@ export const SkeletonHomeView: React.FC<{
         </div>
       </header>
 
-      <div className="flex flex-col gap-[var(--pod-gap,24px)] min-w-0">
+      <div className="flex flex-col gap-6 sm:gap-8 min-w-0">
         {/* Top Bento Row: Equal 50/50 split (Health Card | Grouped Workspaces) */}
         <div
           data-testid="skeleton-bento-grid"
@@ -1831,7 +1831,7 @@ export const SkeletonSettingsView: React.FC<{
 }> = ({ isOffline, isTimedOut, lastSyncedAt, onRetry }) => {
   return (
     <div
-      className="flex flex-col gap-[var(--ph-mb,24px)] animate-in fade-in duration-200"
+      className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200"
       role="status"
       aria-label="Loading settings"
     >

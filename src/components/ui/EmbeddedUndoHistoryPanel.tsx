@@ -593,7 +593,7 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
 
   if (wrapInPod) {
     return (
-      <ScreenPod>
+      <ScreenPod variant="plain">
         <ScreenCollectionToolbar
           title={t.title}
           liveRegionText={`${filteredEntries.length} ${t.recordsWord}`}

@@ -18,6 +18,7 @@ import { SkeletonDashboardAgriculture } from '../../ui/skeleton/StructuralSkelet
 import {
   DashboardBentoFrame,
   DashboardHeader,
+  DashboardMetricsCard,
   DashboardPod,
   DashboardPodGrid,
   POD_SPAN,
@@ -428,40 +429,47 @@ export const AgricultureDashboardView: React.FC = () => {
           'الربحية الصافية، المدخلات وسلسلة التبريد'
         )}
       >
-        <div className={`grid grid-cols-1 ${showColdStorageCard ? 'md:grid-cols-3' : 'md:grid-cols-2'} gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]`}>
-          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s1,4px)]">
-            <div className="t-cap text-[var(--muted)]">
-              {localizeText(language, 'Marge Nette Parcellaire (P&L)', 'Parcel Net Margin (P&L)', 'صافي هامش القطع الفلاحية')}
-            </div>
-            <div className="t-pod font-semibold tabular-nums text-[var(--ink)]">
-              {formatMoney(Math.round(totalNetMargin), businessCurrency)}
-            </div>
-          </div>
-          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s1,4px)]">
-            <div className="t-cap text-[var(--muted)]">
-              {localizeText(language, 'Stock Intrants & Carburant', 'Inputs & Fuel Stock', 'مخزون المدخلات والوقود')}
-            </div>
-            <div className="t-pod font-semibold tabular-nums text-[var(--ink)]">
-              {stockItems.length} {localizeText(language, 'références', 'items', 'أصناف')}{' '}
-              <span className="text-[var(--muted)] font-normal">
-                ({lowStockCount} {localizeText(language, 'seuil bas', 'low alert', 'تحت الحد')})
-              </span>
-            </div>
-          </div>
-          {showColdStorageCard && (
-            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s1,4px)]">
-              <div className="t-cap text-[var(--muted)]">
-                {localizeText(language, 'Chambres Froides Stockage', 'Cold Storage Chambers', 'غرف التبريد والتخزين')}
-              </div>
-              <div className="t-pod font-semibold tabular-nums text-[var(--ink)]">
-                {coldStorageChambers.length} {localizeText(language, 'actives', 'active', 'نشطة')}{' '}
-                <span className="text-[var(--muted)] font-normal">
-                  ({coldDeviationCount} {localizeText(language, 'dérive temp.', 'temp alert', 'تنبيه حرارة')})
-                </span>
-              </div>
-            </div>
-          )}
-        </div>
+        <DashboardMetricsCard
+          data-testid="agriculture-pnl-pod"
+          items={[
+            {
+              id: 'net-margin',
+              label: localizeText(
+                language,
+                'Marge Nette Parcellaire (P&L)',
+                'Parcel Net Margin (P&L)',
+                'صافي هامش القطع الفلاحية'
+              ),
+              value: formatMoney(Math.round(totalNetMargin), businessCurrency),
+            },
+            {
+              id: 'inputs-stock',
+              label: localizeText(
+                language,
+                'Stock Intrants & Carburant',
+                'Inputs & Fuel Stock',
+                'مخزون المدخلات والوقود'
+              ),
+              value: `${stockItems.length} ${localizeText(language, 'références', 'items', 'أصناف')}`,
+              meta: `${lowStockCount} ${localizeText(language, 'seuil bas', 'low alert', 'تحت الحد')}`,
+            },
+            ...(showColdStorageCard
+              ? [
+                  {
+                    id: 'cold-storage',
+                    label: localizeText(
+                      language,
+                      'Chambres Froides Stockage',
+                      'Cold Storage Chambers',
+                      'غرف التبريد والتخزين'
+                    ),
+                    value: `${coldStorageChambers.length} ${localizeText(language, 'actives', 'active', 'نشطة')}`,
+                    meta: `${coldDeviationCount} ${localizeText(language, 'dérive temp.', 'temp alert', 'تنبيه حرارة')}`,
+                  },
+                ]
+              : []),
+          ]}
+        />
       </DashboardPod>
     </DashboardBentoFrame>
   );

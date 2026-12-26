@@ -15,6 +15,7 @@ import {
   niceScale,
   smoothSplinePath,
 } from '../math';
+import { buildPreviewAreaPoints, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { AreaTrendChartProps } from '../types';
 
 export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
@@ -48,6 +49,7 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const uid = useId();
     const svgRef = useRef<SVGSVGElement>(null);
     const plotWrapRef = useRef<HTMLDivElement>(null);
@@ -71,13 +73,35 @@ export const AreaTrendChart: React.FC<AreaTrendChartProps> = React.memo(
       return ranges.find((r) => r.id === resolvedRangeId) || ranges[0];
     }, [ranges, resolvedRangeId]);
 
-    const activePoints = useMemo(
+    const rawPoints = useMemo(
       () => (currentRange ? currentRange.points : points || []).filter((p) => Number.isFinite(p.value)),
       [currentRange, points]
     );
 
-    const isEmpty = state === 'ready' && activePoints.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const needsPreview =
+      previewEnabled &&
+      state !== 'loading' &&
+      state !== 'error' &&
+      (rawPoints.length === 0 || rawPoints.every((p) => p.value === 0));
+
+    const activePoints = useMemo(
+      () =>
+        needsPreview
+          ? buildPreviewAreaPoints({
+              seedKey: testId || title,
+              locale,
+              format,
+              periodKey: currentRange?.id || filter?.value,
+            })
+          : rawPoints,
+      [needsPreview, testId, title, locale, format, currentRange?.id, filter?.value, rawPoints]
+    );
+
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      activePoints.length > 0
+    );
 
     const geom = useMemo(() => {
       const W = 600;

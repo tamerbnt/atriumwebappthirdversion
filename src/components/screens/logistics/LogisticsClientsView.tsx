@@ -60,7 +60,7 @@ export const LogisticsClientsView: React.FC<LogisticsClientsViewProps> = ({ init
   const safeRemittances: MerchantRemittanceBatch[] = Array.isArray(remittances) ? remittances : [];
 
   return (
-    <div className="space-y-4">
+    <div className="flex flex-col gap-6 sm:gap-8">
       {canViewCodTab && (
         <BeadTabs calm
           value={workspaceTab}

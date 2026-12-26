@@ -2700,9 +2700,9 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     site.analytics.callClicks;
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200 relative">
+    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
       {/* 1. Branded Header Bar + Header Segmented Tabs */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-6 sm:gap-8">
         <ScreenHeaderBar
           icon={<Globe size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={

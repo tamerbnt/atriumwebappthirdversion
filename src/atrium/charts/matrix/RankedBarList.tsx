@@ -3,6 +3,7 @@ import { ChartCard } from '../primitives/ChartCard';
 import { ChartSegmented } from '../primitives/ChartSegmented';
 import { useIsRtl } from '../hooks';
 import { formatChartValue } from '../math';
+import { buildPreviewRankedList, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { RankedBarListProps } from '../types';
 
 const ROW_HEIGHT = 48;
@@ -29,20 +30,41 @@ export const RankedBarList: React.FC<RankedBarListProps> = React.memo(
     maxVisible = 8,
   }) => {
     const isRtl = useIsRtl(locale);
+    const previewEnabled = useChartPreview();
+
+    const previewData = useMemo(() => {
+      const hasData =
+        Boolean(criteria?.length && items?.length) &&
+        items.some((it) => criteria.some((c) => (it.values[c.id] ?? 0) > 0));
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') return null;
+      return buildPreviewRankedList({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        criteria: criteria || [],
+        existing: items || [],
+        locale,
+      });
+    }, [criteria, items, previewEnabled, state, testId, title, filter?.value, locale]);
+
+    const effectiveCriteria = previewData ? previewData.criteria : criteria;
+    const effectiveItems = previewData ? previewData.items : items;
+
     const [internalCritId, setInternalCritId] = useState<string>(
-      () => activeCriterionId || criteria?.[0]?.id || ''
+      () => activeCriterionId || effectiveCriteria?.[0]?.id || ''
     );
     const resolvedCritId = activeCriterionId ?? internalCritId;
     const [hoveredId, setHoveredId] = useState<string | null>(null);
 
     const activeCriterion = useMemo(() => {
-      if (!criteria || criteria.length === 0) return null;
-      return criteria.find((c) => c.id === resolvedCritId) || criteria[0];
-    }, [criteria, resolvedCritId]);
+      if (!effectiveCriteria || effectiveCriteria.length === 0) return null;
+      return effectiveCriteria.find((c) => c.id === resolvedCritId) || effectiveCriteria[0];
+    }, [effectiveCriteria, resolvedCritId]);
 
     const criteriaOptions = useMemo(
-      () => (criteria.length > 1 ? criteria.map((c) => ({ id: c.id, label: c.label })) : undefined),
-      [criteria]
+      () =>
+        effectiveCriteria.length > 1
+          ? effectiveCriteria.map((c) => ({ id: c.id, label: c.label }))
+          : undefined,
+      [effectiveCriteria]
     );
 
     const handleCritChange = useCallback(
@@ -54,10 +76,10 @@ export const RankedBarList: React.FC<RankedBarListProps> = React.memo(
     );
 
     const ranked = useMemo(() => {
-      if (!activeCriterion || !items?.length) {
+      if (!activeCriterion || !effectiveItems?.length) {
         return { ordered: [], rankById: new Map<string, number>(), maxVal: 1, visibleCount: 0 };
       }
-      const scored = items.map((item) => ({
+      const scored = effectiveItems.map((item) => ({
         ...item,
         val: Math.max(0, item.values[activeCriterion.id] ?? 0),
       }));
@@ -67,12 +89,15 @@ export const RankedBarList: React.FC<RankedBarListProps> = React.memo(
       capped.forEach((it, idx) => rankById.set(it.id, idx));
       const maxVal = capped.length > 0 ? Math.max(...capped.map((i) => i.val), 1) : 1;
 
-      const stableItems = items.filter((it) => rankById.has(it.id));
+      const stableItems = effectiveItems.filter((it) => rankById.has(it.id));
       return { ordered: stableItems, rankById, maxVal, visibleCount: capped.length };
-    }, [items, activeCriterion, maxVisible]);
+    }, [effectiveItems, activeCriterion, maxVisible]);
 
-    const isEmpty = state === 'ready' && ranked.visibleCount === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      ranked.visibleCount > 0
+    );
 
     const ariaSummary = `${title}${activeCriterion ? ` (${activeCriterion.label})` : ''}`;
 
@@ -89,7 +114,7 @@ export const RankedBarList: React.FC<RankedBarListProps> = React.memo(
         emptyMessage={emptyMessage}
         errorMessage={errorMessage}
         onRetry={onRetry}
-        filter={criteria.length <= 1 ? filter : undefined}
+        filter={effectiveCriteria.length <= 1 ? filter : undefined}
         ariaSummary={ariaSummary}
         className={className}
         data-testid={testId}

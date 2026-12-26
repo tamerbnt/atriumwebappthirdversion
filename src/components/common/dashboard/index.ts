@@ -7,6 +7,12 @@ export type { DashboardPodProps } from './DashboardPod';
 export { DashboardMetricCard } from './DashboardMetricCard';
 export type { DashboardMetricCardProps } from './DashboardMetricCard';
 
+export { DashboardMetricsCard } from './DashboardMetricsCard';
+export type {
+  DashboardMetricsCardProps,
+  DashboardSummaryMetric,
+} from './DashboardMetricsCard';
+
 export { DarkEspressoCard } from './DarkEspressoCard';
 export type { DarkEspressoCardProps } from './DarkEspressoCard';
 

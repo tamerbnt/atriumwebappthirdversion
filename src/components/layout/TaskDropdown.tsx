@@ -814,7 +814,7 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
                                 <span
                                   className={`w-[15px] h-[15px] rounded-[5px] grid place-items-center shrink-0 transition-colors ${
  step.done
- ? 'bg-[var(--ok-fg)] text-white border border-[var(--ok-fg)]'
+ ? 'bg-[var(--ok-fg)] text-[var(--on-ok)] border border-[var(--ok-fg)]'
  : 'bg-transparent border border-[color-mix(in_srgb,var(--ink)_24%,transparent)] text-transparent group-hover/step:border-[var(--ink)]'
  }`}
                                 >

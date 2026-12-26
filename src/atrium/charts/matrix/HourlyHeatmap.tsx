@@ -3,6 +3,7 @@ import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { useIsRtl } from '../hooks';
 import { formatChartValue, getDefaultChartStrings } from '../math';
+import { buildPreviewHeatmap, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { HourlyHeatmapProps } from '../types';
 
 export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
@@ -31,11 +32,29 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const gridRef = useRef<HTMLDivElement>(null);
     const [active, setActive] = useState<{ r: number; c: number } | null>(null);
 
+    const previewMatrix = useMemo(() => {
+      const hasData =
+        Boolean(rows?.length && cols?.length && cells?.length) &&
+        cells.some((row) => (row || []).some((v) => Number.isFinite(v) && v > 0));
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') return null;
+      return buildPreviewHeatmap({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        rows: rows || [],
+        cols: cols || [],
+        locale,
+      });
+    }, [rows, cols, cells, previewEnabled, state, testId, title, filter?.value, locale]);
+
+    const effectiveRows = previewMatrix ? previewMatrix.rows : rows;
+    const effectiveCols = previewMatrix ? previewMatrix.cols : cols;
+    const effectiveCells = previewMatrix ? previewMatrix.cells : cells;
+
     const metrics = useMemo(() => {
-      if (!rows?.length || !cols?.length || !cells?.length) {
+      if (!effectiveRows?.length || !effectiveCols?.length || !effectiveCells?.length) {
         return {
           max: 0,
           peak: { r: 0, c: 0, val: 0 },
@@ -47,9 +66,9 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
       let peakR = 0;
       let peakC = 0;
       let total = 0;
-      for (let r = 0; r < rows.length; r++) {
-        const rowVals = cells[r] || [];
-        for (let c = 0; c < cols.length; c++) {
+      for (let r = 0; r < effectiveRows.length; r++) {
+        const rowVals = effectiveCells[r] || [];
+        for (let c = 0; c < effectiveCols.length; c++) {
           const val = Math.max(0, Number.isFinite(rowVals[c]) ? rowVals[c] : 0);
           total += val;
           if (val > max) {
@@ -59,9 +78,9 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
           }
         }
       }
-      const matrix = rows.map((_, r) => {
-        const rowVals = cells[r] || [];
-        return cols.map((__, c) => {
+      const matrix = effectiveRows.map((_, r) => {
+        const rowVals = effectiveCells[r] || [];
+        return effectiveCols.map((__, c) => {
           const raw = Math.max(0, Number.isFinite(rowVals[c]) ? rowVals[c] : 0);
           const intensity = max > 0 ? raw / max : 0;
           const bg =
@@ -72,22 +91,24 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
                 )}%, var(--ax-slab))`;
           return {
             bg,
-            delay: `${Math.min((r * cols.length + c) * 7, 280)}ms`,
+            delay: `${Math.min((r * effectiveCols.length + c) * 7, 280)}ms`,
           };
         });
       });
       return { max, peak: { r: peakR, c: peakC, val: max }, total, matrix };
-    }, [rows, cols, cells]);
+    }, [effectiveRows, effectiveCols, effectiveCells]);
 
-    const isEmpty =
-      state === 'ready' && (!rows?.length || !cols?.length || !cells?.length);
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      Boolean(effectiveRows?.length && effectiveCols?.length && effectiveCells?.length)
+    );
 
     const currentCell = active
       ? {
           r: active.r,
           c: active.c,
-          val: Math.max(0, cells[active.r]?.[active.c] ?? 0),
+          val: Math.max(0, effectiveCells[active.r]?.[active.c] ?? 0),
         }
       : metrics.peak;
 
@@ -102,20 +123,20 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (!rows.length || !cols.length) return;
+      if (!effectiveRows.length || !effectiveCols.length) return;
       const cur = active ?? { r: metrics.peak.r, c: metrics.peak.c };
       const forwardCol = isRtl ? -1 : 1;
       let next: { r: number; c: number } | null = null;
 
       if (e.key === 'ArrowRight') {
         e.preventDefault();
-        next = { r: cur.r, c: Math.max(0, Math.min(cols.length - 1, cur.c + forwardCol)) };
+        next = { r: cur.r, c: Math.max(0, Math.min(effectiveCols.length - 1, cur.c + forwardCol)) };
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        next = { r: cur.r, c: Math.max(0, Math.min(cols.length - 1, cur.c - forwardCol)) };
+        next = { r: cur.r, c: Math.max(0, Math.min(effectiveCols.length - 1, cur.c - forwardCol)) };
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        next = { r: Math.min(rows.length - 1, cur.r + 1), c: cur.c };
+        next = { r: Math.min(effectiveRows.length - 1, cur.r + 1), c: cur.c };
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         next = { r: Math.max(0, cur.r - 1), c: cur.c };
@@ -127,8 +148,8 @@ export const HourlyHeatmap: React.FC<HourlyHeatmapProps> = React.memo(
       if (next) setActive(next);
     };
 
-    const activeRowLabel = rows[currentCell.r] || '';
-    const activeColLabel = cols[currentCell.c] || '';
+    const activeRowLabel = effectiveRows[currentCell.r] || '';
+    const activeColLabel = effectiveCols[currentCell.c] || '';
     const ariaSummary = `${title}: ${peakLabel || strings.peakLabel} ${activeRowLabel} ${activeColLabel} (${formatChartValue(
       currentCell.val,
       { locale, format, unit }

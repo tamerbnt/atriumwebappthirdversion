@@ -3,6 +3,7 @@ import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { useIsRtl } from '../hooks';
 import { getDefaultChartStrings } from '../math';
+import { buildPreviewTimeline, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { ResourceTimelineProps, TimelineTone } from '../types';
 
 const TONE_STYLE: Record<TimelineTone, { bg: string; fg: string }> = {
@@ -37,20 +38,37 @@ export const ResourceTimeline: React.FC<ResourceTimelineProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const resolvedNowLabel = nowLabel || strings.nowLabel;
     const [activeBlockId, setActiveBlockId] = useState<string | null>(null);
 
+    const previewData = useMemo(() => {
+      const hasData = Boolean(resources?.length && blocks?.length);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') return null;
+      return buildPreviewTimeline({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        resources: resources || [],
+        startHour,
+        endHour,
+        locale,
+      });
+    }, [resources, blocks, previewEnabled, state, testId, title, filter?.value, startHour, endHour, locale]);
+
+    const effectiveResources = previewData ? previewData.resources : resources;
+    const effectiveBlocks = previewData ? previewData.blocks : blocks;
+    const effectiveNowHour = previewData ? (nowHour ?? previewData.nowHour) : nowHour;
+
     const spanHours = Math.max(1, endHour - startHour);
     const visibleResources = useMemo(
-      () => (resources || []).slice(0, maxVisibleResources),
-      [resources, maxVisibleResources]
+      () => (effectiveResources || []).slice(0, maxVisibleResources),
+      [effectiveResources, maxVisibleResources]
     );
 
     const { clippedBlocks, blocksByResource } = useMemo(() => {
       const ids = new Set(visibleResources.map((r) => r.id));
-      const clipped: Array<NonNullable<typeof blocks>[number] & { leftPct: number; widthPct: number }> = [];
-      const byResource = new Map<string, Array<NonNullable<typeof blocks>[number] & { leftPct: number; widthPct: number }>>();
-      for (const b of blocks || []) {
+      const clipped: Array<NonNullable<typeof effectiveBlocks>[number] & { leftPct: number; widthPct: number }> = [];
+      const byResource = new Map<string, Array<NonNullable<typeof effectiveBlocks>[number] & { leftPct: number; widthPct: number }>>();
+      for (const b of effectiveBlocks || []) {
         if (!ids.has(b.resourceId) || b.endHour <= startHour || b.startHour >= endHour) continue;
         const s = Math.max(startHour, Math.min(endHour, b.startHour));
         const e = Math.max(s + 0.15, Math.min(endHour, b.endHour));
@@ -68,7 +86,7 @@ export const ResourceTimeline: React.FC<ResourceTimelineProps> = React.memo(
         }
       }
       return { clippedBlocks: clipped, blocksByResource: byResource };
-    }, [blocks, visibleResources, startHour, endHour, spanHours]);
+    }, [effectiveBlocks, visibleResources, startHour, endHour, spanHours]);
 
     const hourTicks = useMemo(() => {
       const step = spanHours > 12 ? 2 : spanHours > 6 ? 2 : 1;
@@ -79,18 +97,21 @@ export const ResourceTimeline: React.FC<ResourceTimelineProps> = React.memo(
       return arr;
     }, [startHour, endHour, spanHours]);
 
-    const isEmpty = state === 'ready' && visibleResources.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      visibleResources.length > 0
+    );
 
     const activeBlock =
       clippedBlocks.find((b) => b.id === activeBlockId) || null;
 
     const showNow =
-      typeof nowHour === 'number' &&
-      Number.isFinite(nowHour) &&
-      nowHour >= startHour &&
-      nowHour <= endHour;
-    const nowPct = showNow ? ((nowHour! - startHour) / spanHours) * 100 : 0;
+      typeof effectiveNowHour === 'number' &&
+      Number.isFinite(effectiveNowHour) &&
+      effectiveNowHour >= startHour &&
+      effectiveNowHour <= endHour;
+    const nowPct = showNow ? ((effectiveNowHour! - startHour) / spanHours) * 100 : 0;
 
     const formatHour = (h: number) => {
       const hh = Math.floor(h);

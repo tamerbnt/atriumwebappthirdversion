@@ -27,6 +27,27 @@ export interface DashboardPodEntry {
 
 const LAYOUT_STORAGE_PREFIX = 'atrium_dashboard_layout_v1:';
 const FILTER_STORAGE_PREFIX = 'atrium_dashboard_filters_v1:';
+const PREVIEW_STORAGE_KEY = 'atrium_dashboard_preview_v1';
+
+function readPreviewMockData(): boolean {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return true;
+    const raw = window.localStorage.getItem(PREVIEW_STORAGE_KEY);
+    if (raw === null) return true;
+    return raw === '1' || raw === 'true';
+  } catch {
+    return true;
+  }
+}
+
+function writePreviewMockData(enabled: boolean): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(PREVIEW_STORAGE_KEY, enabled ? '1' : '0');
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 type FilterResetListener = () => void;
 const filterResetListeners = new Map<string, Set<FilterResetListener>>();
@@ -140,8 +161,11 @@ export interface DashboardLayoutContextValue {
   isPodHidden: (id: string) => boolean;
   togglePodVisibility: (id: string) => void;
   movePod: (id: string, direction: 'up' | 'down') => void;
+  setPodOrder: (nextIds: string[]) => void;
   resetAll: () => void;
   hasCustomizations: boolean;
+  previewMockData: boolean;
+  togglePreviewMockData: () => void;
   isCustomizeOpen: boolean;
   openCustomize: () => void;
   closeCustomize: () => void;
@@ -161,6 +185,7 @@ export const DashboardLayoutProvider: React.FC<DashboardLayoutProviderProps> = (
   const [prefs, setPrefs] = useState<DashboardLayoutPrefs>(() => readLayoutPrefs(dashboardKey));
   const [registered, setRegistered] = useState<RegisteredDashboardPod[]>([]);
   const [isCustomizeOpen, setIsCustomizeOpen] = useState(false);
+  const [previewMockData, setPreviewMockData] = useState<boolean>(() => readPreviewMockData());
   const prevKeyRef = useRef(dashboardKey);
 
   useEffect(() => {
@@ -282,6 +307,28 @@ export const DashboardLayoutProvider: React.FC<DashboardLayoutProviderProps> = (
     [registeredIds, updatePrefs]
   );
 
+  const setPodOrder = useCallback(
+    (nextIds: string[]) => {
+      updatePrefs((prev) => {
+        const currentOrder = computeOrderedIds(registeredIds, prev.order);
+        const merged = computeOrderedIds(currentOrder, nextIds);
+        return {
+          ...prev,
+          order: merged,
+        };
+      });
+    },
+    [registeredIds, updatePrefs]
+  );
+
+  const togglePreviewMockData = useCallback(() => {
+    setPreviewMockData((prev) => {
+      const next = !prev;
+      writePreviewMockData(next);
+      return next;
+    });
+  }, []);
+
   const resetAll = useCallback(() => {
     const empty: DashboardLayoutPrefs = { order: [], hidden: [] };
     setPrefs(empty);
@@ -313,8 +360,11 @@ export const DashboardLayoutProvider: React.FC<DashboardLayoutProviderProps> = (
       isPodHidden,
       togglePodVisibility,
       movePod,
+      setPodOrder,
       resetAll,
       hasCustomizations,
+      previewMockData,
+      togglePreviewMockData,
       isCustomizeOpen,
       openCustomize,
       closeCustomize,
@@ -329,8 +379,11 @@ export const DashboardLayoutProvider: React.FC<DashboardLayoutProviderProps> = (
       isPodHidden,
       togglePodVisibility,
       movePod,
+      setPodOrder,
       resetAll,
       hasCustomizations,
+      previewMockData,
+      togglePreviewMockData,
       isCustomizeOpen,
       openCustomize,
       closeCustomize,

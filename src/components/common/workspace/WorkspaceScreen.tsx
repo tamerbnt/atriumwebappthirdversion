@@ -1539,7 +1539,7 @@ export const WorkspaceScreen: React.FC = () => {
     <div
       data-workspace-layout="unified"
       data-atrium-theme={state.theme === 'dark' ? 'dark' : 'light'}
-      className="atr-ws-calm ax-scope flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200 relative text-[var(--ink)]"
+      className="atr-ws-calm ax-scope flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative text-[var(--ink)]"
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <ScreenHeaderBar

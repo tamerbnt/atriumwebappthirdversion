@@ -2408,7 +2408,7 @@ export const MedicalBillingView: React.FC<MedicalBillingViewProps> = ({ embedded
                               setRestockLotById((prev) => ({ ...prev, [item.id]: '' }));
                               setRestockExpiryById((prev) => ({ ...prev, [item.id]: '' }));
                             }}
-                            className="px-2.5 py-1 t-small bg-[var(--pri)] text-[var(--on-pri)] font-semibold hover:bg-[#b0674b] transition-colors cursor-pointer"
+                            className="px-2.5 py-1 t-small bg-[var(--pri)] text-[var(--on-pri)] font-semibold hover:bg-[var(--pri-h)] transition-colors cursor-pointer"
                           >
                             +50 Réappro
                           </button>

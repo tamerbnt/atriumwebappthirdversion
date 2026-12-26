@@ -33,7 +33,7 @@
 
 .svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; display: block; }
 
-.accent { --lb-body: var(--pri); --lb-liq: var(--atr-sw-liquid); --lb-t1: var(--on-pri); --lb-t2: var(--ink); }
+.accent { --lb-body: var(--ink); --lb-liq: color-mix(in srgb, var(--ink) 86%, var(--card)); --lb-t1: var(--card); --lb-t2: var(--card); }
 .ink { --lb-body: var(--atr-lb-body); --lb-liq: var(--atr-lb-liq); --lb-t1: var(--atr-lb-t1); --lb-t2: var(--ink); }
 
 .bodyFill { fill: var(--lb-body); stroke: transparent; stroke-width: 0; transition: stroke 0.2s, stroke-width 0.2s; }

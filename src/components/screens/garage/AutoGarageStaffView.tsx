@@ -132,7 +132,7 @@ export const AutoGarageStaffView: React.FC = () => {
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-6 sm:gap-8">
       <StandardStaffScreen
         foundation={foundation}
         category="auto_garage"

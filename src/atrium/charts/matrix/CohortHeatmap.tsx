@@ -3,6 +3,7 @@ import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { useIsRtl } from '../hooks';
 import { getDefaultChartStrings } from '../math';
+import { buildPreviewCohorts, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { CohortHeatmapProps } from '../types';
 
 export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
@@ -26,20 +27,36 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
   }) => {
     const isRtl = useIsRtl(locale);
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [active, setActive] = useState<{ r: number; c: number } | null>(null);
 
+    const effectiveCohorts = useMemo(() => {
+      const hasData = (cohorts || []).some((row) =>
+        (row.values || []).some((v) => typeof v === 'number' && Number.isFinite(v) && v > 0)
+      );
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return cohorts || [];
+      }
+      return buildPreviewCohorts({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        locale,
+      });
+    }, [cohorts, previewEnabled, state, testId, title, filter?.value, locale]);
+
     const maxCols = useMemo(
-      () =>
-        (cohorts || []).reduce((m, row) => Math.max(m, row.values?.length || 0), 0),
-      [cohorts]
+      () => effectiveCohorts.reduce((m, row) => Math.max(m, row.values?.length || 0), 0),
+      [effectiveCohorts]
     );
 
-    const isEmpty = state === 'ready' && (!cohorts?.length || maxCols === 0);
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      effectiveCohorts.length > 0 && maxCols > 0
+    );
 
     const { colIndices, cellMatrix, latestAvg } = useMemo(() => {
       const cols = Array.from({ length: maxCols }, (_, c) => c);
-      if (!cohorts?.length || maxCols === 0) {
+      if (effectiveCohorts.length === 0 || maxCols === 0) {
         return {
           colIndices: cols,
           cellMatrix: [] as Array<Array<{ pct: number; rounded: number; bg: string; color: string; delay: string } | null>>,
@@ -48,7 +65,7 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
       }
       let sum = 0;
       let count = 0;
-      const matrix = cohorts.map((row, r) => {
+      const matrix = effectiveCohorts.map((row, r) => {
         const vals = row.values || [];
         return cols.map((c) => {
           const raw = vals[c];
@@ -73,10 +90,10 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
         cellMatrix: matrix,
         latestAvg: count > 0 ? Math.round(sum / count) : 0,
       };
-    }, [cohorts, maxCols]);
+    }, [effectiveCohorts, maxCols]);
 
     const activeVal =
-      active !== null ? cohorts[active.r]?.values?.[active.c] ?? null : null;
+      active !== null ? effectiveCohorts[active.r]?.values?.[active.c] ?? null : null;
 
     const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
       const cell = (e.target as HTMLElement).closest<HTMLElement>('[data-ch]');
@@ -89,7 +106,7 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
     };
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (!cohorts.length || maxCols === 0) return;
+      if (!effectiveCohorts.length || maxCols === 0) return;
       const cur = active ?? { r: 0, c: 0 };
       const forward = isRtl ? -1 : 1;
       if (e.key === 'ArrowRight') {
@@ -100,7 +117,7 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
         setActive({ r: cur.r, c: Math.max(0, Math.min(maxCols - 1, cur.c - forward)) });
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setActive({ r: Math.min(cohorts.length - 1, cur.r + 1), c: cur.c });
+        setActive({ r: Math.min(effectiveCohorts.length - 1, cur.r + 1), c: cur.c });
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
         setActive({ r: Math.max(0, cur.r - 1), c: cur.c });
@@ -139,7 +156,7 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
             </span>
             <span className="ax-tk">
               {active
-                ? `${cohorts[active.r]?.label} · ${columnPrefix}${active.c}`
+                ? `${effectiveCohorts[active.r]?.label} · ${columnPrefix}${active.c}`
                 : strings.cohortAvgLabel}
             </span>
           </div>
@@ -194,7 +211,7 @@ export const CohortHeatmap: React.FC<CohortHeatmapProps> = React.memo(
           </div>
 
           {/* Cohort Rows */}
-          {cohorts.map((row, r) => (
+          {effectiveCohorts.map((row, r) => (
             <div
               key={row.label}
               className="grid gap-[var(--s1,4px)] items-center"

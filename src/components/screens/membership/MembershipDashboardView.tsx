@@ -34,6 +34,7 @@ import { SkeletonDashboardGym, SkeletonDashboardLowerPod } from '../../ui/skelet
 import {
   DashboardBentoFrame,
   DashboardHeader,
+  DashboardMetricsCard,
   DashboardPod,
   DashboardPodGrid,
   POD_SPAN,
@@ -444,49 +445,41 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
           'الاحتفاظ والتجميد والملاعب'
         )}
       >
-        <div
+        <DashboardMetricsCard
           data-testid="membership-retention-pod"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[var(--s4,16px)]"
-        >
-          {[
+          items={[
             {
+              id: 'active-rate',
               label: localizeText(language, 'Taux actifs', 'Active Rate', 'نسبة النشطين'),
               value: `${retentionSummary.activeRatePct}%`,
             },
             {
+              id: 'auto-renew',
               label: localizeText(language, 'Auto-renouvel.', 'Auto-Renew', 'تجديد تلقائي'),
               value: `${retentionSummary.autoRenewRatePct}%`,
             },
             {
+              id: 'frozen',
               label: localizeText(language, 'Gels en cours', 'Frozen Passes', 'المجمدة حالياً'),
               value: String(retentionSummary.frozenCount),
             },
             {
+              id: 'family',
               label: localizeText(language, 'Packs Famille', 'Family Packs', 'باقات العائلة'),
               value: String(retentionSummary.familyLinkedCount),
             },
             {
+              id: 'commissions',
               label: localizeText(language, 'Commissions dues', `Pending Coach ${businessCurrency}`, 'عمولات معلقة'),
               value: `${centimesToDzd(retentionSummary.pendingCommissionCentimes).toLocaleString()} ${businessCurrency}`,
             },
             {
+              id: 'courts',
               label: localizeText(language, 'Créneaux terrains', 'Court Bookings', 'حجوزات الملاعب'),
               value: String(retentionSummary.activeCourtBookingsCount),
             },
-          ].map((metric) => (
-            <div
-              key={metric.label}
-              data-sq="card"
-              data-sq-border="solid"
-              className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s1,4px)]"
-            >
-              <span className="t-cap text-[var(--muted)] truncate">{metric.label}</span>
-              <span className="t-card font-semibold text-[var(--ink)] tabular-nums">
-                {metric.value}
-              </span>
-            </div>
-          ))}
-        </div>
+          ]}
+        />
       </DashboardPod>
     </DashboardBentoFrame>
   );

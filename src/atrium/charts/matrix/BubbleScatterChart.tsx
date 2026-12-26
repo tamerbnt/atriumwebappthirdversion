@@ -7,6 +7,7 @@ import {
   getDefaultChartStrings,
   niceScale,
 } from '../math';
+import { buildPreviewBubbles, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { BubbleScatterChartProps } from '../types';
 
 const BUBBLE_COLORS = [
@@ -45,12 +46,28 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
     sizeUnit,
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [activeId, setActiveId] = useState<string | null>(null);
     const [hiddenGroups, setHiddenGroups] = useState<Record<string, boolean>>({});
 
+    const previewData = useMemo(() => {
+      const hasData = (points || []).some(
+        (p) => Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.size)
+      );
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') return null;
+      return buildPreviewBubbles({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        groups: groups || [],
+        locale,
+      });
+    }, [points, groups, previewEnabled, state, testId, title, filter?.value, locale]);
+
+    const effectiveGroups = previewData ? previewData.groups : groups || [];
+    const effectivePoints = previewData ? previewData.points : points || [];
+
     const groupMeta = useMemo(() => {
       const map = new Map<string, { id: string; label: string; color: string }>();
-      (groups || []).forEach((g, idx) => {
+      effectiveGroups.forEach((g, idx) => {
         map.set(g.id, {
           id: g.id,
           label: g.label,
@@ -58,22 +75,25 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
         });
       });
       return map;
-    }, [groups]);
+    }, [effectiveGroups]);
 
     const visiblePoints = useMemo(
       () =>
-        (points || []).filter(
+        effectivePoints.filter(
           (p) =>
             !hiddenGroups[p.groupId] &&
             Number.isFinite(p.x) &&
             Number.isFinite(p.y) &&
             Number.isFinite(p.size)
         ),
-      [points, hiddenGroups]
+      [effectivePoints, hiddenGroups]
     );
 
-    const isEmpty = state === 'ready' && visiblePoints.length === 0 && (points?.length || 0) === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      visiblePoints.length > 0 || effectivePoints.length > 0
+    );
 
     const geom = useMemo(() => {
       const W = 520;
@@ -185,7 +205,7 @@ export const BubbleScatterChart: React.FC<BubbleScatterChartProps> = React.memo(
         footer={
           <div className="flex flex-wrap items-center justify-between gap-[var(--s2,8px)]">
             <div className="flex flex-wrap items-center gap-[var(--chart-leg-row-gap,16px)]">
-              {(groups || []).map((g, idx) => {
+              {effectiveGroups.map((g, idx) => {
                 const color = g.color || BUBBLE_COLORS[idx % BUBBLE_COLORS.length];
                 const isOff = !!hiddenGroups[g.id];
                 return (

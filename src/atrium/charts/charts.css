@@ -147,6 +147,13 @@
   color-scheme: dark;
 }
 
+.ax-card[data-surface='dark']:not(.atr-dash-calm *) {
+  --seg-track: color-mix(in srgb, var(--hero-t) 14%, transparent);
+  --seg-thumb: color-mix(in srgb, var(--hero-t) 20%, var(--hero-base, var(--hero)));
+  --seg-fg: color-mix(in srgb, var(--hero-t) 68%, transparent);
+  --seg-active-fg: var(--hero-t);
+}
+
 .ax-card[data-surface='light'] {
   --ax-bg: var(--panel);
   --ax-slab: var(--card);

@@ -1482,7 +1482,7 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
                         type="button"
                         disabled={sendingTestEmail}
                         onClick={() => void handleSendTestEmailToMe()}
-                        className="min-h-[44px] px-4 rounded-xl bg-[var(--ok-fg)] text-white t-btn font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                        className="min-h-[44px] px-4 rounded-xl bg-[var(--ok-fg)] text-[var(--on-ok)] t-btn font-semibold inline-flex items-center gap-1.5 cursor-pointer shrink-0"
                       >
                         <Send size={15} aria-hidden="true" />
                         <span>{L('Send a test email to me', 'M’envoyer un e-mail test', 'أرسل بريداً تجريبياً لي')}</span>

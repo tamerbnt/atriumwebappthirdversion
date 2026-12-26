@@ -1,95 +1,279 @@
-import React, { useEffect, useRef } from 'react';
-import { ArrowDown, ArrowUp, RotateCcw, X } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { GripVertical, RotateCcw } from 'lucide-react';
+import { Reorder, useDragControls, useReducedMotion } from 'motion/react';
 import { Toggle } from '@/atrium/core';
+import { Modal } from '../../ui/Modal';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { useTranslation } from '../../../utils/useTranslation';
-import { useDashboardLayout } from './DashboardLayoutContext';
+import { DashboardPodEntry, useDashboardLayout } from './DashboardLayoutContext';
+
+interface SortablePodRowProps {
+  pod: DashboardPodEntry;
+  isFirst: boolean;
+  isLast: boolean;
+  isDraggingAny: boolean;
+  isDraggingSelf: boolean;
+  reduceMotion: boolean;
+  onDragStart: (id: string) => void;
+  onDragEnd: () => void;
+  onKeyboardMove: (id: string, direction: 'up' | 'down') => void;
+  onToggleVisibility: (id: string) => void;
+  L: (en: string, fr: string, ar: string) => string;
+}
+
+const SortablePodRow: React.FC<SortablePodRowProps> = ({
+  pod,
+  isFirst,
+  isLast,
+  isDraggingAny,
+  isDraggingSelf,
+  reduceMotion,
+  onDragStart,
+  onDragEnd,
+  onKeyboardMove,
+  onToggleVisibility,
+  L,
+}) => {
+  const dragControls = useDragControls();
+  const isVisible = !pod.hidden;
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowUp' && !isFirst) {
+      e.preventDefault();
+      onKeyboardMove(pod.id, 'up');
+    } else if (e.key === 'ArrowDown' && !isLast) {
+      e.preventDefault();
+      onKeyboardMove(pod.id, 'down');
+    }
+  };
+
+  return (
+    <Reorder.Item
+      value={pod.id}
+      id={pod.id}
+      dragListener={false}
+      dragControls={dragControls}
+      layout={reduceMotion ? undefined : 'position'}
+      transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 520, damping: 40 }}
+      whileDrag={{
+        scale: reduceMotion ? 1 : 1.015,
+        zIndex: 30,
+        boxShadow: '0 14px 36px rgba(15, 15, 20, 0.16)',
+      }}
+      onDragStart={() => onDragStart(pod.id)}
+      onDragEnd={onDragEnd}
+      data-sq="card"
+      data-sq-border="solid"
+      className={`relative sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s3,12px)] py-[var(--s3,12px)] flex items-center justify-between gap-[var(--s3,12px)] select-none ${
+        isDraggingSelf
+          ? 'z-30 opacity-100 ring-1 ring-[var(--ink)]/20'
+          : isVisible
+          ? 'opacity-100'
+          : 'opacity-60'
+      } ${isDraggingAny && !isDraggingSelf ? 'pointer-events-none' : ''}`}
+    >
+      <div className="flex items-center gap-[var(--s2,8px)] min-w-0 flex-1">
+        <button
+          type="button"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            dragControls.start(e);
+          }}
+          onKeyDown={handleKeyDown}
+          aria-label={L(
+            `Reorder ${pod.title}. Use up or down arrow keys to move.`,
+            `Réorganiser ${pod.title}. Utilisez les flèches haut ou bas.`,
+            `إعادة ترتيب ${pod.title}. استخدم أسهم الأعلى أو الأسفل.`
+          )}
+          title={L('Drag to reorder', 'Glisser pour réorganiser', 'اسحب لإعادة الترتيب')}
+          className="w-8 h-8 rounded-[10px] inline-flex items-center justify-center shrink-0 text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-grab active:cursor-grabbing touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/30"
+        >
+          <GripVertical size={16} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+
+        <div className="min-w-0 flex-1 text-start">
+          <span className="t-body font-medium text-[var(--ink)] block truncate">
+            {pod.title}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex items-center gap-[var(--s2,8px)] shrink-0">
+        <Toggle
+          checked={isVisible}
+          onCheckedChange={() => onToggleVisibility(pod.id)}
+          aria-label={L(
+            `${isVisible ? 'Hide' : 'Show'} ${pod.title}`,
+            `${isVisible ? 'Masquer' : 'Afficher'} ${pod.title}`,
+            `${isVisible ? 'إخفاء' : 'إظهار'} ${pod.title}`
+          )}
+        />
+      </div>
+    </Reorder.Item>
+  );
+};
 
 export const DashboardCustomizeDrawer: React.FC = () => {
   const { language, isRtl } = useTranslation();
   const layout = useDashboardLayout();
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const reduceMotion = useReducedMotion() ?? false;
 
   const isOpen = layout?.isCustomizeOpen ?? false;
-  const onClose = layout?.closeCustomize;
+  const pods = layout?.pods ?? [];
+  const podIds = useMemo(() => pods.map((p) => p.id), [pods]);
+  const podById = useMemo(() => {
+    const map = new Map<string, DashboardPodEntry>();
+    for (const p of pods) map.set(p.id, p);
+    return map;
+  }, [pods]);
 
+  const [draftOrder, setDraftOrder] = useState<string[]>(podIds);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const preDragOrderRef = useRef<string[]>(podIds);
+  const draftOrderRef = useRef<string[]>(podIds);
+  const cancelledDragRef = useRef<boolean>(false);
+
+  draftOrderRef.current = draftOrder;
+
+  // Keep draftOrder synced with external updates when no drag is in progress
   useEffect(() => {
-    if (!isOpen || !onClose) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    if (draggingId !== null) return;
+    setDraftOrder((prev) => {
+      if (prev.length === podIds.length && prev.every((id, i) => id === podIds[i])) {
+        return prev;
+      }
+      return podIds;
+    });
+  }, [podIds, draggingId]);
+
+  // Cancel an active drag on Escape (Modal suppresses Escape closing while draggingId !== null)
+  useEffect(() => {
+    if (!isOpen || draggingId === null) return;
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         e.stopPropagation();
-        onClose();
+        cancelledDragRef.current = true;
+        setDraftOrder(preDragOrderRef.current);
+        setDraggingId(null);
       }
     };
-    window.addEventListener('keydown', onKeyDown);
-    const focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 40);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
-      window.clearTimeout(focusTimer);
-    };
-  }, [isOpen, onClose]);
 
-  if (!layout || !isOpen) return null;
+    window.addEventListener('keydown', onKeyDown, true);
+    return () => window.removeEventListener('keydown', onKeyDown, true);
+  }, [isOpen, draggingId]);
+
+  const handleDragStart = useCallback((id: string) => {
+    cancelledDragRef.current = false;
+    preDragOrderRef.current = draftOrderRef.current;
+    setDraggingId(id);
+  }, []);
+
+  const handleReorder = useCallback((nextIds: string[]) => {
+    if (cancelledDragRef.current) return;
+    setDraftOrder(nextIds);
+  }, []);
+
+  const handleDragEnd = useCallback(() => {
+    const wasCancelled = cancelledDragRef.current;
+    cancelledDragRef.current = false;
+    setDraggingId(null);
+    if (wasCancelled) {
+      setDraftOrder(preDragOrderRef.current);
+      return;
+    }
+    const finalOrder = draftOrderRef.current;
+    const changed =
+      finalOrder.length === preDragOrderRef.current.length &&
+      finalOrder.some((id, idx) => id !== preDragOrderRef.current[idx]);
+    if (changed && layout) {
+      layout.setPodOrder(finalOrder);
+    }
+  }, [layout]);
+
+  const handleKeyboardMove = useCallback(
+    (id: string, direction: 'up' | 'down') => {
+      if (!layout) return;
+      layout.movePod(id, direction);
+    },
+    [layout]
+  );
+
+  if (!layout) return null;
 
   const isAr = language === 'ar';
   const isFr = language === 'fr';
   const L = (en: string, fr: string, ar: string) => (isAr ? ar : isFr ? fr : en);
 
-  const { pods, togglePodVisibility, movePod, resetAll, closeCustomize } = layout;
+  const {
+    togglePodVisibility,
+    resetAll,
+    closeCustomize,
+    previewMockData,
+    togglePreviewMockData,
+  } = layout;
+
+  const orderedPods = draftOrder
+    .map((id) => podById.get(id))
+    .filter((p): p is DashboardPodEntry => Boolean(p));
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end"
-      role="dialog"
-      aria-modal="true"
-      aria-label={L('Customize analytics', "Personnaliser l'analytique", 'تخصيص التحليلات')}
-      dir={isRtl ? 'rtl' : 'ltr'}
+    <Modal
+      isOpen={isOpen}
+      onClose={closeCustomize}
+      title={L('Customize analytics', "Personnaliser l'analytique", 'تخصيص التحليلات')}
+      maxWidth="md"
+      closeOnEscape={draggingId === null}
     >
-      {/* Calm frosted backdrop */}
-      <button
-        type="button"
-        aria-label={L('Close customization', 'Fermer la personnalisation', 'إغلاق التخصيص')}
-        onClick={closeCustomize}
-        className="fixed inset-0 bg-black/25 dark:bg-black/55 backdrop-blur-[2px] transition-opacity cursor-default"
-      />
+      <div
+        className="atr-sw-neutral flex flex-col gap-[var(--s4,16px)]"
+        dir={isRtl ? 'rtl' : 'ltr'}
+      >
+        <p className="t-label text-[var(--muted)] text-start">
+          {L(
+            'Drag sections to reorder or toggle visibility. Card timeframe filters are remembered automatically.',
+            'Glissez les sections pour les réorganiser ou masquez-les. Les périodes choisies sont mémorisées automatiquement.',
+            'اسحب الأقسام لإعادة ترتيبها أو تحكم في إظهارها. يتم حفظ الفترات الزمنية المختارة تلقائياً.'
+          )}
+        </p>
 
-      {/* Slide-over panel */}
-      <aside className="relative z-10 w-full max-w-[440px] h-full bg-[var(--panel)] border-s border-[var(--line)] shadow-[0_24px_64px_rgba(15,15,20,0.18)] flex flex-col animate-in slide-in-from-end duration-200">
-        {/* Header */}
-        <header className="flex items-start justify-between gap-[var(--s4,16px)] px-[var(--s6,24px)] pt-[var(--s6,24px)] pb-[var(--s4,16px)] shrink-0">
+        {/* Preview sample data toggle */}
+        <div
+          data-sq="card"
+          data-sq-border="solid"
+          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex items-center justify-between gap-[var(--s3,12px)]"
+        >
           <div className="min-w-0 text-start">
-            <h2 className="t-dialog text-[var(--ink)]">
-              {L('Customize analytics', "Personnaliser l'analytique", 'تخصيص التحليلات')}
-            </h2>
-            <p className="mt-[var(--s1,4px)] t-label text-[var(--muted)]">
+            <div className="t-body font-medium text-[var(--ink)]">
+              {L('Preview sample data', "Données d'exemple", 'بيانات تجريبية للمعاينة')}
+            </div>
+            <div className="mt-0.5 t-label text-[var(--muted)]">
               {L(
-                'Show, hide, and reorder sections. Card timeframe filters are remembered automatically.',
-                'Affichez, masquez et réorganisez les sections. Les périodes choisies sont mémorisées automatiquement.',
-                'أظهر أو أخفِ أو أعد ترتيب الأقسام. يتم حفظ الفترات الزمنية المختارة تلقائياً.'
+                'Fill cards and graphs with sample figures to preview the layout.',
+                'Remplir les cartes et graphiques avec des exemples pour visualiser la mise en page.',
+                'ملء البطاقات والرسوم البيانية ببيانات تجريبية لمعاينة التصميم.'
               )}
-            </p>
+            </div>
           </div>
-          <button
-            ref={closeBtnRef}
-            type="button"
-            onClick={closeCustomize}
-            aria-label={L('Close', 'Fermer', 'إغلاق')}
-            className="w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0 text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
-          >
-            <X size={18} strokeWidth={1.8} aria-hidden="true" />
-          </button>
-        </header>
+          <Toggle
+            checked={previewMockData}
+            onCheckedChange={togglePreviewMockData}
+            aria-label={L(
+              'Toggle sample preview data',
+              "Activer les données d'exemple",
+              'تفعيل البيانات التجريبية'
+            )}
+          />
+        </div>
 
-        {/* Pod list */}
-        <div className="flex-1 overflow-y-auto px-[var(--s6,24px)] py-[var(--s2,8px)] flex flex-col gap-[var(--s3,12px)]">
+        {/* Sortable sections list */}
+        <div className="flex flex-col gap-[var(--s2,8px)]">
           <div className="t-cap text-[var(--muted)] text-start">
             {L('Sections', 'Sections', 'الأقسام')}
           </div>
 
-          {pods.length === 0 ? (
+          {orderedPods.length === 0 ? (
             <div
               data-sq="card"
               data-sq-border="solid"
@@ -102,77 +286,37 @@ export const DashboardCustomizeDrawer: React.FC = () => {
               )}
             </div>
           ) : (
-            <ul className="flex flex-col gap-[var(--s2,8px)]">
-              {pods.map((pod, idx) => {
-                const isFirst = idx === 0;
-                const isLast = idx === pods.length - 1;
-                const isVisible = !pod.hidden;
-                return (
-                  <li
+            <div className="max-h-[44dvh] overflow-y-auto -mx-2 px-2 py-1">
+              <Reorder.Group
+                axis="y"
+                values={draftOrder}
+                onReorder={handleReorder}
+                layoutScroll
+                className="flex flex-col gap-[var(--s2,8px)] list-none p-0 m-0"
+              >
+                {orderedPods.map((pod, idx) => (
+                  <SortablePodRow
                     key={pod.id}
-                    data-sq="card"
-                    data-sq-border="solid"
-                    className={`sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex items-center justify-between gap-[var(--s3,12px)] transition-opacity ${
-                      isVisible ? 'opacity-100' : 'opacity-65'
-                    }`}
-                  >
-                    <div className="min-w-0 flex-1 text-start">
-                      <span className="t-body font-medium text-[var(--ink)] block truncate">
-                        {pod.title}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-[var(--s2,8px)] shrink-0">
-                      <div className="flex items-center gap-[var(--s1,4px)]">
-                        <button
-                          type="button"
-                          disabled={isFirst}
-                          onClick={() => movePod(pod.id, 'up')}
-                          aria-label={L(
-                            `Move ${pod.title} up`,
-                            `Monter ${pod.title}`,
-                            `تحريك ${pod.title} للأعلى`
-                          )}
-                          title={L('Move up', 'Monter', 'تحريك للأعلى')}
-                          className="w-8 h-8 rounded-[10px] inline-flex items-center justify-center text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                        >
-                          <ArrowUp size={15} strokeWidth={1.8} aria-hidden="true" />
-                        </button>
-                        <button
-                          type="button"
-                          disabled={isLast}
-                          onClick={() => movePod(pod.id, 'down')}
-                          aria-label={L(
-                            `Move ${pod.title} down`,
-                            `Descendre ${pod.title}`,
-                            `تحريك ${pod.title} للأسفل`
-                          )}
-                          title={L('Move down', 'Descendre', 'تحريك للأسفل')}
-                          className="w-8 h-8 rounded-[10px] inline-flex items-center justify-center text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed"
-                        >
-                          <ArrowDown size={15} strokeWidth={1.8} aria-hidden="true" />
-                        </button>
-                      </div>
-
-                      <Toggle
-                        checked={isVisible}
-                        onCheckedChange={() => togglePodVisibility(pod.id)}
-                        aria-label={L(
-                          `${isVisible ? 'Hide' : 'Show'} ${pod.title}`,
-                          `${isVisible ? 'Masquer' : 'Afficher'} ${pod.title}`,
-                          `${isVisible ? 'إخفاء' : 'إظهار'} ${pod.title}`
-                        )}
-                      />
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                    pod={pod}
+                    isFirst={idx === 0}
+                    isLast={idx === orderedPods.length - 1}
+                    isDraggingAny={draggingId !== null}
+                    isDraggingSelf={draggingId === pod.id}
+                    reduceMotion={reduceMotion}
+                    onDragStart={handleDragStart}
+                    onDragEnd={handleDragEnd}
+                    onKeyboardMove={handleKeyboardMove}
+                    onToggleVisibility={togglePodVisibility}
+                    L={L}
+                  />
+                ))}
+              </Reorder.Group>
+            </div>
           )}
         </div>
 
-        {/* Footer */}
-        <footer className="px-[var(--s6,24px)] py-[var(--s4,16px)] flex items-center justify-between gap-[var(--s3,12px)] shrink-0">
+        {/* Footer actions */}
+        <div className="pt-[var(--s2,8px)] flex items-center justify-between gap-[var(--s3,12px)]">
           <AtriumButton
             variant="secondary"
             size="sm"
@@ -188,8 +332,8 @@ export const DashboardCustomizeDrawer: React.FC = () => {
           >
             {L('Done', 'Terminé', 'تم')}
           </AtriumButton>
-        </footer>
-      </aside>
-    </div>
+        </div>
+      </div>
+    </Modal>
   );
 };

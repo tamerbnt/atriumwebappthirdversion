@@ -52,8 +52,10 @@ export const AtriumButton = forwardRef<HTMLButtonElement, AtriumButtonProps>(fun
       tone = 'accent';
       break;
     case 'secondary':
-    case 'ghost':
       tone = 'soft';
+      break;
+    case 'ghost':
+      tone = 'ghost';
       break;
     case 'outline':
       tone = 'outline';
@@ -63,7 +65,7 @@ export const AtriumButton = forwardRef<HTMLButtonElement, AtriumButtonProps>(fun
       break;
     case 'danger':
       tone = 'outline';
-      dangerClass = '!border-[var(--atr-danger)] !text-[var(--atr-danger)] [--sq-stroke:var(--atr-danger)]';
+      dangerClass = 'atr-danger';
       break;
   }
 
@@ -129,6 +131,7 @@ export const AtriumButton = forwardRef<HTMLButtonElement, AtriumButtonProps>(fun
       successLabel={successLabel}
       leading={leading}
       trailing={trailing}
+      data-atr-danger={variant === 'danger' ? 'true' : undefined}
       className={[dangerClass, className].filter(Boolean).join(' ')}
       {...props}
     >

@@ -84,57 +84,73 @@
   cursor: not-allowed;
 }
 
-/* tones — single calm source of truth for screens, modals, drawers, popovers & portals */
+/* tones — single unified Calm Workspace source of truth across light & dark modes */
 .accent {
-  --b: var(--card);
-  --ob: var(--ink);
-  --q: var(--hover);
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent);
+  --b: var(--ink);
+  --ob: var(--card);
+  --q: color-mix(in srgb, var(--ink) 86%, var(--card));
+  border-color: transparent;
+  --sq-stroke: transparent;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent);
   font-weight: 600;
 }
-.outline:not([class*='atr-danger']),
 .soft {
+  --b: color-mix(in srgb, var(--ink) 6.5%, transparent);
+  --ob: var(--ink);
+  --q: color-mix(in srgb, var(--ink) 12%, transparent);
+  border-color: transparent;
+  --sq-stroke: transparent;
+  font-weight: 500;
+}
+.outline:not([data-atr-danger='true']):not([class*='atr-danger']) {
   --b: var(--card);
   --ob: var(--ink);
   --q: var(--hover);
-  border-color: color-mix(in srgb, var(--ink) 12%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 16%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ink) 16%, transparent);
+  font-weight: 500;
 }
+.outline[data-atr-danger='true'],
 .outline[class*='atr-danger'] {
   --b: transparent;
   --ob: var(--atr-danger);
   --q: var(--danger-bg);
-  border-color: var(--atr-danger);
-  --sq-stroke: var(--atr-danger);
+  border-color: color-mix(in srgb, var(--atr-danger) 48%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--atr-danger) 48%, transparent);
+  font-weight: 500;
 }
 :global([data-atrium-theme='dark']) .accent,
 :global([data-theme='dark']) .accent,
 :global(.dark) .accent {
-  --b: #FFFFFF;
-  --ob: #0F0F0F;
-  --q: rgba(255, 255, 255, 0.86);
+  --b: var(--ink);
+  --ob: var(--card);
+  --q: color-mix(in srgb, var(--ink) 86%, var(--card));
   border-color: transparent;
   --sq-stroke: transparent;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
-:global([data-atrium-theme='dark']) .outline:not([class*='atr-danger']),
 :global([data-atrium-theme='dark']) .soft,
-:global([data-theme='dark']) .outline:not([class*='atr-danger']),
 :global([data-theme='dark']) .soft,
-:global(.dark) .outline:not([class*='atr-danger']),
 :global(.dark) .soft {
-  --b: color-mix(in srgb, var(--ink) 7%, var(--card));
+  --b: color-mix(in srgb, var(--ink) 10%, transparent);
+  --ob: var(--ink);
+  --q: color-mix(in srgb, var(--ink) 18%, transparent);
+  border-color: transparent;
+  --sq-stroke: transparent;
+}
+:global([data-atrium-theme='dark']) .outline:not([data-atr-danger='true']):not([class*='atr-danger']),
+:global([data-theme='dark']) .outline:not([data-atr-danger='true']):not([class*='atr-danger']),
+:global(.dark) .outline:not([data-atr-danger='true']):not([class*='atr-danger']) {
+  --b: color-mix(in srgb, var(--ink) 6%, var(--card));
   --ob: var(--ink);
   --q: color-mix(in srgb, var(--ink) 14%, var(--card));
-  border-color: color-mix(in srgb, var(--ink) 18%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ink) 18%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+  --sq-stroke: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 .root.ghost {
   --b: transparent;
-  --ob: var(--muted);
-  --q: var(--hover);
+  --ob: color-mix(in srgb, var(--ink) 72%, transparent);
+  --q: color-mix(in srgb, var(--ink) 6%, transparent);
   border-color: transparent;
   --sq-stroke: transparent;
   transition: color 160ms ease, background-color 160ms ease;
@@ -147,11 +163,11 @@
   --b: var(--ok-bg);
   --ob: var(--ok-fg);
   --q: var(--atr-okq);
-  border-color: color-mix(in srgb, var(--ok-fg) 18%, transparent);
-  --sq-stroke: color-mix(in srgb, var(--ok-fg) 18%, transparent);
+  border-color: transparent;
+  --sq-stroke: transparent;
 }
 
-.root:is(:not([data-sq]), [data-sq='none']):is(.success) {
+.root:is(:not([data-sq]), [data-sq='none']):is(.outline) {
   border-width: 1px;
   --sq-b-inset: 0px;
 }
@@ -231,7 +247,7 @@
   justify-content: center;
   gap: 6px;
   white-space: nowrap;
-  color: var(--on-pri, #ffffff);
+  color: var(--on-ok, #ffffff);
   font: inherit;
   letter-spacing: inherit;
   opacity: 0;
@@ -247,7 +263,7 @@
 
 .root[data-atr-morph-phase='done'] .morphCheckSlot,
 .root[data-atr-morph-phase='confirmed'] .morphDoneTx {
-  color: var(--on-pri, #ffffff);
+  color: var(--on-ok, #ffffff);
 }
 
 .morphSvg {

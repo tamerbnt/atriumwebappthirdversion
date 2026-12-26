@@ -1490,7 +1490,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
     <ScreenHeaderKpisSlotContext.Provider value={kpisSlotEl}>
       <ScreenHeaderPrimaryActionSlotContext.Provider value={primaryActionSlotEl}>
       <div
-        className={`flex flex-col gap-5 pb-16 ${
+        className={`flex flex-col gap-6 sm:gap-8 pb-16 ${
  isCaisseLocked ? 'boutique-caisse-locked md:pb-0' : 'md:pb-3'
  }`}
         dir={isRtl ? 'rtl' : 'ltr'}
@@ -1524,7 +1524,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
           </div>
         </div>
       ) : (
-        <div className="flex flex-col gap-6 shrink-0">
+        <div className="flex flex-col gap-6 sm:gap-8 shrink-0">
           <ScreenHeaderBar
             icon={headerIcon || <ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
             title={headerTitle || strings.boutiqueTitle}

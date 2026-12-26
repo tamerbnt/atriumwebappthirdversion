@@ -398,7 +398,7 @@ export const HomeShell: React.FC<HomeShellProps> = ({
           </div>
         </header>
 
-        <div className="flex flex-col gap-[var(--pod-gap,24px)] min-w-0">
+        <div className="flex flex-col gap-6 sm:gap-8 min-w-0">
           {(() => {
             type HeroRowElement = React.ReactElement<{
               heroChildren?: React.ReactNode;

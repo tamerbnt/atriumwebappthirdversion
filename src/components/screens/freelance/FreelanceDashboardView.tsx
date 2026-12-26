@@ -281,7 +281,7 @@ export const FreelanceDashboardView: React.FC = () => {
           data-testid="freelance-ae-threshold-pod"
           data-sq="card"
           data-sq-border="solid"
-          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s4,16px)]"
+          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s6,24px)] sm:p-[var(--s7,32px)] flex flex-col gap-[var(--s6,24px)]"
         >
           <div className="flex flex-wrap items-center justify-between gap-[var(--s3,12px)]">
             <div className="flex flex-wrap items-center gap-[var(--s3,12px)]">
@@ -345,36 +345,36 @@ export const FreelanceDashboardView: React.FC = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-[var(--s6,24px)] gap-y-[var(--s4,16px)] pt-[var(--s2,8px)] t-cap">
-            <div>
-              <span className="text-[var(--muted)] block">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-[var(--s6,24px)] lg:gap-x-[var(--s7,32px)] gap-y-[var(--s6,24px)] pt-[var(--s5,20px)] border-t border-[var(--atr-divider,var(--line))]">
+            <div className="min-w-0 flex flex-col gap-[var(--s2,8px)]">
+              <span className="t-cap text-[var(--muted)]">
                 {t('free_depth_ae_remaining', language)}
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
+              <span className="t-kpi tabular-nums leading-[1.1] text-[var(--ink)]">
                 {data.autoEntrepreneur.remainingHeadroomDzd.toLocaleString()} DZD
               </span>
             </div>
-            <div>
-              <span className="text-[var(--muted)] block">
+            <div className="min-w-0 flex flex-col gap-[var(--s2,8px)] border-[var(--atr-divider,var(--line))] sm:border-s sm:ps-[var(--s6,24px)] lg:ps-[var(--s6,24px)] xl:ps-[var(--s7,32px)]">
+              <span className="t-cap text-[var(--muted)]">
                 {t('free_depth_ae_contrib_est', language)} ({data.autoEntrepreneur.activeConfig.contributionRatePct}%)
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
+              <span className="t-kpi tabular-nums leading-[1.1] text-[var(--ink)]">
                 {data.autoEntrepreneur.estimatedContributionDzd.toLocaleString()} DZD
               </span>
             </div>
-            <div>
-              <span className="text-[var(--muted)] block">
+            <div className="min-w-0 flex flex-col gap-[var(--s2,8px)] border-[var(--atr-divider,var(--line))] lg:border-s lg:ps-[var(--s6,24px)] xl:ps-[var(--s7,32px)]">
+              <span className="t-cap text-[var(--muted)]">
                 {t('free_depth_ae_tax_est', language)} ({data.autoEntrepreneur.activeConfig.taxRatePct}%)
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
+              <span className="t-kpi tabular-nums leading-[1.1] text-[var(--ink)]">
                 {data.autoEntrepreneur.estimatedTaxDzd.toLocaleString()} DZD
               </span>
             </div>
-            <div>
-              <span className="text-[var(--muted)] block">
+            <div className="min-w-0 flex flex-col gap-[var(--s2,8px)] border-[var(--atr-divider,var(--line))] sm:border-s sm:ps-[var(--s6,24px)] lg:ps-[var(--s6,24px)] xl:ps-[var(--s7,32px)]">
+              <span className="t-cap text-[var(--muted)]">
                 {t('free_depth_ae_total_due', language)}
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
+              <span className="t-kpi tabular-nums leading-[1.1] text-[var(--ink)]">
                 {data.autoEntrepreneur.estimatedTotalDueDzd.toLocaleString()} DZD
               </span>
             </div>

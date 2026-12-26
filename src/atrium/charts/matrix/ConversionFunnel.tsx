@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ChartCard } from '../primitives/ChartCard';
 import { RollingDigits } from '../primitives/RollingDigits';
 import { formatChartValue, getDefaultChartStrings } from '../math';
+import { buildPreviewFunnel, resolvePreviewEffectiveState, useChartPreview } from '../preview';
 import { ConversionFunnelProps } from '../types';
 
 const FUNNEL_COLORS = [
@@ -35,11 +36,24 @@ export const ConversionFunnel: React.FC<ConversionFunnelProps> = React.memo(
     stepLabel,
   }) => {
     const strings = getDefaultChartStrings(locale);
+    const previewEnabled = useChartPreview();
     const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
+    const effectiveStages = useMemo(() => {
+      const hasData = (stages || []).some((s) => Number.isFinite(s.value) && s.value > 0);
+      if (hasData || !previewEnabled || state === 'loading' || state === 'error') {
+        return stages || [];
+      }
+      return buildPreviewFunnel({
+        seedKey: `${testId || title}:${filter?.value || ''}`,
+        existing: stages || [],
+        locale,
+      });
+    }, [stages, previewEnabled, state, testId, title, filter?.value, locale]);
+
     const processed = useMemo(() => {
-      if (!stages || stages.length === 0) return { rows: [], overallRate: 0, maxVal: 0 };
-      const clean = stages.map((s) => ({
+      if (effectiveStages.length === 0) return { rows: [], overallRate: 0, maxVal: 0 };
+      const clean = effectiveStages.map((s) => ({
         ...s,
         value: Math.max(0, Number.isFinite(s.value) ? s.value : 0),
       }));
@@ -76,10 +90,13 @@ export const ConversionFunnel: React.FC<ConversionFunnelProps> = React.memo(
         null
       );
       return { rows, overallRate, maxVal, maxDropRow };
-    }, [stages]);
+    }, [effectiveStages]);
 
-    const isEmpty = state === 'ready' && processed.rows.length === 0;
-    const effectiveState = isEmpty ? 'empty' : state;
+    const effectiveState = resolvePreviewEffectiveState(
+      state,
+      previewEnabled,
+      processed.rows.length > 0
+    );
 
     const activeRow =
       activeIdx !== null && processed.rows[activeIdx] ? processed.rows[activeIdx] : null;

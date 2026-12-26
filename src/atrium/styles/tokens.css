@@ -5490,6 +5490,36 @@ html[data-pal='peach'].dark {
   color-scheme: dark;
 }
 
+/* 11b) Semantic Contrast & Shared Neutral Control Chrome Tokens (all palettes) */
+:root,
+:where([data-theme='light'], [data-atrium-theme='light'], [data-mode='light']) {
+  --on-ok: #FFFFFF;
+  --seg-track: color-mix(in srgb, var(--ink) 6.5%, transparent);
+  --seg-thumb: var(--card);
+  --seg-thumb-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+  --seg-fg: color-mix(in srgb, var(--ink) 68%, transparent);
+  --seg-active-fg: var(--ink);
+  --ctl-track: color-mix(in srgb, var(--ink) 6.5%, transparent);
+  --ctl-track-h: color-mix(in srgb, var(--ink) 10.5%, transparent);
+  --ctl-track-on: color-mix(in srgb, var(--ink) 13.5%, transparent);
+  --ctl-track-fg: color-mix(in srgb, var(--ink) 68%, transparent);
+  --ctl-track-stroke: color-mix(in srgb, var(--ink) 4.5%, transparent);
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], [data-mode='dark'], .dark) {
+  --on-ok: var(--card);
+  --seg-track: color-mix(in srgb, var(--ink) 14%, transparent);
+  --seg-thumb: color-mix(in srgb, var(--ink) 18%, var(--card));
+  --seg-thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.36), 0 0.5px 1px rgba(0, 0, 0, 0.26);
+  --seg-fg: color-mix(in srgb, var(--ink) 68%, transparent);
+  --seg-active-fg: var(--ink);
+  --ctl-track: color-mix(in srgb, var(--ink) 14%, transparent);
+  --ctl-track-h: color-mix(in srgb, var(--ink) 20%, transparent);
+  --ctl-track-on: color-mix(in srgb, var(--ink) 24%, transparent);
+  --ctl-track-fg: color-mix(in srgb, var(--ink) 74%, transparent);
+  --ctl-track-stroke: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
 /* 12) Compact Mode Token Overrides (strictly 6 overrides; everything else unchanged) */
 [data-density='compact'] {
   --pod-pad: var(--s2);
