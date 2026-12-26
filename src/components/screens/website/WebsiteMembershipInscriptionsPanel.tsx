@@ -14,6 +14,7 @@ import { pickLocalizedText, runUndoBatch } from '../../../services/undoEngine';
 import { RegistrationLead } from '../../../types/index';
 import { Avatar } from '../../ui/Avatar';
 import { Modal } from '../../ui/Modal';
+import { Button } from '@/atrium/core';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
@@ -400,18 +401,18 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
         const isDec = lead.status === 'Declined';
         return (
           <span
-            className={`inline-flex items-center gap-2 px-2.5 py-1 rounded-full t-small font-semibold ${
- isApp
- ? 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300'
- : isDec
- ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
- : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
- }`}
+            className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[8px] t-cap font-semibold ${
+              isApp
+                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                : isDec
+                ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+                : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+            }`}
           >
             <span
-              className={`w-1.5 h-1.5 rounded-full ${
- isApp ? 'bg-emerald-500' : isDec ? 'bg-rose-500' : 'bg-amber-500'
- }`}
+              className={`w-1.5 h-1.5 rounded-[2px] ${
+                isApp ? 'bg-[var(--ok-fg)]' : isDec ? 'bg-[var(--danger-fg)]' : 'bg-[var(--warn-fg)]'
+              }`}
             />
             {localizeStatus(lead.status, language)}
           </span>
@@ -701,29 +702,14 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
 
   return (
     <div className="space-y-4">
-      {/* Compact Pipeline Summary Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 px-1">
-        <h3 className="t-card font-semibold text-[var(--ink)]">
-          {titleOverride || `${terminology.registration} ${t('reg_requests_title', language)}`}
-        </h3>
-        <div className="flex flex-wrap items-center gap-2">
-          {!isReadOnlyAuditor && (
-            <AtriumButton
-              type="button"
-              variant="primary"
-              size="sm"
-              onClick={handleTriggerAddLead}
-              icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
-            >
-              <span>{t('reg_add_lead', language)}</span>
-            </AtriumButton>
-          )}
-        </div>
-      </div>
-
-      <ScreenPod podRole="list">
+      <ScreenPod variant="plain" podRole="list">
+        <div
+          data-sq="panel"
+          data-sq-border="solid"
+          className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+        >
         <ScreenCollectionToolbar
-          title={`${terminology.registration} ${t('reg_requests_title', language)}`}
+          ariaLabel={titleOverride || `${terminology.registration} ${t('reg_requests_title', language)}`}
           liveRegionText={`${sortedLeads.length} ${language === 'ar' ? 'سجل' : language === 'fr' ? 'dossiers' : 'leads'}`}
           language={language}
           searchQuery={searchQuery}
@@ -746,6 +732,19 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
           viewMode={viewMode}
           onViewModeChange={(mode) => setViewMode(mode === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
+          extraTrailingControls={
+            !isReadOnlyAuditor ? (
+              <Button
+                type="button"
+                tone="accent"
+                size={36}
+                leading={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
+                onClick={handleTriggerAddLead}
+              >
+                {t('reg_add_lead', language)}
+              </Button>
+            ) : undefined
+          }
           onExport={handleExportCSV}
           activeChips={activeChips}
           onResetAllFilters={handleResetFilters}
@@ -838,15 +837,19 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
           }
           emptyDescription={
             language === 'ar'
-              ? 'لا توجد طلبات تطابق الفلتر الحالي'
+              ? 'أضف أول طلب أو شارك رابط موقعك لاستقبال الطلبات.'
               : language === 'fr'
-              ? 'Aucun prospect ne correspond aux critères actuels.'
-              : 'No intake leads match current filters.'
+              ? 'Ajoutez un premier prospect ou partagez le lien de votre site pour recevoir des demandes.'
+              : 'Add your first lead or share your website link to start receiving requests.'
           }
+          totalCount={leads.length}
+          primaryActionLabel={!isReadOnlyAuditor ? t('reg_add_lead', language) : undefined}
+          onAddFirstItem={!isReadOnlyAuditor ? handleTriggerAddLead : undefined}
           onResetFilters={handleResetFilters}
           hasActiveFilters={hasActiveAdvancedFilters || statusFilter !== 'All' || searchQuery.trim().length > 0}
         />
         </TabTransitionPanel>
+        </div>
       </ScreenPod>
 
       <KineticFilterModal
@@ -881,8 +884,8 @@ export const WebsiteMembershipInscriptionsPanel: React.FC<WebsiteMembershipInscr
           selectedLead?.status === 'Approved'
             ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
             : selectedLead?.status === 'Declined'
-            ? 'bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300'
-            : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+            ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+            : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
         }
         tabs={[
           { id: 'overview', label: language === 'ar' ? 'المرشح' : language === 'fr' ? 'Aperçu candidat' : 'Overview' },

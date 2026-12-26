@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Calendar, Plus, Star, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Calendar, Inbox, Plus, Star, Trash2, X } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
+import { EmptyState } from '../../../atrium/components/EmptyState';
+import { KineticEmptyStateMotion } from '../../ui/kinetic/KineticEmptyStateMotion';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import type { BusinessCategory, WebsiteLanguage } from '../../../types';
@@ -142,6 +144,23 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
   activeTabOverride,
 }) => {
   const s = getWebsiteStrings(lang);
+  const L = (en: string, fr: string, ar: string) =>
+    lang === 'ar' ? ar : lang === 'fr' ? fr : en;
+  const renderListEmpty = (key: string, title: string, description: string) => (
+    <div className="min-h-[330px] flex flex-col">
+      <KineticEmptyStateMotion motionKey={`crud_empty_${key}`}>
+        <EmptyState
+          variant="island"
+          tone="neutral"
+          width={360}
+          ghostRows={2}
+          icon={<Inbox size={20} strokeWidth={1.8} aria-hidden="true" />}
+          title={title}
+          description={description}
+        />
+      </KineticEmptyStateMotion>
+    </div>
+  );
   const [showAllTabs, setShowAllTabs] = useState(false);
 
   const relevantTabIds = React.useMemo(() => {
@@ -159,7 +178,11 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
     if (kinds.has('faq')) ids.add('faqs');
     if (kinds.has('logo_strip')) ids.add('logoStrip');
     if (kinds.has('gallery')) ids.add('galleryLabels');
-    if (kinds.has('availability_calendar') || bp.supportsAvailabilityCalendar) {
+    if (
+      kinds.has('availability_calendar') ||
+      category === 'rental_booking' ||
+      category === 'appointment_service'
+    ) {
       ids.add('blockedDays');
     }
     if (kinds.has('visit') || category === 'logistics_delivery') {
@@ -336,9 +359,9 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
 
   return (
     <div
-      data-sq="card"
+      data-sq="panel"
       data-sq-border="solid"
-      className="p-4 bg-[var(--card)] space-y-3"
+      className="rounded-[var(--r-panel,24px)] sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
         <h3 className="t-card font-semibold text-[var(--ink)]">
@@ -390,6 +413,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {activeTab === 'plans' && (
         <div className="space-y-2.5 t-small">
           <div className="space-y-1.5">
+            {plans.length === 0 &&
+              renderListEmpty(
+                'plans',
+                L('No plans yet', 'Aucune formule ajoutée', 'لا توجد باقات بعد'),
+                L('Add your first pricing plan below to display it on your site.', 'Ajoutez votre première formule ci-dessous.', 'أضف أول باقة أدناه لعرضها على موقعك.')
+              )}
             {plans.map((p, idx) => (
               <div
                 key={p.id || idx}
@@ -459,7 +488,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                         plans.filter((_, i) => i !== idx)
                       )
                     }
-                    className="text-rose-600 dark:text-rose-400"
+                    className="text-[var(--danger-fg)]"
                   >
                     <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                   </Button>
@@ -554,6 +583,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
           />
 
           <div className="space-y-1.5">
+            {featureCards.length === 0 &&
+              renderListEmpty(
+                'featureCards',
+                L('No cards yet', 'Aucune carte ajoutée', 'لا توجد بطاقات بعد'),
+                L('Add your first card below to populate this section.', 'Ajoutez votre première carte ci-dessous.', 'أضف أول بطاقة أدناه.')
+              )}
             {featureCards.map((c, idx) => (
               <div
                 key={c.id || idx}
@@ -607,7 +642,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                         featureCards.filter((_, i) => i !== idx)
                       )
                     }
-                    className="text-rose-600 dark:text-rose-400"
+                    className="text-[var(--danger-fg)]"
                   >
                     <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                   </Button>
@@ -671,6 +706,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Schedule Slots CRUD */}
       {activeTab === 'scheduleSlots' && (
         <div className="space-y-2 t-small">
+          {scheduleSlots.length === 0 &&
+            renderListEmpty(
+              'scheduleSlots',
+              L('No schedule slots yet', 'Aucun créneau ajouté', 'لا توجد حصص بعد'),
+              L('Add your first weekly slot below.', 'Ajoutez votre premier créneau ci-dessous.', 'أضف أول حصة أدناه.')
+            )}
           {scheduleSlots.map((sl, idx) => (
             <div
               key={`${sl.day}-${idx}`}
@@ -692,7 +733,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     scheduleSlots.filter((_, i) => i !== idx)
                   )
                 }
-                className="text-rose-600 dark:text-rose-400 shrink-0"
+                className="text-[var(--danger-fg)] shrink-0"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               </Button>
@@ -758,6 +799,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Milestones CRUD */}
       {activeTab === 'milestones' && (
         <div className="space-y-2 t-small">
+          {milestones.length === 0 &&
+            renderListEmpty(
+              'milestones',
+              L('No milestones yet', 'Aucun jalon ajouté', 'لا توجد مراحل بعد'),
+              L('Add your first milestone below.', 'Ajoutez votre premier jalon ci-dessous.', 'أضف أول مرحلة أدناه.')
+            )}
           {milestones.map((m, idx) => (
             <div
               key={`${m.title}-${idx}`}
@@ -779,7 +826,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     milestones.filter((_, i) => i !== idx)
                   )
                 }
-                className="text-rose-600 dark:text-rose-400 shrink-0"
+                className="text-[var(--danger-fg)] shrink-0"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               </Button>
@@ -840,6 +887,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Testimonials CRUD */}
       {activeTab === 'testimonials' && (
         <div className="space-y-2 t-small">
+          {testimonials.length === 0 &&
+            renderListEmpty(
+              'testimonials',
+              L('No testimonials yet', 'Aucun avis client', 'لا توجد آراء بعد'),
+              L('Add your first customer quote below.', 'Ajoutez votre premier témoignage ci-dessous.', 'أضف أول رأي عميل أدناه.')
+            )}
           {testimonials.map((t, idx) => (
             <div
               key={idx}
@@ -861,7 +914,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     testimonials.filter((_, i) => i !== idx)
                   )
                 }
-                className="text-rose-600 dark:text-rose-400 shrink-0"
+                className="text-[var(--danger-fg)] shrink-0"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               </Button>
@@ -911,6 +964,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* FAQs CRUD */}
       {activeTab === 'faqs' && (
         <div className="space-y-2 t-small">
+          {faqs.length === 0 &&
+            renderListEmpty(
+              'faqs',
+              L('No FAQ entries yet', 'Aucune question ajoutée', 'لا توجد أسئلة بعد'),
+              L('Add your first question & answer below.', 'Ajoutez votre première question ci-dessous.', 'أضف أول سؤال وجواب أدناه.')
+            )}
           {faqs.map((f, idx) => (
             <div
               key={idx}
@@ -932,7 +991,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     faqs.filter((_, i) => i !== idx)
                   )
                 }
-                className="text-rose-600 dark:text-rose-400 shrink-0"
+                className="text-[var(--danger-fg)] shrink-0"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               </Button>
@@ -977,6 +1036,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {activeTab === 'logoStrip' && (
         <div className="space-y-2 t-small">
           <div className="flex flex-wrap gap-1.5">
+            {logoStrip.length === 0 &&
+              renderListEmpty(
+                'logoStrip',
+                L('No partner logos yet', 'Aucun partenaire ajouté', 'لا توجد شعارات بعد'),
+                L('Add your first partner or client name below.', 'Ajoutez votre premier partenaire ci-dessous.', 'أضف أول شريك أدناه.')
+              )}
             {logoStrip.map((lbl, idx) => (
               <span
                 key={`${lbl}-${idx}`}
@@ -992,7 +1057,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     )
                   }
                   aria-label={s.studioRemoveAvatar}
-                  className="text-rose-600 dark:text-rose-400 hover:opacity-80"
+                  className="text-[var(--danger-fg)] hover:opacity-80"
                 >
                   <X size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -1049,9 +1114,9 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     );
                   }}
                   className={`h-8 rounded-[8px] font-bold border t-small tabular-nums transition-colors ${
- isBlocked
- ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-300 line-through'
- : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-700 dark:text-emerald-300'
+                          isBlocked
+                            ? 'bg-[var(--danger-bg)] border-[var(--danger-bdr)] text-[var(--danger-fg)] line-through'
+                            : 'bg-[var(--ok-bg)] border-[color-mix(in_srgb,var(--ok-fg)_25%,transparent)] text-[var(--ok-fg)]'
  }`}
                 >
                   {day}
@@ -1065,6 +1130,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Steps CRUD */}
       {activeTab === 'steps' && (
         <div className="space-y-2 t-small">
+          {steps.length === 0 &&
+            renderListEmpty(
+              'steps',
+              L('No steps yet', 'Aucune étape ajoutée', 'لا توجد خطوات بعد'),
+              L('Add your first process step below.', 'Ajoutez votre première étape ci-dessous.', 'أضف أول خطوة أدناه.')
+            )}
           {steps.map((st, idx) => (
             <div
               key={`${st.title}-${idx}`}
@@ -1111,7 +1182,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                       steps.filter((_, i) => i !== idx)
                     )
                   }
-                  className="text-rose-600 dark:text-rose-400"
+                  className="text-[var(--danger-fg)]"
                 >
                   <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 </Button>
@@ -1174,6 +1245,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Stats Band CRUD (max 4) */}
       {activeTab === 'stats' && (
         <div className="space-y-2 t-small">
+          {stats.length === 0 &&
+            renderListEmpty(
+              'stats',
+              L('No key metrics yet', 'Aucun chiffre clé', 'لا توجد إحصائيات بعد'),
+              L('Add your first stat below (up to 4).', 'Ajoutez votre premier indicateur ci-dessous.', 'أضف أول رقم أدناه.')
+            )}
           {stats.map((st, idx) => (
             <div
               key={`${st.label}-${idx}`}
@@ -1221,7 +1298,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                       stats.filter((_, i) => i !== idx)
                     )
                   }
-                  className="text-rose-600 dark:text-rose-400"
+                  className="text-[var(--danger-fg)]"
                 >
                   <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 </Button>
@@ -1287,6 +1364,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Price List / Rate Card CRUD */}
       {activeTab === 'priceRows' && (
         <div className="space-y-2 t-small">
+          {priceRows.length === 0 &&
+            renderListEmpty(
+              'priceRows',
+              L('No price rows yet', 'Aucun tarif ajouté', 'لا توجد أسعار بعد'),
+              L('Add your first service rate below.', 'Ajoutez votre premier tarif ci-dessous.', 'أضف أول سعر أدناه.')
+            )}
           {priceRows.map((row, idx) => (
             <div
               key={row.id || `${row.title}-${idx}`}
@@ -1341,7 +1424,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                       priceRows.filter((_, i) => i !== idx)
                     )
                   }
-                  className="text-rose-600 dark:text-rose-400"
+                  className="text-[var(--danger-fg)]"
                 >
                   <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                 </Button>
@@ -1405,6 +1488,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {activeTab === 'galleryLabels' && (
         <div className="space-y-2 t-small">
           <div className="flex flex-wrap gap-1.5">
+            {galleryLabels.length === 0 &&
+              renderListEmpty(
+                'galleryLabels',
+                L('No captions yet', 'Aucune légende ajoutée', 'لا توجد عناوين بعد'),
+                L('Add your first gallery caption below.', 'Ajoutez votre première légende ci-dessous.', 'أضف أول عنوان أدناه.')
+              )}
             {galleryLabels.map((lbl, idx) => (
               <span
                 key={`${lbl}-${idx}`}
@@ -1420,7 +1509,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     )
                   }
                   aria-label={s.studioRemoveAvatar}
-                  className="text-rose-600 dark:text-rose-400 hover:opacity-80"
+                  className="text-[var(--danger-fg)] hover:opacity-80"
                 >
                   <X size={16} strokeWidth={2} aria-hidden="true" />
                 </button>
@@ -1496,7 +1585,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                   <span className="font-semibold">{dayLabel}</span>
                 </div>
                 {slot.closed ? (
-                  <span className="t-small font-semibold text-rose-600 dark:text-rose-400">
+                  <span className="t-small font-semibold text-[var(--danger-fg)]">
                     {s.closedDay}
                   </span>
                 ) : (
@@ -1525,6 +1614,12 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
       {/* Vertical Map Pins CRUD (Properties, Neighborhoods, Hubs, Relay Zones, Emergency) */}
       {activeTab === 'mapPins' && (
         <div className="space-y-2 t-small">
+          {mapPins.length === 0 &&
+            renderListEmpty(
+              'mapPins',
+              L('No locations pinned yet', 'Aucun lieu épinglé', 'لا توجد مواقع بعد'),
+              L('Add your first map pin or branch below.', 'Ajoutez votre premier emplacement ci-dessous.', 'أضف أول موقع أدناه.')
+            )}
           {mapPins.map((pin, idx) => (
             <div
               key={pin.id || idx}
@@ -1552,7 +1647,7 @@ export const CustomSectionsCrudPanel: React.FC<CustomSectionsCrudPanelProps> = (
                     mapPins.filter((_, i) => i !== idx)
                   )
                 }
-                className="text-rose-600 dark:text-rose-400 shrink-0"
+                className="text-[var(--danger-fg)] shrink-0"
               >
                 <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
               </Button>

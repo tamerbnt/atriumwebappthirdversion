@@ -95,35 +95,44 @@ export function renderEmptyNotice(
     <div
       data-empty-section="true"
       dir={lang === 'ar' ? 'rtl' : 'ltr'}
-      className="rounded-[12px] border border-dashed px-5 py-8 text-center text-sm flex flex-col items-center gap-3"
-      style={{ borderColor: 'var(--mod-line, #E4DCD5)' }}
+      className="rounded-[20px] px-6 py-8 text-center flex flex-col items-center gap-3"
+      style={{
+        backgroundColor: 'var(--mod-card-bg, #FFFFFF)',
+        border: '1.5px dashed var(--mod-line, #E4DCD5)',
+        boxShadow: '0 2px 8px rgba(23, 19, 15, 0.04)',
+      }}
     >
       {previewSvg && (
         <div
-          className="art w-14 h-14 rounded-[12px] overflow-hidden bg-[#0E0B0A] opacity-90"
+          className="art w-12 h-12 rounded-[14px] overflow-hidden opacity-85"
+          style={{
+            border: '1px solid var(--mod-line, #E4DCD5)',
+            backgroundColor: 'var(--mod-bg, #F6F2EE)',
+          }}
           aria-hidden="true"
           dangerouslySetInnerHTML={{ __html: previewSvg }}
         />
       )}
-      <p className="opacity-85 max-w-md font-medium">{message}</p>
+      <h3
+        className="text-[15px] font-semibold leading-snug max-w-md"
+        style={{ color: 'var(--mod-fg, #17130F)' }}
+      >
+        {message}
+      </h3>
       {editorOpts && (
-        <div className="flex flex-col items-center gap-1.5 max-w-md">
-          <span
-            className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-sm border"
-            style={{
-              borderColor: 'rgba(217, 119, 6, 0.45)',
-              color: '#B45309',
-              backgroundColor: 'rgba(245, 158, 11, 0.1)',
-            }}
-          >
+        <p
+          className="text-[13px] leading-relaxed max-w-md"
+          style={{ color: 'var(--mod-muted, #6E655E)' }}
+        >
+          {s.emptySectionHint}{' '}
+          <span className="opacity-85">
             {lang === 'ar'
-              ? 'مخفي في الموقع المباشر حتى تتم الإضافة والنشر'
+              ? '(مخفي في الموقع المباشر حتى يتم ملؤه ونشره)'
               : lang === 'en'
-                ? 'Hidden on live site until populated & published'
-                : 'Masqué sur le site réel jusqu’à remplissage et publication'}
+              ? '(Hidden on live site until populated & published.)'
+              : '(Masqué sur le site réel jusqu’à remplissage et publication.)'}
           </span>
-          <p className="text-xs opacity-65">{s.emptySectionHint}</p>
-        </div>
+        </p>
       )}
       {(editorOpts?.onFillSample || editorOpts?.onAddFirst) && (
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">

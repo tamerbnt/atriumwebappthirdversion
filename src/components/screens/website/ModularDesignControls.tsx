@@ -267,7 +267,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
   const heroMode = site.draftContent.heroVisualMode || 'generated_svg';
   const heroCfg: SiteHeroIllustrationConfig =
     site.draftContent.heroIllustrationConfig || {
-      motif: blueprint.defaultMotif,
+      motif: 'm0',
       seed: 1,
       hueShift: 0,
     };
@@ -491,9 +491,9 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
         <>
           {/* 1. Global Background Treatment & Footer Attribution */}
           <div
-            data-sq="card"
+            data-sq="panel"
             data-sq-border="solid"
-            className="p-4 bg-[var(--card)] space-y-3"
+            className="rounded-[var(--r-panel,24px)] sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="t-card font-semibold text-[var(--ink)]">
@@ -519,7 +519,13 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {BG_LIST.map((preset) => {
                 const active = currentBgId === preset.id;
-                const contrast = getContrastRatio(preset.inkPrimary, preset.surfaceBg);
+                const contrast = getContrastRatio(preset.fg, preset.surfaceBg);
+                const presetLabel =
+                  uiLang === 'ar'
+                    ? preset.labelAr
+                    : uiLang === 'en'
+                      ? preset.labelEn
+                      : preset.labelFr;
                 return (
                   <button
                     key={preset.id}
@@ -536,13 +542,11 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
  }`}
                     style={{
                       backgroundColor: preset.surfaceBg,
-                      color: preset.inkPrimary,
+                      color: preset.fg,
                     }}
                   >
                     <div className="flex items-center justify-between gap-1 t-small font-semibold">
-                      <span className="truncate">
-                        {s[preset.labelKey as keyof typeof s] as string}
-                      </span>
+                      <span className="truncate">{presetLabel}</span>
                       {active && <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />}
                     </div>
                     <div className="t-small opacity-75 mt-1 tabular-nums">
@@ -556,13 +560,17 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
 
           {/* 3. Hero Artwork / Photo Override */}
           <div
-            data-sq="card"
+            data-sq="panel"
             data-sq-border="solid"
-            className="p-4 bg-[var(--card)] space-y-3"
+            className="rounded-[var(--r-panel,24px)] sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] space-y-3"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="t-card font-semibold text-[var(--ink)]">
-                Hero Artwork & Media
+                {uiLang === 'ar'
+                  ? 'صورة الغلاف والوسائط'
+                  : uiLang === 'en'
+                    ? 'Hero Artwork & Media'
+                    : 'Visuel Hero & Médias'}
               </h3>
               <Button
                 type="button"
@@ -574,7 +582,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                     draftContent: {
                       heroVisualMode: 'generated_svg',
                       heroIllustrationConfig: {
-                        motif: blueprint.defaultMotif,
+                        motif: 'm0',
                         seed: 1,
                         hueShift: 0,
                       },
@@ -702,7 +710,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                           ]);
                         }
                       }}
-                      className="text-rose-600 dark:text-rose-400"
+                      className="text-[var(--danger-fg)]"
                     >
                       {s.studioRemoveAvatar}
                     </Button>
@@ -738,7 +746,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                         });
                       }}
                       aria-label={s.heroFocalPointLabel}
-                      className="relative h-28 w-full rounded-lg overflow-hidden border border-[var(--atr-divider)] cursor-crosshair bg-[#0E0B0A]"
+                      className="relative h-28 w-full rounded-[8px] overflow-hidden border border-[var(--atr-divider)] cursor-crosshair bg-[var(--chip)]"
                     >
                       <img
                         src={site.draftContent.coverUrl}
@@ -824,20 +832,24 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                       patchHeroConfig({ customSvgMarkup: '' });
                       return;
                     }
-                    const result = sanitizeSvgMarkup(raw);
-                    if (!result.ok) {
-                      const errMsg =
-                        'error' in result ? result.error : 'Unsafe SVG markup.';
-                      setSvgError(errMsg);
+                    const cleaned = sanitizeSvgMarkup(raw);
+                    if (!cleaned) {
+                      setSvgError(
+                        uiLang === 'ar'
+                          ? 'كود SVG غير صالح أو غير آمن.'
+                          : uiLang === 'en'
+                            ? 'Invalid or unsafe SVG markup.'
+                            : 'Code SVG invalide ou non sécurisé.'
+                      );
                     } else {
                       setSvgError('');
-                      patchHeroConfig({ customSvgMarkup: result.svg });
+                      patchHeroConfig({ customSvgMarkup: cleaned });
                     }
                   }}
                   placeholder='<svg viewBox="0 0 560 440">...</svg>'
                 />
                 {svgError && (
-                  <p className="t-small text-rose-600 dark:text-rose-400">
+                  <p className="t-small text-[var(--danger-fg)]">
                     {svgError}
                   </p>
                 )}
@@ -849,9 +861,9 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
 
       {showModules && (
         <div
-          data-sq="card"
+          data-sq="panel"
           data-sq-border="solid"
-          className="p-4 bg-[var(--card)] space-y-3"
+          className="rounded-[var(--r-panel,24px)] sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] space-y-3"
         >
           <h3 className="t-card font-semibold text-[var(--ink)]">
             {s.studioModulesTitle}
@@ -896,12 +908,12 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                         · AA {fgRatio.toFixed(1)}:1
                       </span>
                       {accentWasAdjusted && (
-                        <span className="text-amber-600 dark:text-amber-300 font-medium">
+                        <span className="text-[var(--warn-fg)] font-medium">
                           ({s.studioContrastAdjusted})
                         </span>
                       )}
                       {mod.enabled && !hasCollectionSectionContent(mod, site) && (
-                        <span className="text-amber-600 dark:text-amber-300 font-semibold">
+                        <span className="text-[var(--warn-fg)] font-semibold">
                           · {uiLang === 'ar' ? 'فارغ' : uiLang === 'en' ? 'Empty' : 'Vide'}
                         </span>
                       )}
@@ -959,7 +971,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                           iconOnly
                           aria-label={s.studioRemoveAvatar}
                           onClick={() => removeCustomModule(mod.id)}
-                          className="text-rose-600 dark:text-rose-400"
+                          className="text-[var(--danger-fg)]"
                         >
                           <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                         </Button>
@@ -1060,10 +1072,10 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                 {addableSectionChoices.map((choice) => {
                   const lbl =
                     uiLang === 'ar'
-                      ? choice.headingAr
+                      ? choice.labelAr
                       : uiLang === 'en'
-                        ? choice.headingEn
-                        : choice.headingFr;
+                        ? choice.labelEn
+                        : choice.labelFr;
                   return (
                     <Button
                       key={choice.kind}
@@ -1090,6 +1102,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             id="locations"
             icon={<MapPin size={20} strokeWidth={1.8} aria-hidden="true" />}
             title={s.studioLocationSearch}
+            meta={`${locations.length} ${s.branchSwitcher}`}
             summary={`${locations.length} ${s.branchSwitcher}`}
             isExpanded={contentExpandGroup.isExpanded('locations')}
             onToggle={contentExpandGroup.toggle}
@@ -1107,6 +1120,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
             id="team"
             icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
             title={s.studioStaffAvatarsTitle}
+            meta={`${mergedTeamMembers.filter((m) => m.isVisible !== false).length} / ${mergedTeamMembers.length}`}
             summary={`${mergedTeamMembers.filter((m) => m.isVisible !== false).length} / ${mergedTeamMembers.length}`}
             isExpanded={contentExpandGroup.isExpanded('team')}
             onToggle={contentExpandGroup.toggle}
@@ -1219,7 +1233,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                                 );
                               }
                             }}
-                            className="text-rose-600 dark:text-rose-400"
+                            className="text-[var(--danger-fg)]"
                           >
                             {s.studioRemoveAvatar}
                           </Button>
@@ -1245,7 +1259,7 @@ export const ModularDesignControls: React.FC<ModularDesignControlsProps> = ({
                                 )
                               );
                             }}
-                            className="text-rose-600 dark:text-rose-400"
+                            className="text-[var(--danger-fg)]"
                           >
                             <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
                           </Button>

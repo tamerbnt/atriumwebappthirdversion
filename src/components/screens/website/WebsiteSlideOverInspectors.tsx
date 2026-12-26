@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
+import QRCode from 'qrcode';
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -19,7 +20,8 @@ import {
   Tag,
   XCircle,
 } from 'lucide-react';
-import { Toggle } from '@/atrium/core';
+import { Button, Toggle } from '@/atrium/core';
+import { LabelInput } from '../../ui/LabelInput';
 import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
   KineticEmptyStateMotion,
@@ -126,18 +128,23 @@ export const SubmissionSlideOverInspector: React.FC<SubmissionInspectorProps> = 
 
               <InspectorSection index={1} title={L('Ordered Items', 'Articles commandés', 'المنتجات المطلوبة')}>
                 {sub.items.length === 0 ? (
-                  <KineticEmptyStateMotion motionKey={`sub_items_empty_${sub.id}`}>
-                    <EmptyState
-                      variant="compact"
-                      icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No itemized cart lines', 'Demande sans lignes panier', 'طلب استفسار بدون سلة')}
-                      description={L(
-                        'This visitor submitted a direct service or callback inquiry.',
-                        'Ce visiteur a soumis une demande de contact ou devis direct.',
-                        'أرسل الزائر طلب تواصل أو استفسار مباشر.'
-                      )}
-                    />
-                  </KineticEmptyStateMotion>
+                  <div className="min-h-[330px] flex flex-col">
+                    <KineticEmptyStateMotion motionKey={`sub_items_empty_${sub.id}`}>
+                      <EmptyState
+                        variant="island"
+                        tone="neutral"
+                        width={360}
+                        ghostRows={3}
+                        icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
+                        title={L('No itemized cart lines', 'Demande sans lignes panier', 'طلب استفسار بدون سلة')}
+                        description={L(
+                          'This visitor submitted a direct service or callback inquiry.',
+                          'Ce visiteur a soumis une demande de contact ou devis direct.',
+                          'أرسل الزائر طلب تواصل أو استفسار مباشر.'
+                        )}
+                      />
+                    </KineticEmptyStateMotion>
+                  </div>
                 ) : (
                   <InspectorCard>
                     {sub.items.map((line, idx) => (
@@ -402,39 +409,35 @@ export const CatalogItemSlideOverInspector: React.FC<CatalogItemInspectorProps> 
           {onUpdateOverrides && (
             <InspectorSection index={1} title={L('Website Title Overrides', 'Titres personnalisés', 'عناوين مخصصة للموقع')}>
               <InspectorCard className="py-3 flex flex-col gap-3">
-                <label className="flex flex-col gap-1">
-                  <span className="t-cap text-[var(--muted)]">{L('Custom Title (FR)', 'Titre personnalisé (FR)', 'عنوان مخصص (فرنسية)')}</span>
-                  <input
-                    type="text"
-                    className="w-full rounded-[var(--r-sm,8px)] border border-[var(--border)] bg-[var(--surface-1)] px-3 py-2 t-small text-[var(--text-1)]"
-                    value={draftTitleFr}
-                    placeholder={cur.titleFr}
-                    onChange={(e) => setDraftTitleFr(e.target.value)}
-                  />
-                </label>
-                <label className="flex flex-col gap-1">
-                  <span className="t-cap text-[var(--muted)]">{L('Custom Title (AR)', 'Titre personnalisé (AR)', 'عنوان مخصص (عربية)')}</span>
-                  <input
-                    type="text"
-                    dir="rtl"
-                    className="w-full rounded-[var(--r-sm,8px)] border border-[var(--border)] bg-[var(--surface-1)] px-3 py-2 t-small text-[var(--text-1)]"
+                <LabelInput
+                  label={L('Custom Title (FR)', 'Titre personnalisé (FR)', 'عنوان مخصص (فرنسية)')}
+                  value={draftTitleFr}
+                  placeholder={cur.titleFr}
+                  onChange={setDraftTitleFr}
+                />
+                <div dir="rtl">
+                  <LabelInput
+                    label={L('Custom Title (AR)', 'Titre personnalisé (AR)', 'عنوان مخصص (عربية)')}
                     value={draftTitleAr}
                     placeholder={cur.titleAr || cur.titleFr}
-                    onChange={(e) => setDraftTitleAr(e.target.value)}
+                    onChange={setDraftTitleAr}
                   />
-                </label>
-                <button
-                  type="button"
-                  onClick={() =>
-                    onUpdateOverrides(cur, {
-                      customTitleFr: draftTitleFr,
-                      customTitleAr: draftTitleAr,
-                    })
-                  }
-                  className="self-end rounded-[var(--r-sm,8px)] bg-[var(--brand-accent)] px-3 py-1.5 t-cap font-semibold text-white hover:opacity-90"
-                >
-                  {L('Save Overrides', 'Enregistrer', 'حفظ')}
-                </button>
+                </div>
+                <div className="flex justify-end">
+                  <Button
+                    type="button"
+                    tone="accent"
+                    size="sm"
+                    onClick={() =>
+                      onUpdateOverrides(cur, {
+                        customTitleFr: draftTitleFr,
+                        customTitleAr: draftTitleAr,
+                      })
+                    }
+                  >
+                    {L('Save Overrides', 'Enregistrer', 'حفظ')}
+                  </Button>
+                </div>
               </InspectorCard>
             </InspectorSection>
           )}
@@ -500,6 +503,20 @@ export const PreviewSlideOverInspector: React.FC<PreviewVersionInspectorProps> =
   const isAr = language === 'ar';
   const isFr = language === 'fr';
   const L = (en: string, fr: string, ar: string) => (isAr ? ar : isFr ? fr : en);
+  const [qrCanvasEl, setQrCanvasEl] = useState<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen || !qrCanvasEl || !publicSiteUrl) return;
+    let cancelled = false;
+    QRCode.toCanvas(qrCanvasEl, publicSiteUrl, { width: 164, margin: 1 }).catch(() => {
+      if (!cancelled) {
+        // ignore QR render errors in headless test environments
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, qrCanvasEl, publicSiteUrl]);
 
   return (
     <KineticSlideOverInspector<BusinessSiteRecord>
@@ -535,22 +552,27 @@ export const PreviewSlideOverInspector: React.FC<PreviewVersionInspectorProps> =
             <div className="flex flex-col gap-[var(--s4,16px)]">
               <InspectorSection index={0} title={L('Published Snapshots', 'Versions publiées & Rollback', 'النسخ المنشورة')}>
                 {cur.versions.length === 0 ? (
-                  <KineticEmptyStateMotion motionKey="site_versions_empty">
-                    <EmptyState
-                      variant="compact"
-                      icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No published snapshots yet', 'Aucune version publiée pour l’instant', 'لا توجد نسخ منشورة بعد')}
-                      description={L(
-                        'Publish your storefront to save a version snapshot for instant rollback.',
-                        'Publiez votre site pour créer un point de restauration instantané.',
-                        'انشر الموقع لحفظ نقطة استرجاع فورية.'
-                      )}
-                      primaryAction={{
-                        label: L('Publish Now', 'Publier maintenant', 'نشر الآن'),
-                        onClick: onPublish,
-                      }}
-                    />
-                  </KineticEmptyStateMotion>
+                  <div className="min-h-[330px] flex flex-col">
+                    <KineticEmptyStateMotion motionKey="site_versions_empty">
+                      <EmptyState
+                        variant="island"
+                        tone="neutral"
+                        width={360}
+                        ghostRows={3}
+                        icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
+                        title={L('No published snapshots yet', 'Aucune version publiée pour l’instant', 'لا توجد نسخ منشورة بعد')}
+                        description={L(
+                          'Publish your storefront to save a version snapshot for instant rollback.',
+                          'Publiez votre site pour créer un point de restauration instantané.',
+                          'انشر الموقع لحفظ نقطة استرجاع فورية.'
+                        )}
+                        primaryAction={{
+                          label: L('Publish Now', 'Publier maintenant', 'نشر الآن'),
+                          onClick: onPublish,
+                        }}
+                      />
+                    </KineticEmptyStateMotion>
+                  </div>
                 ) : (
                   <InspectorCard>
                     {cur.versions.map((ver, idx) => {
@@ -622,7 +644,19 @@ export const PreviewSlideOverInspector: React.FC<PreviewVersionInspectorProps> =
               ]}
             />
 
-            <InspectorSection index={1} title={L('Public URLs & Tracking', 'Liens Publics & Suivi', 'الروابط العامة')}>
+            <InspectorSection index={1} title={L('Countertop QR Code', 'QR Code Comptoir', 'رمز QR للعرض')}>
+              <InspectorCard className="py-4 flex flex-col items-center text-center gap-2.5">
+                <div className="p-2 rounded-[12px] bg-[var(--card)] border border-[var(--atr-divider)]">
+                  <canvas ref={setQrCanvasEl} className="block rounded-[8px]" />
+                </div>
+                <div className="t-small font-semibold text-[var(--ink)]">/s/{cur.slug}</div>
+                <p className="t-cap text-[var(--muted)]">
+                  {L('Scan to open bilingual site & track orders', 'Scanner pour commander ou suivre un dossier', 'امسح الرمز لفتح الموقع')}
+                </p>
+              </InspectorCard>
+            </InspectorSection>
+
+            <InspectorSection index={2} title={L('Public URLs & Tracking', 'Liens Publics & Suivi', 'الروابط العامة')}>
               <InspectorCard>
                 <InspectorKeyValue
                   icon={<Globe size={20} strokeWidth={1.8} aria-hidden="true" />}
@@ -642,12 +676,12 @@ export const PreviewSlideOverInspector: React.FC<PreviewVersionInspectorProps> =
               </InspectorCard>
             </InspectorSection>
 
-            <InspectorSection index={2} title={L('Storefront Readiness', 'Diagnostic de publication', 'جاهزية الموقع')}>
+            <InspectorSection index={3} title={L('Storefront Readiness', 'Diagnostic de publication', 'جاهزية الموقع')}>
               <InspectorCard>
                 <InspectorKeyValue
                   label={L('Status', 'Statut', 'الحالة')}
-                  value={cur.status.toUpperCase()}
-                  tone={cur.status === 'published' ? 'ok' : 'warn'}
+                  value={cur.status === 'published' ? L('Live', 'En ligne', 'منشور') : cur.status === 'suspended' ? L('Suspended', 'Suspendu', 'معلق') : L('Draft', 'Brouillon', 'مسودة')}
+                  tone={cur.status === 'published' ? 'ok' : cur.status === 'suspended' ? 'danger' : 'warn'}
                 />
                 <InspectorKeyValue
                   label={L('Visible Catalog', 'Articles visibles', 'عناصر الكتالوج')}

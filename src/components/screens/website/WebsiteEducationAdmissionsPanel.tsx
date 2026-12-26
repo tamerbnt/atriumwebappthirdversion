@@ -690,13 +690,13 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
           return (
             <div className="flex items-center gap-2">
               <span
-                className={`inline-flex items-center px-2.5 py-1 rounded-full t-small font-semibold ${
- isEnrolled
- ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
- : isAdmitted
- ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300'
- : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
- }`}
+                className={`inline-flex items-center px-2 py-0.5 rounded-[8px] t-cap font-semibold ${
+                  isEnrolled
+                    ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                    : isAdmitted
+                    ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+                    : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                }`}
               >
                 {lead.stage}
               </span>
@@ -763,80 +763,69 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
 
   return (
     <div className="space-y-4" dir={isRtl ? 'rtl' : 'ltr'}>
-      {/* Pipeline Summary Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <h3 className="t-card font-semibold text-[var(--ink)]">
-          {t('edu_admissions_title')}
-        </h3>
-        <Button
-          type="button"
-          tone="accent"
-          size="sm"
-          leading={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
-          onClick={() => setIsAddLeadModalOpen(true)}
-        >
-          {t('edu_btn_new_lead')}
-        </Button>
-      </div>
 
       {selectedLeadIds.size > 0 && (
         <div
           data-sq="card"
           data-sq-border="solid"
-          className="flex items-center justify-between p-3 px-4 bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]/25 animate-in fade-in slide-in-from-top-2"
+          className="flex flex-wrap items-center justify-between gap-3 p-3 px-4 bg-[var(--atr-hl)] [--sq-stroke:var(--pri)]/25 animate-in fade-in slide-in-from-top-2"
         >
-          <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[var(--pri)] animate-pulse" />
+          <div className="flex items-center gap-2.5">
+            <span className="w-2 h-2 rounded-[2px] bg-[var(--pri)]" />
             <span className="t-small font-semibold text-[var(--ink)]">
               {selectedLeadIds.size}{' '}
               {isAr ? 'طلبات تسجيل محددة' : isEn ? 'leads selected' : 'dossiers sélectionnés'}
             </span>
           </div>
           <div className="flex items-center gap-2 flex-wrap">
-            <button
+            <Button
               type="button"
+              tone="soft"
+              size="sm"
               onClick={() => setSelectedLeadIds(new Set<string>())}
-              className="px-3 py-2 t-small text-[var(--muted)] hover:text-[var(--ink)] font-medium cursor-pointer"
             >
               {isAr ? 'إلغاء التحديد' : isEn ? 'Deselect' : 'Désélectionner'}
-            </button>
-            <button
+            </Button>
+            <Button
               type="button"
-              data-sq="ctl-sm"
-              data-sq-border="none"
+              tone="soft"
+              size="sm"
+              leading={<CheckCircle2 size={15} strokeWidth={2} aria-hidden="true" />}
               onClick={() => handleBatchSetStage('TrialClass')}
-              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
-              <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{isAr ? 'حصة تجريبية' : 'Trial Class'}</span>
-            </button>
-            <button
+              {isAr ? 'حصة تجريبية' : 'Trial Class'}
+            </Button>
+            <Button
               type="button"
-              data-sq="ctl-sm"
-              data-sq-border="none"
+              tone="soft"
+              size="sm"
+              leading={<CheckCircle2 size={15} strokeWidth={2} aria-hidden="true" />}
               onClick={() => handleBatchSetStage('Admitted')}
-              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] border border-[color-mix(in_srgb,var(--ink)_18%,transparent)] t-small font-semibold flex items-center gap-2 cursor-pointer"
             >
-              <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{isAr ? 'قبول الملف' : 'Admit'}</span>
-            </button>
-            <button
+              {isAr ? 'قبول الملف' : 'Admit'}
+            </Button>
+            <Button
               type="button"
-              data-sq="ctl-sm"
-              data-sq-border="none"
+              tone="soft"
+              size="sm"
+              leading={<Trash2 size={15} strokeWidth={2} aria-hidden="true" />}
               onClick={handleBatchDelete}
-              className="px-4 py-2 bg-[var(--card)] hover:bg-[var(--danger-bg)] text-[var(--danger-fg)] border border-[var(--danger-bdr)] t-small font-semibold flex items-center gap-2 cursor-pointer"
+              className="text-[var(--danger-fg)]"
             >
-              <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{isAr ? 'حذف المحدد' : isEn ? 'Delete' : 'Supprimer'}</span>
-            </button>
+              {isAr ? 'حذف المحدد' : isEn ? 'Delete' : 'Supprimer'}
+            </Button>
           </div>
         </div>
       )}
 
-      <ScreenPod>
+      <ScreenPod variant="plain">
+        <div
+          data-sq="panel"
+          data-sq-border="solid"
+          className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+        >
         <ScreenCollectionToolbar
-          title={
+          ariaLabel={
             isAr
               ? 'طلبات التسجيل والقبول'
               : isEn
@@ -898,6 +887,17 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
           }}
           onViewTransitionSettle={
             viewLayout === 'kanban' ? layoutTransition.notifySettled : collectionTransition.notifySettled
+          }
+          extraTrailingControls={
+            <Button
+              type="button"
+              tone="accent"
+              size={36}
+              leading={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
+              onClick={() => setIsAddLeadModalOpen(true)}
+            >
+              {t('edu_btn_new_lead')}
+            </Button>
           }
           onExport={handleExportCSV}
           activeChips={activeChips}
@@ -989,10 +989,32 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               deleteEduAdmissionLead(lead.id);
               if (selectedLead?.id === lead.id) setSelectedLead(null);
             }}
-            emptyTitle="No admission prospects"
-            emptyDescription="No student leads match the current filters"
+            emptyTitle={
+              isAr
+                ? 'لا توجد طلبات قبول بعد'
+                : isEn
+                ? 'No admission prospects yet'
+                : "Aucun dossier d'admission"
+            }
+            emptyDescription={
+              isAr
+                ? 'أضف أول مترشح أو شارك رابط موقعك لاستقبال الطلبات.'
+                : isEn
+                ? 'Add your first student prospect or share your website link to receive applications.'
+                : 'Ajoutez un premier candidat ou partagez le lien de votre site pour recevoir des demandes.'
+            }
+            totalCount={eduAdmissions.length}
             primaryActionLabel={t('edu_btn_new_lead')}
             onAddFirstItem={() => setIsAddLeadModalOpen(true)}
+            hasActiveFilters={activeFiltersCount > 0 || stageGroupFilter !== 'all' || searchQuery.trim().length > 0}
+            onResetFilters={() => {
+              setBranchFilter('All');
+              setStageGroupFilter('all');
+              setCourseFilter('All');
+              setSourceFilter('All');
+              setScoreFilter('All');
+              setSearchQuery('');
+            }}
           />
         )}
 
@@ -1003,11 +1025,9 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               return (
                 <div
                   key={stage.id}
-                  data-sq="card"
-                  data-sq-border="solid"
-                  className="bg-[var(--chip)]/75 p-3 flex flex-col space-y-3 min-h-[420px]"
+                  className="rounded-[16px] bg-[var(--hover)]/50 p-3 flex flex-col space-y-3 min-h-[420px]"
                 >
-                  <div className="flex items-center justify-between pb-2 border-b border-[var(--atr-divider)]">
+                  <div className="flex items-center justify-between pb-2 border-b border-[var(--line)]">
                     <span className="t-small font-semibold text-[var(--ink)]">{stage.title}</span>
                     <span className="w-5 h-5 rounded-full bg-[var(--hover)] text-[var(--muted)] t-small font-semibold flex items-center justify-center tabular-nums">
                       {leadsInStage.length}
@@ -1088,8 +1108,8 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
                                 <ArrowRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:rotate-180" />
                               </button>
                             ) : (
-                              <span className="t-small text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1 mx-auto">
-                                <UserCheck size={20} strokeWidth={1.8} aria-hidden="true" /> Converted
+                              <span className="t-small text-[var(--ok-fg)] font-semibold flex items-center gap-1 mx-auto">
+                                <UserCheck size={16} strokeWidth={1.8} aria-hidden="true" /> Converted
                               </span>
                             )}
                           </div>
@@ -1120,6 +1140,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
           </div>
         )}
         </TabTransitionPanel>
+        </div>
       </ScreenPod>
 
       <KineticFilterModal
@@ -1159,8 +1180,8 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
           activeLead?.stage === 'Enrolled'
             ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
             : activeLead?.stage === 'Admitted'
-            ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
-            : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
+            ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+            : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
         }
         tabs={[
           { id: 'profile', label: isAr ? 'الملف' : isEn ? 'Profile' : 'Profil' },
@@ -1309,7 +1330,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
         onClose={() => setConversionLead(null)}
         maxWidthClass="max-w-md"
         zIndexClass="z-50"
-        scrimClassName="bg-black/50"
+        scrimClassName="bg-[color-mix(in_srgb,var(--ink)_55%,transparent)]"
       >
         {retainedConversionLead && (
           <div
@@ -1370,9 +1391,9 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
                   <div
                     data-sq="card"
                     data-sq-border="solid"
-                    className="p-3 bg-amber-50 dark:bg-amber-950/30 flex items-center justify-between gap-3"
+                    className="p-3 bg-[var(--warn-bg)] flex items-center justify-between gap-3"
                   >
-                    <div className="t-cap text-amber-800 dark:text-amber-300 font-medium">
+                    <div className="t-cap text-[var(--warn-fg)] font-medium">
                       {isAr
                         ? `الفوج مكتمل (${chosen.enrolledCount}/${chosen.maxStudents}). تسجيل في قائمة الانتظار؟`
                         : isEn
@@ -1389,9 +1410,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
               })()}
               {registrationFeeDzd > 0 && (
                 <div
-                  data-sq="card"
-                  data-sq-border="solid"
-                  className="p-3 bg-[var(--pod)] flex items-center justify-between gap-3"
+                  className="p-3 rounded-[14px] border border-[var(--line)] bg-[var(--card)] flex items-center justify-between gap-3"
                 >
                   <div className="t-cap text-[var(--atr-ink-2)] font-medium">
                     {isAr
@@ -1454,7 +1473,7 @@ export const WebsiteEducationAdmissionsPanel: React.FC = () => {
         onClose={() => setIsAddLeadModalOpen(false)}
         maxWidthClass="max-w-lg"
         zIndexClass="z-50"
-        scrimClassName="bg-black/50"
+        scrimClassName="bg-[color-mix(in_srgb,var(--ink)_55%,transparent)]"
       >
         <div
           dir={isAr ? 'rtl' : 'ltr'}

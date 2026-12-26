@@ -17,6 +17,9 @@ import { LabelSelect } from '../../ui/LabelSelect';
 import { LiveSwitch } from '../../ui/live/LiveSwitch';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { ScreenPod } from '../../ui/kinetic';
+import { EmptyState } from '../../../atrium/components/EmptyState';
+import { KineticEmptyStateMotion } from '../../ui/kinetic/KineticEmptyStateMotion';
+import { Users } from 'lucide-react';
 
 export const WebsiteProjectTalentSignupPanel: React.FC = () => {
   const { t, language } = useTranslation();
@@ -199,8 +202,13 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
       <div className="xl:col-span-7">
-        <ScreenPod>
-          <div className="flex items-center justify-between gap-3 px-1">
+        <ScreenPod variant="plain">
+          <div
+            data-sq="panel"
+            data-sq-border="solid"
+            className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+          >
+          <div className="flex items-center justify-between gap-3">
             <h2 className="t-pod text-[var(--ink)]">
               {t('pm_rh_title_portal')}
             </h2>
@@ -426,13 +434,19 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
               </form>
             </div>
           </MobilePhoneSimulator>
+          </div>
         </ScreenPod>
       </div>
 
       {/* Live Talent Inscriptions Queue */}
       <div className="xl:col-span-5">
-        <ScreenPod>
-          <div className="flex items-center justify-between px-1">
+        <ScreenPod variant="plain">
+          <div
+            data-sq="panel"
+            data-sq-border="solid"
+            className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+          >
+          <div className="flex items-center justify-between">
             <h3 className="t-pod text-[var(--ink)]">
               {isAr ? 'تقييم طلبات المنشطين' : isEn ? 'Recent Talent Signups' : 'Inscriptions Talents Récentes'}
             </h3>
@@ -441,13 +455,38 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
             </span>
           </div>
 
-          <div className="space-y-2.5">
+          {recentCandidates.length === 0 ? (
+            <div className="min-h-[330px] flex flex-col">
+              <KineticEmptyStateMotion motionKey="talents_empty">
+                <EmptyState
+                  variant="island"
+                  tone="neutral"
+                  width={420}
+                  ghostRows={3}
+                  icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
+                  title={
+                    isAr
+                      ? 'لا توجد طلبات انضمام بعد'
+                      : isEn
+                      ? 'No talent signups yet'
+                      : 'Aucune candidature reçue'
+                  }
+                  description={
+                    isAr
+                      ? 'ستظهر الطلبات الجديدة هنا فور إرسال النموذج.'
+                      : isEn
+                      ? 'New talent applications will appear here as soon as submitted.'
+                      : 'Les nouvelles candidatures apparaîtront ici dès leur envoi.'
+                  }
+                />
+              </KineticEmptyStateMotion>
+            </div>
+          ) : (
+          <div className="border-t border-[var(--line)] divide-y divide-[var(--line)]">
             {recentCandidates.map((talent) => (
               <div
                 key={talent.id}
-                data-sq="card"
-                data-sq-border="solid"
-                className="p-3.5 bg-[var(--card)] flex items-start justify-between gap-3"
+                className="py-3 px-2 -mx-2 rounded-[12px] hover:bg-[var(--hover)] transition-colors flex items-start justify-between gap-3"
               >
                 <div className="min-w-0 space-y-1">
                   <div className="flex items-center gap-2">
@@ -455,13 +494,13 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
                       {talent.fullName}
                     </span>
                     <span
-                      className={`px-2 py-0.5 rounded-full t-small font-semibold ${
- talent.status === 'active'
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : talent.status === 'in_review'
- ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300'
- : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
- }`}
+                      className={`px-2 py-0.5 rounded-[8px] t-cap font-semibold ${
+                        talent.status === 'active'
+                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                          : talent.status === 'in_review'
+                          ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+                          : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                      }`}
                     >
                       {talent.status === 'active'
                         ? isAr ? 'نشط' : 'Actif'
@@ -488,10 +527,10 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
                       type="button"
                       onClick={() => updatePmTalentStatus(talent.id, 'active')}
                       data-sq="ctl-sm"
-                      className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white t-cap font-semibold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 bg-[var(--ok-bg)] hover:opacity-90 text-[var(--ok-fg)] t-cap font-semibold inline-flex items-center gap-1 cursor-pointer"
                       title={isAr ? 'اعتماد' : 'Valider'}
                     >
-                      <CheckCircle size={16} strokeWidth={2} aria-hidden="true" />
+                      <CheckCircle size={15} strokeWidth={2} aria-hidden="true" />
                       <span>{isAr ? 'اعتماد' : isEn ? 'Approve' : 'Valider'}</span>
                     </button>
                   )}
@@ -507,13 +546,15 @@ export const WebsiteProjectTalentSignupPanel: React.FC = () => {
                     </button>
                   )}
                   {talent.isHrVerified && (
-                    <span className="text-emerald-600 dark:text-emerald-400" title="RH Vérifié">
-                      <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
+                    <span className="text-[var(--ok-fg)]" title="RH Vérifié">
+                      <ShieldCheck size={18} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                   )}
                 </div>
               </div>
             ))}
+          </div>
+          )}
           </div>
         </ScreenPod>
       </div>

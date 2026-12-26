@@ -2147,11 +2147,10 @@ describe('Synchronized Tab Transitions, Skeletons & Non-Blocking Performance', (
         mustContain: ["displayTab === 'catalog'"],
       },
       {
-        // Excluded Website Studio retains legacy ScreenKpiBanner inside TabTransitionPanel
         file: 'src/components/screens/website/WebsiteStudioWorkspace.tsx',
-        kpiTag: '<ScreenKpiBanner',
-        requireAfterPanel: true,
-        mustContain: ["displayTab === 'overview' || displayTab === 'catalog' || displayTab === 'inbox'"],
+        kpiTag: '<ScreenKpisDropdownFromBanner',
+        requireAfterPanel: false,
+        mustContain: ["displayTab === 'activity'", "displayTab === 'studio'"],
       },
     ];
 

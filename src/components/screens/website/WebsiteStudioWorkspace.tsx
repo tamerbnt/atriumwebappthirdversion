@@ -7,7 +7,7 @@ import React, {
   useState,
 } from 'react';
 import QRCode from 'qrcode';
-import { AlertTriangle, ArrowUpRight, BarChart2, CheckCircle2, Copy, Download, ExternalLink, Eye, EyeOff, Globe, History, Image as ImageIcon, Layers, Lock, MousePointerClick, Package, Palette, PanelRightOpen, PhoneCall, Power, RefreshCw, Rocket, Share2, ShieldAlert, ShoppingBag, Sparkles, Trash2, Unlock, Upload, XCircle } from 'lucide-react';
+import { ArrowUpRight, BarChart2, CheckCircle2, Copy, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Layers, Lock, MousePointerClick, Package, Palette, PanelRightOpen, PhoneCall, Power, RefreshCw, Rocket, Share2, ShieldAlert, ShoppingBag, Trash2, Unlock, Upload, XCircle } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import {
@@ -34,7 +34,9 @@ import {
   KineticRowFanAction,
   ScreenCollectionToolbar,
   ScreenHeaderBar,
-  ScreenKpiBanner,
+  ScreenHeaderKpisPortal,
+  ScreenHeaderKpisScope,
+  ScreenKpisDropdownFromBanner,
   ScreenPod,
   computeInitialsColor,
   downloadCsvSafe,
@@ -53,13 +55,33 @@ import { WebsiteStudioTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { useGuideEnsureTab } from '../../../guide/useGuideEnsureTab';
 import { authenticatedFetch } from '../../../lib/supabase/authenticatedFetch';
 
-const GUIDE_WEBSITE_TABS: readonly WebsiteTabId[] = [
+type LegacyWebsiteTabId = 'overview' | 'design' | 'catalog' | 'inbox' | 'analytics';
+type WebsiteTabId = 'activity' | 'studio';
+type StudioSubTabId = 'brand' | 'design' | 'catalog';
+
+const GUIDE_WEBSITE_TABS: readonly LegacyWebsiteTabId[] = [
   'overview',
   'design',
   'catalog',
   'inbox',
   'analytics',
 ];
+
+function resolveLegacyWebsiteTab(tab: LegacyWebsiteTabId): {
+  tab: WebsiteTabId;
+  subTab?: StudioSubTabId;
+} {
+  if (tab === 'inbox' || tab === 'analytics') {
+    return { tab: 'activity' };
+  }
+  if (tab === 'catalog') {
+    return { tab: 'studio', subTab: 'catalog' };
+  }
+  if (tab === 'design') {
+    return { tab: 'studio', subTab: 'design' };
+  }
+  return { tab: 'studio', subTab: 'brand' };
+}
 import {
   selectCurrentBranchFromState,
   selectCurrentBusinessConfigFromState,
@@ -159,8 +181,6 @@ import type {
   WebsiteLanguage,
   WebsiteSubmissionStatus,
 } from '../../../types/index';
-
-type WebsiteTabId = 'overview' | 'design' | 'catalog' | 'inbox' | 'analytics';
 
 const ACCENT_PRESETS = [
   '#D4522F',
@@ -316,8 +336,11 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     ]
   );
 
-  // Core state
-  const [activeTab, setActiveTab] = useState<WebsiteTabId>(isScopedInboxOnly ? 'inbox' : 'overview');
+  // Core state — 2 clean top-level tabs: Demandes & Stats (first) + Site & Catalogue
+  const [activeTab, setActiveTab] = useState<WebsiteTabId>('activity');
+  const [studioSubTab, setStudioSubTab] = useState<StudioSubTabId>('brand');
+  const [studioMobilePane, setStudioMobilePane] = useState<'editor' | 'preview'>('editor');
+  const [catalogSectionMode, setCatalogSectionMode] = useState<'items' | 'gallery'>('items');
   const [inboxOfferingFilter, setInboxOfferingFilter] = useState<string>('all');
   const inboxOfferingTransition = useTabTransition(inboxOfferingFilter, { kind: 'segmented' });
   const displayInboxOffering = inboxOfferingTransition.settledTab;
@@ -325,15 +348,26 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
   const [submissions, setSubmissions] = useState<SiteSubmissionRecord[]>([]);
   const [isInitialLoading, setIsInitialLoading] = useState(true);
 
+  const navigateToLegacyTab = useCallback((legacyTab: LegacyWebsiteTabId) => {
+    const resolved = resolveLegacyWebsiteTab(legacyTab);
+    setActiveTab(resolved.tab);
+    if (resolved.subTab) {
+      setStudioSubTab(resolved.subTab);
+      if (resolved.subTab === 'brand' || resolved.subTab === 'design') {
+        setStudioMobilePane('editor');
+      }
+    }
+  }, []);
+
   useEffect(() => {
     setInboxOfferingFilter('all');
   }, [category]);
 
   useEffect(() => {
     if (isScopedInboxOnly) {
-      if (activeTab !== 'inbox') setActiveTab('inbox');
+      if (activeTab !== 'activity') setActiveTab('activity');
     } else if (websitePreferredTab) {
-      setActiveTab(websitePreferredTab);
+      navigateToLegacyTab(websitePreferredTab as LegacyWebsiteTabId);
     }
     if (websitePreferredInboxType) {
       setInboxOfferingFilter(websitePreferredInboxType);
@@ -341,13 +375,13 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     if (websitePreferredTab || websitePreferredInboxType) {
       clearWebsiteNavigationHintAction();
     }
-  }, [isScopedInboxOnly, activeTab, websitePreferredTab, websitePreferredInboxType]);
+  }, [isScopedInboxOnly, activeTab, websitePreferredTab, websitePreferredInboxType, navigateToLegacyTab]);
 
-  const effectiveTab: WebsiteTabId = isScopedInboxOnly ? 'inbox' : activeTab;
+  const effectiveTab: WebsiteTabId = isScopedInboxOnly ? 'activity' : activeTab;
 
-  useGuideEnsureTab('website', GUIDE_WEBSITE_TABS, (tab: WebsiteTabId) => {
+  useGuideEnsureTab('website', GUIDE_WEBSITE_TABS, (tab: LegacyWebsiteTabId) => {
     if (!isScopedInboxOnly) {
-      setActiveTab(tab);
+      navigateToLegacyTab(tab);
     }
   });
   const tabTransition = useTabTransition(effectiveTab, {
@@ -355,6 +389,11 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     resetKey: isScopedInboxOnly,
   });
   const displayTab = tabTransition.settledTab;
+  const studioSubTransition = useTabTransition(studioSubTab, {
+    kind: 'bead',
+    resetKey: effectiveTab,
+  });
+  const displayStudioSubTab = studioSubTransition.settledTab;
 
   // Inbox collection state (Membership Clients parity)
   const [inboxSearch, setInboxSearch] = useState('');
@@ -399,7 +438,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
   const [isPreviewDrawerOpen, setIsPreviewDrawerOpen] = useState(false);
 
   // Design tab organization
-  const [designSubTab, setDesignSubTab] = useState<'brand' | 'theme' | 'modules' | 'content'>('brand');
+  const [designSubTab, setDesignSubTab] = useState<'theme' | 'modules' | 'content'>('theme');
   const [contentJumpTarget, setContentJumpTarget] = useState<{
     sectionKind: SiteSectionKind;
     moduleId?: string;
@@ -415,10 +454,14 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
   const handleJumpToSectionEditor = useCallback(
     (sectionKind?: SiteSectionKind, moduleId?: string) => {
       if (!sectionKind || sectionKind === 'listings' || sectionKind === 'gallery') {
-        setActiveTab('catalog');
+        setActiveTab('studio');
+        setStudioSubTab('catalog');
+        setCatalogSectionMode(sectionKind === 'gallery' ? 'gallery' : 'items');
         return;
       }
-      setActiveTab('design');
+      setActiveTab('studio');
+      setStudioSubTab('design');
+      setStudioMobilePane('editor');
       setDesignSubTab('content');
       setContentJumpTarget((prev) => ({
         sectionKind,
@@ -430,7 +473,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
   );
 
   // Refs & Two-phase stage mount
-  const [qrCanvasEl, setQrCanvasEl] = useState<HTMLCanvasElement | null>(null);
   const logoInputRef = useRef<HTMLInputElement>(null);
   const showcaseInputRef = useRef<HTMLInputElement>(null);
   const inboxFilterBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -502,7 +544,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           : null;
       const deepSubId = pendingDeepSubId || urlDeepSubId;
       if (deepSubId && subs.some((x) => x.id === deepSubId)) {
-        setActiveTab('inbox');
+        setActiveTab('activity');
         setInspectedSubmissionId(deepSubId);
       }
     } finally {
@@ -532,7 +574,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
   useEffect(() => {
     const pendingId = websiteService.consumePendingSubmissionDeepLink();
     if (pendingId && submissions.some((x) => x.id === pendingId)) {
-      setActiveTab('inbox');
+      setActiveTab('activity');
       setInspectedSubmissionId(pendingId);
     }
   }, [submissions]);
@@ -647,19 +689,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     if (!site || typeof window === 'undefined') return '';
     return `${window.location.origin}/s/${site.slug}/track`;
   }, [site]);
-
-  useEffect(() => {
-    if (!qrCanvasEl || !publicSiteUrl) return;
-    let cancelled = false;
-    QRCode.toCanvas(qrCanvasEl, publicSiteUrl, { width: 148, margin: 1 }).catch(() => {
-      if (!cancelled) {
-        // ignore qr render warnings in headless environments
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [qrCanvasEl, publicSiteUrl]);
 
   // Actions
   const handlePublish = useCallback(() => {
@@ -2670,39 +2699,149 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
 
   if (!site) {
     return (
-      <ScreenPod>
-        <KineticEmptyStateMotion motionKey="site_uninitialized">
-          <EmptyState
-            variant="island"
-            icon={<Globe size={20} strokeWidth={1.8} aria-hidden="true" />}
-            title={L('Website Studio Ready to Initialize', 'Studio Web prêt à démarrer', 'استوديو الموقع جاهز للإنشاء')}
-            description={L(
-              'Initialize your public bilingual storefront with automatic ERP catalog & online order routing.',
-              'Initialisez votre vitrine bilingue FR/AR synchronisée avec votre catalogue ERP.',
-              'أنشئ متجرك الإلكتروني ثنائي اللغة المرتبط مباشرة بالنظام.'
-            )}
-            primaryAction={{
-              label: L('Initialize Website', 'Créer mon site', 'إنشاء الموقع'),
-              onClick: () => void loadWorkspace(),
-            }}
-          />
-        </KineticEmptyStateMotion>
+      <ScreenPod variant="plain">
+        <div
+          data-sq="panel"
+          data-sq-border="solid"
+          className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+        >
+          <div className="min-h-[350px] flex flex-col">
+            <KineticEmptyStateMotion motionKey="site_uninitialized">
+              <EmptyState
+                variant="island"
+                tone="neutral"
+                width={500}
+                ghostRows={3}
+                icon={<Globe size={20} strokeWidth={1.8} aria-hidden="true" />}
+                title={L('Website Studio Ready to Initialize', 'Studio Web prêt à démarrer', 'استوديو الموقع جاهز للإنشاء')}
+                description={L(
+                  'Initialize your public bilingual storefront with automatic ERP catalog & online order routing.',
+                  'Initialisez votre vitrine bilingue FR/AR synchronisée avec votre catalogue ERP.',
+                  'أنشئ متجرك الإلكتروني ثنائي اللغة المرتبط مباشرة بالنظام.'
+                )}
+                primaryAction={{
+                  label: L('Initialize Website', 'Créer mon site', 'إنشاء الموقع'),
+                  onClick: () => void loadWorkspace(),
+                }}
+              />
+            </KineticEmptyStateMotion>
+          </div>
+        </div>
       </ScreenPod>
     );
   }
 
   const utmEntries = Object.entries(site.analytics.utmSources || {});
-  const totalAnalyticsTraffic =
-    site.analytics.views +
-    site.analytics.shares +
-    site.analytics.submissions +
-    site.analytics.whatsappClicks +
-    site.analytics.callClicks;
+  const showDraftIndicator =
+    !isScopedInboxOnly && (site.status === 'draft' || hasUnpublishedChanges);
+
+  const singlePreviewStudio = (
+    <WebsitePreviewStudio
+      site={previewSite || site}
+      businessName={currentBusiness.displayName || currentBusiness.name}
+      publicSiteUrl={publicSiteUrl}
+      hasUnpublishedChanges={hasUnpublishedChanges}
+      language={language}
+      onInspectPreviewDrawer={(el) => {
+        drawerOpenerRef.current = el || null;
+        setIsPreviewDrawerOpen(true);
+      }}
+      onInspectCatalogItem={(item, el) => {
+        drawerOpenerRef.current = el || null;
+        setInspectedCatalogId(item.id);
+      }}
+      onJumpToCatalog={handleJumpToSectionEditor}
+      onFillSectionSample={handleFillSectionSample}
+      onFillAllEmptySections={handleFillAllEmptySections}
+    />
+  );
 
   return (
-    <div className="flex flex-col gap-6 sm:gap-8 animate-in fade-in duration-200 relative">
-      {/* 1. Branded Header Bar + Header Segmented Tabs */}
-      <div className="flex flex-col gap-6 sm:gap-8">
+    <ScreenHeaderKpisScope>
+    <div className="flex flex-col gap-5 sm:gap-6 animate-in fade-in duration-200 relative">
+      {/* 1. Branded Header Bar + KPI Dropdown Portal + 2-Tab Navigation */}
+      <div className="flex flex-col gap-4 sm:gap-5">
+        <ScreenHeaderKpisPortal>
+          <ScreenKpisDropdownFromBanner
+            heading={
+              isScopedInboxOnly
+                ? L('Admissions, Signups & Web Requests', 'Inscriptions & Demandes en ligne', 'التسجيلات وطلبات الموقع')
+                : L('Storefront Health & Online Pipeline', 'Vitrine en ligne & Pipeline Commandes', 'صحة المتجر والطلبات')
+            }
+            language={language}
+            primaryCard={
+              isScopedInboxOnly
+                ? {
+                    label:
+                      category === 'membership_session'
+                        ? L('Registration Leads', 'Demandes d’inscription', 'طلبات التسجيل')
+                        : category === 'education_cohort'
+                        ? L('Admission Prospects', 'Dossiers d’admission', 'ملفات القبول')
+                        : L('Talent Pool Signups', 'Candidatures Talents', 'سجل المنشطين'),
+                    badgeText: L('Active pipeline', 'En cours', 'قيد المتابعة'),
+                    count:
+                      category === 'membership_session'
+                        ? leads.length
+                        : category === 'education_cohort'
+                        ? eduAdmissions.length
+                        : pmTalents.length,
+                    tone: 'emerald',
+                    isActive: inboxOfferingFilter === 'all',
+                    onToggle: () => setInboxOfferingFilter('all'),
+                  }
+                : {
+                    label: L('Published Catalog Items', 'Articles visibles en vitrine', 'عناصر الكتالوج المنشورة'),
+                    badgeText: `${site.catalogItems.length} ${L('ERP total', 'ERP total', 'في النظام')}`,
+                    count: visibleCatalogCount,
+                    tone: 'emerald',
+                    isActive: displayTab === 'studio' && displayStudioSubTab === 'catalog' && catalogVisFilter === 'visible',
+                    onToggle: () => {
+                      setActiveTab('studio');
+                      setStudioSubTab('catalog');
+                      setCatalogSectionMode('items');
+                      setCatalogVisFilter('visible');
+                    },
+                    title: L('View visible catalog items', 'Voir les articles visibles', 'عرض العناصر الظاهرة'),
+                  }
+            }
+            secondaryCard={{
+              label: L('Pending Online Requests', 'Demandes en attente', 'الطلبات قيد الانتظار'),
+              badgeText: L('awaiting review', 'à traiter', 'تحتاج للمراجعة'),
+              count: inboxTotals.pendingCount,
+              tone: 'terracotta',
+              isActive: (isScopedInboxOnly || displayTab === 'activity') && statusFilter === 'new',
+              onToggle: () => {
+                if (!isScopedInboxOnly) setActiveTab('activity');
+                setStatusFilter((prev) => (prev === 'new' ? 'all' : 'new'));
+              },
+              title: L('Filter pending website submissions', 'Filtrer les nouvelles demandes', 'تصفية الطلبات الجديدة'),
+            }}
+            darkCard={
+              isScopedInboxOnly
+                ? {
+                    label: L('Web Intake Queue', 'File de réception web', 'استقبال الموقع'),
+                    badgeCount: visibleCatalogCount,
+                    badgePrefix: '',
+                    badgeSuffix: L(' visible', ' visibles', ' منشور'),
+                    valueCount: submissions.length,
+                    valuePrefix: '',
+                    valueSuffix: L(' web', ' web', ' طلب'),
+                    caption: L('Direct intake & public storefront sync', 'Synchronisé avec le site public', 'متزامن مع الموقع العام'),
+                  }
+                : {
+                    label: L('Confirmed Online Sales', 'Ventes web confirmées', 'المبيعات المؤكدة عبر الموقع'),
+                    badgeCount: site.analytics.views,
+                    badgePrefix: '',
+                    badgeSuffix: L(' views', ' vues', ' مشاهدة'),
+                    valueCount: centimesToDzd(inboxTotals.totalConfirmedDzdCentimes),
+                    valuePrefix: '',
+                    valueSuffix: ' DZD',
+                    caption: L('Live public storefront conversion & order ledger', 'Suivi en direct des commandes & réservations', 'متابعة فورية لمبيعات المتجر'),
+                  }
+            }
+          />
+        </ScreenHeaderKpisPortal>
+
         <ScreenHeaderBar
           icon={<Globe size={20} strokeWidth={1.8} aria-hidden="true" />}
           title={
@@ -2713,6 +2852,21 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           secondaryActions={
             !isScopedInboxOnly ? (
               <>
+                {showDraftIndicator && (
+                  <span
+                    className="inline-flex items-center gap-1.5 h-[36px] px-2.5 rounded-[10px] bg-[var(--warn-bg)] text-[var(--warn-fg)] t-cap font-semibold whitespace-nowrap shrink-0"
+                    title={
+                      site.status === 'draft'
+                        ? L('Site is currently a draft', 'Site encore en brouillon', 'الموقع مسودة حالياً')
+                        : L('Unpublished edits pending', 'Modifications en attente de publication', 'تعديلات بانتظار النشر')
+                    }
+                  >
+                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[var(--warn-fg)] shrink-0" aria-hidden="true" />
+                    {site.status === 'draft'
+                      ? L('Draft', 'Brouillon', 'مسودة')
+                      : L('Unpublished', 'Non publié', 'غير منشور')}
+                  </span>
+                )}
                 <Button
                   type="button"
                   tone="soft"
@@ -2734,8 +2888,8 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                   onClick={handleToggleOnline}
                 >
                   {site.status === 'published'
-                    ? L('Disable (503)', 'Mettre en pause', 'إيقاف مؤقت')
-                    : L('Go Online', 'Activer en ligne', 'تفعيل الموقع')}
+                    ? L('Pause', 'Mettre en pause', 'إيقاف مؤقت')
+                    : L('Go Online', 'Activer', 'تفعيل')}
                 </Button>
               </>
             ) : undefined
@@ -2743,7 +2897,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           primaryAction={
             !isScopedInboxOnly
               ? {
-                  label: L('Publish Changes', 'Publier', 'نشر التعديلات'),
+                  label: L('Publish', 'Publier', 'نشر'),
                   icon: <Rocket size={16} strokeWidth={2} aria-hidden="true" />,
                   disabled: site.status === 'suspended',
                   onClick: handlePublish,
@@ -2753,65 +2907,47 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
           }
         />
 
-        {/* Branded Header Bead Navigation (hidden for scoped Staff / RH roles) */}
+        {/* Branded 2-Tab Navigation (hidden for scoped Staff / RH roles) */}
         {!isScopedInboxOnly && (
           <div data-guide-target="website-tabs">
-          <BeadTabs
-            aria-label={L('Website Studio Sections', 'Sections Site Web', 'أقسام الموقع')}
-            value={effectiveTab}
-            onValueChange={(v) => setActiveTab(v as WebsiteTabId)}
-            onTransitionSettle={tabTransition.notifySettled}
-            onTabHover={(v) => {
-              if (v === 'overview' || v === 'design') {
-                preloadTabModule(loadWebsitePreviewStudio);
-              } else if (v === 'inbox') {
-                preloadTabModule(loadWebsiteMembershipInscriptionsPanel);
-                preloadTabModule(loadWebsiteEducationAdmissionsPanel);
-                preloadTabModule(loadWebsiteProjectTalentSignupPanel);
-              }
-            }}
-            options={[
-              {
-                value: 'overview',
-                icon: <Globe size={16} strokeWidth={2} aria-hidden="true" />,
-                label: L('Overview & Link', 'Aperçu & Lien', 'المعاينة والرابط'),
-              },
-              {
-                value: 'design',
-                icon: <Palette size={16} strokeWidth={2} aria-hidden="true" />,
-                label: L('Design & FR/AR', 'Design & FR/AR', 'التصميم والمحتوى'),
-              },
-              {
-                value: 'catalog',
-                icon: <Layers size={16} strokeWidth={2} aria-hidden="true" />,
-                label: L('Catalog & Gallery', 'Catalogue & Galerie', 'الكتالوج والصور'),
-                count: visibleCatalogCount,
-              },
-              {
-                value: 'inbox',
-                icon: <ShoppingBag size={16} strokeWidth={2} aria-hidden="true" />,
-                label: supportsInscriptionsMerge
-                  ? L('Requests & Signups', 'Demandes & Inscriptions', 'الطلبات والتسجيلات')
-                  : L('Orders Inbox', 'Boîte Demandes', 'الطلبات الواردة'),
-                count: inboxTotals.pendingCount,
-              },
-              {
-                value: 'analytics',
-                icon: <BarChart2 size={16} strokeWidth={2} aria-hidden="true" />,
-                label: L('Analytics', 'Statistiques', 'الإحصائيات'),
-              },
-            ]}
-          />
+            <BeadTabs
+              aria-label={L('Website Studio Sections', 'Sections Site Web', 'أقسام الموقع')}
+              value={effectiveTab}
+              onValueChange={(v) => setActiveTab(v as WebsiteTabId)}
+              onTransitionSettle={tabTransition.notifySettled}
+              onTabHover={(v) => {
+                if (v === 'studio') {
+                  preloadTabModule(loadWebsitePreviewStudio);
+                } else if (v === 'activity') {
+                  preloadTabModule(loadWebsiteMembershipInscriptionsPanel);
+                  preloadTabModule(loadWebsiteEducationAdmissionsPanel);
+                  preloadTabModule(loadWebsiteProjectTalentSignupPanel);
+                }
+              }}
+              options={[
+                {
+                  value: 'activity',
+                  icon: <ShoppingBag size={16} strokeWidth={2} aria-hidden="true" />,
+                  label: L('Requests & Stats', 'Demandes & Stats', 'الطلبات والإحصائيات'),
+                  count: inboxTotals.pendingCount,
+                },
+                {
+                  value: 'studio',
+                  icon: <Palette size={16} strokeWidth={2} aria-hidden="true" />,
+                  label: L('Site & Catalog', 'Site & Catalogue', 'الموقع والكتالوج'),
+                },
+              ]}
+            />
           </div>
         )}
       </div>
 
-      {/* Moderation / Pending Draft Squircle Alerts */}
+      {/* Moderation Alert — only suspended banner remains (draft/unpublished moved to header indicator) */}
       {site.status === 'suspended' && (
         <div
-          data-sq="card"
+          data-sq="panel"
           data-sq-border="solid"
-          className="p-3.5 bg-rose-50 dark:bg-rose-950/40 [--sq-stroke:rgba(225,29,72,0.35)] text-rose-800 dark:text-rose-200 t-small flex items-center gap-2.5"
+          className="rounded-[var(--r-panel,24px)] sq-elev-card px-[var(--card-pad,20px)] py-[var(--s3,12px)] bg-[var(--danger-bg)] [--sq-stroke:var(--danger-bdr)] text-[var(--danger-fg)] t-small flex items-center gap-2.5"
         >
           <ShieldAlert size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
           <span>
@@ -2824,1553 +2960,1363 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
         </div>
       )}
 
-      {!isScopedInboxOnly && site.status === 'draft' && (
-        <div
-          data-sq="card"
-          data-sq-border="solid"
-          className="p-3.5 bg-amber-50 dark:bg-amber-950/30 [--sq-stroke:rgba(217,119,6,0.35)] text-amber-900 dark:text-amber-200 t-small flex flex-wrap items-center justify-between gap-3"
-        >
-          <span className="flex items-center gap-2">
-            <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-            {L(
-              'Your website is currently a draft. Publish it once to make /s/' + site.slug + ' live for visitors.',
-              'Votre site est encore en brouillon. Publiez-le une fois pour activer /s/' + site.slug + ' en ligne.',
-              'موقعك لا يزال مسودة. انشره لتفعيل الرابط العام /s/' + site.slug + '.'
-            )}
-          </span>
-          <Button type="button" tone="accent" size="sm" leading={<Rocket size={16} strokeWidth={2} aria-hidden="true" />} onClick={handlePublish}>
-            {L('Publish First Version', 'Publier le site', 'نشر الموقع الآن')}
-          </Button>
-        </div>
-      )}
-
-      {!isScopedInboxOnly && hasUnpublishedChanges && site.status === 'published' && (
-        <div
-          data-sq="card"
-          data-sq-border="solid"
-          className="p-3.5 bg-amber-50 dark:bg-amber-950/30 [--sq-stroke:rgba(217,119,6,0.35)] text-amber-900 dark:text-amber-200 t-small flex flex-wrap items-center justify-between gap-3"
-        >
-          <span className="flex items-center gap-2">
-            <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-            {(() => {
-              const syncCfg = getSiteSyncConfig(site);
-              if (!syncCfg.autoSyncCatalog) {
-                return L(
-                  'Draft design edits are awaiting Publish. Catalog auto-sync is currently paused.',
-                  'Des modifications design attendent d’être publiées. La synchro catalogue est en pause.',
-                  'توجد تعديلات تصميم بانتظار النشر. مزامنة الكتالوج متوقفة مؤقتاً.'
-                );
-              }
-              return syncCfg.syncLiveStock
-                ? L(
-                    'Draft design edits are awaiting Publish. Live prices & stock stay synced automatically.',
-                    'Des modifications design attendent d’être publiées. Prix et stocks restent synchronisés en direct.',
-                    'توجد تعديلات تصميم بانتظار النشر، بينما الأسعار والمخزون محدثة مباشرة.'
-                  )
-                : L(
-                    'Draft design edits are awaiting Publish. Prices stay synced live; live stock is hidden.',
-                    'Des modifications design attendent d’être publiées. Prix en direct ; stock masqué.',
-                    'توجد تعديلات تصميم بانتظار النشر. الأسعار مباشرة والمخزون مخفي.'
-                  );
-            })()}
-          </span>
-          <Button type="button" tone="accent" size="sm" leading={<Rocket size={16} strokeWidth={2} aria-hidden="true" />} onClick={handlePublish}>
-            {L('Publish Now', 'Publier maintenant', 'نشر الآن')}
-          </Button>
-        </div>
-      )}
-
       <TabTransitionPanel
         isSwitching={tabTransition.isSwitching}
         revealKey={tabTransition.revealKey}
-        className="space-y-6"
-        skeleton={<WebsiteStudioTabSkeleton tab={tabTransition.activeTab} />}
+        className="space-y-5"
+        skeleton={<WebsiteStudioTabSkeleton tab={tabTransition.activeTab === 'studio' ? 'design' : 'inbox'} />}
       >
-      {/* 2. Branded 3-Card KPI Banner */}
-      {(isScopedInboxOnly || displayTab === 'overview' || displayTab === 'catalog' || displayTab === 'inbox') && (
-        <ScreenKpiBanner
-          heading={
-            isScopedInboxOnly
-              ? L('Admissions, Signups & Web Requests', 'Inscriptions & Demandes en ligne', 'التسجيلات وطلبات الموقع')
-              : L('Storefront Health & Online Pipeline', 'Vitrine en ligne & Pipeline Commandes', 'صحة المتجر والطلبات')
-          }
-          language={language}
-          primaryCard={
-            isScopedInboxOnly
-              ? {
-                  label:
-                    category === 'membership_session'
-                      ? L('Registration Leads', 'Demandes d’inscription', 'طلبات التسجيل')
-                      : category === 'education_cohort'
-                      ? L('Admission Prospects', 'Dossiers d’admission', 'ملفات القبول')
-                      : L('Talent Pool Signups', 'Candidatures Talents', 'سجل المنشطين'),
-                  badgeText: L('Active pipeline', 'En cours', 'قيد المتابعة'),
-                  count:
-                    category === 'membership_session'
-                      ? leads.length
-                      : category === 'education_cohort'
-                      ? eduAdmissions.length
-                      : pmTalents.length,
-                  tone: 'emerald',
-                  isActive: inboxOfferingFilter === 'all',
-                  onToggle: () => setInboxOfferingFilter('all'),
-                }
-              : {
-                  label: L('Published Catalog Items', 'Articles visibles en vitrine', 'عناصر الكتالوج المنشورة'),
-                  badgeText: `↗ ${site.catalogItems.length} ${L('ERP total', 'ERP total', 'في النظام')}`,
-                  count: visibleCatalogCount,
-                  tone: 'emerald',
-                  isActive: displayTab === 'catalog' && catalogVisFilter === 'visible',
-                  onToggle: () => {
-                    setActiveTab('catalog');
-                    setCatalogVisFilter('visible');
-                  },
-                  title: L('View visible catalog items', 'Voir les articles visibles', 'عرض العناصر الظاهرة'),
-                }
-          }
-          secondaryCard={{
-            label: L('Pending Online Requests', 'Demandes en attente', 'الطلبات قيد الانتظار'),
-            badgeText: L('awaiting review', 'à traiter', 'تحتاج للمراجعة'),
-            count: inboxTotals.pendingCount,
-            tone: 'terracotta',
-            isActive: (isScopedInboxOnly || displayTab === 'inbox') && statusFilter === 'new',
-            onToggle: () => {
-              if (!isScopedInboxOnly) setActiveTab('inbox');
-              setStatusFilter((prev) => (prev === 'new' ? 'all' : 'new'));
-            },
-            title: L('Filter pending website submissions', 'Filtrer les nouvelles demandes', 'تصفية الطلبات الجديدة'),
-          }}
-          darkCard={
-            isScopedInboxOnly
-              ? {
-                  label: L('Web Intake Queue', 'File de réception web', 'استقبال الموقع'),
-                  badgeCount: visibleCatalogCount,
-                  badgePrefix: '',
-                  badgeSuffix: L(' visible', ' visibles', ' منشور'),
-                  valueCount: submissions.length,
-                  valuePrefix: '',
-                  valueSuffix: L(' web', ' web', ' طلب'),
-                  caption: L('Direct intake & public storefront sync', 'Synchronisé avec le site public', 'متزامن مع الموقع العام'),
-                }
-              : {
-                  label: L('Confirmed Online Sales', 'Ventes web confirmées', 'المبيعات المؤكدة عبر الموقع'),
-                  badgeCount: site.analytics.views,
-                  badgePrefix: '',
-                  badgeSuffix: L(' views', ' vues', ' مشاهدة'),
-                  valueCount: centimesToDzd(inboxTotals.totalConfirmedDzdCentimes),
-                  valuePrefix: '',
-                  valueSuffix: ' DZD',
-                  caption: L('Live public storefront conversion & order ledger', 'Suivi en direct des commandes & réservations', 'متابعة فورية لمبيعات المتجر'),
-                }
-          }
-        />
-      )}
-
-      {/* 3. TAB 1: OVERVIEW & LINK (CREATIVE PREVIEW STUDIO + QR POD) */}
-      {displayTab === 'overview' && (
-        <div data-guide-target="website-overview" className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
-          <div className="lg:col-span-2">
-            <WebsitePreviewStudio
-              site={previewSite || site}
-              businessName={currentBusiness.displayName || currentBusiness.name}
-              publicSiteUrl={publicSiteUrl}
-              hasUnpublishedChanges={hasUnpublishedChanges}
-              language={language}
-              onInspectPreviewDrawer={(el) => {
-                drawerOpenerRef.current = el || null;
-                setIsPreviewDrawerOpen(true);
-              }}
-              onInspectCatalogItem={(item, el) => {
-                drawerOpenerRef.current = el || null;
-                setInspectedCatalogId(item.id);
-              }}
-              onJumpToCatalog={handleJumpToSectionEditor}
-              onFillSectionSample={handleFillSectionSample}
-              onFillAllEmptySections={handleFillAllEmptySections}
-            />
-          </div>
-
-          <div className="flex flex-col gap-4">
-            <ScreenPod>
-              <div className="flex items-center justify-between px-1">
-                <h2 className="t-pod text-[var(--ink)]">
-                  <span>{L('Counter QR & Links', 'QR Comptoir & Liens', 'رمز QR والروابط')}</span>
-                </h2>
-                <Button
-                  type="button"
-                  tone="soft"
-                  size="sm"
-                  leading={<Download size={16} strokeWidth={2} aria-hidden="true" />}
-                  onClick={() => void handleDownloadQrPng()}
-                >
-                  PNG
-                </Button>
-              </div>
-
-              <div
-                data-sq="card"
-                data-sq-border="solid"
-                className="p-4 bg-[var(--card)] flex flex-col items-center text-center gap-2.5"
-              >
-                <canvas ref={setQrCanvasEl} className="rounded-xl bg-white p-2 shadow-2xs" />
-                <div className="t-small font-semibold text-[var(--ink)]">
-                  /s/{site.slug}
-                </div>
-                <p className="t-cap text-[var(--muted)]">
-                  {L('Scan to open bilingual site & track orders', 'Scanner pour commander ou suivre un dossier', 'امسح الرمز لفتح الموقع')}
-                </p>
-              </div>
-
-              <div
-                data-sq="card"
-                data-sq-border="solid"
-                className="p-3.5 bg-[var(--card)] flex flex-col gap-3"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="t-cap text-[var(--muted)]">{L('Public URL', 'Lien public', 'الرابط العام')}</span>
-                    <p className="t-small font-semibold truncate">{publicSiteUrl}</p>
-                  </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <Button
-                      type="button"
-                      tone="soft"
-                      size="sm"
-                      iconOnly
-                      aria-label={L('Copy URL', 'Copier lien', 'نسخ الرابط')}
-                      onClick={() => handleCopyLink(publicSiteUrl)}
-                    >
-                      <Copy size={16} strokeWidth={2} aria-hidden="true" />
-                    </Button>
-                    <a
-                      href={publicSiteUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-sq="ctl-sm"
-                      className="h-8 px-2.5 bg-[var(--pri)] text-[var(--on-pri)] t-small font-semibold inline-flex items-center gap-1"
-                    >
-                      <ExternalLink size={20} strokeWidth={1.8} aria-hidden="true" />
-                    </a>
-                  </div>
-                </div>
-
-                <div className="pt-2.5 border-t border-[var(--atr-divider)] flex items-center justify-between gap-2">
-                  <div className="min-w-0">
-                    <span className="t-cap text-[var(--muted)]">{L('Order Tracking', 'Suivi client', 'تتبع الطلبات')}</span>
-                    <p className="t-cap truncate text-[var(--ink)]">/s/{site.slug}/track</p>
-                  </div>
-                  <Button
-                    type="button"
-                    tone="soft"
-                    size="sm"
-                    iconOnly
-                    aria-label={L('Copy tracking link', 'Copier suivi', 'نسخ رابط التتبع')}
-                    onClick={() => handleCopyLink(publicTrackUrl)}
+        {/* 2. TAB 1: DEMANDES & STATS (DEFAULT FIRST — 1-COLUMN FULL WIDTH) */}
+        {displayTab === 'activity' && (
+          <div data-guide-target="website-inbox" className="flex flex-col gap-5">
+            {/* Slim 1-row hairline Analytics Strip (4 unique traffic metrics) */}
+            <div
+              data-guide-target="website-analytics"
+              data-sq="panel"
+              data-sq-border="solid"
+              className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] overflow-hidden"
+            >
+              <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] items-stretch">
+                {[
+                  { label: L('Views', 'Vues', 'المشاهدات'), val: site.analytics.views, icon: <Eye size={15} strokeWidth={1.8} aria-hidden="true" /> },
+                  { label: L('Shares', 'Partages', 'المشاركات'), val: site.analytics.shares, icon: <Share2 size={15} strokeWidth={1.8} aria-hidden="true" /> },
+                  { label: L('WhatsApp', 'WhatsApp', 'واتساب'), val: site.analytics.whatsappClicks, icon: <MousePointerClick size={15} strokeWidth={1.8} aria-hidden="true" /> },
+                  { label: L('Calls', 'Appels', 'المكالمات'), val: site.analytics.callClicks, icon: <PhoneCall size={15} strokeWidth={1.8} aria-hidden="true" /> },
+                ].map((stat) => (
+                  <div
+                    key={stat.label}
+                    className="px-4 py-3 flex items-center justify-between gap-2 min-w-0"
                   >
-                    <Copy size={16} strokeWidth={2} aria-hidden="true" />
-                  </Button>
-                </div>
+                    <div className="min-w-0">
+                      <div className="t-cap text-[var(--muted)] truncate">{stat.label}</div>
+                      <SpringNumber
+                        value={stat.val}
+                        className="t-kpi-m font-semibold tabular-nums text-[var(--ink)] leading-tight"
+                      />
+                    </div>
+                    <span className="text-[var(--muted)] shrink-0">{stat.icon}</span>
+                  </div>
+                ))}
               </div>
-            </ScreenPod>
+            </div>
 
-            <ScreenPod>
-              <div className="flex items-center justify-between px-1">
-                <h3 className="t-pod text-[var(--ink)]">
-                  <span>{L('Version Snapshots', 'Versions publiées', 'سجل النسخ')}</span>
-                </h3>
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    drawerOpenerRef.current = e.currentTarget;
-                    setIsPreviewDrawerOpen(true);
-                  }}
-                  className="t-cap font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
-                >
-                  {L('Open Drawer', 'Tout voir', 'عرض السجل')}
-                </button>
-              </div>
-
-              {site.versions.length === 0 ? (
-                <KineticEmptyStateMotion motionKey="overview_versions_empty">
-                  <EmptyState
-                    variant="compact"
-                    icon={<History size={20} strokeWidth={1.8} aria-hidden="true" />}
-                    title={L('No published versions yet', 'Aucune version publiée', 'لم يتم النشر بعد')}
-                    description={L(
-                      'Publish your storefront to unlock instant version snapshots and rollback.',
-                      'Publiez votre vitrine pour activer l’historique et le retour arrière.',
-                      'انشر موقعك لحفظ نقاط الاسترجاع الفورية.'
-                    )}
-                    primaryAction={{
-                      label: L('Publish First Version', 'Publier v1', 'نشر النسخة الأولى'),
-                      onClick: handlePublish,
-                    }}
-                  />
-                </KineticEmptyStateMotion>
-              ) : (
-                <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] divide-y divide-[var(--atr-divider)]">
-                  {site.versions.slice(0, 4).map((ver) => (
-                    <div key={ver.id} className="px-3.5 py-2.5 flex items-center justify-between gap-2 t-cap">
-                      <div className="min-w-0">
-                        <div className="t-small font-semibold truncate">v{ver.versionNumber}</div>
-                        <div className="t-cap text-[var(--muted)] truncate tabular-nums">
-                          {new Date(ver.publishedAt).toLocaleString()}
-                        </div>
-                      </div>
-                      {site.publishedVersionId === ver.id ? (
-                        <span className="px-2 py-0.5 rounded-[6px] bg-[var(--ok-bg)] text-[var(--ok-fg)] font-semibold shrink-0">
-                          {L('Live', 'En ligne', 'الحالية')}
-                        </span>
-                      ) : (
-                        <Button
-                          type="button"
-                          tone="soft"
-                          size="sm"
-                          onClick={() => handleRollbackVersion(ver.id)}
-                        >
-                          {L('Restore', 'Restaurer', 'استعادة')}
-                        </Button>
+            {/* Collapsible UTM Traffic Sources (quiet when empty) */}
+            <SettingsAccordionRow
+              id="utm_sources"
+              icon={<BarChart2 size={18} strokeWidth={1.8} aria-hidden="true" />}
+              title={L('UTM Traffic Sources', 'Sources UTM & Campagnes', 'مصادر الزيارات UTM')}
+              meta={
+                utmEntries.length > 0
+                  ? `${utmEntries.length} ${L('sources', 'sources', 'مصادر')}`
+                  : L('0 tracked', '0 suivie', '0')
+              }
+              isExpanded={brandAccordion.isExpanded('utm_sources')}
+              onToggle={brandAccordion.toggle}
+            >
+              {utmEntries.length === 0 ? (
+                <div className="min-h-[330px] flex flex-col">
+                  <KineticEmptyStateMotion motionKey="utm_sources_empty">
+                    <EmptyState
+                      variant="island"
+                      tone="neutral"
+                      width={420}
+                      ghostRows={3}
+                      icon={<BarChart2 size={20} strokeWidth={1.8} aria-hidden="true" />}
+                      title={L('No campaigns tracked yet', 'Aucune campagne suivie', 'لا توجد حملات بعد')}
+                      description={L(
+                        'Append ?utm_source=instagram or ?utm_source=facebook to your storefront link to compare social ad ROI.',
+                        'Ajoutez ?utm_source=instagram ou facebook à votre lien pour comparer vos sources.',
+                        'أضف ?utm_source=instagram لقياس أداء الحملات.'
                       )}
+                    />
+                  </KineticEmptyStateMotion>
+                </div>
+              ) : (
+                <div className="divide-y divide-[var(--line)]">
+                  {utmEntries.map(([source, count]) => (
+                    <div key={source} className="py-2.5 flex items-center justify-between gap-3">
+                      <span className="t-small font-semibold text-[var(--ink)]">{source}</span>
+                      <span className="px-2 py-0.5 rounded-[8px] bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap font-semibold tabular-nums">
+                        {count}
+                      </span>
                     </div>
                   ))}
                 </div>
               )}
-            </ScreenPod>
-          </div>
-        </div>
-      )}
+            </SettingsAccordionRow>
 
-      {/* 4. TAB 2: DESIGN & FR/AR + LIVE SIDE-BY-SIDE STUDIO */}
-      {displayTab === 'design' && (
-        <div data-guide-target="website-design" className="grid grid-cols-1 xl:grid-cols-2 gap-4 items-start">
-          <ScreenPod className="gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-              <h2 className="t-pod text-[var(--ink)]">
-                {L('Website Design Studio', 'Studio Design du Site', 'استوديو تصميم الموقع')}
-              </h2>
-            </div>
-
-            <BeadTabs
-              aria-label={L('Design sub-sections', 'Sous-sections Design', 'أقسام التصميم')}
-              variant="compact"
-              value={designSubTab}
-              onValueChange={(v) =>
-                setDesignSubTab(v as 'brand' | 'theme' | 'modules' | 'content')
-              }
-              options={[
-                { value: 'brand', label: wsStrings.studioSubTabBrand },
-                { value: 'theme', label: wsStrings.studioSubTabTheme },
-                { value: 'modules', label: wsStrings.studioSubTabModules },
-                { value: 'content', label: wsStrings.studioSubTabContent },
-              ]}
-            />
-
-            {template.isRegulatedLight && (
-              <div
-                data-sq="card"
-                data-sq-border="solid"
-                className="p-3 bg-teal-500/10 text-teal-800 dark:text-teal-200 t-cap"
-              >
-                {L(
-                  'Regulated Profession Mode: Kept informational and light (hours, specialty/practice areas, appointment/callback contact only).',
-                  'Mode cabinet réglementé : site sobre et informatif (horaires, domaines, prise de contact uniquement).',
-                  'وضع مهني مخفف: يعرض المعلومات الأساسية وطلب الموعد فقط.'
-                )}
-              </div>
+            {/* Compact Single-Panel Switcher for Vertical Inscriptions & Offerings */}
+            {supportsInscriptionsMerge && inboxOfferingOptions.length > 0 && (
+              <BeadTabs
+                aria-label={L('Requests & Signups View', 'Vue Demandes & Inscriptions', 'عرض الطلبات والتسجيلات')}
+                variant="compact"
+                value={inboxOfferingFilter}
+                onValueChange={(v) => setInboxOfferingFilter(v)}
+                onTransitionSettle={inboxOfferingTransition.notifySettled}
+                options={inboxOfferingOptions.map((opt) => ({
+                  value: opt.value,
+                  label: opt.label,
+                  count: opt.count,
+                }))}
+              />
             )}
 
-            {designSubTab === 'brand' && (
-              <div className="space-y-4">
-                <div data-sq="card" data-sq-border="solid" className="p-4 bg-[var(--card)] space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <LabelInput
-                      label={L('URL Slug', 'Identifiant URL (slug)', 'معرف الرابط')}
-                      value={site.slug}
-                      onChange={(val) => handleDraftPatch({ slug: val })}
-                    />
-                    <LabelSelect
-                      label={L('Default Language', 'Langue par défaut', 'اللغة الافتراضية')}
-                      value={site.defaultLang}
-                      onChange={(val) => handleDraftPatch({ defaultLang: val as 'fr' | 'ar' | 'en' })}
-                      options={[
-                        { value: 'fr', label: 'Français' },
-                        { value: 'ar', label: 'العربية' },
-                        { value: 'en', label: 'English' },
-                      ]}
-                    />
-                  </div>
+            <TabTransitionPanel
+              isSwitching={inboxOfferingTransition.isSwitching}
+              revealKey={inboxOfferingTransition.revealKey}
+              skeleton={<WebsiteStudioTabSkeleton tab="catalog" />}
+              className="space-y-5"
+            >
+              {/* Focused Offerings Breakdown when user picks Services / Products / Courses / Equipment */}
+              {supportsInscriptionsMerge &&
+                (displayInboxOffering === 'services' ||
+                  displayInboxOffering === 'products' ||
+                  displayInboxOffering === 'courses' ||
+                  displayInboxOffering === 'materials') && (
+                  <ScreenPod variant="plain">
+                    <div
+                      data-sq="panel"
+                      data-sq-border="solid"
+                      className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+                    >
+                      {filteredInboxCatalogItems.length === 0 ? (
+                        <div className="min-h-[330px] flex flex-col">
+                          <KineticEmptyStateMotion motionKey={`inbox_offerings_empty_${displayInboxOffering}`}>
+                            <EmptyState
+                              variant="island"
+                              tone="neutral"
+                              width={420}
+                              ghostRows={3}
+                              icon={<Package size={20} strokeWidth={1.8} aria-hidden="true" />}
+                              title={L('No items in this category yet', 'Aucun article dans cette catégorie', 'لا توجد عناصر في هذا القسم')}
+                              description={L(
+                                'Add items in ERP inventory/services and run Sync ERP to display them here.',
+                                'Ajoutez des articles côté ERP puis synchronisez le catalogue.',
+                                'أضف عناصر في النظام ثم قم بمزامنة الكتالوج.'
+                              )}
+                            />
+                          </KineticEmptyStateMotion>
+                        </div>
+                      ) : (
+                        <div className="divide-y divide-[var(--line)]">
+                          {filteredInboxCatalogItems.map((item) => (
+                            <div
+                              key={item.id}
+                              className="py-3 px-2 -mx-2 rounded-[12px] hover:bg-[var(--hover)] transition-colors flex items-start justify-between gap-3"
+                            >
+                              <div className="min-w-0 space-y-1">
+                                <div className="t-small font-semibold text-[var(--ink)] truncate">
+                                  {isAr && item.titleAr ? item.titleAr : item.titleFr}
+                                </div>
+                                {item.descFr && (
+                                  <p className="t-cap text-[var(--muted)] line-clamp-2">{item.descFr}</p>
+                                )}
+                                <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                  <span className="t-small font-semibold text-[var(--brand-text)] tabular-nums">
+                                    {item.priceOnRequest
+                                      ? L('On request', 'Sur devis', 'عند الطلب')
+                                      : `${centimesToDzd(item.priceCentimes).toLocaleString()} DZD`}
+                                  </span>
+                                  {item.stockQty !== null && item.stockQty !== undefined && (
+                                    <span className="t-cap text-[var(--muted)] tabular-nums">
+                                      · {L('Stock', 'Stock', 'المخزون')}: {item.stockQty}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                              <div className="flex flex-col items-end gap-1.5 shrink-0">
+                                <span
+                                  className={`px-2 py-0.5 rounded-[8px] t-cap font-semibold ${
+                                    item.isVisible
+                                      ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                                      : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                                  }`}
+                                >
+                                  {item.isVisible ? L('Visible', 'Visible', 'ظاهر') : L('Hidden', 'Masqué', 'مخفي')}
+                                </span>
+                                {!isScopedInboxOnly && (
+                                  <button
+                                    type="button"
+                                    onClick={() => handleToggleCatalogVisibility(item)}
+                                    className="t-cap font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
+                                  >
+                                    {item.isVisible ? L('Hide', 'Masquer', 'إخفاء') : L('Show', 'Afficher', 'إظهار')}
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </ScreenPod>
+                )}
 
-                  {template.supportsVariantSwitch && (
-                    <LabelSelect
-                      label={L('Business Trade Variant', 'Variante métier', 'نمط العرض التجاري')}
-                      value={site.tradeVariant || ''}
-                      onChange={(val) => handleDraftPatch({ tradeVariant: val })}
-                      options={
-                        category === 'pos_inventory'
-                          ? [
-                              { value: 'retail_shop', label: L('Retail Store / Catalogue COD', 'Boutique Commerce / Catalogue COD', 'متجر تجزئة') },
-                              { value: 'restaurant_menu', label: L('Restaurant & Café Menu', 'Restaurant & Menu du jour', 'قائمة مطعم ومقهى') },
-                            ]
-                          : [
-                              { value: 'visible_prices', label: L('Visible Wholesale Prices', 'Prix affichés B2B', 'عرض أسعار الجملة') },
-                              { value: 'price_on_request', label: L('Prices on Proforma Request', 'Prix sur devis proforma', 'الأسعار عند الطلب') },
-                            ]
+              {/* Focused Vertical Inscriptions Panels */}
+              {category === 'membership_session' &&
+                displayInboxOffering === 'plans' && (
+                  <WebsiteMembershipInscriptionsPanel onAddLead={onAddLead} />
+                )}
+
+              {category === 'education_cohort' &&
+                displayInboxOffering === 'admissions' && (
+                  <WebsiteEducationAdmissionsPanel />
+                )}
+
+              {category === 'project_milestone' &&
+                displayInboxOffering === 'talents' && (
+                  <WebsiteProjectTalentSignupPanel />
+                )}
+
+              {/* Website Online Submissions Inbox */}
+              {(!supportsInscriptionsMerge ||
+                displayInboxOffering === 'all' ||
+                displayInboxOffering === 'web' ||
+                displayInboxOffering === 'briefs') && (
+                <ScreenPod variant="plain" podRole="list">
+                  <div
+                    data-sq="panel"
+                    data-sq-border="solid"
+                    className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+                  >
+                  <ScreenCollectionToolbar
+                    ariaLabel={L('Online Orders & Requests', 'Commandes & Demandes Web', 'صندوق الطلبات والاستفسارات')}
+                    liveRegionText={`${filteredSubmissions.length} ${L('submissions', 'demandes', 'طلب')}`}
+                    language={language}
+                    searchQuery={inboxSearch}
+                    onSearchChange={setInboxSearch}
+                    searchPlaceholder={L('Search ref, customer, phone...', 'Rechercher réf, client, tél...', 'ابحث بالمرجع، الاسم، الهاتف...')}
+                    statusValue={statusFilter}
+                    onStatusChange={(v) => setStatusFilter(v as WebsiteSubmissionStatus | 'all')}
+                    statusOptions={[
+                      { value: 'all', label: L('All', 'Toutes', 'الكل'), count: submissions.length },
+                      {
+                        value: 'new',
+                        label: L('New', 'Nouvelles', 'جديدة'),
+                        count: submissions.filter((s) => s.status === 'new').length,
+                      },
+                      {
+                        value: 'confirmed',
+                        label: L('Confirmed', 'Confirmées', 'مؤكدة'),
+                        count: submissions.filter((s) => s.status === 'confirmed').length,
+                      },
+                      {
+                        value: 'converted',
+                        label: L('Converted', 'Converties', 'محولة'),
+                        count: submissions.filter((s) => s.status === 'converted').length,
+                      },
+                    ]}
+                    hasActiveAdvancedFilters={
+                      (supportsInscriptionsMerge && inboxOfferingFilter !== 'all') ||
+                      kindFilter !== 'all' ||
+                      deliveryFilter !== 'all' ||
+                      paymentFilter !== 'all'
+                    }
+                    activeFiltersCount={inboxFilterChips.length}
+                    isFilterModalOpen={isInboxFilterModalOpen}
+                    filterButtonRef={inboxFilterBtnRef}
+                    onToggleFilterModal={() => setIsInboxFilterModalOpen((p) => !p)}
+                    viewMode={inboxViewMode}
+                    onViewModeChange={(m) => setInboxViewMode(m === 'grid' ? 'grid' : 'list')}
+                    onViewTransitionSettle={inboxViewTransition.notifySettled}
+                    showViewToggle
+                    onExport={handleExportInboxCsv}
+                    activeChips={inboxFilterChips}
+                    extraTrailingControls={
+                      !isScopedInboxOnly ? (
+                        <button
+                          type="button"
+                          data-no-liquid="true"
+                          data-sq="ctl"
+                          data-sq-border="solid"
+                          onClick={() => handleCopyLink(publicSiteUrl)}
+                          className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                          title={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
+                          aria-label={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
+                        >
+                          <Copy size={16} strokeWidth={2} aria-hidden="true" />
+                        </button>
+                      ) : undefined
+                    }
+                    onResetAllFilters={() => {
+                      setInboxSearch('');
+                      setStatusFilter('all');
+                      setKindFilter('all');
+                      setDeliveryFilter('all');
+                      setPaymentFilter('all');
+                      setInboxOfferingFilter('all');
+                    }}
+                  />
+
+                  <KineticFilterModal
+                    isOpen={isInboxFilterModalOpen}
+                    onClose={() => setIsInboxFilterModalOpen(false)}
+                    triggerRef={inboxFilterBtnRef}
+                    language={language}
+                    displayCount={filteredSubmissions.length}
+                    entityPluralLabel={L('submissions', 'demandes', 'طلبات')}
+                    hasActiveFilters={inboxFilterChips.length > 0}
+                    onResetFilters={() => {
+                      setKindFilter('all');
+                      setDeliveryFilter('all');
+                      setPaymentFilter('all');
+                      setInboxOfferingFilter('all');
+                    }}
+                    sections={inboxFilterSections}
+                  />
+
+                  {inboxViewTransition.isSwitching ? (
+                    <WebsiteStudioTabSkeleton tab="inbox" />
+                  ) : mountStage ? (
+                    <KineticCollectionStage<SiteSubmissionRecord>
+                      items={filteredSubmissions}
+                      keyExtractor={extractSubmissionId}
+                      columns={inboxColumns}
+                      getRowData={getSubmissionRowData}
+                      viewMode={displayInboxViewMode}
+                      filterKey={`${inboxOfferingFilter}|${statusFilter}|${kindFilter}|${deliveryFilter}|${paymentFilter}|${deferredInboxSearch}|${inboxSortBy}|${inboxSortDir}`}
+                      expandedIds={expandedSubmissionIds}
+                      selectedIds={selectedSubmissionIds}
+                      openItemId={inspectedSubmissionId}
+                      sortBy={inboxSortBy}
+                      sortDir={inboxSortDir}
+                      language={language}
+                      ariaLabel={L('Website orders inbox collection', 'Boîte demandes web', 'طلبات الموقع')}
+                      scrollContainerRef={inboxScrollRef}
+                      onPruneSelection={(hiddenIds) => {
+                        setSelectedSubmissionIds((prev) => {
+                          const next = new Set(prev);
+                          hiddenIds.forEach((id) => next.delete(id));
+                          return next;
+                        });
+                      }}
+                      onToggleSelectAll={() => {
+                        setSelectedSubmissionIds((prev) =>
+                          prev.size === filteredSubmissions.length && filteredSubmissions.length > 0
+                            ? new Set()
+                            : new Set(filteredSubmissions.map((s) => s.id))
+                        );
+                      }}
+                      onToggleSort={(col) => {
+                        if (inboxSortBy === col) setInboxSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+                        else {
+                          setInboxSortBy(col);
+                          setInboxSortDir('desc');
+                        }
+                      }}
+                      onSelectRow={handleSelectInboxRow}
+                      onToggleExpand={(id) =>
+                        setExpandedSubmissionIds((prev) => {
+                          const next = new Set(prev);
+                          if (next.has(id)) next.delete(id);
+                          else next.add(id);
+                          return next;
+                        })
+                      }
+                      onOpenDetails={(id, opener) => {
+                        drawerOpenerRef.current = opener || null;
+                        setInspectedSubmissionId(id);
+                      }}
+                      getFanActions={(sub): KineticRowFanAction[] => {
+                        const actions: KineticRowFanAction[] = [
+                          {
+                            id: 'inspect',
+                            label: L('Open Drawer', 'Ouvrir fiche', 'فتح التفاصيل'),
+                            icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: (e) => {
+                              e.stopPropagation();
+                              drawerOpenerRef.current = e.currentTarget;
+                              setInspectedSubmissionId(sub.id);
+                            },
+                          },
+                        ];
+                        if (sub.status === 'new') {
+                          actions.push({
+                            id: 'accept',
+                            label: L('Accept & Deduct Stock', 'Accepter & Déduire Stock', 'قبول وخصم'),
+                            icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: (e) => {
+                              e.stopPropagation();
+                              void handleAcceptSubmission(sub);
+                            },
+                          });
+                        }
+                        if (sub.status !== 'converted' && sub.status !== 'rejected') {
+                          actions.push({
+                            id: 'convert',
+                            label: L('Convert to ERP', 'Convertir en ERP', 'تحويل للنظام'),
+                            icon: <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: (e) => {
+                              e.stopPropagation();
+                              void handleConvertSubmissionToErp(sub);
+                            },
+                          });
+                        }
+                        return actions;
+                      }}
+                      getDetailActions={(sub): KineticDetailAction[] => {
+                        const actions: KineticDetailAction[] = [
+                          {
+                            id: 'inspect',
+                            label: L('Details', 'Fiche complète', 'التفاصيل'),
+                            icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: () => {
+                              drawerOpenerRef.current = document.activeElement as HTMLElement | null;
+                              setInspectedSubmissionId(sub.id);
+                            },
+                          },
+                        ];
+                        if (sub.status === 'new') {
+                          actions.push({
+                            id: 'accept',
+                            label: L('Accept & Deduct', 'Accepter & Stock', 'قبول وخصم'),
+                            icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: () => void handleAcceptSubmission(sub),
+                          });
+                        }
+                        if (sub.status !== 'converted' && sub.status !== 'rejected') {
+                          actions.push({
+                            id: 'convert',
+                            label: L('Convert ERP', 'Convertir ERP', 'تحويل للنظام'),
+                            icon: <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />,
+                            onClick: () => void handleConvertSubmissionToErp(sub),
+                          });
+                        }
+                        return actions;
+                      }}
+                      emptyState={
+                        submissions.length === 0 ? (
+                          <KineticEmptyStateMotion motionKey="submissions_empty_none">
+                            <EmptyState
+                              variant="island"
+                              tone="neutral"
+                              width={500}
+                              ghostRows={3}
+                              icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
+                              title={L('No Online Orders or Inquiries Yet', 'Aucune demande reçue pour le moment', 'لا توجد طلبات واردة بعد')}
+                              description={L(
+                                'Share your storefront link or countertop QR code with customers to start receiving online orders and booking requests.',
+                                'Partagez le lien de votre site ou votre QR comptoir pour recevoir vos premières commandes en ligne.',
+                                'شارك رابط موقعك أو رمز QR لاستقبال الطلبات والحجوزات عبر الإنترنت.'
+                              )}
+                              primaryAction={{
+                                label: L('Copy Public Site Link', 'Copier le lien du site', 'نسخ رابط الموقع'),
+                                onClick: () => handleCopyLink(publicSiteUrl),
+                              }}
+                              secondaryAction={
+                                !isScopedInboxOnly
+                                  ? {
+                                      label: L('Show QR & Preview', 'Afficher QR & Aperçu', 'عرض QR والمعاينة'),
+                                      onClick: () => {
+                                        drawerOpenerRef.current = document.activeElement as HTMLElement | null;
+                                        setIsPreviewDrawerOpen(true);
+                                      },
+                                    }
+                                  : undefined
+                              }
+                            />
+                          </KineticEmptyStateMotion>
+                        ) : (
+                          <KineticEmptyStateMotion motionKey="submissions_empty_filtered">
+                            <EmptyState
+                              variant="island"
+                              tone="neutral"
+                              width={420}
+                              ghostRows={3}
+                              icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
+                              title={L('No Submissions Match Active Filters', 'Aucune demande correspondante', 'لا توجد طلبات مطابقة')}
+                              description={L(
+                                'Clear status filters or search text to view all incoming website submissions.',
+                                'Réinitialisez vos filtres pour afficher toutes les demandes web.',
+                                'أعد ضبط المرشحات لعرض كافة الطلبات.'
+                              )}
+                              primaryAction={{
+                                label: L('Reset Filters', 'Réinitialiser filtres', 'إعادة الضبط'),
+                                onClick: () => {
+                                  setInboxSearch('');
+                                  setStatusFilter('all');
+                                  setKindFilter('all');
+                                  setDeliveryFilter('all');
+                                  setPaymentFilter('all');
+                                  setInboxOfferingFilter('all');
+                                },
+                              }}
+                            />
+                          </KineticEmptyStateMotion>
+                        )
                       }
                     />
+                  ) : inboxViewMode === 'grid' ? (
+                    <SkeletonCardGrid count={6} />
+                  ) : (
+                    <SkeletonTable rowCount={5} showHeaderControls={false} />
                   )}
 
-                  {/* FR / AR / EN Copy Switcher */}
-                  <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="t-small font-semibold text-[var(--ink)]">
-                        {L('Hero & About Copy', 'Textes Hero & À propos', 'نصوص الواجهة والتعريف')}
-                      </span>
-                      <Segmented
-                        aria-label={L('Copy Language', 'Langue rédaction', 'لغة التحرير')}
-                        size="sm"
-                        value={copyLang}
-                        onValueChange={(v) => setCopyLang(v as WebsiteLanguage)}
-                        options={[
-                          { value: 'fr', label: 'FR' },
-                          { value: 'ar', label: 'AR' },
-                          { value: 'en', label: 'EN' },
-                        ]}
-                      />
-                    </div>
+                  <KineticFloatingBulkBar
+                    selectedCount={selectedSubmissionIds.size}
+                    language={language}
+                    actions={inboxBulkActions}
+                    onExport={handleExportInboxCsv}
+                    onClear={() => setSelectedSubmissionIds(new Set())}
+                  />
+                  </div>
+                </ScreenPod>
+              )}
+            </TabTransitionPanel>
+          </div>
+        )}
 
-                    {copyLang === 'fr' && (
-                      <div className="space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <LabelInput
-                            label="Titre Hero (FR)"
-                            value={site.draftContent.heroTitleFr}
-                            onChange={(val) => handleDraftPatch({ draftContent: { heroTitleFr: val } })}
-                          />
-                          <LabelInput
-                            label="Bouton Action (FR)"
-                            value={site.draftContent.ctaLabelFr}
-                            onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelFr: val } })}
-                          />
+        {/* 3. TAB 2: SITE & CATALOGUE (COMBINES IDENTITY/LINK + DESIGN + CATALOG/GALLERY) */}
+        {displayTab === 'studio' && (
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <BeadTabs
+                aria-label={L('Site & Catalog Sections', 'Sections Site & Catalogue', 'أقسام الموقع والكتالوج')}
+                variant="compact"
+                value={studioSubTab}
+                onValueChange={(v) => setStudioSubTab(v as StudioSubTabId)}
+                onTransitionSettle={studioSubTransition.notifySettled}
+                options={[
+                  { value: 'brand', label: L('Identity & Link', 'Identité & Lien', 'الهوية والرابط') },
+                  { value: 'design', label: L('Design & Sections', 'Design & Sections', 'التصميم والأقسام') },
+                  {
+                    value: 'catalog',
+                    label: L('Catalog & Gallery', 'Catalogue & Galerie', 'الكتالوج والصور'),
+                    count: visibleCatalogCount,
+                  },
+                ]}
+              />
+
+              {/* Mobile / tablet toggle between Editor & Live Preview */}
+              {(studioSubTab === 'brand' || studioSubTab === 'design') && (
+                <div className="xl:hidden">
+                  <Segmented
+                    aria-label={L('Editor or Preview', 'Éditeur ou Aperçu', 'المحرر أو المعاينة')}
+                    size="sm"
+                    value={studioMobilePane}
+                    onValueChange={(v) => setStudioMobilePane(v as 'editor' | 'preview')}
+                    options={[
+                      { value: 'editor', label: L('Editor', 'Éditeur', 'المحرر') },
+                      { value: 'preview', label: L('Preview', 'Aperçu', 'المعاينة') },
+                    ]}
+                  />
+                </div>
+              )}
+            </div>
+
+            <TabTransitionPanel
+              isSwitching={studioSubTransition.isSwitching}
+              revealKey={studioSubTransition.revealKey}
+              skeleton={<WebsiteStudioTabSkeleton tab={studioSubTab === 'catalog' ? 'catalog' : 'design'} />}
+            >
+              {/* 3A & 3B: 2-Column Split with Single Sticky Preview Studio */}
+              {(displayStudioSubTab === 'brand' || displayStudioSubTab === 'design') && (
+                <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_minmax(440px,1.12fr)] gap-5 items-start">
+                  {/* Left Column: Focused Editor */}
+                  <div className={studioMobilePane === 'preview' ? 'hidden xl:block' : 'block'}>
+                    {displayStudioSubTab === 'brand' && (
+                      <div data-guide-target="website-overview" className="flex flex-col gap-4">
+                        {/* Slim inline /s/slug action bar */}
+                        <div
+                          data-sq="panel"
+                          data-sq-border="solid"
+                          className="rounded-[var(--r-panel,24px)] sq-elev-card px-[var(--card-pad,20px)] py-[var(--s3,12px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] flex flex-wrap items-center justify-between gap-2.5"
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <Globe size={16} strokeWidth={1.8} className="shrink-0" style={{ color: site.draftContent.accentHex }} aria-hidden="true" />
+                            <span className="t-small font-semibold text-[var(--ink)] truncate">
+                              /s/{site.slug}
+                            </span>
+                            {site.status === 'published' && (
+                              <span className="px-2 py-0.5 rounded-[6px] t-cap font-semibold shrink-0 bg-[var(--ok-bg)] text-[var(--ok-fg)]">
+                                {L('Live', 'En ligne', 'منشور')}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <Button
+                              type="button"
+                              tone="soft"
+                              size="sm"
+                              iconOnly
+                              aria-label={L('Copy URL', 'Copier lien', 'نسخ الرابط')}
+                              title={L('Copy URL', 'Copier lien', 'نسخ الرابط')}
+                              onClick={() => handleCopyLink(publicSiteUrl)}
+                            >
+                              <Copy size={15} strokeWidth={2} aria-hidden="true" />
+                            </Button>
+                            <a
+                              href={publicSiteUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-sq="ctl-sm"
+                              className="h-8 px-2.5 bg-[var(--pri)] text-[var(--on-pri)] t-cap font-semibold inline-flex items-center gap-1 hover:opacity-90"
+                              aria-label={L('Open live site', 'Ouvrir le site', 'فتح الموقع')}
+                            >
+                              <ExternalLink size={14} strokeWidth={2} aria-hidden="true" />
+                            </a>
+                          </div>
                         </div>
-                        <LabelInput
-                          label="Sous-titre (FR)"
-                          value={site.draftContent.heroSubtitleFr}
-                          onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleFr: val } })}
-                        />
-                        <LabelTextarea
-                          label="Présentation / À propos (FR)"
-                          rows={3}
-                          value={site.draftContent.aboutFr || ''}
-                          onChange={(val) => handleDraftPatch({ draftContent: { aboutFr: val } })}
-                        />
+
+                        {template.isRegulatedLight && (
+                          <div
+                            data-sq="panel"
+                            data-sq-border="solid"
+                            className="rounded-[var(--r-panel,24px)] sq-elev-card px-[var(--card-pad,20px)] py-[var(--s3,12px)] bg-[var(--info-bg)] [--sq-stroke:var(--info-bdr)] text-[var(--info-fg)] t-cap"
+                          >
+                            {L(
+                              'Regulated Profession Mode: Kept informational and light (hours, specialty/practice areas, appointment/callback contact only).',
+                              'Mode cabinet réglementé : site sobre et informatif (horaires, domaines, prise de contact uniquement).',
+                              'وضع مهني مخفف: يعرض المعلومات الأساسية وطلب الموعد فقط.'
+                            )}
+                          </div>
+                        )}
+
+                        <div data-sq="panel" data-sq-border="solid" className="rounded-[var(--r-panel,24px)] sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] space-y-4">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <LabelInput
+                              label={L('URL Slug', 'Identifiant URL (slug)', 'معرف الرابط')}
+                              value={site.slug}
+                              onChange={(val) => handleDraftPatch({ slug: val })}
+                            />
+                            <LabelSelect
+                              label={L('Default Language', 'Langue par défaut', 'اللغة الافتراضية')}
+                              value={site.defaultLang}
+                              onChange={(val) => handleDraftPatch({ defaultLang: val as 'fr' | 'ar' | 'en' })}
+                              options={[
+                                { value: 'fr', label: 'Français' },
+                                { value: 'ar', label: 'العربية' },
+                                { value: 'en', label: 'English' },
+                              ]}
+                            />
+                          </div>
+
+                          {template.supportsVariantSwitch && (
+                            <LabelSelect
+                              label={L('Business Trade Variant', 'Variante métier', 'نمط العرض التجاري')}
+                              value={site.tradeVariant || ''}
+                              onChange={(val) => handleDraftPatch({ tradeVariant: val })}
+                              options={
+                                category === 'pos_inventory'
+                                  ? [
+                                      { value: 'retail_shop', label: L('Retail Store / Catalogue COD', 'Boutique Commerce / Catalogue COD', 'متجر تجزئة') },
+                                      { value: 'restaurant_menu', label: L('Restaurant & Café Menu', 'Restaurant & Menu du jour', 'قائمة مطعم ومقهى') },
+                                    ]
+                                  : [
+                                      { value: 'visible_prices', label: L('Visible Wholesale Prices', 'Prix affichés B2B', 'عرض أسعار الجملة') },
+                                      { value: 'price_on_request', label: L('Prices on Proforma Request', 'Prix sur devis proforma', 'الأسعار عند الطلب') },
+                                    ]
+                              }
+                            />
+                          )}
+
+                          {/* FR / AR / EN Copy Switcher */}
+                          <div className="pt-3 border-t border-[var(--atr-divider)] space-y-3">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="t-small font-semibold text-[var(--ink)]">
+                                {L('Hero & About Copy', 'Textes Hero & À propos', 'نصوص الواجهة والتعريف')}
+                              </span>
+                              <Segmented
+                                aria-label={L('Copy Language', 'Langue rédaction', 'لغة التحرير')}
+                                size="sm"
+                                value={copyLang}
+                                onValueChange={(v) => setCopyLang(v as WebsiteLanguage)}
+                                options={[
+                                  { value: 'fr', label: 'FR' },
+                                  { value: 'ar', label: 'AR' },
+                                  { value: 'en', label: 'EN' },
+                                ]}
+                              />
+                            </div>
+
+                            {copyLang === 'fr' && (
+                              <div className="space-y-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  <LabelInput
+                                    label="Titre Hero (FR)"
+                                    value={site.draftContent.heroTitleFr}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { heroTitleFr: val } })}
+                                  />
+                                  <LabelInput
+                                    label="Bouton Action (FR)"
+                                    value={site.draftContent.ctaLabelFr}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelFr: val } })}
+                                  />
+                                </div>
+                                <LabelInput
+                                  label="Sous-titre (FR)"
+                                  value={site.draftContent.heroSubtitleFr}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleFr: val } })}
+                                />
+                                <LabelTextarea
+                                  label="Présentation / À propos (FR)"
+                                  rows={3}
+                                  value={site.draftContent.aboutFr || ''}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { aboutFr: val } })}
+                                />
+                              </div>
+                            )}
+
+                            {copyLang === 'ar' && (
+                              <div className="space-y-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  <LabelInput
+                                    label="العنوان الرئيسي (AR)"
+                                    value={site.draftContent.heroTitleAr}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { heroTitleAr: val } })}
+                                  />
+                                  <LabelInput
+                                    label="زر الطلب (AR)"
+                                    value={site.draftContent.ctaLabelAr}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelAr: val } })}
+                                  />
+                                </div>
+                                <LabelInput
+                                  label="الوصف المختصر (AR)"
+                                  value={site.draftContent.heroSubtitleAr}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleAr: val } })}
+                                />
+                                <LabelTextarea
+                                  label="نبذة عن النشاط (AR)"
+                                  rows={3}
+                                  value={site.draftContent.aboutAr || ''}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { aboutAr: val } })}
+                                />
+                              </div>
+                            )}
+
+                            {copyLang === 'en' && (
+                              <div className="space-y-3">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                  <LabelInput
+                                    label="Hero Title (EN)"
+                                    value={site.draftContent.heroTitleEn || ''}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { heroTitleEn: val } })}
+                                  />
+                                  <LabelInput
+                                    label="CTA Label (EN)"
+                                    value={site.draftContent.ctaLabelEn || ''}
+                                    onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelEn: val } })}
+                                  />
+                                </div>
+                                <LabelInput
+                                  label="Hero Subtitle (EN)"
+                                  value={site.draftContent.heroSubtitleEn || ''}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleEn: val } })}
+                                />
+                                <LabelTextarea
+                                  label="About / Description (EN)"
+                                  rows={3}
+                                  value={site.draftContent.aboutEn || ''}
+                                  onChange={(val) => handleDraftPatch({ draftContent: { aboutEn: val } })}
+                                />
+                              </div>
+                            )}
+                          </div>
+
+                          {/* Branded Accent Color Swatches + Logo Upload */}
+                          <div className="pt-3 border-t border-[var(--atr-divider)] flex flex-wrap items-center justify-between gap-3">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="t-cap text-[var(--muted)] me-1">
+                                {L('Accent', 'Couleur thème', 'اللون')}:
+                              </span>
+                              {ACCENT_PRESETS.map((hex) => {
+                                const active = site.draftContent.accentHex.toLowerCase() === hex.toLowerCase();
+                                return (
+                                  <button
+                                    key={hex}
+                                    type="button"
+                                    aria-label={`Select accent ${hex}`}
+                                    onClick={() => handleDraftPatch({ draftContent: { accentHex: hex } })}
+                                    className={`w-7 h-7 rounded-[8px] cursor-pointer transition-transform ${
+                                      active ? 'scale-110 ring-2 ring-offset-2 ring-[var(--ink)]' : 'hover:scale-105'
+                                    }`}
+                                    style={{ backgroundColor: hex }}
+                                  />
+                                );
+                              })}
+                              <label
+                                data-sq="ctl-sm"
+                                data-sq-border="solid"
+                                className="h-7 px-2 inline-flex items-center gap-1.5 bg-[var(--chip)] cursor-pointer t-cap"
+                              >
+                                <input
+                                  type="color"
+                                  value={site.draftContent.accentHex}
+                                  onChange={(e) => handleDraftPatch({ draftContent: { accentHex: e.target.value } })}
+                                  className="w-4 h-4 border-0 bg-transparent p-0 cursor-pointer"
+                                />
+                                <span className="tabular-nums text-[var(--ink)]">{site.draftContent.accentHex}</span>
+                              </label>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <input
+                                ref={logoInputRef}
+                                type="file"
+                                accept="image/*,.heic,.heif"
+                                className="hidden"
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (file) void handleLogoUpload(file);
+                                }}
+                              />
+                              <Button
+                                type="button"
+                                tone="soft"
+                                size="sm"
+                                leading={<Upload size={16} strokeWidth={2} aria-hidden="true" />}
+                                onClick={() => logoInputRef.current?.click()}
+                              >
+                                {L('Upload Logo', 'Charger logo', 'رفع الشعار')}
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <SettingsAccordionRow
+                          id="contact_social"
+                          icon={<PhoneCall size={18} strokeWidth={1.8} aria-hidden="true" />}
+                          title={wsStrings.studioContactLinksTitle}
+                          meta={site.settings.phone || site.settings.addressFr || undefined}
+                          isExpanded={brandAccordion.isExpanded('contact_social')}
+                          onToggle={brandAccordion.toggle}
+                        >
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <LabelInput
+                              label={L('Phone', 'Téléphone', 'رقم الهاتف')}
+                              value={site.settings.phone || ''}
+                              onChange={(val) => handleDraftPatch({ settings: { phone: val } })}
+                            />
+                            <LabelInput
+                              label="WhatsApp"
+                              value={site.settings.whatsapp || ''}
+                              onChange={(val) => handleDraftPatch({ settings: { whatsapp: val } })}
+                            />
+                            <LabelInput
+                              label={L('Address (FR)', 'Adresse (FR)', 'العنوان (FR)')}
+                              value={site.settings.addressFr || ''}
+                              onChange={(val) => handleDraftPatch({ settings: { addressFr: val } })}
+                            />
+                            <LabelInput
+                              label={L('Address (AR)', 'Adresse (AR)', 'العنوان (AR)')}
+                              value={site.settings.addressAr || ''}
+                              onChange={(val) => handleDraftPatch({ settings: { addressAr: val } })}
+                            />
+                            {SOCIAL_PLATFORM_REGISTRY.map((platform) => (
+                              <LabelInput
+                                key={platform.key}
+                                label={platform.label}
+                                placeholder={platform.placeholder}
+                                value={site.settings.socialLinks?.[platform.key] || ''}
+                                onChange={(val) =>
+                                  handleDraftPatch({
+                                    settings: {
+                                      socialLinks: {
+                                        [platform.key]: val,
+                                      },
+                                    },
+                                  })
+                                }
+                              />
+                            ))}
+                          </div>
+                        </SettingsAccordionRow>
                       </div>
                     )}
 
-                    {copyLang === 'ar' && (
-                      <div className="space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <LabelInput
-                            label="العنوان الرئيسي (AR)"
-                            value={site.draftContent.heroTitleAr}
-                            onChange={(val) => handleDraftPatch({ draftContent: { heroTitleAr: val } })}
-                          />
-                          <LabelInput
-                            label="زر الطلب (AR)"
-                            value={site.draftContent.ctaLabelAr}
-                            onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelAr: val } })}
+                    {displayStudioSubTab === 'design' && (
+                      <div data-guide-target="website-design" className="flex flex-col gap-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Segmented
+                            aria-label={L('Design sub-sections', 'Sous-sections Design', 'أقسام التصميم')}
+                            size="sm"
+                            value={designSubTab}
+                            onValueChange={(v) => setDesignSubTab(v as 'theme' | 'modules' | 'content')}
+                            options={[
+                              { value: 'theme', label: wsStrings.studioSubTabTheme },
+                              { value: 'modules', label: wsStrings.studioSubTabModules },
+                              { value: 'content', label: wsStrings.studioSubTabContent },
+                            ]}
                           />
                         </div>
-                        <LabelInput
-                          label="الوصف المختصر (AR)"
-                          value={site.draftContent.heroSubtitleAr}
-                          onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleAr: val } })}
-                        />
-                        <LabelTextarea
-                          label="نبذة عن النشاط (AR)"
-                          rows={3}
-                          value={site.draftContent.aboutAr || ''}
-                          onChange={(val) => handleDraftPatch({ draftContent: { aboutAr: val } })}
-                        />
-                      </div>
-                    )}
 
-                    {copyLang === 'en' && (
-                      <div className="space-y-3">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          <LabelInput
-                            label="Hero Title (EN)"
-                            value={site.draftContent.heroTitleEn || ''}
-                            onChange={(val) => handleDraftPatch({ draftContent: { heroTitleEn: val } })}
+                        <React.Suspense fallback={<WebsiteStudioTabSkeleton tab="design" />}>
+                          <ModularDesignControls
+                            site={site}
+                            businessName={currentBusiness.displayName || currentBusiness.name}
+                            accountId={currentBusiness.accountId}
+                            branchId={mainBranch?.id}
+                            category={category}
+                            language={language}
+                            erpStaff={staffList}
+                            sectionMode={designSubTab}
+                            contentJumpTarget={contentJumpTarget}
+                            onOpenContentForSection={handleJumpToSectionEditor}
+                            onPatchDraft={handleDraftPatch}
+                            onNotifyToast={(opts) =>
+                              showToast({
+                                type: opts.type,
+                                title: opts.title,
+                                message: opts.message || '',
+                              })
+                            }
                           />
-                          <LabelInput
-                            label="CTA Label (EN)"
-                            value={site.draftContent.ctaLabelEn || ''}
-                            onChange={(val) => handleDraftPatch({ draftContent: { ctaLabelEn: val } })}
-                          />
-                        </div>
-                        <LabelInput
-                          label="Hero Subtitle (EN)"
-                          value={site.draftContent.heroSubtitleEn || ''}
-                          onChange={(val) => handleDraftPatch({ draftContent: { heroSubtitleEn: val } })}
-                        />
-                        <LabelTextarea
-                          label="About / Description (EN)"
-                          rows={3}
-                          value={site.draftContent.aboutEn || ''}
-                          onChange={(val) => handleDraftPatch({ draftContent: { aboutEn: val } })}
-                        />
+                        </React.Suspense>
                       </div>
                     )}
                   </div>
 
-                  {/* Branded Accent Color Swatches + Logo Upload */}
-                  <div className="pt-3 border-t border-[var(--atr-divider)] flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="t-cap text-[var(--muted)] me-1">
-                        {L('Accent', 'Couleur thème', 'اللون')}:
-                      </span>
-                      {ACCENT_PRESETS.map((hex) => {
-                        const active = site.draftContent.accentHex.toLowerCase() === hex.toLowerCase();
-                        return (
-                          <button
-                            key={hex}
-                            type="button"
-                            aria-label={`Select accent ${hex}`}
-                            onClick={() => handleDraftPatch({ draftContent: { accentHex: hex } })}
-                            className={`w-7 h-7 rounded-full cursor-pointer transition-transform ${
- active ? 'scale-110 ring-2 ring-offset-2 ring-[var(--ink)]' : 'hover:scale-105'
- }`}
-                            style={{ backgroundColor: hex }}
-                          />
-                        );
-                      })}
-                      <label
-                        data-sq="ctl-sm"
+                  {/* Right Column: Single Sticky Live Preview Studio */}
+                  <div className={`${studioMobilePane === 'editor' ? 'hidden xl:block' : 'block'} xl:sticky xl:top-4`}>
+                    {singlePreviewStudio}
+                  </div>
+                </div>
+              )}
+
+              {/* 3C: FULL-WIDTH 1-COLUMN CATALOG & PHOTO GALLERY */}
+              {displayStudioSubTab === 'catalog' && (
+                <div data-guide-target="website-catalog" className="flex flex-col gap-5">
+                  {/* Slim ERP Sync + Items / Gallery Toggle Bar */}
+                  {(() => {
+                    const syncCfg = (site.settings.syncConfig as {
+                      autoSyncCatalog?: boolean;
+                      syncLiveStock?: boolean;
+                    } | undefined) || {
+                      autoSyncCatalog: true,
+                      syncLiveStock: true,
+                    };
+                    const autoSyncCatalog = syncCfg.autoSyncCatalog !== false;
+                    const syncLiveStock = syncCfg.syncLiveStock !== false;
+                    return (
+                      <div
+                        data-sq="panel"
                         data-sq-border="solid"
-                        className="h-7 px-2 inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--atr-divider)] bg-[var(--chip)] cursor-pointer t-cap"
+                        className="rounded-[var(--r-panel,24px)] sq-elev-card px-[var(--card-pad,20px)] py-[var(--s3,12px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] flex flex-wrap items-center justify-between gap-4"
                       >
-                        <input
-                          type="color"
-                          value={site.draftContent.accentHex}
-                          onChange={(e) => handleDraftPatch({ draftContent: { accentHex: e.target.value } })}
-                          className="w-4 h-4 border-0 bg-transparent p-0 cursor-pointer"
-                        />
-                        <span className="tabular-nums text-[var(--ink)]">{site.draftContent.accentHex}</span>
-                      </label>
-                    </div>
+                        <div className="flex flex-wrap items-center gap-5">
+                          <div className="flex items-center gap-2.5">
+                            <Toggle
+                              checked={autoSyncCatalog}
+                              onCheckedChange={(checked) => handleUpdateSyncConfig({ autoSyncCatalog: checked })}
+                              aria-label={L('Auto-sync prices & catalog', 'Synchro auto prix & catalogue', 'مزامنة الأسعار والكتالوج تلقائياً')}
+                            />
+                            <div className="min-w-0">
+                              <div className="t-small font-semibold text-[var(--ink)]">
+                                {L('Auto-sync prices', 'Synchro auto prix', 'مزامنة الأسعار')}
+                              </div>
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-2.5">
+                            <Toggle
+                              checked={syncLiveStock}
+                              disabled={!autoSyncCatalog}
+                              onCheckedChange={(checked) => handleUpdateSyncConfig({ syncLiveStock: checked })}
+                              aria-label={L('Sync & show live stock', 'Afficher le stock en direct', 'مزامنة وعرض المخزون المباشر')}
+                            />
+                            <div className="min-w-0">
+                              <div className="t-small font-semibold text-[var(--ink)]">
+                                {L('Live stock', 'Stock en direct', 'المخزون المباشر')}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
 
-                    <div className="flex items-center gap-2">
-                      <input
-                        ref={logoInputRef}
-                        type="file"
-                        accept="image/*,.heic,.heif"
-                        className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) void handleLogoUpload(file);
-                        }}
-                      />
-                      <Button
-                        type="button"
-                        tone="soft"
-                        size="sm"
-                        leading={<Upload size={16} strokeWidth={2} aria-hidden="true" />}
-                        onClick={() => logoInputRef.current?.click()}
+                        <div className="flex flex-wrap items-center gap-2">
+                          {!template.isRegulatedLight && (
+                            <Segmented
+                              aria-label={L('Catalog View', 'Vue Catalogue', 'عرض الكتالوج')}
+                              size="sm"
+                              value={catalogSectionMode}
+                              onValueChange={(v) => setCatalogSectionMode(v as 'items' | 'gallery')}
+                              options={[
+                                { value: 'items', label: L('ERP Items', 'Articles ERP', 'عناصر النظام') },
+                                { value: 'gallery', label: L('Photo Gallery', 'Galerie photos', 'معرض الصور') },
+                              ]}
+                            />
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })()}
+
+                  {(catalogSectionMode === 'items' || template.isRegulatedLight) && (
+                    <ScreenPod variant="plain" podRole="list">
+                      <div
+                        data-sq="panel"
+                        data-sq-border="solid"
+                        className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
                       >
-                        {L('Upload Logo', 'Charger logo', 'رفع الشعار')}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-
-                <SettingsAccordionRow
-                  id="contact_social"
-                  icon={<PhoneCall size={20} strokeWidth={1.8} aria-hidden="true" />}
-                  title={wsStrings.studioContactLinksTitle}
-                  summary={site.settings.phone || site.settings.addressFr || '/s/' + site.slug}
-                  isExpanded={brandAccordion.isExpanded('contact_social')}
-                  onToggle={brandAccordion.toggle}
-                >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <LabelInput
-                      label={L('Phone', 'Téléphone', 'رقم الهاتف')}
-                      value={site.settings.phone || ''}
-                      onChange={(val) => handleDraftPatch({ settings: { phone: val } })}
-                    />
-                    <LabelInput
-                      label="WhatsApp"
-                      value={site.settings.whatsapp || ''}
-                      onChange={(val) => handleDraftPatch({ settings: { whatsapp: val } })}
-                    />
-                    <LabelInput
-                      label={L('Address (FR)', 'Adresse (FR)', 'العنوان (FR)')}
-                      value={site.settings.addressFr || ''}
-                      onChange={(val) => handleDraftPatch({ settings: { addressFr: val } })}
-                    />
-                    <LabelInput
-                      label={L('Address (AR)', 'Adresse (AR)', 'العنوان (AR)')}
-                      value={site.settings.addressAr || ''}
-                      onChange={(val) => handleDraftPatch({ settings: { addressAr: val } })}
-                    />
-                    {SOCIAL_PLATFORM_REGISTRY.map((platform) => (
-                      <LabelInput
-                        key={platform.key}
-                        label={platform.label}
-                        placeholder={platform.placeholder}
-                        value={site.settings.socialLinks?.[platform.key] || ''}
-                        onChange={(val) =>
-                          handleDraftPatch({
-                            settings: {
-                              socialLinks: {
-                                [platform.key]: val,
-                              },
-                            },
-                          })
-                        }
-                      />
-                    ))}
-                  </div>
-                </SettingsAccordionRow>
-              </div>
-            )}
-
-            {(designSubTab === 'theme' || designSubTab === 'modules' || designSubTab === 'content') && (
-              <React.Suspense fallback={<WebsiteStudioTabSkeleton tab="design" />}>
-                <ModularDesignControls
-                  site={site}
-                  businessName={currentBusiness.displayName || currentBusiness.name}
-                  accountId={currentBusiness.accountId}
-                  branchId={mainBranch?.id}
-                  category={category}
-                  language={language}
-                  erpStaff={staffList}
-                  sectionMode={designSubTab}
-                  contentJumpTarget={contentJumpTarget}
-                  onOpenContentForSection={handleJumpToSectionEditor}
-                  onPatchDraft={handleDraftPatch}
-                  onNotifyToast={(opts) =>
-                    showToast({
-                      type: opts.type,
-                      title: opts.title,
-                      message: opts.message || '',
-                    })
-                  }
-                />
-              </React.Suspense>
-            )}
-          </ScreenPod>
-
-          <WebsitePreviewStudio
-            site={previewSite || site}
-            businessName={currentBusiness.displayName || currentBusiness.name}
-            publicSiteUrl={publicSiteUrl}
-            hasUnpublishedChanges={hasUnpublishedChanges}
-            language={language}
-            onInspectPreviewDrawer={(el) => {
-              drawerOpenerRef.current = el || null;
-              setIsPreviewDrawerOpen(true);
-            }}
-            onInspectCatalogItem={(item, el) => {
-              drawerOpenerRef.current = el || null;
-              setInspectedCatalogId(item.id);
-            }}
-            onJumpToCatalog={handleJumpToSectionEditor}
-            onFillSectionSample={handleFillSectionSample}
-            onFillAllEmptySections={handleFillAllEmptySections}
-          />
-        </div>
-      )}
-
-      {/* 5. TAB 3: CATALOG & PHOTO SHOWCASE (100% KINETIC STAGE PARITY) */}
-      {displayTab === 'catalog' && (
-        <div data-guide-target="website-catalog" className="flex flex-col gap-5">
-          {(() => {
-            const syncCfg = getSiteSyncConfig(site);
-            return (
-              <div
-                data-sq="card"
-                data-sq-border="solid"
-                className="p-4 bg-[var(--card)] [--sq-stroke:var(--atr-divider)] flex flex-wrap items-center justify-between gap-4"
-              >
-                <div className="flex flex-wrap items-center gap-6">
-                  <div className="flex items-center gap-3">
-                    <Toggle
-                      checked={syncCfg.autoSyncCatalog}
-                      onCheckedChange={(checked) => handleUpdateSyncConfig({ autoSyncCatalog: checked })}
-                      aria-label={L('Auto-sync prices & catalog', 'Synchro auto prix & catalogue', 'مزامنة الأسعار والكتالوج تلقائياً')}
-                    />
-                    <div>
-                      <div className="t-small font-semibold text-[var(--ink)]">
-                        {L('Auto-sync prices & catalog', 'Synchro auto prix & catalogue', 'مزامنة الأسعار والكتالوج تلقائياً')}
-                      </div>
-                      <div className="t-cap text-[var(--muted)]">
-                        {syncCfg.autoSyncCatalog
-                          ? L('Price edits push live immediately; design stays gated by Publish.', 'Prix mis à jour en direct ; design soumis à Publication.', 'الأسعار تتحدث مباشرة والتصميم ينتظر النشر.')
-                          : L('Paused: storefront keeps last synced prices & stays orderable.', 'En pause : derniers prix figés, articles toujours commandables.', 'متوقفة: تبقى آخر الأسعار متاحة للطلب.')}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Toggle
-                      checked={syncCfg.syncLiveStock}
-                      disabled={!syncCfg.autoSyncCatalog}
-                      onCheckedChange={(checked) => handleUpdateSyncConfig({ syncLiveStock: checked })}
-                      aria-label={L('Sync & show live stock', 'Afficher le stock en direct', 'مزامنة وعرض المخزون المباشر')}
-                    />
-                    <div>
-                      <div className="t-small font-semibold text-[var(--ink)]">
-                        {L('Sync & show live stock', 'Afficher le stock en direct', 'مزامنة وعرض المخزون المباشر')}
-                      </div>
-                      <div className="t-cap text-[var(--muted)]">
-                        {syncCfg.syncLiveStock
-                          ? L('Enforce stock limits and show availability badges.', 'Appliquer les limites de stock et afficher la disponibilité.', 'تطبيق حدود المخزون وعرض حالة التوفر.')
-                          : L('Hide stock counts and keep items orderable.', 'Masquer les quantités et garder la commande active.', 'إخفاء كمية المخزون وإبقاء الطلب متاحاً.')}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })()}
-          <ScreenPod podRole="list">
-            <ScreenCollectionToolbar
-              title={L('Live ERP Storefront Catalog', 'Catalogue Vitrine Synchronisé ERP', 'الكتالوج المتزامن مع النظام')}
-              liveRegionText={`${filteredCatalog.length} ${L('catalog items', 'articles', 'عنصر')}`}
-              language={language}
-              searchQuery={catalogSearch}
-              onSearchChange={setCatalogSearch}
-              searchPlaceholder={L('Search items, table...', 'Rechercher un article...', 'ابحث عن منتج أو خدمة...')}
-              statusValue={catalogVisFilter}
-              onStatusChange={(v) => setCatalogVisFilter(v as 'all' | 'visible' | 'hidden')}
-              statusOptions={[
-                { value: 'all', label: L('All', 'Tous', 'الكل'), count: site.catalogItems.length },
-                { value: 'visible', label: L('Visible', 'Visibles', 'ظاهرة'), count: visibleCatalogCount },
-                {
-                  value: 'hidden',
-                  label: L('Hidden', 'Masqués', 'مخفية'),
-                  count: site.catalogItems.length - visibleCatalogCount,
-                },
-              ]}
-              hasActiveAdvancedFilters={catalogSourceFilter !== 'all' || catalogStockFilter !== 'all' || catalogPriceFilter !== 'all'}
-              activeFiltersCount={catalogFilterChips.length}
-              isFilterModalOpen={isCatalogFilterModalOpen}
-              filterButtonRef={catalogFilterBtnRef}
-              onToggleFilterModal={() => setIsCatalogFilterModalOpen((p) => !p)}
-              viewMode={catalogViewMode}
-              onViewModeChange={(m) => setCatalogViewMode(m === 'grid' ? 'grid' : 'list')}
-              onViewTransitionSettle={catalogViewTransition.notifySettled}
-              showViewToggle
-              onExport={handleExportCatalogCsv}
-              activeChips={catalogFilterChips}
-              onResetAllFilters={() => {
-                setCatalogSearch('');
-                setCatalogVisFilter('all');
-                setCatalogSourceFilter('all');
-                setCatalogStockFilter('all');
-                setCatalogPriceFilter('all');
-              }}
-              extraTrailingControls={
-                <button
-                  type="button"
-                  data-no-liquid="true"
-                  data-sq="ctl"
-                  data-sq-border="solid"
-                  onClick={handleResyncCatalog}
-                  className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                  title={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
-                  aria-label={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
-                >
-                  <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className={isResyncingCatalog ? 'animate-spin' : ''} />
-                </button>
-              }
-            />
-
-            <KineticFilterModal
-              isOpen={isCatalogFilterModalOpen}
-              onClose={() => setIsCatalogFilterModalOpen(false)}
-              triggerRef={catalogFilterBtnRef}
-              language={language}
-              displayCount={filteredCatalog.length}
-              entityPluralLabel={L('catalog items', 'articles', 'عناصر')}
-              hasActiveFilters={catalogFilterChips.length > 0}
-              onResetFilters={() => {
-                setCatalogSourceFilter('all');
-                setCatalogStockFilter('all');
-                setCatalogPriceFilter('all');
-              }}
-              sections={catalogFilterSections}
-            />
-
-            {catalogViewTransition.isSwitching ? (
-              <WebsiteStudioTabSkeleton tab="catalog" />
-            ) : mountStage ? (
-              <KineticCollectionStage<SiteCatalogItem>
-                items={filteredCatalog}
-                keyExtractor={extractCatalogItemId}
-                columns={catalogColumns}
-                getRowData={getCatalogRowData}
-                viewMode={displayCatalogViewMode}
-                filterKey={`${catalogVisFilter}|${catalogSourceFilter}|${catalogStockFilter}|${deferredCatalogSearch}|${catalogSortBy}|${catalogSortDir}`}
-                expandedIds={expandedCatalogIds}
-                selectedIds={selectedCatalogIds}
-                openItemId={inspectedCatalogId}
-                sortBy={catalogSortBy}
-                sortDir={catalogSortDir}
-                language={language}
-                ariaLabel={L('Storefront catalog collection', 'Catalogue vitrine', 'كتالوج الموقع')}
-                scrollContainerRef={catalogScrollRef}
-                onPruneSelection={(hiddenIds) => {
-                  setSelectedCatalogIds((prev) => {
-                    const next = new Set(prev);
-                    hiddenIds.forEach((id) => next.delete(id));
-                    return next;
-                  });
-                }}
-                onToggleSelectAll={() => {
-                  setSelectedCatalogIds((prev) =>
-                    prev.size === filteredCatalog.length && filteredCatalog.length > 0
-                      ? new Set()
-                      : new Set(filteredCatalog.map((c) => c.id))
-                  );
-                }}
-                onToggleSort={(col) => {
-                  if (catalogSortBy === col) setCatalogSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
-                  else {
-                    setCatalogSortBy(col);
-                    setCatalogSortDir('asc');
-                  }
-                }}
-                onSelectRow={handleSelectCatalogRow}
-                onToggleExpand={(id) =>
-                  setExpandedCatalogIds((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(id)) next.delete(id);
-                    else next.add(id);
-                    return next;
-                  })
-                }
-                onOpenDetails={(id, opener) => {
-                  drawerOpenerRef.current = opener || null;
-                  setInspectedCatalogId(id);
-                }}
-                getFanActions={(item): KineticRowFanAction[] => [
-                  {
-                    id: 'inspect',
-                    label: L('Details', 'Détails', 'التفاصيل'),
-                    icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      drawerOpenerRef.current = e.currentTarget;
-                      setInspectedCatalogId(item.id);
-                    },
-                  },
-                  {
-                    id: 'toggle',
-                    label: item.isVisible
-                      ? L('Hide on site', 'Masquer du site', 'إخفاء')
-                      : L('Show on site', 'Afficher sur le site', 'إظهار'),
-                    icon: item.isVisible ? <EyeOff size={16} strokeWidth={2} aria-hidden="true" /> : <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      handleToggleCatalogVisibility(item);
-                    },
-                  },
-                  {
-                    id: 'toggle-sync',
-                    label:
-                      item.syncEnabled === false
-                        ? L('Resume sync', 'Reprendre synchro', 'استئناف المزامنة')
-                        : L('Pause sync (freeze)', 'Figer prix/stock', 'تجميد السعر والمخزون'),
-                    icon: item.syncEnabled === false ? <Unlock size={16} strokeWidth={2} aria-hidden="true" /> : <Lock size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: (e) => {
-                      e.stopPropagation();
-                      handleToggleCatalogItemSync(item);
-                    },
-                  },
-                ]}
-                getDetailActions={(item): KineticDetailAction[] => [
-                  {
-                    id: 'inspect',
-                    label: L('Open Drawer', 'Ouvrir fiche', 'فتح التفاصيل'),
-                    icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: () => {
-                      drawerOpenerRef.current = document.activeElement as HTMLElement | null;
-                      setInspectedCatalogId(item.id);
-                    },
-                  },
-                  {
-                    id: 'toggle',
-                    label: item.isVisible
-                      ? L('Hide Item', 'Masquer', 'إخفاء')
-                      : L('Make Visible', 'Rendre visible', 'إظهار'),
-                    icon: item.isVisible ? <EyeOff size={16} strokeWidth={2} aria-hidden="true" /> : <Eye size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: () => handleToggleCatalogVisibility(item),
-                  },
-                  {
-                    id: 'toggle-sync',
-                    label:
-                      item.syncEnabled === false
-                        ? L('Resume Live Sync', 'Reprendre synchro', 'استئناف المزامنة')
-                        : L('Freeze Item Sync', 'Figer cet article', 'تجميد هذا العنصر'),
-                    icon: item.syncEnabled === false ? <Unlock size={16} strokeWidth={2} aria-hidden="true" /> : <Lock size={16} strokeWidth={2} aria-hidden="true" />,
-                    onClick: () => handleToggleCatalogItemSync(item),
-                  },
-                ]}
-                emptyState={
-                  site.catalogItems.length === 0 ? (
-                    <EmptyState
-                      variant="island"
-                      icon={<Package size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No ERP Catalog Items Found Yet', 'Aucun élément ERP synchronisé', 'لا توجد عناصر متزامنة بعد')}
-                      description={L(
-                        'Add products, services, plans, courses, or rentable units in your ERP or run a live resync.',
-                        'Ajoutez des produits ou services dans votre ERP puis lancez une synchronisation.',
-                        'أضف منتجات أو خدمات في النظام ثم قم بالمزامنة الفورية.'
-                      )}
-                      primaryAction={{
-                        label: L('Resync ERP Now', 'Synchroniser ERP', 'مزامنة الآن'),
-                        onClick: handleResyncCatalog,
-                      }}
-                    />
-                  ) : (
-                    <EmptyState
-                      variant="island"
-                      icon={<Layers size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No Catalog Items Match Filters', 'Aucun article correspondant', 'لا توجد نتائج مطابقة')}
-                      description={L(
-                        'Reset your search or visibility filters to display all synced items.',
-                        'Réinitialisez la recherche ou les filtres pour afficher tout le catalogue.',
-                        'أعد ضبط الفلاتر لعرض جميع العناصر.'
-                      )}
-                      primaryAction={{
-                        label: L('Reset Filters', 'Réinitialiser', 'إعادة الضبط'),
-                        onClick: () => {
+                      <ScreenCollectionToolbar
+                        ariaLabel={L('Live ERP Storefront Catalog', 'Catalogue Vitrine Synchronisé ERP', 'الكتالوج المتزامن مع النظام')}
+                        liveRegionText={`${filteredCatalog.length} ${L('catalog items', 'articles', 'عنصر')}`}
+                        language={language}
+                        searchQuery={catalogSearch}
+                        onSearchChange={setCatalogSearch}
+                        searchPlaceholder={L('Search items, table...', 'Rechercher un article...', 'ابحث عن منتج أو خدمة...')}
+                        statusValue={catalogVisFilter}
+                        onStatusChange={(v) => setCatalogVisFilter(v as 'all' | 'visible' | 'hidden')}
+                        statusOptions={[
+                          { value: 'all', label: L('All', 'Tous', 'الكل'), count: site.catalogItems.length },
+                          { value: 'visible', label: L('Visible', 'Visibles', 'ظاهرة'), count: visibleCatalogCount },
+                          {
+                            value: 'hidden',
+                            label: L('Hidden', 'Masqués', 'مخفية'),
+                            count: site.catalogItems.length - visibleCatalogCount,
+                          },
+                        ]}
+                        hasActiveAdvancedFilters={catalogSourceFilter !== 'all' || catalogStockFilter !== 'all' || catalogPriceFilter !== 'all'}
+                        activeFiltersCount={catalogFilterChips.length}
+                        isFilterModalOpen={isCatalogFilterModalOpen}
+                        filterButtonRef={catalogFilterBtnRef}
+                        onToggleFilterModal={() => setIsCatalogFilterModalOpen((p) => !p)}
+                        viewMode={catalogViewMode}
+                        onViewModeChange={(m) => setCatalogViewMode(m === 'grid' ? 'grid' : 'list')}
+                        onViewTransitionSettle={catalogViewTransition.notifySettled}
+                        showViewToggle
+                        onExport={handleExportCatalogCsv}
+                        activeChips={catalogFilterChips}
+                        onResetAllFilters={() => {
                           setCatalogSearch('');
                           setCatalogVisFilter('all');
                           setCatalogSourceFilter('all');
                           setCatalogStockFilter('all');
-                        },
-                      }}
-                    />
-                  )
-                }
-              />
-            ) : catalogViewMode === 'grid' ? (
-              <SkeletonCardGrid count={6} />
-            ) : (
-              <SkeletonTable rowCount={5} showHeaderControls={false} />
-            )}
+                          setCatalogPriceFilter('all');
+                        }}
+                        extraTrailingControls={
+                          <button
+                            type="button"
+                            data-no-liquid="true"
+                            data-sq="ctl"
+                            data-sq-border="solid"
+                            onClick={handleResyncCatalog}
+                            className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                            title={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
+                            aria-label={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
+                          >
+                            <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className={isResyncingCatalog ? 'animate-spin' : ''} />
+                          </button>
+                        }
+                      />
 
-            <KineticFloatingBulkBar
-              selectedCount={selectedCatalogIds.size}
-              language={language}
-              actions={catalogBulkActions}
-              onExport={handleExportCatalogCsv}
-              onClear={() => setSelectedCatalogIds(new Set())}
-            />
-          </ScreenPod>
+                      <KineticFilterModal
+                        isOpen={isCatalogFilterModalOpen}
+                        onClose={() => setIsCatalogFilterModalOpen(false)}
+                        triggerRef={catalogFilterBtnRef}
+                        language={language}
+                        displayCount={filteredCatalog.length}
+                        entityPluralLabel={L('catalog items', 'articles', 'عناصر')}
+                        hasActiveFilters={catalogFilterChips.length > 0}
+                        onResetFilters={() => {
+                          setCatalogSourceFilter('all');
+                          setCatalogStockFilter('all');
+                          setCatalogPriceFilter('all');
+                        }}
+                        sections={catalogFilterSections}
+                      />
 
-          {/* Website-Only Photo Showcase Pod */}
-          {!template.isRegulatedLight && (
-            <ScreenPod>
-              <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-                <h3 className="t-pod text-[var(--ink)]">
-                  {L('Website Photo Showcase', 'Galerie Photos Vitrine (Site uniquement)', 'معرض صور الموقع')}
-                </h3>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="w-[170px]">
-                    <LabelInput
-                      label=""
-                      value={newShowcaseTitle}
-                      onChange={setNewShowcaseTitle}
-                      placeholder={L('Caption / Title', 'Titre photo', 'عنوان الصورة')}
-                      height={36}
-                    />
-                  </div>
-                  <div className="w-[115px]">
-                    <LabelInput
-                      type="number"
-                      label=""
-                      value={newShowcasePriceDzd}
-                      onChange={setNewShowcasePriceDzd}
-                      placeholder="DZD"
-                      height={36}
-                    />
-                  </div>
-                  <input
-                    ref={showcaseInputRef}
-                    type="file"
-                    accept="image/*,.heic,.heif"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) void handleShowcaseUpload(file);
-                    }}
-                  />
-                  <Button
-                    type="button"
-                    tone="accent"
-                    size="sm"
-                    leading={<Upload size={16} strokeWidth={2} aria-hidden="true" />}
-                    onClick={() => showcaseInputRef.current?.click()}
-                  >
-                    {L('Add Photo', 'Ajouter photo', 'إضافة صورة')}
-                  </Button>
-                </div>
-              </div>
-
-              {site.showcaseItems.length === 0 ? (
-                <KineticEmptyStateMotion motionKey="showcase_empty">
-                  <EmptyState
-                    variant="island"
-                    icon={<ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
-                    title={L('Showcase Gallery is Empty', 'Aucune photo en vitrine', 'معرض الصور فارغ')}
-                    description={L(
-                      'Upload high-resolution JPG, PNG, or HEIC photos to enrich your public website hero and gallery.',
-                      'Ajoutez des photos JPG, PNG ou HEIC pour illustrer votre site vitrine.',
-                      'ارفع صور منتجاتك أو مساحتك لإثراء واجهة الموقع.'
-                    )}
-                    primaryAction={{
-                      label: L('Upload Showcase Photo', 'Ajouter une photo', 'رفع صورة'),
-                      onClick: () => showcaseInputRef.current?.click(),
-                    }}
-                  />
-                </KineticEmptyStateMotion>
-              ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
-                  {site.showcaseItems.map((sh) => (
-                    <div
-                      key={sh.id}
-                      data-sq="card"
-                      data-sq-border="solid"
-                      className="bg-[var(--card)] overflow-hidden flex flex-col group"
-                    >
-                      <div className="aspect-[4/3] overflow-hidden bg-black/5">
-                        <img
-                          src={sh.photoUrl}
-                          alt={sh.titleFr}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <div className="p-2.5 flex items-center justify-between gap-2">
-                        <div className="min-w-0">
-                          <div className="t-small font-semibold truncate">{sh.titleFr}</div>
-                          {sh.priceCentimes !== null && sh.priceCentimes !== undefined && (
-                            <div className="t-cap text-[var(--muted)] tabular-nums">
-                              {centimesToDzd(sh.priceCentimes).toLocaleString()} DZD
-                            </div>
-                          )}
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            const updated = websiteService.removeShowcaseItem(site.id, sh.id);
-                            if (updated) setSite(updated);
+                      {catalogViewTransition.isSwitching ? (
+                        <WebsiteStudioTabSkeleton tab="catalog" />
+                      ) : mountStage ? (
+                        <KineticCollectionStage<SiteCatalogItem>
+                          items={filteredCatalog}
+                          keyExtractor={extractCatalogItemId}
+                          columns={catalogColumns}
+                          getRowData={getCatalogRowData}
+                          viewMode={displayCatalogViewMode}
+                          filterKey={`${catalogVisFilter}|${catalogSourceFilter}|${catalogStockFilter}|${deferredCatalogSearch}|${catalogSortBy}|${catalogSortDir}`}
+                          expandedIds={expandedCatalogIds}
+                          selectedIds={selectedCatalogIds}
+                          openItemId={inspectedCatalogId}
+                          sortBy={catalogSortBy}
+                          sortDir={catalogSortDir}
+                          language={language}
+                          ariaLabel={L('Storefront catalog collection', 'Catalogue vitrine', 'كتالوج الموقع')}
+                          scrollContainerRef={catalogScrollRef}
+                          onPruneSelection={(hiddenIds) => {
+                            setSelectedCatalogIds((prev) => {
+                              const next = new Set(prev);
+                              hiddenIds.forEach((id) => next.delete(id));
+                              return next;
+                            });
                           }}
-                          className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-500/10 cursor-pointer shrink-0"
-                          aria-label={`Remove ${sh.titleFr}`}
-                        >
-                          <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
-                        </button>
+                          onToggleSelectAll={() => {
+                            setSelectedCatalogIds((prev) =>
+                              prev.size === filteredCatalog.length && filteredCatalog.length > 0
+                                ? new Set()
+                                : new Set(filteredCatalog.map((c) => c.id))
+                            );
+                          }}
+                          onToggleSort={(col) => {
+                            if (catalogSortBy === col) setCatalogSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
+                            else {
+                              setCatalogSortBy(col);
+                              setCatalogSortDir('asc');
+                            }
+                          }}
+                          onSelectRow={handleSelectCatalogRow}
+                          onToggleExpand={(id) =>
+                            setExpandedCatalogIds((prev) => {
+                              const next = new Set(prev);
+                              if (next.has(id)) next.delete(id);
+                              else next.add(id);
+                              return next;
+                            })
+                          }
+                          onOpenDetails={(id, opener) => {
+                            drawerOpenerRef.current = opener || null;
+                            setInspectedCatalogId(id);
+                          }}
+                          getFanActions={(item): KineticRowFanAction[] => [
+                            {
+                              id: 'inspect',
+                              label: L('Details', 'Détails', 'التفاصيل'),
+                              icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: (e) => {
+                                e.stopPropagation();
+                                drawerOpenerRef.current = e.currentTarget;
+                                setInspectedCatalogId(item.id);
+                              },
+                            },
+                            {
+                              id: 'toggle',
+                              label: item.isVisible
+                                ? L('Hide on site', 'Masquer du site', 'إخفاء')
+                                : L('Show on site', 'Afficher sur le site', 'إظهار'),
+                              icon: item.isVisible ? <EyeOff size={16} strokeWidth={2} aria-hidden="true" /> : <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: (e) => {
+                                e.stopPropagation();
+                                handleToggleCatalogVisibility(item);
+                              },
+                            },
+                            {
+                              id: 'toggle-sync',
+                              label:
+                                item.syncEnabled === false
+                                  ? L('Resume sync', 'Reprendre synchro', 'استئناف المزامنة')
+                                  : L('Pause sync (freeze)', 'Figer prix/stock', 'تجميد السعر والمخزون'),
+                              icon: item.syncEnabled === false ? <Unlock size={16} strokeWidth={2} aria-hidden="true" /> : <Lock size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: (e) => {
+                                e.stopPropagation();
+                                handleToggleCatalogItemSync(item);
+                              },
+                            },
+                          ]}
+                          getDetailActions={(item): KineticDetailAction[] => [
+                            {
+                              id: 'inspect',
+                              label: L('Open Drawer', 'Ouvrir fiche', 'فتح التفاصيل'),
+                              icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: () => {
+                                drawerOpenerRef.current = document.activeElement as HTMLElement | null;
+                                setInspectedCatalogId(item.id);
+                              },
+                            },
+                            {
+                              id: 'toggle',
+                              label: item.isVisible
+                                ? L('Hide Item', 'Masquer', 'إخفاء')
+                                : L('Make Visible', 'Rendre visible', 'إظهار'),
+                              icon: item.isVisible ? <EyeOff size={16} strokeWidth={2} aria-hidden="true" /> : <Eye size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: () => handleToggleCatalogVisibility(item),
+                            },
+                            {
+                              id: 'toggle-sync',
+                              label:
+                                item.syncEnabled === false
+                                  ? L('Resume Live Sync', 'Reprendre synchro', 'استئناف المزامنة')
+                                  : L('Freeze Item Sync', 'Figer cet article', 'تجميد هذا العنصر'),
+                              icon: item.syncEnabled === false ? <Unlock size={16} strokeWidth={2} aria-hidden="true" /> : <Lock size={16} strokeWidth={2} aria-hidden="true" />,
+                              onClick: () => handleToggleCatalogItemSync(item),
+                            },
+                          ]}
+                          emptyState={
+                            site.catalogItems.length === 0 ? (
+                              <KineticEmptyStateMotion motionKey="catalog_empty_none">
+                                <EmptyState
+                                  variant="island"
+                                  tone="neutral"
+                                  width={500}
+                                  ghostRows={3}
+                                  icon={<Package size={20} strokeWidth={1.8} aria-hidden="true" />}
+                                  title={L('No ERP Catalog Items Found Yet', 'Aucun élément ERP synchronisé', 'لا توجد عناصر متزامنة بعد')}
+                                  description={L(
+                                    'Add products, services, plans, courses, or rentable units in your ERP or run a live resync.',
+                                    'Ajoutez des produits ou services dans votre ERP puis lancez une synchronisation.',
+                                    'أضف منتجات أو خدمات في النظام ثم قم بالمزامنة الفورية.'
+                                  )}
+                                  primaryAction={{
+                                    label: L('Resync ERP Now', 'Synchroniser ERP', 'مزامنة الآن'),
+                                    onClick: handleResyncCatalog,
+                                  }}
+                                />
+                              </KineticEmptyStateMotion>
+                            ) : (
+                              <KineticEmptyStateMotion motionKey="catalog_empty_filtered">
+                                <EmptyState
+                                  variant="island"
+                                  tone="neutral"
+                                  width={420}
+                                  ghostRows={3}
+                                  icon={<Layers size={20} strokeWidth={1.8} aria-hidden="true" />}
+                                  title={L('No Catalog Items Match Filters', 'Aucun article correspondant', 'لا توجد نتائج مطابقة')}
+                                  description={L(
+                                    'Reset your search or visibility filters to display all synced items.',
+                                    'Réinitialisez la recherche ou les filtres pour afficher tout le catalogue.',
+                                    'أعد ضبط الفلاتر لعرض جميع العناصر.'
+                                  )}
+                                  primaryAction={{
+                                    label: L('Reset Filters', 'Réinitialiser', 'إعادة الضبط'),
+                                    onClick: () => {
+                                      setCatalogSearch('');
+                                      setCatalogVisFilter('all');
+                                      setCatalogSourceFilter('all');
+                                      setCatalogStockFilter('all');
+                                      setCatalogPriceFilter('all');
+                                    },
+                                  }}
+                                />
+                              </KineticEmptyStateMotion>
+                            )
+                          }
+                        />
+                      ) : catalogViewMode === 'grid' ? (
+                        <SkeletonCardGrid count={6} />
+                      ) : (
+                        <SkeletonTable rowCount={5} showHeaderControls={false} />
+                      )}
+
+                      <KineticFloatingBulkBar
+                        selectedCount={selectedCatalogIds.size}
+                        language={language}
+                        actions={catalogBulkActions}
+                        onExport={handleExportCatalogCsv}
+                        onClear={() => setSelectedCatalogIds(new Set())}
+                      />
                       </div>
-                    </div>
-                  ))}
+                    </ScreenPod>
+                  )}
+
+                  {catalogSectionMode === 'gallery' && !template.isRegulatedLight && (
+                    <ScreenPod variant="plain">
+                      <div
+                        data-sq="panel"
+                        data-sq-border="solid"
+                        className="rounded-[var(--r-panel,24px)] sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] text-[var(--ink)] flex flex-col gap-[var(--s4,16px)] min-w-0"
+                      >
+                      <div className="flex flex-wrap items-center justify-end gap-2">
+                        <div className="w-[170px]">
+                            <LabelInput
+                              label=""
+                              value={newShowcaseTitle}
+                              onChange={setNewShowcaseTitle}
+                              placeholder={L('Caption / Title', 'Titre photo', 'عنوان الصورة')}
+                              height={36}
+                            />
+                          </div>
+                          <div className="w-[115px]">
+                            <LabelInput
+                              type="number"
+                              label=""
+                              value={newShowcasePriceDzd}
+                              onChange={setNewShowcasePriceDzd}
+                              placeholder="DZD"
+                              height={36}
+                            />
+                          </div>
+                          <input
+                            ref={showcaseInputRef}
+                            type="file"
+                            accept="image/*,.heic,.heif"
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) void handleShowcaseUpload(file);
+                            }}
+                          />
+                          <Button
+                            type="button"
+                            tone="accent"
+                            size={36}
+                            leading={<Upload size={16} strokeWidth={2} aria-hidden="true" />}
+                            onClick={() => showcaseInputRef.current?.click()}
+                          >
+                            {L('Add Photo', 'Ajouter photo', 'إضافة صورة')}
+                          </Button>
+                      </div>
+
+                      {site.showcaseItems.length === 0 ? (
+                        <div className="min-h-[350px] flex flex-col">
+                          <KineticEmptyStateMotion motionKey="showcase_empty">
+                            <EmptyState
+                              variant="island"
+                              tone="neutral"
+                              width={500}
+                              ghostRows={3}
+                              icon={<ImageIcon size={20} strokeWidth={1.8} aria-hidden="true" />}
+                              title={L('Showcase Gallery is Empty', 'Aucune photo en vitrine', 'معرض الصور فارغ')}
+                              description={L(
+                                'Upload high-resolution JPG, PNG, or HEIC photos to enrich your public website hero and gallery.',
+                                'Ajoutez des photos JPG, PNG ou HEIC pour illustrer votre site vitrine.',
+                                'ارفع صور منتجاتك أو مساحتك لإثراء واجهة الموقع.'
+                              )}
+                              primaryAction={{
+                                label: L('Upload Showcase Photo', 'Ajouter une photo', 'رفع صورة'),
+                                onClick: () => showcaseInputRef.current?.click(),
+                              }}
+                            />
+                          </KineticEmptyStateMotion>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-3">
+                          {site.showcaseItems.map((sh) => (
+                            <div
+                              key={sh.id}
+                              className="rounded-[16px] bg-[var(--hover)]/50 overflow-hidden flex flex-col group"
+                            >
+                              <div className="aspect-[4/3] overflow-hidden bg-[var(--chip)]">
+                                <img
+                                  src={sh.photoUrl}
+                                  alt={sh.titleFr}
+                                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                />
+                              </div>
+                              <div className="p-2.5 flex items-center justify-between gap-2">
+                                <div className="min-w-0">
+                                  <div className="t-small font-semibold truncate text-[var(--ink)]">{sh.titleFr}</div>
+                                  {sh.priceCentimes !== null && sh.priceCentimes !== undefined && (
+                                    <div className="t-cap text-[var(--muted)] tabular-nums">
+                                      {centimesToDzd(sh.priceCentimes).toLocaleString()} DZD
+                                    </div>
+                                  )}
+                                </div>
+                                <Button
+                                  type="button"
+                                  tone="soft"
+                                  size="sm"
+                                  iconOnly
+                                  onClick={() => {
+                                    const updated = websiteService.removeShowcaseItem(site.id, sh.id);
+                                    if (updated) setSite(updated);
+                                  }}
+                                  className="text-[var(--danger-fg)] shrink-0"
+                                  aria-label={`Remove ${sh.titleFr}`}
+                                >
+                                  <Trash2 size={15} strokeWidth={2} aria-hidden="true" />
+                                </Button>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      </div>
+                    </ScreenPod>
+                  )}
                 </div>
               )}
-            </ScreenPod>
-          )}
-        </div>
-      )}
-
-      {/* 6. TAB 4: BOITE DEMANDES & INSCRIPTIONS / INBOX */}
-      {displayTab === 'inbox' && (
-        <div data-guide-target="website-inbox" className="space-y-5">
-          <TabTransitionPanel
-            isSwitching={inboxOfferingTransition.isSwitching}
-            revealKey={inboxOfferingTransition.revealKey}
-            skeleton={<WebsiteStudioTabSkeleton tab="catalog" />}
-          >
-          {/* Offering Breakdown Pod when user picks Services / Products / Courses / Equipment */}
-          {supportsInscriptionsMerge &&
-            (displayInboxOffering === 'services' ||
-              displayInboxOffering === 'products' ||
-              displayInboxOffering === 'courses' ||
-              displayInboxOffering === 'materials') && (
-              <ScreenPod>
-                <div className="flex items-center justify-between gap-2 px-1">
-                  <h3 className="t-pod text-[var(--ink)]">
-                    {displayInboxOffering === 'services'
-                      ? L('Published Services & Coaching', 'Services & Coaching en ligne', 'الخدمات وبرامج التدريب')
-                      : displayInboxOffering === 'products'
-                      ? L('Products & Gear Offerings', 'Produits & Matériel en vitrine', 'المنتجات والمعدات')
-                      : displayInboxOffering === 'courses'
-                      ? L('Courses & Training Programs', 'Cours & Formations publiés', 'الدورات والتكوينات')
-                      : L('Equipment & Activation Gear (PLV)', 'Matériel & Équipements PLV', 'المعدات والتجهيزات')}
-                  </h3>
-                  <span className="px-2.5 py-1 rounded-full bg-[var(--chip)] text-[var(--ink)] t-small font-semibold tabular-nums">
-                    {filteredInboxCatalogItems.length}
-                  </span>
-                </div>
-
-                {filteredInboxCatalogItems.length === 0 ? (
-                  <EmptyState
-                    variant="compact"
-                    icon={<Package size={20} strokeWidth={1.8} aria-hidden="true" />}
-                    title={L('No items in this category yet', 'Aucun article dans cette catégorie', 'لا توجد عناصر في هذا القسم')}
-                    description={L(
-                      'Add items in ERP inventory/services and run Sync ERP to display them here.',
-                      'Ajoutez des articles côté ERP puis synchronisez le catalogue.',
-                      'أضف عناصر في النظام ثم قم بمزامنة الكتالوج.'
-                    )}
-                  />
-                ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    {filteredInboxCatalogItems.map((item) => (
-                      <div
-                        key={item.id}
-                        data-sq="card"
-                        data-sq-border="solid"
-                        className="p-3.5 bg-[var(--card)] flex items-start justify-between gap-3"
-                      >
-                        <div className="min-w-0 space-y-1">
-                          <div className="t-small font-semibold text-[var(--ink)] truncate">
-                            {isAr && item.titleAr ? item.titleAr : item.titleFr}
-                          </div>
-                          {item.descFr && (
-                            <p className="t-cap text-[var(--muted)] line-clamp-2">{item.descFr}</p>
-                          )}
-                          <div className="flex flex-wrap items-center gap-2 pt-1">
-                            <span className="t-small font-semibold text-[var(--brand-text)] tabular-nums">
-                              {item.priceOnRequest
-                                ? L('On request', 'Sur devis', 'عند الطلب')
-                                : `${centimesToDzd(item.priceCentimes).toLocaleString()} DZD`}
-                            </span>
-                            {item.stockQty !== null && item.stockQty !== undefined && (
-                              <span className="t-cap text-[var(--muted)] tabular-nums">
-                                · {L('Stock', 'Stock', 'المخزون')}: {item.stockQty}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <div className="flex flex-col items-end gap-1.5 shrink-0">
-                          <span
-                            className={`px-2 py-0.5 rounded-full t-small font-semibold ${
- item.isVisible
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : 'bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300'
- }`}
-                          >
-                            {item.isVisible ? L('Visible', 'Visible', 'ظاهر') : L('Hidden', 'Masqué', 'مخفي')}
-                          </span>
-                          {!isScopedInboxOnly && (
-                            <button
-                              type="button"
-                              onClick={() => handleToggleCatalogVisibility(item)}
-                              className="t-cap font-semibold text-[var(--brand-text)] hover:underline cursor-pointer"
-                            >
-                              {item.isVisible ? L('Hide', 'Masquer', 'إخفاء') : L('Show', 'Afficher', 'إظهار')}
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </ScreenPod>
-            )}
-
-          {/* Integrated Vertical Inscriptions Panels */}
-          {category === 'membership_session' &&
-            (displayInboxOffering === 'all' || displayInboxOffering === 'plans') && (
-              <WebsiteMembershipInscriptionsPanel onAddLead={onAddLead} />
-            )}
-
-          {category === 'education_cohort' &&
-            (displayInboxOffering === 'all' || displayInboxOffering === 'admissions') && (
-              <WebsiteEducationAdmissionsPanel />
-            )}
-
-          {category === 'project_milestone' &&
-            (displayInboxOffering === 'all' || displayInboxOffering === 'talents') && (
-              <WebsiteProjectTalentSignupPanel />
-            )}
-          </TabTransitionPanel>
-
-          {/* Website Online Submissions Inbox */}
-          <ScreenPod podRole="list">
-            <ScreenCollectionToolbar
-              title={L('Online Orders & Submissions Inbox', 'Boîte Demandes & Commandes Web', 'صندوق الطلبات والاستفسارات')}
-              liveRegionText={`${filteredSubmissions.length} ${L('submissions', 'demandes', 'طلب')}`}
-              language={language}
-              searchQuery={inboxSearch}
-              onSearchChange={setInboxSearch}
-              searchPlaceholder={L('Search ref, customer, phone...', 'Rechercher réf, client, tél...', 'ابحث بالمرجع، الاسم، الهاتف...')}
-              statusValue={statusFilter}
-              onStatusChange={(v) => setStatusFilter(v as WebsiteSubmissionStatus | 'all')}
-              statusOptions={[
-                { value: 'all', label: L('All', 'Toutes', 'الكل'), count: submissions.length },
-                {
-                  value: 'new',
-                  label: L('New', 'Nouvelles', 'جديدة'),
-                  count: submissions.filter((s) => s.status === 'new').length,
-                },
-                {
-                  value: 'confirmed',
-                  label: L('Confirmed', 'Confirmées', 'مؤكدة'),
-                  count: submissions.filter((s) => s.status === 'confirmed').length,
-                },
-                {
-                  value: 'converted',
-                  label: L('Converted', 'Converties', 'محولة'),
-                  count: submissions.filter((s) => s.status === 'converted').length,
-                },
-              ]}
-              hasActiveAdvancedFilters={
-                (supportsInscriptionsMerge && inboxOfferingFilter !== 'all') ||
-                kindFilter !== 'all' ||
-                deliveryFilter !== 'all' ||
-                paymentFilter !== 'all'
-              }
-              activeFiltersCount={inboxFilterChips.length}
-              isFilterModalOpen={isInboxFilterModalOpen}
-              filterButtonRef={inboxFilterBtnRef}
-              onToggleFilterModal={() => setIsInboxFilterModalOpen((p) => !p)}
-              viewMode={inboxViewMode}
-              onViewModeChange={(m) => setInboxViewMode(m === 'grid' ? 'grid' : 'list')}
-              onViewTransitionSettle={inboxViewTransition.notifySettled}
-              showViewToggle
-              onExport={handleExportInboxCsv}
-              activeChips={inboxFilterChips}
-              extraTrailingControls={
-                !isScopedInboxOnly ? (
-                  <button
-                    type="button"
-                    data-no-liquid="true"
-                    data-sq="ctl"
-                    data-sq-border="solid"
-                    onClick={() => handleCopyLink(publicSiteUrl)}
-                    className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                    title={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
-                    aria-label={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
-                  >
-                    <Copy size={16} strokeWidth={2} aria-hidden="true" />
-                  </button>
-                ) : undefined
-              }
-              onResetAllFilters={() => {
-                setInboxSearch('');
-                setStatusFilter('all');
-                setKindFilter('all');
-                setDeliveryFilter('all');
-                setPaymentFilter('all');
-                setInboxOfferingFilter('all');
-              }}
-            />
-
-            <KineticFilterModal
-              isOpen={isInboxFilterModalOpen}
-              onClose={() => setIsInboxFilterModalOpen(false)}
-              triggerRef={inboxFilterBtnRef}
-              language={language}
-              displayCount={filteredSubmissions.length}
-              entityPluralLabel={L('submissions', 'demandes', 'طلبات')}
-              hasActiveFilters={inboxFilterChips.length > 0}
-              onResetFilters={() => {
-                setKindFilter('all');
-                setDeliveryFilter('all');
-                setPaymentFilter('all');
-                setInboxOfferingFilter('all');
-              }}
-              sections={inboxFilterSections}
-            />
-
-            {inboxViewTransition.isSwitching ? (
-              <WebsiteStudioTabSkeleton tab="inbox" />
-            ) : mountStage ? (
-              <KineticCollectionStage<SiteSubmissionRecord>
-                items={filteredSubmissions}
-                keyExtractor={extractSubmissionId}
-                columns={inboxColumns}
-                getRowData={getSubmissionRowData}
-                viewMode={displayInboxViewMode}
-                filterKey={`${inboxOfferingFilter}|${statusFilter}|${kindFilter}|${deliveryFilter}|${paymentFilter}|${deferredInboxSearch}|${inboxSortBy}|${inboxSortDir}`}
-                expandedIds={expandedSubmissionIds}
-                selectedIds={selectedSubmissionIds}
-                openItemId={inspectedSubmissionId}
-                sortBy={inboxSortBy}
-                sortDir={inboxSortDir}
-                language={language}
-                ariaLabel={L('Website orders inbox collection', 'Boîte demandes web', 'طلبات الموقع')}
-                scrollContainerRef={inboxScrollRef}
-                onPruneSelection={(hiddenIds) => {
-                  setSelectedSubmissionIds((prev) => {
-                    const next = new Set(prev);
-                    hiddenIds.forEach((id) => next.delete(id));
-                    return next;
-                  });
-                }}
-                onToggleSelectAll={() => {
-                  setSelectedSubmissionIds((prev) =>
-                    prev.size === filteredSubmissions.length && filteredSubmissions.length > 0
-                      ? new Set()
-                      : new Set(filteredSubmissions.map((s) => s.id))
-                  );
-                }}
-                onToggleSort={(col) => {
-                  if (inboxSortBy === col) setInboxSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
-                  else {
-                    setInboxSortBy(col);
-                    setInboxSortDir('desc');
-                  }
-                }}
-                onSelectRow={handleSelectInboxRow}
-                onToggleExpand={(id) =>
-                  setExpandedSubmissionIds((prev) => {
-                    const next = new Set(prev);
-                    if (next.has(id)) next.delete(id);
-                    else next.add(id);
-                    return next;
-                  })
-                }
-                onOpenDetails={(id, opener) => {
-                  drawerOpenerRef.current = opener || null;
-                  setInspectedSubmissionId(id);
-                }}
-                getFanActions={(sub): KineticRowFanAction[] => {
-                  const actions: KineticRowFanAction[] = [
-                    {
-                      id: 'inspect',
-                      label: L('Open Drawer', 'Ouvrir fiche', 'فتح التفاصيل'),
-                      icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: (e) => {
-                        e.stopPropagation();
-                        drawerOpenerRef.current = e.currentTarget;
-                        setInspectedSubmissionId(sub.id);
-                      },
-                    },
-                  ];
-                  if (sub.status === 'new') {
-                    actions.push({
-                      id: 'accept',
-                      label: L('Accept & Deduct Stock', 'Accepter & Déduire Stock', 'قبول وخصم'),
-                      icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: (e) => {
-                        e.stopPropagation();
-                        void handleAcceptSubmission(sub);
-                      },
-                    });
-                  }
-                  if (sub.status !== 'converted' && sub.status !== 'rejected') {
-                    actions.push({
-                      id: 'convert',
-                      label: L('Convert to ERP', 'Convertir en ERP', 'تحويل للنظام'),
-                      icon: <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: (e) => {
-                        e.stopPropagation();
-                        void handleConvertSubmissionToErp(sub);
-                      },
-                    });
-                  }
-                  return actions;
-                }}
-                getDetailActions={(sub): KineticDetailAction[] => {
-                  const actions: KineticDetailAction[] = [
-                    {
-                      id: 'inspect',
-                      label: L('Details', 'Fiche complète', 'التفاصيل'),
-                      icon: <Eye size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: () => {
-                        drawerOpenerRef.current = document.activeElement as HTMLElement | null;
-                        setInspectedSubmissionId(sub.id);
-                      },
-                    },
-                  ];
-                  if (sub.status === 'new') {
-                    actions.push({
-                      id: 'accept',
-                      label: L('Accept & Deduct', 'Accepter & Stock', 'قبول وخصم'),
-                      icon: <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: () => void handleAcceptSubmission(sub),
-                    });
-                  }
-                  if (sub.status !== 'converted' && sub.status !== 'rejected') {
-                    actions.push({
-                      id: 'convert',
-                      label: L('Convert ERP', 'Convertir ERP', 'تحويل للنظام'),
-                      icon: <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />,
-                      onClick: () => void handleConvertSubmissionToErp(sub),
-                    });
-                  }
-                  return actions;
-                }}
-                emptyState={
-                  submissions.length === 0 ? (
-                    <EmptyState
-                      variant="island"
-                      icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No Online Orders or Inquiries Yet', 'Aucune demande reçue pour le moment', 'لا توجد طلبات واردة بعد')}
-                      description={L(
-                        'Share your storefront link or countertop QR code with customers to start receiving online orders and booking requests.',
-                        'Partagez le lien de votre site ou votre QR comptoir pour recevoir vos premières commandes en ligne.',
-                        'شارك رابط موقعك أو رمز QR لاستقبال الطلبات والحجوزات عبر الإنترنت.'
-                      )}
-                      primaryAction={{
-                        label: L('Copy Public Site Link', 'Copier le lien du site', 'نسخ رابط الموقع'),
-                        onClick: () => handleCopyLink(publicSiteUrl),
-                      }}
-                      secondaryAction={
-                        !isScopedInboxOnly
-                          ? {
-                              label: L('Show QR & Preview', 'Afficher QR & Aperçu', 'عرض QR والمعاينة'),
-                              onClick: () => setActiveTab('overview'),
-                            }
-                          : undefined
-                      }
-                    />
-                  ) : (
-                    <EmptyState
-                      variant="island"
-                      icon={<ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No Submissions Match Active Filters', 'Aucune demande correspondante', 'لا توجد طلبات مطابقة')}
-                      description={L(
-                        'Clear status filters or search text to view all incoming website submissions.',
-                        'Réinitialisez vos filtres pour afficher toutes les demandes web.',
-                        'أعد ضبط المرشحات لعرض كافة الطلبات.'
-                      )}
-                      primaryAction={{
-                        label: L('Reset Filters', 'Réinitialiser filtres', 'إعادة الضبط'),
-                        onClick: () => {
-                          setInboxSearch('');
-                          setStatusFilter('all');
-                          setKindFilter('all');
-                          setDeliveryFilter('all');
-                          setPaymentFilter('all');
-                          setInboxOfferingFilter('all');
-                        },
-                      }}
-                    />
-                  )
-                }
-              />
-            ) : inboxViewMode === 'grid' ? (
-              <SkeletonCardGrid count={6} />
-            ) : (
-              <SkeletonTable rowCount={5} showHeaderControls={false} />
-            )}
-
-            <KineticFloatingBulkBar
-              selectedCount={selectedSubmissionIds.size}
-              language={language}
-              actions={inboxBulkActions}
-              onExport={handleExportInboxCsv}
-              onClear={() => setSelectedSubmissionIds(new Set())}
-            />
-          </ScreenPod>
-        </div>
-      )}
-
-      {/* 7. TAB 5: ANALYTICS STUDIO */}
-      {displayTab === 'analytics' && (
-        <div data-guide-target="website-analytics" className="flex flex-col gap-4">
-          <ScreenPod className="gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-              <h2 className="t-pod text-[var(--ink)]">
-                {L('Storefront Engagement & Conversion Metrics', 'Statistiques de visite & Engagement', 'إحصائيات الزيارات والتفاعل')}
-              </h2>
-              <Button
-                type="button"
-                tone="soft"
-                size="sm"
-                leading={<Share2 size={16} strokeWidth={2} aria-hidden="true" />}
-                onClick={() => handleCopyLink(publicSiteUrl)}
-              >
-                {L('Share Site Link', 'Partager le lien', 'مشاركة الرابط')}
-              </Button>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              {[
-                { label: L('Page Views', 'Vues page', 'المشاهدات'), val: site.analytics.views, icon: <Eye size={20} strokeWidth={1.8} aria-hidden="true" /> },
-                { label: L('Shares', 'Partages', 'المشاركات'), val: site.analytics.shares, icon: <Share2 size={20} strokeWidth={1.8} aria-hidden="true" /> },
-                { label: L('Submissions', 'Demandes reçues', 'الطلبات'), val: site.analytics.submissions, icon: <ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" /> },
-                { label: L('WhatsApp Clicks', 'Clics WhatsApp', 'نقرات واتساب'), val: site.analytics.whatsappClicks, icon: <MousePointerClick size={20} strokeWidth={1.8} aria-hidden="true" /> },
-                { label: L('Call Clicks', 'Clics Appel', 'نقرات الاتصال'), val: site.analytics.callClicks, icon: <PhoneCall size={20} strokeWidth={1.8} aria-hidden="true" /> },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  data-sq="card"
-                  data-sq-border="solid"
-                  className="p-4 bg-[var(--card)] flex flex-col justify-between gap-2 min-h-[116px]"
-                >
-                  <div className="flex items-center justify-between gap-2 text-[var(--muted)]">
-                    <span className="t-cap truncate">{stat.label}</span>
-                    <span className="text-[var(--brand-text)] shrink-0">{stat.icon}</span>
-                  </div>
-                  <SpringNumber
-                    value={stat.val}
-                    className="t-kpi-m font-semibold tabular-nums text-[var(--ink)]"
-                  />
-                </div>
-              ))}
-            </div>
-
-            {totalAnalyticsTraffic === 0 && (
-              <KineticEmptyStateMotion motionKey="analytics_zero_traffic">
-                <EmptyState
-                  variant="island"
-                  icon={<Sparkles size={20} strokeWidth={1.8} aria-hidden="true" />}
-                  title={L('No Visitor Traffic Recorded Yet', 'Aucune visite enregistrée pour l’instant', 'لا توجد زيارات مسجلة بعد')}
-                  description={L(
-                    'Publish your storefront and share your direct URL or print the countertop QR code to start measuring customer visits and UTM attribution.',
-                    'Publiez votre vitrine et partagez le lien ou imprimez votre QR code pour suivre les visites et conversions.',
-                    'انشر موقعك وشارك الرابط أو اطبع رمز QR لبدء قياس الزيارات والطلبات.'
-                  )}
-                  primaryAction={{
-                    label: L('Copy & Share Link', 'Copier & Partager', 'نسخ ومشاركة الرابط'),
-                    onClick: () => handleCopyLink(publicSiteUrl),
-                  }}
-                  secondaryAction={{
-                    label: L('Download QR PNG', 'Télécharger QR', 'تحميل QR'),
-                    onClick: () => void handleDownloadQrPng(),
-                  }}
-                />
-              </KineticEmptyStateMotion>
-            )}
-          </ScreenPod>
-
-          <ScreenPod>
-            <h3 className="t-pod text-[var(--ink)] px-1">
-              {L('Campaign & UTM Traffic Sources', 'Sources de trafic UTM & Campagnes', 'مصادر الزيارات والحملات')}
-            </h3>
-            {utmEntries.length === 0 ? (
-              <KineticEmptyStateMotion motionKey="analytics_utm_empty">
-                <EmptyState
-                  variant="compact"
-                  icon={<BarChart2 size={20} strokeWidth={1.8} aria-hidden="true" />}
-                  title={L('No UTM campaigns detected yet', 'Aucune campagne UTM détectée', 'لا توجد حملات UTM بعد')}
-                  description={L(
-                    'Append ?utm_source=instagram or ?utm_source=facebook to your storefront link to compare social ad ROI.',
-                    'Ajoutez ?utm_source=instagram ou facebook à votre lien pour comparer vos sources.',
-                    'أضف ?utm_source=instagram لقياس أداء الحملات.'
-                  )}
-                />
-              </KineticEmptyStateMotion>
-            ) : (
-              <div data-sq="card" data-sq-border="solid" className="bg-[var(--card)] divide-y divide-[var(--atr-divider)]">
-                {utmEntries.map(([source, count]) => (
-                  <div key={source} className="px-4 py-3 flex items-center justify-between gap-3">
-                    <span className="t-small font-semibold">{source}</span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--atr-hl)] text-[var(--brand-text)] t-small font-semibold tabular-nums">
-                      {count}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </ScreenPod>
-        </div>
-      )}
+            </TabTransitionPanel>
+          </div>
+        )}
       </TabTransitionPanel>
 
       {/* 8. THREE SLIDE-IN INSPECTOR DRAWERS */}
@@ -4421,5 +4367,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
         }
       />
     </div>
+    </ScreenHeaderKpisScope>
   );
 };
