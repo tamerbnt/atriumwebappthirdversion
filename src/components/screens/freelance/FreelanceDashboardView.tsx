@@ -119,7 +119,7 @@ export const FreelanceDashboardView: React.FC = () => {
     funnel: '30d',
     donut: '30d',
     dumbbell: 'all',
-  });
+  }, 'freelance-dashboard');
   const [selectedInvoice, setSelectedInvoice] = useState<any | null>(null);
 
   const locale = toChartLocale(language);
@@ -218,7 +218,7 @@ export const FreelanceDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('freelance', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('freelance', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -276,43 +276,43 @@ export const FreelanceDashboardView: React.FC = () => {
       </DashboardPod>
 
       {isAeCeilingEnabled && (
-      <DashboardPod title={t('free_depth_ae_pod_title', language)}>
+      <DashboardPod podId="ae_ceiling" title={t('free_depth_ae_pod_title', language)}>
         <div
           data-testid="freelance-ae-threshold-pod"
           data-sq="card"
           data-sq-border="solid"
-          className="bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-5 space-y-4"
+          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s4,16px)]"
         >
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-[var(--s3,12px)]">
+            <div className="flex flex-wrap items-center gap-[var(--s3,12px)]">
               <span className="t-label font-semibold text-[var(--ink)] tabular-nums">
                 {data.autoEntrepreneur.year}
               </span>
-              <span className="text-black/30 dark:text-white/30" aria-hidden="true">·</span>
+              <span className="text-[var(--muted)]" aria-hidden="true">·</span>
               <span className="t-small text-[var(--muted)] tabular-nums">
                 {t('free_depth_ae_effective_from', language)}: {data.autoEntrepreneur.activeConfig.effectiveFrom}
               </span>
               {data.autoEntrepreneur.isUnverified ? (
                 <span
                   data-testid="freelance-ae-unverified-badge"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 border border-amber-300/70 dark:border-amber-700/60 text-amber-800 dark:text-amber-200 t-small font-semibold"
+                  className="inline-flex items-center gap-[var(--s1,4px)] text-[var(--ink)] t-small font-medium"
                 >
-                  <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
+                  <AlertTriangle size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('free_depth_ae_unverified_warn', language)}</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 t-small font-semibold">
-                  <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />
+                <span className="inline-flex items-center gap-[var(--s1,4px)] text-[var(--muted)] t-small font-medium">
+                  <ShieldCheck size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('free_depth_ae_verified_badge', language)}</span>
                 </span>
               )}
               {data.autoEntrepreneur.isOverCeiling ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 t-small font-semibold">
-                  <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
+                <span className="inline-flex items-center gap-[var(--s1,4px)] text-[var(--ink)] t-small font-semibold">
+                  <AlertTriangle size={16} strokeWidth={1.8} aria-hidden="true" />
                   <span>{t('free_depth_ae_over_ceiling', language)}</span>
                 </span>
               ) : data.autoEntrepreneur.isApproachingCeiling ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 t-small font-semibold">
+                <span className="inline-flex items-center gap-[var(--s1,4px)] text-[var(--ink)] t-small font-medium">
                   {t('free_depth_ae_approaching', language)}
                 </span>
               ) : null}
@@ -328,7 +328,7 @@ export const FreelanceDashboardView: React.FC = () => {
             )}
           </div>
 
-          <div className="space-y-1.5">
+          <div className="flex flex-col gap-[var(--s2,8px)]">
             <div className="flex items-center justify-between t-small">
               <span className="text-[var(--muted)]">
                 {t('free_depth_ae_collected', language)} / {t('free_depth_ae_ceiling', language)}
@@ -337,21 +337,15 @@ export const FreelanceDashboardView: React.FC = () => {
                 {data.autoEntrepreneur.collectedTurnoverDzd.toLocaleString()} / {data.autoEntrepreneur.annualCeilingDzd.toLocaleString()} DZD ({data.autoEntrepreneur.utilizationPct}%)
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-[var(--chip)] overflow-hidden">
+            <div className="w-full h-2 rounded-full bg-[var(--chip)] overflow-hidden">
               <div
-                className={`h-full rounded-full transition-all ${
- data.autoEntrepreneur.isOverCeiling
- ? 'bg-rose-600'
- : data.autoEntrepreneur.isApproachingCeiling
- ? 'bg-amber-500'
- : 'bg-[var(--pri)]'
- }`}
+                className="h-full rounded-full bg-[var(--ink)] transition-all"
                 style={{ width: `${Math.min(100, Math.max(0, data.autoEntrepreneur.utilizationPct))}%` }}
               />
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2 border-t border-[var(--atr-divider)] t-cap">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-[var(--s6,24px)] gap-y-[var(--s4,16px)] pt-[var(--s2,8px)] t-cap">
             <div>
               <span className="text-[var(--muted)] block">
                 {t('free_depth_ae_remaining', language)}
@@ -380,7 +374,7 @@ export const FreelanceDashboardView: React.FC = () => {
               <span className="text-[var(--muted)] block">
                 {t('free_depth_ae_total_due', language)}
               </span>
-              <span className="t-label font-semibold tabular-nums text-[var(--brand-text)]">
+              <span className="t-label font-semibold tabular-nums text-[var(--ink)]">
                 {data.autoEntrepreneur.estimatedTotalDueDzd.toLocaleString()} DZD
               </span>
             </div>
@@ -389,7 +383,7 @@ export const FreelanceDashboardView: React.FC = () => {
       </DashboardPod>
       )}
 
-      <DashboardPod title={getDashboardPodTitle('freelance', 'utilization', language)}>
+      <DashboardPod podId="utilization" title={getDashboardPodTitle('freelance', 'utilization', language)}>
         <DashboardPodGrid layout="split84">
           <AreaTrendChart
             className={POD_SPAN.wide8}
@@ -440,7 +434,7 @@ export const FreelanceDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('freelance', 'clients', language)}>
+      <DashboardPod podId="clients" title={getDashboardPodTitle('freelance', 'clients', language)}>
         <DashboardPodGrid layout="equal">
           <DumbbellChart
             className={POD_SPAN.full}

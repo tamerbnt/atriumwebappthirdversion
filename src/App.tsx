@@ -2645,7 +2645,6 @@ export default function App() {
             <MembershipDashboardView
               onAddMember={handleOpenAddMember}
               onOpenVoucherModal={handleOpenVoucherModal}
-              initialTab={semanticTabHint === 'expenses' ? 'expenses' : undefined}
             />
           );
         case 'kiosk':
@@ -2662,13 +2661,7 @@ export default function App() {
         case 'scheduler':
           return <MembershipSchedulerView />;
         case 'finance':
-          return (
-            <MembershipDashboardView
-              onAddMember={handleOpenAddMember}
-              onOpenVoucherModal={handleOpenVoucherModal}
-              initialTab="expenses"
-            />
-          );
+          return <MembershipFinanceView />;
         case 'history':
           return <MembershipHistoryView />;
         case 'analytics':
@@ -2784,7 +2777,6 @@ export default function App() {
           <MembershipDashboardView
             onAddMember={handleOpenAddMember}
             onOpenVoucherModal={handleOpenVoucherModal}
-            initialTab={semanticTabHint === 'expenses' ? 'expenses' : undefined}
           />
         );
       case 'analytics':
@@ -2806,13 +2798,7 @@ export default function App() {
       case 'scheduler':
         return <MembershipSchedulerView />;
       case 'finance':
-        return (
-          <MembershipDashboardView
-            onAddMember={handleOpenAddMember}
-            onOpenVoucherModal={handleOpenVoucherModal}
-            initialTab="expenses"
-          />
-        );
+        return <MembershipFinanceView />;
       case 'history':
         return <MembershipHistoryView />;
       default:

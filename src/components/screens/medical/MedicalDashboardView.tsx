@@ -77,7 +77,7 @@ export const MedicalDashboardView: React.FC = () => {
     timeline: 'all',
     funnel: '30d',
     heatmap: '30d',
-  });
+  }, 'medical-dashboard');
   const [isPatientModalOpen, setIsPatientModalOpen] = useState(false);
   const [isConsultationModalOpen, setIsConsultationModalOpen] = useState(false);
   const [isTvModalOpen, setIsTvModalOpen] = useState(false);
@@ -147,7 +147,7 @@ export const MedicalDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('medical', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('medical', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -210,7 +210,7 @@ export const MedicalDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('medical', 'schedule', language)}>
+      <DashboardPod podId="schedule" title={getDashboardPodTitle('medical', 'schedule', language)}>
         <DashboardPodGrid layout="split75">
           <HourlyHeatmap
             className={POD_SPAN.wide7}
@@ -293,7 +293,7 @@ export const MedicalDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('medical', 'pipeline', language)}>
+      <DashboardPod podId="pipeline" title={getDashboardPodTitle('medical', 'pipeline', language)}>
         <DashboardPodGrid layout="equal">
           <DonutChart
             className={POD_SPAN.half}

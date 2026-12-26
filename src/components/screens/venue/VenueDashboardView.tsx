@@ -1,5 +1,4 @@
-import React, { useMemo, useState } from 'react';
-import { CalendarPlus } from 'lucide-react';
+import React, { useMemo } from 'react';
 import {
   AreaTrendChart,
   CapacityWaffle,
@@ -21,10 +20,8 @@ import {
 import { useTranslation } from '../../../utils/useTranslation';
 import { useSkeletonLoading } from '../../../hooks/useSkeletonLoading';
 import { useCardFilters } from '../../../hooks/useCardFilters';
-import { useBusinessCurrency, useCanAccessScreen, useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
+import { useBusinessCurrency } from '../../../hooks/useIsReadOnlyAuditor';
 import { SkeletonDashboardVenue } from '../../ui/skeleton/StructuralSkeletons';
-import { AtriumButton } from '../../ui/AtriumButton';
-import { BookingModal } from './BookingModal';
 import {
   DashboardBentoFrame,
   DashboardHeader,
@@ -47,8 +44,6 @@ import { getDashboardPodTitle } from '../../../utils/dashboardSelectors/dashboar
 
 export const VenueDashboardView: React.FC = () => {
   const { t, language, isRtl } = useTranslation();
-  const isReadOnlyAuditor = useIsReadOnlyAuditor();
-  const canCreateBooking = useCanAccessScreen('registrations') && !isReadOnlyAuditor;
   const businessCurrency = useBusinessCurrency();
   const {
     theme,
@@ -79,8 +74,7 @@ export const VenueDashboardView: React.FC = () => {
     timeline: 'all',
     capacity: 'all',
     donut: '30d',
-  });
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
+  }, 'venue-dashboard');
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -155,22 +149,9 @@ export const VenueDashboardView: React.FC = () => {
       onRetry={retryCloudSync}
       data-testid="venue-dashboard"
     >
-      <DashboardHeader
-        extraActions={
-          canCreateBooking ? (
-            <AtriumButton
-              variant="primary"
-              size="sm"
-              icon={<CalendarPlus size={16} strokeWidth={2} aria-hidden="true" />}
-              onClick={() => setIsBookingModalOpen(true)}
-            >
-              {t('venue_btn_new_res')}
-            </AtriumButton>
-          ) : undefined
-        }
-      />
+      <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('venue', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('venue', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -227,7 +208,7 @@ export const VenueDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('venue', 'occupancy', language)}>
+      <DashboardPod podId="occupancy" title={getDashboardPodTitle('venue', 'occupancy', language)}>
         <DashboardPodGrid layout="split84">
           <AreaTrendChart
             className={POD_SPAN.wide8}
@@ -278,7 +259,7 @@ export const VenueDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('venue', 'spaces', language)}>
+      <DashboardPod podId="spaces" title={getDashboardPodTitle('venue', 'spaces', language)}>
         <DashboardPodGrid layout="equal">
           <ResourceTimeline
             className={POD_SPAN.full}
@@ -369,13 +350,6 @@ export const VenueDashboardView: React.FC = () => {
           />
         </DashboardPodGrid>
       </DashboardPod>
-
-      {canCreateBooking && (
-        <BookingModal
-          isOpen={isBookingModalOpen}
-          onClose={() => setIsBookingModalOpen(false)}
-        />
-      )}
     </DashboardBentoFrame>
   );
 };

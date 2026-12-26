@@ -95,7 +95,7 @@ export const LegalDashboardView: React.FC = () => {
     bullets: 'all',
     funnel: '30d',
     dumbbell: 'all',
-  });
+  }, 'legal-dashboard');
   const [lawyerCriterion, setLawyerCriterion] = useState<'matters' | 'retainer'>('matters');
   const [isMatterModalOpen, setIsMatterModalOpen] = useState(false);
   const [isDeadlineModalOpen, setIsDeadlineModalOpen] = useState(false);
@@ -176,7 +176,7 @@ export const LegalDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('legal', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('legal', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -232,7 +232,7 @@ export const LegalDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('legal', 'escrow', language)}>
+      <DashboardPod podId="escrow" title={getDashboardPodTitle('legal', 'escrow', language)}>
         <DashboardPodGrid layout="split75">
           <AreaTrendChart
             className={POD_SPAN.wide7}
@@ -288,7 +288,7 @@ export const LegalDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('legal', 'dockets', language)}>
+      <DashboardPod podId="dockets" title={getDashboardPodTitle('legal', 'dockets', language)}>
         <DashboardPodGrid layout="equal">
           <RankedBarList
             className={POD_SPAN.full}

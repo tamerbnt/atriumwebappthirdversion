@@ -77,7 +77,7 @@ export const AppointmentDashboardView: React.FC = () => {
     capacity: 'all',
     timeline: 'all',
     donut: '30d',
-  });
+  }, 'appointment-dashboard');
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -95,8 +95,8 @@ export const AppointmentDashboardView: React.FC = () => {
   );
   const mixSeries = useMemo(
     () => [
-      { id: 'services', label: localizeText(language, 'Prestations', 'Services', 'الخدمات'), color: 'var(--pri)' },
-      { id: 'retail', label: localizeText(language, 'Boutique', 'Retail', 'المبيعات'), color: '#3b82f6' },
+      { id: 'services', label: localizeText(language, 'Prestations', 'Services', 'الخدمات'), color: 'var(--ax-c1)' },
+      { id: 'retail', label: localizeText(language, 'Boutique', 'Retail', 'المبيعات'), color: 'var(--ax-c3)' },
     ],
     [language]
   );
@@ -160,7 +160,7 @@ export const AppointmentDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('appointment', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('appointment', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -231,7 +231,7 @@ export const AppointmentDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('appointment', 'streams', language)}>
+      <DashboardPod podId="streams" title={getDashboardPodTitle('appointment', 'streams', language)}>
         <DashboardPodGrid layout="split84">
           <StackedBarChart
             className={POD_SPAN.wide8}
@@ -286,7 +286,7 @@ export const AppointmentDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('appointment', 'floor', language)}>
+      <DashboardPod podId="floor" title={getDashboardPodTitle('appointment', 'floor', language)}>
         <DashboardPodGrid layout="equal">
           <ResourceTimeline
             className={POD_SPAN.full}

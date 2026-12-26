@@ -74,7 +74,7 @@ export const ContractorDashboardView: React.FC = () => {
     bullets: 'all',
     treemap: 'all',
     dumbbell: 'all',
-  });
+  }, 'contractor-dashboard');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const locale = toChartLocale(language);
@@ -167,7 +167,7 @@ export const ContractorDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('contractor', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('contractor', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -232,7 +232,7 @@ export const ContractorDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('contractor', 'compliance', language)}>
+      <DashboardPod podId="compliance" title={getDashboardPodTitle('contractor', 'compliance', language)}>
         <DashboardPodGrid layout="split84">
           <WaterfallChart
             className={POD_SPAN.wide8}
@@ -283,7 +283,7 @@ export const ContractorDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('contractor', 'execution', language)}>
+      <DashboardPod podId="execution" title={getDashboardPodTitle('contractor', 'execution', language)}>
         <DashboardPodGrid layout="equal">
           <DumbbellChart
             className={POD_SPAN.full}

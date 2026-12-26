@@ -44,7 +44,7 @@ import {
   type KineticRowData,
   type KineticRowFanAction,
 } from '../../ui/kinetic';
-import { EmptyState, EMPTY_STATE_ICONS } from '../../../atrium/components/EmptyState';
+import { EMPTY_STATE_ICONS } from '../../../atrium/components/EmptyState';
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
@@ -742,55 +742,82 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
         <div
           data-kpi-rail-scroller="true"
           data-swipe-rail="true"
-          className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]"
         >
-          <div data-testid="ws-kpi-revenue" className="space-y-1.5 min-w-0">
+          <div
+            data-testid="ws-kpi-revenue"
+            data-sq="card"
+            data-sq-border="solid"
+            className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--s2,8px)] min-w-0"
+          >
             <div className="t-cap text-[var(--text-3)]">
               {wtxt(language, 'Group Revenue', 'Chiffre d’affaires', 'إجمالي الإيرادات')}
             </div>
-            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+            <div className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
               {fmtMoneyCentimes(totals.revenueCentimes, displayCurrency)}
             </div>
           </div>
 
-          <div data-testid="ws-kpi-collections" className="space-y-1.5 min-w-0">
+          <div
+            data-testid="ws-kpi-collections"
+            data-sq="card"
+            data-sq-border="solid"
+            className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--s2,8px)] min-w-0"
+          >
             <div className="t-cap text-[var(--text-3)]">
               {wtxt(language, 'Cash Collections', 'Encaissements', 'التحصيلات النقدية')}
             </div>
-            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
-              {fmtMoneyCentimes(totals.collectionsCentimes, displayCurrency)}
-            </div>
-            <div className="t-cap text-[var(--text-3)] tabular-nums">
-              {collectionPctRounded}% {wtxt(language, 'collected', 'recouvré', 'محصل')}
+            <div className="flex flex-col gap-[var(--s1,4px)] min-w-0">
+              <div className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+                {fmtMoneyCentimes(totals.collectionsCentimes, displayCurrency)}
+              </div>
+              <div className="t-cap text-[var(--text-3)] tabular-nums">
+                {collectionPctRounded}% {wtxt(language, 'collected', 'recouvré', 'محصل')}
+              </div>
             </div>
           </div>
 
-          <div data-testid="ws-kpi-margin" className="space-y-1.5 min-w-0">
+          <div
+            data-testid="ws-kpi-margin"
+            data-sq="card"
+            data-sq-border="solid"
+            className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--s2,8px)] min-w-0"
+          >
             <div className="t-cap text-[var(--text-3)]">
               {wtxt(language, 'Operating Margin', 'Marge opérationnelle', 'هامش التشغيل')}
             </div>
-            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+            <div className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
               {marginPctRounded.toFixed(1)}%
             </div>
           </div>
         </div>
 
-        {/* Quiet secondary inline strip */}
-        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 pt-1 t-small tabular-nums">
-          <div data-testid="ws-kpi-receivables" className="inline-flex items-baseline gap-2">
-            <span className="text-[var(--text-3)]">
+        {/* Quiet secondary metrics cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--s4,16px)] t-small tabular-nums">
+          <div
+            data-testid="ws-kpi-receivables"
+            data-sq="card"
+            data-sq-border="solid"
+            className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex items-baseline justify-between gap-2 min-w-0"
+          >
+            <span className="text-[var(--text-3)] truncate">
               {wtxt(language, 'Open Receivables', 'Créances clients', 'الذمم المدينة')}
             </span>
-            <span className="font-medium text-[var(--ink)]">
+            <span className="font-semibold text-[var(--ink)] whitespace-nowrap">
               {fmtMoneyCentimes(totals.receivablesCentimes, displayCurrency)}
             </span>
           </div>
 
-          <div data-testid="ws-kpi-expenses" className="inline-flex items-baseline gap-2">
-            <span className="text-[var(--text-3)]">
+          <div
+            data-testid="ws-kpi-expenses"
+            data-sq="card"
+            data-sq-border="solid"
+            className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex items-baseline justify-between gap-2 min-w-0"
+          >
+            <span className="text-[var(--text-3)] truncate">
               {wtxt(language, 'Operating Expenses', 'Charges d’exploitation', 'مصاريف التشغيل')}
             </span>
-            <span className="font-medium text-[var(--ink)]">
+            <span className="font-semibold text-[var(--ink)] whitespace-nowrap">
               {fmtMoneyCentimes(totals.expensesCentimes, displayCurrency)}
             </span>
           </div>
@@ -798,19 +825,21 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
           <button
             type="button"
             data-testid="ws-kpi-attention"
+            data-sq="card"
+            data-sq-border="solid"
             onClick={() => onOpenTab('alerts')}
-            className={`group/nav inline-flex items-center gap-1 cursor-pointer ${WS_NAV_RING_CLS}`}
+            className={`group/nav sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex items-center justify-between gap-2 hover:bg-[var(--hover)] transition-colors cursor-pointer min-w-0 ${WS_NAV_RING_CLS}`}
           >
-            <span className={`inline-flex items-baseline gap-2 ${WS_NAV_TEXT_CLS}`}>
-              <span className="text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors">
+            <span className={`inline-flex items-baseline gap-2 min-w-0 ${WS_NAV_TEXT_CLS}`}>
+              <span className="text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors truncate">
                 {wtxt(language, 'Owner Attention', 'Points d’attention', 'تتطلب الانتباه')}
               </span>
-              <span className="font-medium text-[var(--ink)]">
+              <span className="font-semibold text-[var(--ink)]">
                 {openAlerts.length}
               </span>
               {totals.overdueTasksCount > 0 && (
-                <span className="t-cap text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors">
-                  · {totals.overdueTasksCount} {wtxt(language, 'overdue tasks', 'tâches en retard', 'مهام متأخرة')}
+                <span className="t-cap text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors whitespace-nowrap">
+                  · {totals.overdueTasksCount} {wtxt(language, 'overdue', 'en retard', 'متأخرة')}
                 </span>
               )}
             </span>
@@ -879,9 +908,13 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
           </div>
 
           {scorecardLayout === 'tree' ? (
-            <div data-ws-calm-surface="true" data-ws-tree="true" className="space-y-1">
+            <div data-ws-tree="true" className="flex flex-col gap-[var(--s2,8px)]">
               {sortedScorecards.length === 0 ? (
-                <div className="py-10 text-center space-y-2">
+                <div
+                  data-sq="card"
+                  data-sq-border="solid"
+                  className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] py-10 px-4 text-center space-y-2"
+                >
                   <p className="t-small text-[var(--text-2)]">
                     {wtxt(
                       language,
@@ -908,11 +941,13 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                   const issueCount = sc.openAlertsCount + sc.overdueTasksCount;
 
                   return (
-                    <div key={sc.businessId} className="rounded-xl transition-colors">
+                    <div key={sc.businessId} className="flex flex-col gap-[var(--s2,8px)]">
                       <div
                         role="button"
                         tabIndex={0}
                         aria-expanded={isExpanded}
+                        data-sq="row"
+                        data-sq-border="solid"
                         onClick={(e) => {
                           if ((e.target as HTMLElement).closest('button')) return;
                           toggleTreeExpand(sc.businessId);
@@ -923,7 +958,7 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                             toggleTreeExpand(sc.businessId);
                           }
                         }}
-                        className="group px-2.5 sm:px-3 py-3 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                        className="group sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] px-[var(--s4,16px)] py-[var(--s3,12px)] hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex items-start gap-2.5 min-w-0 flex-1">
                           <span className="mt-0.5 text-[var(--text-3)] group-hover:text-[var(--ink)] transition-colors shrink-0">
@@ -1064,7 +1099,9 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                                           });
                                         }
                                       }}
-                                      className="group/br px-2.5 py-2 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+                                      data-sq="row"
+                                      data-sq-border="solid"
+                                      className="group/br bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] px-[var(--s3,12px)] py-[var(--s2,8px)] hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
                                     >
                                       <div className="min-w-0 flex-1">
                                         <div className="flex flex-wrap items-baseline gap-x-2">
@@ -1316,7 +1353,11 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                 </button>
               </div>
 
-              <div className="space-y-2 px-0.5 t-small tabular-nums">
+              <div
+                data-sq="card"
+                data-sq-border="solid"
+                className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s3,12px)] t-small tabular-nums"
+              >
                 <div className="flex items-baseline justify-between gap-3">
                   <span className="text-[var(--text-3)]">
                     {wtxt(language, '0–30 days', '0–30 jours', '0–30 يوم')}
@@ -1385,8 +1426,9 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
 
             {attentionFeed.length === 0 ? (
               <div
-                data-ws-calm-surface="true"
-                className="py-1 px-0.5"
+                data-sq="card"
+                data-sq-border="solid"
+                className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)]"
               >
                 <p className="t-small text-[var(--text-3)]">
                   {wtxt(language, 'All clear', 'Tout est calme', 'الوضع مستقر')}
@@ -1394,9 +1436,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
               </div>
             ) : (
               <div
-                data-ws-calm-surface="true"
                 data-ws-attention-feed="true"
-                className="space-y-1"
+                className="flex flex-col gap-[var(--s2,8px)]"
               >
                 {attentionFeed.map((entry) => {
                   const isOpen = openItemId === entry.rawId;
@@ -1405,6 +1446,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                       key={entry.id}
                       role="button"
                       tabIndex={0}
+                      data-sq="row"
+                      data-sq-border="solid"
                       onClick={(e) => {
                         if ((e.target as HTMLElement).closest('button')) return;
                         if (entry.kind === 'alert') {
@@ -1439,8 +1482,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
                           }
                         }
                       }}
-                      className={`group px-2.5 py-2.5 rounded-xl cursor-pointer transition-colors flex flex-col gap-1.5 ${
-                        isOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+                      className={`group sq-elev-card [--sq-stroke:var(--sq-css-row)] px-[var(--s4,16px)] py-[var(--s3,12px)] cursor-pointer transition-colors flex flex-col gap-1.5 ${
+                        isOpen ? 'bg-[var(--hover)]' : 'bg-[var(--card)] hover:bg-[var(--hover)]'
                       }`}
                     >
                       <div className="min-w-0">
@@ -1547,7 +1590,9 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
             'Indicateurs opérationnels consolidés',
             'مؤشرات الأقسام الموحدة'
           )}
-          className="pt-2 px-0.5 flex flex-wrap items-center gap-x-5 gap-y-2 t-small tabular-nums text-[var(--text-3)]"
+          data-sq="card"
+          data-sq-border="solid"
+          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] px-[var(--card-pad,20px)] py-[var(--s4,16px)] flex flex-wrap items-center gap-x-6 gap-y-3 t-small tabular-nums text-[var(--text-3)]"
         >
           <button
             type="button"
@@ -1726,19 +1771,10 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
     () => branchRows.filter((r) => r.operationalStatus !== 'ramping' && r.operationalStatus !== 'paused').length,
     [branchRows]
   );
-  const attentionBranchesCount = useMemo(
-    () => branchRows.filter((r) => r.operationalStatus === 'ramping' || r.operationalStatus === 'paused').length,
-    [branchRows]
-  );
   const totalRevenueDzd = useMemo(
     () => Math.round(centimesToDzd(branchRows.reduce((sum, r) => sum + r.revenueCentimes, 0))),
     [branchRows]
   );
-  const avgMarginPct = useMemo(() => {
-    if (branchRows.length === 0) return 0;
-    return branchRows.reduce((sum, r) => sum + r.marginPct, 0) / branchRows.length;
-  }, [branchRows]);
-
   const filteredRows = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return branchRows.filter((r) => {
@@ -2130,8 +2166,6 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
     },
     [language, isOwnerOrExecutive, onDrilldown, onOpenLifecycleModal]
   );
-
-  const mainCurrency = branchRows[0]?.currency || 'DZD';
 
   return (
     <div className="flex flex-col gap-[var(--pod-gap,24px)]">

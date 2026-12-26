@@ -75,7 +75,7 @@ export const RealEstateDashboardView: React.FC = () => {
     bubble: 'All',
     donut: 'All',
     funnel: '30d',
-  });
+  }, 'realestate-dashboard');
   const [isPropModalOpen, setIsPropModalOpen] = useState(false);
   const [isLeaseModalOpen, setIsLeaseModalOpen] = useState(false);
 
@@ -150,7 +150,7 @@ export const RealEstateDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('realestate', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('realestate', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -210,7 +210,7 @@ export const RealEstateDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('realestate', 'portfolio', language)}>
+      <DashboardPod podId="portfolio" title={getDashboardPodTitle('realestate', 'portfolio', language)}>
         <DashboardPodGrid layout="split75">
           <BubbleScatterChart
             className={POD_SPAN.wide7}
@@ -267,7 +267,7 @@ export const RealEstateDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('realestate', 'brokerage', language)}>
+      <DashboardPod podId="brokerage" title={getDashboardPodTitle('realestate', 'brokerage', language)}>
         <DashboardPodGrid layout="equal">
           <BulletChart
             className={POD_SPAN.full}

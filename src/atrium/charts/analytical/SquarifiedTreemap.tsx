@@ -7,10 +7,10 @@ import { SquarifiedTreemapProps } from '../types';
 const TREEMAP_PALETTE = [
   { bg: 'var(--ax-c1)', fg: 'var(--ax-tc1)' },
   { bg: 'var(--ax-on)', fg: 'var(--ax-slab)' },
-  { bg: 'var(--ax-c6)', fg: '#ffffff' },
-  { bg: 'var(--ax-c3)', fg: '#0a0a0a' },
-  { bg: 'var(--ax-c5)', fg: '#0a0a0a' },
-  { bg: 'var(--ax-c4)', fg: '#0a0a0a' },
+  { bg: 'var(--ax-c6)', fg: 'var(--ax-on-c6)' },
+  { bg: 'var(--ax-c3)', fg: 'var(--ax-on-c3)' },
+  { bg: 'var(--ax-c5)', fg: 'var(--ax-on-c5)' },
+  { bg: 'var(--ax-c4)', fg: 'var(--ax-on-c4)' },
 ];
 
 export const SquarifiedTreemap: React.FC<SquarifiedTreemapProps> = React.memo(

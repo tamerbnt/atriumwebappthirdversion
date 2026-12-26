@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Activity,
-  ArchiveRestore,
   ArrowUpRight,
   Check,
   CheckCircle2,
@@ -11,14 +9,11 @@ import {
   List,
   Megaphone,
   Printer,
-  Target,
   Trash2,
-  X,
 } from 'lucide-react';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
-import { LabelTextarea } from '../../ui/LabelTextarea';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
 import { DashboardPod } from '../dashboard/DashboardPod';
 import {
@@ -48,12 +43,9 @@ import {
 } from '../../../utils/biKpiRegistry';
 import { BiReportPrintPreviewModal } from '../../modals/BiReportPrintPreviewModal';
 import {
-  getArchivedBranches,
-  getArchivedBusinesses,
   resolveWorkspaceDrilldownScreen,
 } from '../../../utils/workspaceEngine';
 import { normalizeBusinessCategory } from '../../../utils/staffRules';
-import { centimesToDzd } from '../../../utils/money';
 import type {
   AtriumTask,
   BiAgingBucketSummary,
@@ -67,18 +59,14 @@ import type {
   Branch,
   Business,
   CrmFollowUpTask,
-  PlatformApprovalRequest,
   PlatformPrintTemplate,
   Product,
-  RegionalBranchAssignment,
   RegistrationLead,
   StaffMember,
   SupportedLanguage,
   TaskStatus,
-  TenantLifecycleModalState,
   UnifiedDocument,
   WorkspaceAlert,
-  WorkspaceBranchVisit,
   WorkspaceGoal,
 } from '../../../types/index';
 import type { ActiveScreen } from '../../../services/store';
@@ -86,22 +74,6 @@ import { showToast } from '../../../services/store';
 
 function stxt(lang: SupportedLanguage, en: string, fr: string, ar: string): string {
   return lang === 'ar' ? ar : lang === 'fr' ? fr : en;
-}
-
-function triggerDownload(content: string, mimeType: string, fileName: string): void {
-  if (typeof document === 'undefined' || typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
-    return;
-  }
-  const blob = new Blob([content], { type: mimeType });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 // ---------------------------------------------------------------------------
@@ -186,19 +158,8 @@ export const WorkspaceTasksTab: React.FC<{
     return all;
   }, [scopedBusinesses, branches, allowedBranchIds, staff, accountId, reloadTick]);
 
-  const crmRows = useMemo(() => {
-    return crmFollowUpTasks.filter(
-      (t) => !t.deletedAt && (!t.branchId || allowedBranchIds.has(t.branchId)) && bizMap.has(t.businessId || '')
-    );
-  }, [crmFollowUpTasks, allowedBranchIds, bizMap]);
-
   const openCount = workspaceTasks.filter((t) => t.status !== 'done' && t.status !== 'cancelled').length;
   const doneCount = workspaceTasks.filter((t) => t.status === 'done').length;
-  const overdueCount = workspaceTasks.filter(
-    (t) => t.status !== 'done' && t.status !== 'cancelled' && t.dueAt && Date.parse(t.dueAt) < Date.now()
-  ).length;
-  const blockedCount = workspaceTasks.filter((t) => t.status === 'blocked').length;
-
   const filteredTasks = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     const now = Date.now();
@@ -699,9 +660,6 @@ export const WorkspaceMarketingTab: React.FC<{
     [leads, bizMap, brMap, allowedBranchIds]
   );
 
-  const wonCount = scopedLeads.filter((l) => l.status === 'Approved').length;
-  const conversionPct = scopedLeads.length > 0 ? Math.round((wonCount / scopedLeads.length) * 100) : 0;
-
   const allMarketingRows = useMemo(
     () =>
       scopedBusinesses.map((biz) => {
@@ -1151,15 +1109,6 @@ export const WorkspaceGoalsTab: React.FC<{
     }
     return chips;
   }, [unitFilter, periodFilter, businessFilter, bizMap, language]);
-
-  const avgProgress = useMemo(() => {
-    if (visibleGoals.length === 0) return 0;
-    const sum = visibleGoals.reduce((acc, g) => {
-      const pct = g.targetValue > 0 ? Math.min(100, Math.round((g.currentValue / g.targetValue) * 100)) : 0;
-      return acc + pct;
-    }, 0);
-    return Math.round(sum / visibleGoals.length);
-  }, [visibleGoals]);
 
   const onTrackCount = visibleGoals.filter(
     (g) => g.targetValue > 0 && g.currentValue / g.targetValue >= 0.6
@@ -1772,7 +1721,7 @@ export const WorkspaceAlertsTab: React.FC<{
             }
           >
             {displayLiveViewMode === 'grid' ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)]">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--s4,16px)]">
                 {liveAnomalies.map((anom) => {
                   const isOpenItem = openItemId === anom.key;
                   const biz = bizMap.get(anom.businessId);
@@ -1781,6 +1730,8 @@ export const WorkspaceAlertsTab: React.FC<{
                       key={anom.key}
                       role="button"
                       tabIndex={0}
+                      data-sq="card"
+                      data-sq-border="solid"
                       onClick={(e) => inspectLiveAnomaly(anom.key, e.currentTarget)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -1788,10 +1739,10 @@ export const WorkspaceAlertsTab: React.FC<{
                           inspectLiveAnomaly(anom.key, e.currentTarget);
                         }
                       }}
-                      className={`px-3 py-3.5 rounded-xl flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
+                      className={`sq-elev-card [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
  isOpenItem
  ? 'bg-[var(--hover)]'
- : 'hover:bg-[var(--hover)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
  }`}
                     >
                       <div className="flex items-start justify-between gap-3">
@@ -1837,7 +1788,7 @@ export const WorkspaceAlertsTab: React.FC<{
                 })}
               </div>
             ) : (
-              <div className="flex flex-col gap-1">
+              <div className="flex flex-col gap-[var(--s2,8px)]">
                 {liveAnomalies.map((anom) => {
                   const isOpenItem = openItemId === anom.key;
                   return (
@@ -1845,6 +1796,8 @@ export const WorkspaceAlertsTab: React.FC<{
                       key={anom.key}
                       role="button"
                       tabIndex={0}
+                      data-sq="row"
+                      data-sq-border="solid"
                       onClick={(e) => inspectLiveAnomaly(anom.key, e.currentTarget)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -1852,10 +1805,10 @@ export const WorkspaceAlertsTab: React.FC<{
                           inspectLiveAnomaly(anom.key, e.currentTarget);
                         }
                       }}
-                      className={`px-3 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
+                      className={`sq-elev-card [--sq-stroke:var(--sq-css-row)] px-[var(--s4,16px)] py-[var(--s3,12px)] flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
  isOpenItem
  ? 'bg-[var(--hover)]'
- : 'hover:bg-[var(--hover)]'
+ : 'bg-[var(--card)] hover:bg-[var(--hover)]'
  }`}
                     >
                       <div className="min-w-0">
@@ -2907,582 +2860,6 @@ export const WorkspaceReportsTab: React.FC<{
         language={language}
         onExportCsv={onExportCsv}
       />
-    </div>
-  );
-};
-
-// ---------------------------------------------------------------------------
-// Tab 13: Control (Regional RBAC + Approvals + Audit Visits + Restore Archive)
-// ---------------------------------------------------------------------------
-
-export const WorkspaceControlTab: React.FC<{
-  language: SupportedLanguage;
-  businesses: Business[];
-  branches: Branch[];
-  staff: StaffMember[];
-  regionalBranchAssignments: RegionalBranchAssignment[];
-  platformApprovalRequests: PlatformApprovalRequest[];
-  workspaceBranchVisits: WorkspaceBranchVisit[];
-  openItemId?: string | null;
-  onInspectItem: (req: WorkspaceInspectRequest) => void;
-  onUpsertRegionalAssignment: (input: {
-    staffId: string;
-    businessId: string;
-    branchId: string;
-    scopeLabel?: string;
-  }) => RegionalBranchAssignment;
-  onRemoveRegionalAssignment: (id: string) => boolean;
-  onDecideApproval: (input: {
-    requestId: string;
-    decision: 'approved' | 'rejected' | 'cancelled';
-    decisionNote?: string;
-    allowSoleOwnerFallback?: boolean;
-  }) => { ok: boolean; reasonCode?: string };
-  onAddBranchVisit: (input: {
-    businessId: string;
-    branchId: string;
-    visitDate: string;
-    auditScore?: number;
-    summary: string;
-    followUpAction?: string;
-  }) => WorkspaceBranchVisit;
-  onOpenLifecycleModal: (opts: Partial<TenantLifecycleModalState> & { isOpen: boolean }) => void;
-}> = ({
-  language,
-  businesses,
-  branches,
-  staff,
-  regionalBranchAssignments,
-  platformApprovalRequests,
-  workspaceBranchVisits,
-  openItemId,
-  onInspectItem,
-  onUpsertRegionalAssignment,
-  onRemoveRegionalAssignment,
-  onDecideApproval,
-  onAddBranchVisit,
-  onOpenLifecycleModal,
-}) => {
-  const [selectedStaffId, setSelectedStaffId] = useState(staff[0]?.id || '');
-  const [selectedBranchId, setSelectedBranchId] = useState(branches[0]?.id || '');
-  const [visitBranchId, setVisitBranchId] = useState(branches[0]?.id || '');
-  const [visitScore, setVisitScore] = useState('92');
-  const [visitSummary, setVisitSummary] = useState('');
-  const [rbacViewMode, setRbacViewMode] = useState<'list' | 'grid'>('list');
-  const [approvalsViewMode, setApprovalsViewMode] = useState<'list' | 'grid'>('list');
-  const [visitsViewMode, setVisitsViewMode] = useState<'list' | 'grid'>('list');
-
-  const rbacTransition = useTabTransition(rbacViewMode, {
-    kind: 'segmented',
-    preserveLayoutBetween: COLLECTION_MORPH_MODES,
-  });
-  const approvalsTransition = useTabTransition(approvalsViewMode, {
-    kind: 'segmented',
-    preserveLayoutBetween: COLLECTION_MORPH_MODES,
-  });
-  const visitsTransition = useTabTransition(visitsViewMode, {
-    kind: 'segmented',
-    preserveLayoutBetween: COLLECTION_MORPH_MODES,
-  });
-
-  const archivedCount = useMemo(
-    () => getArchivedBusinesses(businesses).length + getArchivedBranches(branches).length,
-    [businesses, branches]
-  );
-
-  const pendingApprovals = useMemo(
-    () => platformApprovalRequests.filter((r) => !r.deletedAt && r.status === 'pending'),
-    [platformApprovalRequests]
-  );
-
-  const activeAssignments = useMemo(
-    () => regionalBranchAssignments.filter((a) => !a.deletedAt),
-    [regionalBranchAssignments]
-  );
-
-  const handleAssignRegional = () => {
-    const br = branches.find((b) => b.id === selectedBranchId);
-    if (!selectedStaffId || !br) return;
-    onUpsertRegionalAssignment({
-      staffId: selectedStaffId,
-      businessId: br.businessId,
-      branchId: br.id,
-      scopeLabel: 'Regional Manager',
-    });
-  };
-
-  const handleLogVisit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const br = branches.find((b) => b.id === visitBranchId);
-    if (!br || !visitSummary.trim()) return;
-    onAddBranchVisit({
-      businessId: br.businessId,
-      branchId: br.id,
-      visitDate: new Date().toISOString().slice(0, 10),
-      auditScore: Number(visitScore) || undefined,
-      summary: visitSummary.trim(),
-    });
-    setVisitSummary('');
-  };
-
-  const inspectAssignment = useCallback(
-    (id: string, originEl?: HTMLElement | null) => {
-      onInspectItem({
-        items: activeAssignments.map((a): WorkspaceInspectorItem => {
-          const member = staff.find((s) => s.id === a.staffId);
-          const br = branches.find((b) => b.id === a.branchId);
-          const biz = businesses.find((b) => b.id === a.businessId);
-          return {
-            kind: 'regional_assignment',
-            id: a.id,
-            assignment: a,
-            staffName: member?.fullName || a.staffId,
-            staffRole: member?.role || 'Staff',
-            businessName: biz?.displayName || biz?.name || a.businessId,
-            branchName: br?.name || a.branchId,
-          };
-        }),
-        activeId: id,
-        opener: originEl,
-      });
-    },
-    [activeAssignments, staff, branches, businesses, onInspectItem]
-  );
-
-  const inspectApproval = useCallback(
-    (id: string, originEl?: HTMLElement | null) => {
-      onInspectItem({
-        items: pendingApprovals.map((approval): WorkspaceInspectorItem => ({
-          kind: 'approval',
-          id: approval.id,
-          approval,
-        })),
-        activeId: id,
-        opener: originEl,
-      });
-    },
-    [pendingApprovals, onInspectItem]
-  );
-
-  const inspectVisit = useCallback(
-    (id: string, originEl?: HTMLElement | null) => {
-      const list = workspaceBranchVisits.slice(0, 16);
-      onInspectItem({
-        items: list.map((visit): WorkspaceInspectorItem => {
-          const br = branches.find((b) => b.id === visit.branchId);
-          const biz = businesses.find((b) => b.id === visit.businessId);
-          return {
-            kind: 'branch_visit',
-            id: visit.id,
-            visit,
-            businessName: biz?.displayName || biz?.name || visit.businessId,
-            branchName: br?.name || visit.branchId,
-            category: biz?.category,
-          };
-        }),
-        activeId: id,
-        opener: originEl,
-      });
-    },
-    [workspaceBranchVisits, branches, businesses, onInspectItem]
-  );
-
-  return (
-    <div className="space-y-8">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-[var(--card-gap,12px)]">
-        {/* Regional Manager Branch RBAC Pod */}
-        <DashboardPod
-          title={stxt(
-            language,
-            'Regional Manager Branch Access',
-            'Accès régional par succursale',
-            'صلاحيات مديري الفروع'
-          )}
-          rightControls={
-            <div className="flex items-center gap-2">
-              {archivedCount > 0 && (() => {
-                const restoreLabel = stxt(
-                  language,
-                  `Restore (${archivedCount})`,
-                  `Restaurer (${archivedCount})`,
-                  `استعادة (${archivedCount})`
-                );
-                return (
-                  <div className="relative shrink-0">
-                    <button
-                      type="button"
-                      data-no-liquid="true"
-                      onClick={() => onOpenLifecycleModal({ isOpen: true, mode: 'restore_archived' })}
-                      className="w-8 h-8 rounded-full hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                      title={restoreLabel}
-                      aria-label={restoreLabel}
-                    >
-                      <ArchiveRestore size={16} strokeWidth={2} aria-hidden="true" />
-                    </button>
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-1 -end-1 min-w-[16px] h-[16px] px-1 rounded-full t-small font-semibold leading-[16px] text-center flex items-center justify-center bg-[var(--ink)] text-[var(--card)] tabular-nums"
-                    >
-                      {archivedCount}
-                    </span>
-                  </div>
-                );
-              })()}
-              <LiveSegmentedControl
-                size="sm"
-                aria-label={stxt(language, 'Assignments view mode', 'Mode d’affichage', 'طريقة العرض')}
-                value={rbacViewMode}
-                onValueChange={(m) => setRbacViewMode(m as 'list' | 'grid')}
-                onTransitionSettle={rbacTransition.notifySettled}
-                options={[
-                  { value: 'list', icon: <List size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'List view', 'Vue liste', 'قائمة') },
-                  { value: 'grid', icon: <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'Grid view', 'Vue grille', 'شبكة') },
-                ]}
-              />
-            </div>
-          }
-        >
-          <div className="pt-2 space-y-5">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
-              <LabelSelect
-                label={stxt(language, 'Staff Member', 'Collaborateur', 'الموظف')}
-                value={selectedStaffId}
-                onChange={setSelectedStaffId}
-                options={staff.map((s) => ({ value: s.id, label: `${s.fullName} (${s.role})` }))}
-              />
-              <LabelSelect
-                label={stxt(language, 'Branch', 'Succursale', 'الفرع')}
-                value={selectedBranchId}
-                onChange={setSelectedBranchId}
-                options={branches
-                  .filter((b) => b.isActive !== false && !b.archivedAt)
-                  .map((b) => ({ value: b.id, label: b.name }))}
-              />
-              <AtriumButton size="md" variant="primary" onClick={handleAssignRegional}>
-                {stxt(language, 'Grant Scope', 'Accorder', 'منح الصلاحية')}
-              </AtriumButton>
-            </div>
-
-            <div className="pt-3">
-              {activeAssignments.length === 0 ? (
-                <EmptyState
-                  variant="compact"
-                  tone="neutral"
-                  icon={<EMPTY_STATE_ICONS.LockKey />}
-                  title={stxt(
-                    language,
-                    'No branch-subset regional assignments yet.',
-                    'Aucune affectation régionale active.',
-                    'لا توجد تعيينات إقليمية بعد.'
-                  )}
-                />
-              ) : (
-                <TabTransitionPanel
-                  isSwitching={rbacTransition.isSwitching}
-                  revealKey={rbacTransition.revealKey}
-                  skeleton={
-                    <VerticalTabSkeleton
-                      preset={rbacViewMode === 'grid' ? 'collection_grid' : 'collection_table'}
-                    />
-                  }
-                >
-                  <div
-                    className={
-                      rbacTransition.settledTab === 'grid'
-                        ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
-                        : 'space-y-2'
-                    }
-                  >
-                    {activeAssignments.map((a) => {
-                      const member = staff.find((s) => s.id === a.staffId);
-                      const br = branches.find((b) => b.id === a.branchId);
-                      const isOpenItem = openItemId === a.id;
-                      return (
-                        <div
-                          key={a.id}
-                          role="button"
-                          tabIndex={0}
-                          onClick={(e) => inspectAssignment(a.id, e.currentTarget)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault();
-                              inspectAssignment(a.id, e.currentTarget);
-                            }
-                          }}
-                          className={`px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
- isOpenItem
- ? 'bg-[var(--hover)]'
- : 'hover:bg-[var(--hover)]'
- }`}
-                        >
-                          <div className="min-w-0">
-                            <div className="t-label font-semibold text-[var(--ink)] truncate">
-                              {member?.fullName || a.staffId}
-                            </div>
-                            <div className="t-cap text-[var(--text-3)] truncate">
-                              → {br?.name || a.branchId}
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onRemoveRegionalAssignment(a.id);
-                            }}
-                            aria-label="Revoke branch access"
-                            className="p-1 text-[var(--text-3)] hover:text-[var(--ink)] cursor-pointer shrink-0"
-                          >
-                            <X size={16} strokeWidth={2} aria-hidden="true" />
-                          </button>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </TabTransitionPanel>
-              )}
-            </div>
-          </div>
-        </DashboardPod>
-
-        {/* Cross-Branch Approvals Queue Pod */}
-        <DashboardPod
-          title={stxt(language, 'Pending Owner Approvals', 'Approbations en attente', 'الموافقات المعلقة')}
-          badge={
-            pendingApprovals.length > 0 ? (
-              <span className="t-small text-[var(--text-3)] tabular-nums">
-                {pendingApprovals.length}
-              </span>
-            ) : undefined
-          }
-          rightControls={
-            <LiveSegmentedControl
-              size="sm"
-              aria-label={stxt(language, 'Approvals view mode', 'Mode d’affichage', 'طريقة العرض')}
-              value={approvalsViewMode}
-              onValueChange={(m) => setApprovalsViewMode(m as 'list' | 'grid')}
-              onTransitionSettle={approvalsTransition.notifySettled}
-              options={[
-                { value: 'list', icon: <List size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'List view', 'Vue liste', 'قائمة') },
-                { value: 'grid', icon: <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'Grid view', 'Vue grille', 'شبكة') },
-              ]}
-            />
-          }
-        >
-          <div className="pt-2">
-            {pendingApprovals.length === 0 ? (
-              <EmptyState
-                variant="compact"
-                tone="neutral"
-                icon={<EMPTY_STATE_ICONS.CalendarCheck />}
-                title={stxt(
-                  language,
-                  'All cross-branch approvals are clear.',
-                  'Aucune demande d’approbation en attente.',
-                  'لا توجد طلبات موافقة معلقة.'
-                )}
-              />
-            ) : (
-              <TabTransitionPanel
-                isSwitching={approvalsTransition.isSwitching}
-                revealKey={approvalsTransition.revealKey}
-                skeleton={
-                  <VerticalTabSkeleton
-                    preset={approvalsViewMode === 'grid' ? 'collection_grid' : 'collection_table'}
-                  />
-                }
-              >
-                <div
-                  className={
-                    approvalsTransition.settledTab === 'grid'
-                      ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
-                      : 'space-y-1.5'
-                  }
-                >
-                  {pendingApprovals.map((req) => {
-                    const isOpenItem = openItemId === req.id;
-                    return (
-                      <div
-                        key={req.id}
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => inspectApproval(req.id, e.currentTarget)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            inspectApproval(req.id, e.currentTarget);
-                          }
-                        }}
-                        className={`px-3 py-3 rounded-xl flex flex-wrap items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
- isOpenItem
- ? 'bg-[var(--hover)]'
- : 'hover:bg-[var(--hover)]'
- }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="t-label font-semibold text-[var(--ink)] truncate">
-                            {req.entityLabel || req.actionScope}
-                          </div>
-                          <div className="t-cap text-[var(--muted)]">
-                            {req.reason} ·{' '}
-                            <span className="tabular-nums">
-                              {centimesToDzd(req.amountCentimes).toLocaleString()} DZD
-                            </span>
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <AtriumButton
-                            size="xs"
-                            variant="primary"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDecideApproval({
-                                requestId: req.id,
-                                decision: 'approved',
-                                allowSoleOwnerFallback: true,
-                              });
-                            }}
-                          >
-                            {stxt(language, 'Approve', 'Approuver', 'موافقة')}
-                          </AtriumButton>
-                          <AtriumButton
-                            size="xs"
-                            variant="outline"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDecideApproval({
-                                requestId: req.id,
-                                decision: 'rejected',
-                                allowSoleOwnerFallback: true,
-                              });
-                            }}
-                          >
-                            {stxt(language, 'Reject', 'Refuser', 'رفض')}
-                          </AtriumButton>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </TabTransitionPanel>
-            )}
-          </div>
-        </DashboardPod>
-      </div>
-
-      {/* Branch Visit & Audit Log Pod */}
-      <DashboardPod
-        title={stxt(
-          language,
-          'Branch Visit & Audit Scorecard',
-          'Journal des visites & audits',
-          'سجل زيارات وتقييم الفروع'
-        )}
-        rightControls={
-          <LiveSegmentedControl
-            size="sm"
-            aria-label={stxt(language, 'Visits view mode', 'Mode d’affichage', 'طريقة العرض')}
-            value={visitsViewMode}
-            onValueChange={(m) => setVisitsViewMode(m as 'list' | 'grid')}
-            onTransitionSettle={visitsTransition.notifySettled}
-            options={[
-              { value: 'list', icon: <List size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'List view', 'Vue liste', 'قائمة') },
-              { value: 'grid', icon: <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />, 'aria-label': stxt(language, 'Grid view', 'Vue grille', 'شبكة') },
-            ]}
-          />
-        }
-      >
-        <form
-          onSubmit={handleLogVisit}
-          className="pt-2 space-y-5"
-        >
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
-            <LabelSelect
-              label={stxt(language, 'Branch Visited', 'Succursale visitée', 'الفرع')}
-              value={visitBranchId}
-              onChange={setVisitBranchId}
-              options={branches
-                .filter((b) => b.isActive !== false && !b.archivedAt)
-                .map((b) => ({ value: b.id, label: b.name }))}
-            />
-            <LabelInput
-              label={stxt(language, 'Audit Score (/100)', 'Score Audit (/100)', 'نتيجة التدقيق')}
-              type="number"
-              value={visitScore}
-              onChange={setVisitScore}
-            />
-            <AtriumButton type="submit" size="md" variant="primary" className="md:mt-6">
-              {stxt(language, 'Log Visit', 'Enregistrer visite', 'تسجيل الزيارة')}
-            </AtriumButton>
-          </div>
-          <LabelTextarea
-            label={stxt(language, 'Visit Summary & Coaching Notes', 'Résumé et actions', 'ملخص الزيارة والملاحظات')}
-            value={visitSummary}
-            onChange={setVisitSummary}
-            rows={2}
-          />
-          {workspaceBranchVisits.length > 0 && (
-            <div className="pt-4">
-              <TabTransitionPanel
-                isSwitching={visitsTransition.isSwitching}
-                revealKey={visitsTransition.revealKey}
-                skeleton={
-                  <VerticalTabSkeleton
-                    preset={visitsViewMode === 'grid' ? 'collection_grid' : 'collection_table'}
-                  />
-                }
-              >
-                <div
-                  className={
-                    visitsTransition.settledTab === 'grid'
-                      ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5'
-                      : 'space-y-2'
-                  }
-                >
-                  {workspaceBranchVisits.slice(0, 12).map((v) => {
-                    const br = branches.find((b) => b.id === v.branchId);
-                    const isOpenItem = openItemId === v.id;
-                    return (
-                      <div
-                        key={v.id}
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => inspectVisit(v.id, e.currentTarget)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            inspectVisit(v.id, e.currentTarget);
-                          }
-                        }}
-                        className={`px-3 py-2.5 rounded-xl flex items-center justify-between gap-2.5 t-small cursor-pointer transition-colors ${
- isOpenItem
- ? 'bg-[var(--hover)]'
- : 'hover:bg-[var(--hover)]'
- }`}
-                      >
-                        <div className="min-w-0">
-                          <div className="t-label font-semibold text-[var(--ink)] truncate">
-                            {br?.name || v.branchId} · {v.visitDate}
-                          </div>
-                          <div className="t-cap text-[var(--text-3)] line-clamp-2">{v.summary}</div>
-                        </div>
-                        {v.auditScore != null && (
-                          <span
-                            className={`t-small tabular-nums shrink-0 ${
- v.auditScore >= 75 ? 'text-[var(--ink)] font-semibold' : 'text-[var(--text-3)] font-medium'
- }`}
-                          >
-                            {v.auditScore}/100
-                          </span>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </TabTransitionPanel>
-            </div>
-          )}
-        </form>
-      </DashboardPod>
     </div>
   );
 };

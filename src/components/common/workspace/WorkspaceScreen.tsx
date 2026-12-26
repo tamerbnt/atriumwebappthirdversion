@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { ArchiveRestore, ChevronDown, Download, FileText, Lock, Plus } from 'lucide-react';
 import { Menu, type MenuEntry } from '@/atrium/core';
 import type { SparkPoint } from '@/atrium';

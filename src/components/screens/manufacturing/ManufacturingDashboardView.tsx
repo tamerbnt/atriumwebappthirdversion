@@ -76,7 +76,7 @@ export const ManufacturingDashboardView: React.FC = () => {
     bullets: 'all',
     stacked: '30d',
     radar: '30d',
-  });
+  }, 'manufacturing-dashboard');
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
 
   const openAlerts = useMemo(
@@ -111,8 +111,8 @@ export const ManufacturingDashboardView: React.FC = () => {
   );
   const stackedSeries = useMemo(
     () => [
-      { id: 'good', label: localizeText(language, 'Conformes', 'Conforming', 'مطابق'), color: '#10b981' },
-      { id: 'scrap', label: localizeText(language, 'Rebuts', 'Scrap', 'هدر'), color: 'var(--danger-solid)' },
+      { id: 'good', label: localizeText(language, 'Conformes', 'Conforming', 'مطابق'), color: 'var(--ax-c1)' },
+      { id: 'scrap', label: localizeText(language, 'Rebuts', 'Scrap', 'هدر'), color: 'var(--ax-c3)' },
     ],
     [language]
   );
@@ -159,13 +159,14 @@ export const ManufacturingDashboardView: React.FC = () => {
         <div
           data-testid="mfg-dashboard-andon-banner"
           role="alert"
+          style={{ order: -5 }}
           data-sq="card"
           data-sq-border="solid"
-          className="bg-red-50 dark:bg-red-950/40 [--sq-stroke:rgba(220,38,38,0.35)] p-4 space-y-2.5"
+          className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s3,12px)]"
         >
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-red-700 dark:text-red-300 font-semibold t-small">
-              <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
+          <div className="flex items-center justify-between gap-[var(--s2,8px)]">
+            <div className="flex items-center gap-[var(--s2,8px)] text-[var(--ink)] font-semibold t-small">
+              <AlertTriangle size={18} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
               <span>
                 {localizeText(
                   language,
@@ -176,27 +177,25 @@ export const ManufacturingDashboardView: React.FC = () => {
               </span>
             </div>
           </div>
-          <div className="space-y-2">
+          <div className="flex flex-col gap-[var(--s3,12px)]">
             {openAlerts.slice(0, 3).map((al) => (
               <div
                 key={al.id}
-                data-sq="ctl-sm"
-                data-sq-border="none"
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-2.5 bg-[var(--card)]/90"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)] py-[var(--s2,8px)]"
               >
                 <div className="min-w-0">
-                  <div className="t-cap font-semibold text-[var(--ink)] flex items-center gap-2 flex-wrap">
-                    <span className="tabular-nums text-red-600 dark:text-red-400">{al.alertNumber}</span>
-                    <span>·</span>
+                  <div className="t-cap font-semibold text-[var(--ink)] flex items-center gap-[var(--s2,8px)] flex-wrap">
+                    <span className="tabular-nums">{al.alertNumber}</span>
+                    <span className="text-[var(--muted)]" aria-hidden="true">·</span>
                     <span>{al.workstationName || al.orderNumber || 'Atelier'}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 t-small">
+                    <span className="text-[var(--muted)] t-small font-normal">
                       {al.status}
                     </span>
                   </div>
-                  <p className="t-cap text-[var(--atr-ink-2)] truncate">{al.message}</p>
+                  <p className="t-cap text-[var(--muted)] truncate">{al.message}</p>
                 </div>
                 {!isReadOnlyAuditor && (
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-[var(--s2,8px)] shrink-0">
                     {al.status === 'Open' && (
                       <AtriumButton
                         type="button"
@@ -224,7 +223,7 @@ export const ManufacturingDashboardView: React.FC = () => {
         </div>
       )}
 
-      <DashboardPod title={getDashboardPodTitle('manufacturing', 'production', language)}>
+      <DashboardPod podId="production" title={getDashboardPodTitle('manufacturing', 'production', language)}>
         <DashboardPodGrid layout="split84">
           <KpiSparkCard
             className={POD_SPAN.half12}
@@ -326,7 +325,7 @@ export const ManufacturingDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('manufacturing', 'operations', language)}>
+      <DashboardPod podId="operations" title={getDashboardPodTitle('manufacturing', 'operations', language)}>
         <DashboardPodGrid layout="equal">
           <WaterfallChart
             className={POD_SPAN.full}

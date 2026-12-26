@@ -336,6 +336,7 @@ export const HomeShell: React.FC<HomeShellProps> = ({
         lastSyncedAt={lastSyncedAt}
         onRetry={retryCloudSync}
         data-testid={testId}
+        calm={false}
         className="min-h-full flex flex-col"
       >
         {/* Reception Hall Welcome Header — Personalized Greeting */}

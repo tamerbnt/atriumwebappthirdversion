@@ -2419,6 +2419,7 @@ html[data-atr-motion='off'] .lbi-box.is-shaking {
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
+  vertical-align: middle;
   width: var(--frame, 260px);
   max-width: 100%;
   height: var(--frameh, 40px);
@@ -7430,10 +7431,7 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --ax-ok: var(--text-2);
   --ax-okbg: transparent;
   --ax-badbg: transparent;
-  --sq-stroke: transparent;
-  --sq-stroke-card: transparent;
-  --sq-stroke-row: transparent;
-  --sq-css-row: transparent;
+  --sq-stroke-pod: transparent;
   /* Monochrome Apple-neutral toggles & switches */
   --atr-sw-on-bg: var(--ink);
   --atr-sw-on-border: var(--ink);
@@ -7451,10 +7449,7 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --ok-fg: var(--text-3);
   --danger-fg: var(--ink);
   --atr-danger: var(--ink);
-  --sq-stroke: transparent;
-  --sq-stroke-card: transparent;
-  --sq-stroke-row: transparent;
-  --sq-css-row: transparent;
+  --sq-stroke-pod: transparent;
   --atr-sw-on-bg: var(--ink);
   --atr-sw-on-border: var(--ink);
   --atr-sw-on-knob: #18181b;
@@ -7539,13 +7534,13 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   -webkit-mask-image: none !important;
 }
 
-/* Single-layer borderless calm cards inside Workspace */
+/* Subtle calm card elevation matching Home & Client screen cards */
 .atr-ws-calm .sq-elev-card {
-  box-shadow: none !important;
+  box-shadow: 0 1px 2px rgba(23, 19, 15, 0.025), 0 6px 18px rgba(23, 19, 15, 0.045);
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .sq-elev-card {
-  box-shadow: none !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
 }
 
 /* Calm monochrome pod-free KPI Horizon Rail — typography & spacing only */
@@ -7689,24 +7684,23 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 }
 
 .atr-ws-calm .row .slab {
-  background-color: transparent !important;
-  --sq-stroke: transparent !important;
-  box-shadow: none !important;
+  background-color: var(--card) !important;
+  --sq-stroke: var(--sq-css-row, var(--sq-stroke-row, rgba(23, 19, 15, 0.05))) !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .row .slab {
-  background-color: transparent !important;
-  box-shadow: none !important;
+  background-color: var(--card) !important;
+  --sq-stroke: var(--sq-css-row, var(--sq-stroke-row, rgba(255, 255, 255, 0.08))) !important;
 }
 
 .atr-ws-calm .row[data-open='true'] .slab {
   background-color: var(--hover) !important;
-  box-shadow: none !important;
+  --sq-stroke: color-mix(in srgb, var(--ink) 24%, transparent) !important;
 }
 
 .atr-ws-calm .row[data-sel='true']:not([data-open='true']) .slab {
-  background-color: color-mix(in srgb, var(--ink) 4%, transparent) !important;
-  box-shadow: none !important;
+  background-color: var(--card) !important;
+  --sq-stroke: var(--ink) !important;
 }
 
 .atr-ws-calm .row:not([data-open='true']):hover .slab::before {
@@ -7826,22 +7820,10 @@ html[data-atr-tooltips='off'] .atr-action-tip {
     inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Remove hard horizontal separation lines & pod boxes inside calm workspace feeds/trees */
+/* Remove hard horizontal separation lines inside calm workspace feeds/trees */
 .atr-ws-calm [data-ws-attention-feed="true"] > * + *,
 .atr-ws-calm [data-ws-tree="true"] > * + * {
   border-top: 0 !important;
-}
-
-.atr-ws-calm [data-ws-calm-surface="true"] {
-  background-color: transparent !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding-inline: 0 !important;
-}
-
-:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-ws-calm-surface="true"] {
-  background-color: transparent !important;
-  box-shadow: none !important;
 }
 
 /* Strip any hairline baseline rules from BeadTabs inside calm Workspace */
@@ -7861,4 +7843,312 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   margin-bottom: 0 !important;
 }
 
+/* ══════════════════════════════════════════════════════════════════════════
+   CALM DASHBOARD ANALYTICS SYSTEM (.atr-dash-calm)
+   Matches .atr-ws-calm across all 16 category dashboards:
+   - Zero pods / zero card borders / zero shadows / zero hover lift
+   - Zero lines of separation (no gridlines, hairlines, dashed connectors, rings)
+   - Pure monochrome luminance ladder from --ink & --card (light & dark safe)
+   - Strict 4pt spacing rhythm (--section-gap 32px, --card-gap-canvas 16px)
+   ══════════════════════════════════════════════════════════════════════════ */
+.atr-dash-calm {
+  --pri: var(--ink);
+  --pri-h: color-mix(in srgb, var(--ink) 84%, var(--card));
+  --on-pri: var(--card);
+  --atr-acc: var(--ink);
+  --atr-onacc: var(--card);
+  --atr-acc-text: var(--ink);
+  --brand-text: var(--ink);
+  --brand-on-dark: var(--ink);
+  --brand-fill: var(--ink);
+  --brand-accent: var(--ink);
+  --atr-hl: var(--hover);
+  --atr-divider: transparent;
+  --line: transparent;
+  --focus-ring: color-mix(in srgb, var(--ink) 45%, transparent);
 
+  /* Pure monochrome semantic overrides */
+  --ok-bg: transparent;
+  --ok-fg: var(--text-2);
+  --warn-bg: transparent;
+  --warn-fg: var(--text-2);
+  --warn-bdr: transparent;
+  --danger-bg: transparent;
+  --danger-fg: var(--ink);
+  --danger-bdr: transparent;
+  --danger-solid: color-mix(in srgb, var(--ink) 38%, var(--card));
+  --atr-danger: var(--ink);
+  --atr-warn: var(--text-2);
+  --info-bg: transparent;
+  --info-fg: var(--text-2);
+  --info-bdr: transparent;
+  --btn-outline-fg: var(--ink);
+  --btn-outline-bdr: transparent;
+  --btn-outline-hover: color-mix(in srgb, var(--ink) 6%, transparent);
+
+  /* Suppress outer pod strokes while keeping crisp card strokes matching Home */
+  --sq-stroke-pod: transparent;
+  --sq-css-pod: transparent;
+
+  /* Monochrome Atrium chart tonal ramp (contrast-safe light & dark) */
+  --ax-bg: transparent;
+  --ax-slab: var(--card);
+  --ax-bdr: transparent;
+  --ax-on: var(--ink);
+  --ax-sub: var(--text-2);
+  --ax-mut: var(--text-3);
+  --ax-soft: color-mix(in srgb, var(--ink) 5%, transparent);
+  --ax-acc: var(--ink);
+  --ax-c1: var(--ink);
+  --ax-tc1: var(--card);
+  --ax-c3: color-mix(in srgb, var(--ink) 34%, var(--card));
+  --ax-c4: color-mix(in srgb, var(--ink) 52%, var(--card));
+  --ax-c5: color-mix(in srgb, var(--ink) 16%, var(--card));
+  --ax-c6: color-mix(in srgb, var(--ink) 74%, var(--card));
+  --ax-on-c3: var(--ink);
+  --ax-on-c4: var(--card);
+  --ax-on-c5: var(--ink);
+  --ax-on-c6: var(--card);
+  --ax-ok: color-mix(in srgb, var(--ink) 62%, var(--card));
+  --ax-okbg: transparent;
+  --ax-badbg: transparent;
+  --ax-waffle-off: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ax-th: var(--card);
+  --ax-tick-off: color-mix(in srgb, var(--ink) 12%, transparent);
+  --ax-es-fg: color-mix(in srgb, var(--ink) 38%, transparent);
+  --ax-es-bg: transparent;
+  --ax-shadow-h: none;
+  accent-color: var(--ink);
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm,
+.atr-dash-calm[data-atrium-theme='dark'] {
+  --on-pri: var(--card);
+  --atr-onacc: var(--card);
+  --ok-fg: var(--text-2);
+  --danger-fg: var(--ink);
+  --danger-solid: color-mix(in srgb, var(--ink) 38%, var(--card));
+  --ax-soft: rgba(255, 255, 255, 0.06);
+  --ax-c1: var(--ink);
+  --ax-tc1: var(--app);
+  --ax-c3: color-mix(in srgb, var(--ink) 30%, var(--app));
+  --ax-c4: color-mix(in srgb, var(--ink) 48%, var(--app));
+  --ax-c5: color-mix(in srgb, var(--ink) 16%, var(--app));
+  --ax-c6: color-mix(in srgb, var(--ink) 74%, var(--app));
+  --ax-on-c3: var(--ink);
+  --ax-on-c4: var(--app);
+  --ax-on-c5: var(--ink);
+  --ax-on-c6: var(--app);
+  --ax-ok: color-mix(in srgb, var(--ink) 60%, var(--app));
+  --ax-waffle-off: rgba(255, 255, 255, 0.08);
+  --ax-th: #2c2c2e;
+  --ax-tick-off: rgba(255, 255, 255, 0.12);
+  --ax-es-fg: rgba(255, 255, 255, 0.34);
+  --ax-es-bg: transparent;
+}
+
+/* Calm monochrome card surface (even for legacy surface="dark") matching Home cards */
+.atr-dash-calm .ax-card,
+.atr-dash-calm .ax-card[data-surface='dark'],
+.atr-dash-calm .ax-card[data-surface='light'],
+.atr-dash-calm .ax-card[data-inline-dark='true'] {
+  --ax-bg: transparent;
+  --ax-slab: var(--card);
+  --ax-bdr: transparent;
+  --ax-on: var(--ink);
+  --ax-sub: var(--text-2);
+  --ax-mut: var(--text-3);
+  --ax-soft: color-mix(in srgb, var(--ink) 5%, transparent);
+  --ax-acc: var(--ink);
+  --ax-c1: var(--ink);
+  --ax-tc1: var(--card);
+  --ax-c3: color-mix(in srgb, var(--ink) 34%, var(--card));
+  --ax-c4: color-mix(in srgb, var(--ink) 52%, var(--card));
+  --ax-c5: color-mix(in srgb, var(--ink) 16%, var(--card));
+  --ax-c6: color-mix(in srgb, var(--ink) 74%, var(--card));
+  --ax-on-c3: var(--ink);
+  --ax-on-c4: var(--card);
+  --ax-on-c5: var(--ink);
+  --ax-on-c6: var(--card);
+  --ax-ok: color-mix(in srgb, var(--ink) 62%, var(--card));
+  --ax-okbg: transparent;
+  --ax-badbg: transparent;
+  --ax-waffle-off: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ax-tick-off: color-mix(in srgb, var(--ink) 12%, transparent);
+  --ax-es-fg: color-mix(in srgb, var(--ink) 38%, transparent);
+  --ax-es-bg: transparent;
+  --ax-shadow-h: none;
+  background: transparent !important;
+  border: 0 !important;
+  padding: var(--card-pad, 20px) !important;
+  border-radius: var(--r-card, 16px) !important;
+  box-shadow: 0 1px 2px rgba(23, 19, 15, 0.025), 0 6px 18px rgba(23, 19, 15, 0.045) !important;
+  transform: none !important;
+  transition: none !important;
+  color: var(--ink) !important;
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .ax-card,
+.atr-dash-calm[data-atrium-theme='dark'] .ax-card,
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .ax-card[data-surface='dark'],
+.atr-dash-calm[data-atrium-theme='dark'] .ax-card[data-surface='dark'] {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32) !important;
+}
+
+.atr-dash-calm .ax-card:hover,
+.atr-dash-calm .ax-card[data-kpi='true']:hover,
+.atr-dash-calm .ax-card[data-surface='dark']:hover {
+  transform: none !important;
+}
+
+/* Keep crisp card background trays matching Home cards */
+.atr-dash-calm .ax-card > .ax-card-bg,
+.atr-dash-calm .ax-card[data-surface='dark'] > .ax-card-bg,
+.atr-dash-calm .ax-card[data-surface='light'] > .ax-card-bg {
+  background: var(--card) !important;
+  border: 0 !important;
+  --sq-stroke: var(--sq-stroke-card, rgba(15, 23, 42, 0.07)) !important;
+}
+
+.atr-dash-calm section[data-sq='panel'] > [data-sq-stroke] {
+  opacity: 0 !important;
+}
+
+.atr-dash-calm section[data-sq='panel'] {
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+}
+
+/* Quiet typographic KPI deltas — no colored pills */
+.atr-dash-calm .ax-chip {
+  background: transparent !important;
+  padding-inline: 0 !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  color: var(--text-2) !important;
+  font-weight: 500;
+}
+
+/* Unboxed legend pills & subtle interactive dimming */
+.atr-dash-calm .ax-leg-pill {
+  background: transparent !important;
+  padding-inline: 0 !important;
+  height: auto !important;
+  color: var(--text-2) !important;
+}
+
+.atr-dash-calm .ax-leg-pill:hover {
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+
+/* Calm monochrome segmented controls inside dashboards */
+.atr-dash-calm .d,
+.atr-dash-calm .ax-seg {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .d,
+.atr-dash-calm[data-atrium-theme='dark'] .d {
+  background: rgba(118, 118, 128, 0.22);
+}
+
+.atr-dash-calm .d .s,
+.atr-dash-calm .ax-seg-th {
+  background: var(--card);
+  box-shadow: none !important;
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-dash-calm .d .s,
+.atr-dash-calm[data-atrium-theme='dark'] .d .s {
+  background: #3a3a3c;
+}
+
+.atr-dash-calm .d .e,
+.atr-dash-calm .ax-seg-btn {
+  color: var(--text-2);
+}
+
+.atr-dash-calm .d .e:hover:not([aria-checked='true']):not(:disabled),
+.atr-dash-calm .d .e[aria-checked='true'],
+.atr-dash-calm .ax-seg-btn[aria-pressed='true'] {
+  color: var(--ink);
+}
+
+/* Calm help "?" trigger */
+.atr-dash-calm .ax-q {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  color: var(--text-3);
+}
+
+.atr-dash-calm .ax-q:hover,
+.atr-dash-calm .ax-q[aria-expanded='true'] {
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  color: var(--ink);
+}
+
+/* Remove ALL separation lines, gridlines, dashed connectors, & focus boxes */
+.atr-dash-calm .ax-card [class*='border-t'],
+.atr-dash-calm .ax-card [class*='border-b'],
+.atr-dash-calm .ax-card [class*='border-s'],
+.atr-dash-calm .ax-card [class*='border-dashed'],
+.atr-dash-calm .ax-card [class*='border-[var(--ax-'],
+.atr-dash-calm .ax-card .border,
+.atr-dash-calm .ax-tip-hd,
+.atr-dash-calm .ax-emp,
+.atr-dash-calm .ax-err {
+  border: 0 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.atr-dash-calm .ax-ring,
+.atr-dash-calm .ax-col-ring {
+  border: 0 !important;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+
+.atr-dash-calm .ax-card .ax-es {
+  background-color: color-mix(in srgb, var(--ink) 12%, transparent);
+  background-image: none !important;
+}
+
+/* Keep calm card surface & crisp strokes on non-chart [data-sq='card'] blocks inside dashboards */
+.atr-dash-calm [data-sq='card'] {
+  background: var(--card);
+  --sq-stroke: var(--sq-stroke-card, rgba(15, 23, 42, 0.07));
+}
+
+/* Preserve readable text inside tooltips & calm popovers */
+.atr-dash-calm .ax-tip-box,
+.atr-dash-calm .ax-pop-box {
+  background: var(--ink);
+  color: var(--card);
+  --ax-tip-on: var(--card);
+}
+
+.atr-dash-calm .ax-pop::before {
+  background: var(--ink);
+  border: 0 !important;
+}
+
+/* Ensure legend swatches stay distinct without bright hues */
+.atr-dash-calm .ax-card .ax-tk span[class*='border-t'] {
+  height: 2px;
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+/* Calm subtle hover wash on treemap tiles without white borders */
+.atr-dash-calm .ax-tmw .ax-tm-tile:hover,
+.atr-dash-calm .ax-tmw .ax-tm-tile[data-active='true'] {
+  box-shadow: none !important;
+}
+
+/* Calm monochrome BeadTabs inside dashboards */
+.atr-dash-calm .atr-bead-tl[data-calm='true']::after {
+  opacity: 0 !important;
+}

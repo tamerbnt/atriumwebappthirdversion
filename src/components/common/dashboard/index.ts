@@ -34,3 +34,11 @@ export {
   localizeText,
 } from './DashboardBentoFrame';
 export type { DashboardBentoFrameProps, DashboardPodGridProps } from './DashboardBentoFrame';
+
+export { DashboardCustomizeDrawer } from './DashboardCustomizeDrawer';
+export { DashboardLayoutProvider, useDashboardLayout } from './DashboardLayoutContext';
+export type {
+  DashboardLayoutContextValue,
+  DashboardLayoutPrefs,
+  DashboardPodEntry,
+} from './DashboardLayoutContext';

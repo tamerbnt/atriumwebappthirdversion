@@ -66,7 +66,7 @@ export const AutoGarageDashboardView: React.FC = () => {
     capacity: 'all',
     timeline: 'all',
     funnel: '30d',
-  });
+  }, 'garage-dashboard');
   const [techCriterion, setTechCriterion] = useState<'revenue' | 'orders'>('revenue');
   const [isOrderModalOpen, setIsOrderModalOpen] = useState(false);
   const [isVehicleModalOpen, setIsVehicleModalOpen] = useState(false);
@@ -149,7 +149,7 @@ export const AutoGarageDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('garage', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('garage', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -208,7 +208,7 @@ export const AutoGarageDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('garage', 'margins', language)}>
+      <DashboardPod podId="margins" title={getDashboardPodTitle('garage', 'margins', language)}>
         <DashboardPodGrid layout="equal">
           <WaterfallChart
             className={POD_SPAN.half}
@@ -260,7 +260,7 @@ export const AutoGarageDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('garage', 'bays', language)}>
+      <DashboardPod podId="bays" title={getDashboardPodTitle('garage', 'bays', language)}>
         <DashboardPodGrid layout="equal">
           <ResourceTimeline
             className={POD_SPAN.full}

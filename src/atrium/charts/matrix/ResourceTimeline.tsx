@@ -7,7 +7,7 @@ import { ResourceTimelineProps, TimelineTone } from '../types';
 
 const TONE_STYLE: Record<TimelineTone, { bg: string; fg: string }> = {
   primary: { bg: 'var(--ax-c1)', fg: 'var(--ax-tc1)' },
-  secondary: { bg: 'var(--ax-c3)', fg: '#0a0a0a' },
+  secondary: { bg: 'var(--ax-c3)', fg: 'var(--ax-on-c3)' },
   neutral: { bg: 'var(--ax-on)', fg: 'var(--ax-slab)' },
 };
 

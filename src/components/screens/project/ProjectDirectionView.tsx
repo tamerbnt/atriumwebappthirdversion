@@ -420,7 +420,7 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
     budget: '30d',
     approvals: 'all',
     waterfall: '30d',
-  });
+  }, 'project-dashboard');
 
   const dashPortfolioTf = useMemo(() => getPortfolioTimeframeOptions(language), [language]);
   const dashFullTf = useMemo(() => getFullTimeframeOptions(language), [language]);
@@ -2325,7 +2325,7 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
         <DashboardBentoFrame theme={theme} isRtl={isRtl} data-testid="project-dashboard">
           <DashboardHeader onExportReport={handleExportAuditCsv} />
 
-          <DashboardPod title={getDashboardPodTitle('project', 'kpis', language)}>
+          <DashboardPod podId="kpis" title={getDashboardPodTitle('project', 'kpis', language)}>
             <DashboardPodGrid layout="equal">
               <KpiSparkCard
                 className={POD_SPAN.half}
@@ -2387,7 +2387,7 @@ export const ProjectDirectionView: React.FC<ProjectDirectionViewProps> = ({
             </DashboardPodGrid>
           </DashboardPod>
 
-          <DashboardPod title={getDashboardPodTitle('project', 'sla', language)}>
+          <DashboardPod podId="sla" title={getDashboardPodTitle('project', 'sla', language)}>
             <DashboardPodGrid layout="split84">
               <WaterfallChart
                 className={POD_SPAN.wide8}

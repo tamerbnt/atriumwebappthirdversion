@@ -1,5 +1,4 @@
-import React, { useMemo, useState } from 'react';
-import { FilePlus2 } from 'lucide-react';
+import React, { useMemo } from 'react';
 import {
   BubbleScatterChart,
   BulletChart,
@@ -22,10 +21,8 @@ import {
 import { useTranslation } from '../../../utils/useTranslation';
 import { useSkeletonLoading } from '../../../hooks/useSkeletonLoading';
 import { useCardFilters } from '../../../hooks/useCardFilters';
-import { useBusinessCurrency, useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
+import { useBusinessCurrency } from '../../../hooks/useIsReadOnlyAuditor';
 import { SkeletonDashboardTrading } from '../../ui/skeleton/StructuralSkeletons';
-import { AtriumButton } from '../../ui/AtriumButton';
-import { CommercialDocComposerModal } from './CommercialDocComposerModal';
 import {
   DashboardBentoFrame,
   DashboardHeader,
@@ -47,7 +44,6 @@ import { getDashboardPodTitle } from '../../../utils/dashboardSelectors/dashboar
 
 export const TradingDashboardView: React.FC = () => {
   const { language, isRtl } = useTranslation();
-  const isReadOnlyAuditor = useIsReadOnlyAuditor();
   const businessCurrency = useBusinessCurrency();
   const {
     theme,
@@ -80,8 +76,7 @@ export const TradingDashboardView: React.FC = () => {
     waterfall: '30d',
     treemap: 'warehouse',
     bubble: 'all',
-  });
-  const [isComposerOpen, setIsComposerOpen] = useState(false);
+  }, 'trading-dashboard');
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -120,8 +115,8 @@ export const TradingDashboardView: React.FC = () => {
   );
   const flowSeries = useMemo(
     () => [
-      { id: 'sales', label: localizeText(language, 'Ventes B2B', 'B2B Sales', 'المبيعات'), color: 'var(--pri)' },
-      { id: 'purchases', label: localizeText(language, 'Achats', 'Purchases', 'المشتريات'), color: '#3b82f6' },
+      { id: 'sales', label: localizeText(language, 'Ventes B2B', 'B2B Sales', 'المبيعات'), color: 'var(--ax-c1)' },
+      { id: 'purchases', label: localizeText(language, 'Achats', 'Purchases', 'المشتريات'), color: 'var(--ax-c3)' },
     ],
     [language]
   );
@@ -165,20 +160,7 @@ export const TradingDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      {!isReadOnlyAuditor && (
-        <div className="flex justify-end">
-          <AtriumButton
-            variant="primary"
-            size="sm"
-            icon={<FilePlus2 size={16} strokeWidth={2} aria-hidden="true" />}
-            onClick={() => setIsComposerOpen(true)}
-          >
-            <span>{localizeText(language, 'Nouveau document B2B', 'New B2B Document', 'وثيقة تجارية جديدة')}</span>
-          </AtriumButton>
-        </div>
-      )}
-
-      <DashboardPod title={getDashboardPodTitle('trading', 'commercial', language)}>
+      <DashboardPod podId="commercial" title={getDashboardPodTitle('trading', 'commercial', language)}>
         <DashboardPodGrid layout="split75">
           <KpiSparkCard
             className={POD_SPAN.half12}
@@ -286,7 +268,7 @@ export const TradingDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('trading', 'risk', language)}>
+      <DashboardPod podId="risk" title={getDashboardPodTitle('trading', 'risk', language)}>
         <DashboardPodGrid layout="equal">
           <BubbleScatterChart
             className={POD_SPAN.full}
@@ -368,13 +350,6 @@ export const TradingDashboardView: React.FC = () => {
           />
         </DashboardPodGrid>
       </DashboardPod>
-
-      {!isReadOnlyAuditor && (
-        <CommercialDocComposerModal
-          isOpen={isComposerOpen}
-          onClose={() => setIsComposerOpen(false)}
-        />
-      )}
     </DashboardBentoFrame>
   );
 };

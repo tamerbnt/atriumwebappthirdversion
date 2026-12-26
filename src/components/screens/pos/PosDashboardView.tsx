@@ -75,7 +75,7 @@ export const PosDashboardView: React.FC<PosDashboardViewProps> = () => {
     stock: 'all',
     treemap: 'cost',
     heatmap: '30d',
-  });
+  }, 'pos-dashboard');
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -142,7 +142,7 @@ export const PosDashboardView: React.FC<PosDashboardViewProps> = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('pos', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('pos', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -199,7 +199,7 @@ export const PosDashboardView: React.FC<PosDashboardViewProps> = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('pos', 'margins', language)}>
+      <DashboardPod podId="margins" title={getDashboardPodTitle('pos', 'margins', language)}>
         <DashboardPodGrid layout="split75">
           <AreaTrendChart
             className={POD_SPAN.wide7}
@@ -253,7 +253,7 @@ export const PosDashboardView: React.FC<PosDashboardViewProps> = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('pos', 'merchandising', language)}>
+      <DashboardPod podId="merchandising" title={getDashboardPodTitle('pos', 'merchandising', language)}>
         <DashboardPodGrid layout="equal">
           <HourlyHeatmap
             className={POD_SPAN.full}

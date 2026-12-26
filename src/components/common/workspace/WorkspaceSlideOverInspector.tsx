@@ -17,7 +17,6 @@ import {
   Send,
   ShieldCheck,
   Sliders,
-  Target,
   Trash2,
   X,
 } from 'lucide-react';

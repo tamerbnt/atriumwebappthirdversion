@@ -44,11 +44,10 @@ import {
   type ActiveFilterChip,
   type KineticColumnHeader,
   type KineticDetailAction,
-  type KineticFilterSection,
   type KineticRowData,
   type KineticRowFanAction,
 } from '../../ui/kinetic';
-import { EmptyState, EMPTY_STATE_ICONS } from '../../../atrium/components/EmptyState';
+import { EMPTY_STATE_ICONS } from '../../../atrium/components/EmptyState';
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { COLLECTION_MORPH_MODES, useTabTransition } from '../../../hooks/useTabTransition';
@@ -228,11 +227,6 @@ export const WorkspaceCustomersTab: React.FC<{
     () => baseRows.filter((r) => r.balanceCentimes > 0).length,
     [baseRows]
   );
-  const totalLtvDzd = useMemo(
-    () => Math.round(centimesToDzd(baseRows.reduce((s, r) => s + r.lifetimeValueCentimes, 0))),
-    [baseRows]
-  );
-
   const hasActiveAdvancedFilters =
     segmentFilter !== 'All' || consentFilter !== 'all' || branchFilter !== 'all';
   const activeFiltersCount =
@@ -914,8 +908,8 @@ export const WorkspaceCustomersTab: React.FC<{
         <DashboardPod
           title={otxt(language, 'Customer Segments Breakdown', 'Segmentation Clientèle', 'شرائح العملاء')}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8 pt-2">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]">
+            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
               <div className="t-cap text-[var(--text-3)]">
                 {otxt(language, 'VIP / Active Base', 'Actifs / VIP', 'العملاء النشطون')}
               </div>
@@ -923,7 +917,7 @@ export const WorkspaceCustomersTab: React.FC<{
                 {activeCount}
               </div>
             </div>
-            <div className="space-y-1.5">
+            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
               <div className="t-cap text-[var(--text-3)]">
                 {otxt(language, 'Open Balance Accounts', 'Soldes à recouvrer', 'حسابات بأرصدة مفتوحة')}
               </div>
@@ -931,7 +925,7 @@ export const WorkspaceCustomersTab: React.FC<{
                 {withBalanceCount}
               </div>
             </div>
-            <div className="space-y-1.5">
+            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
               <div className="t-cap text-[var(--text-3)]">
                 {otxt(language, 'Prospects & Trial Pipeline', 'Prospects / Essais', 'العملاء المحتملون')}
               </div>
@@ -952,14 +946,14 @@ export const WorkspaceCustomersTab: React.FC<{
             'الموافقات وقنوات التواصل'
           )}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 pt-2">
-            <div className="space-y-1.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]">
+            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
               <div className="t-cap text-[var(--text-3)]">WhatsApp Opt-In</div>
               <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
                 {baseRows.filter((r) => r.consentWhatsapp && !r.optOutAll).length}
               </div>
             </div>
-            <div className="space-y-1.5">
+            <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
               <div className="t-cap text-[var(--text-3)]">Email Opt-In</div>
               <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
                 {baseRows.filter((r) => r.consentEmail && !r.optOutAll).length}
@@ -1127,9 +1121,6 @@ export const WorkspaceSalesTab: React.FC<{
 
   const paidCount = useMemo(() => baseRows.filter((r) => isPaidStatus(r.status)).length, [baseRows]);
   const pendingCount = baseRows.length - paidCount;
-  const netSum = filteredRows.reduce((sum, r) => sum + r.normalizedCentimes, 0);
-  const avgTicket = filteredRows.length > 0 ? Math.round(netSum / filteredRows.length) : 0;
-
   const allowedBranches = useMemo(
     () => branches.filter((br) => allowedBranchIds.has(br.id)),
     [branches, allowedBranchIds]
@@ -1738,8 +1729,8 @@ export const WorkspaceFinanceTab: React.FC<{
       <DashboardPod
         title={otxt(language, 'Receivables Aging & Treasury', 'Balance Âgée & Trésorerie', 'أعمار الذمم والخزينة')}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-6 pb-6">
-          <div className="space-y-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, 'Cash Inbound', 'Encaissements', 'التدفقات الداخلة')}
             </div>
@@ -1747,7 +1738,7 @@ export const WorkspaceFinanceTab: React.FC<{
               {fmtAmt(cashIn, displayCurrency)}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, 'Overdue >60d', 'Échues >60j', 'متأخرة +60 يوم')}
             </div>
@@ -1755,7 +1746,7 @@ export const WorkspaceFinanceTab: React.FC<{
               {fmtAmt(overdueTotal, displayCurrency)}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, 'Net Payables', 'Dettes fournisseurs', 'مستحقات الموردين')}
             </div>
@@ -1765,36 +1756,36 @@ export const WorkspaceFinanceTab: React.FC<{
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 pt-2">
-          <div className="space-y-1.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-[var(--s4,16px)]">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, '0–30 Days', '0–30 jours', '0–30 يوم')}
             </div>
-            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+            <div className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
               {fmtAmt(aging.current, displayCurrency)}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, '31–60 Days', '31–60 jours', '31–60 يوم')}
             </div>
-            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+            <div className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
               {fmtAmt(aging.d30, displayCurrency)}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, '61–90 Days', '61–90 jours', '61–90 يوم')}
             </div>
-            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+            <div className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
               {fmtAmt(aging.d60, displayCurrency)}
             </div>
           </div>
-          <div className="space-y-1.5">
+          <div data-sq="card" data-sq-border="solid" className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s2,8px)]">
             <div className="t-cap text-[var(--text-3)]">
               {otxt(language, '>90 Days Overdue', '>90 jours', '+90 يوم متأخرة')}
             </div>
-            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+            <div className="text-[20px] sm:text-[24px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
               {fmtAmt(aging.d90, displayCurrency)}
             </div>
             {aging.d90 > 0 && (
@@ -2088,15 +2079,6 @@ export const WorkspaceStockTab: React.FC<{
     preserveLayoutBetween: COLLECTION_MORPH_MODES,
   });
   const displayViewMode = (viewTransition.settledTab === 'grid' ? 'grid' : 'list') as 'list' | 'grid';
-
-  const scopedLots = wmsStockLots.filter((l) => !l.deletedAt && allowedBranchIds.has(l.branchId));
-  const valuationCentimes = scopedLots.reduce(
-    (s, l) => s + Math.round((l.qtyOnHand || 0) * (l.unitCostCentimes || 0)),
-    0
-  );
-  const lowStockProducts = products.filter(
-    (p) => allowedBranchIds.has(p.facilityId) && Number(p.stockQuantity || 0) <= Number(p.reorderLevel ?? 5)
-  );
   const bizProducts = products.filter((p) => p.facilityId === fromBranchId || allowedBranchIds.has(p.facilityId));
 
   const allowedBranchesList = useMemo(
@@ -2535,10 +2517,6 @@ export const WorkspaceStaffTab: React.FC<{
   const visibleStaff = useMemo(
     () => staff.filter((s) => allowedBranchIds.has(s.branchId || s.facilityId)),
     [staff, allowedBranchIds]
-  );
-  const activeRuns = useMemo(
-    () => payrollRuns.filter((r) => Boolean(r.branchId && allowedBranchIds.has(r.branchId))),
-    [payrollRuns, allowedBranchIds]
   );
   const activeCount = useMemo(
     () => visibleStaff.filter((s) => s.status === 'active').length,

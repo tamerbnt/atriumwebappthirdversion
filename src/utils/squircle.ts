@@ -495,7 +495,7 @@ function flushDirtyQueue(): void {
     const isFlattenedCalmPanel =
       attr === 'panel' &&
       (el.tagName === 'SECTION' || el.hasAttribute('data-screen-pod-body')) &&
-      Boolean(el.closest?.('.atr-ws-calm'));
+      Boolean(el.closest?.('.atr-ws-calm, .atr-dash-calm'));
     if (!attr || attr === 'none' || isFlattenedCalmPanel) {
       cleans.push(el);
       cachedEntries.delete(el);

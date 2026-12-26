@@ -544,7 +544,6 @@ const SkeletonPodHeader: React.FC<{ extraActionsCount?: 0 | 1 | 2 }> = ({
           width={142}
           height={40}
           sq="ctl"
-          className="!bg-[var(--pri)]/25"
         />
       )}
       <SkeletonBox width={108} height={40} sq="ctl" />
@@ -559,16 +558,14 @@ const SkeletonPodSection: React.FC<{
 }> = ({ layout = 'equal', titleWidth = '210px', children }) => {
   const gridClass =
     layout === 'equal'
-      ? 'grid-cols-1 md:grid-cols-2 gap-[var(--card-gap,12px)]'
-      : 'grid-cols-1 lg:grid-cols-12 gap-[var(--card-gap,12px)]';
+      ? 'grid-cols-1 md:grid-cols-2 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]'
+      : 'grid-cols-1 lg:grid-cols-12 gap-[var(--s4,16px)] lg:gap-[var(--pod-gap,24px)]';
 
   return (
     <section
-      data-sq="panel"
-      data-sq-border="solid"
-      className="bg-[var(--pod)] p-[var(--pod-pad,12px)] flex flex-col gap-[var(--s3,12px)]"
+      className="bg-transparent p-0 flex flex-col gap-[var(--s4,16px)]"
     >
-      <div className="flex items-center justify-between gap-[var(--s3,12px)] px-[var(--s3,12px)] pt-[var(--s1,4px)]">
+      <div className="flex items-center justify-between gap-[var(--s3,12px)]">
         <SkeletonText size="base" width={titleWidth} />
       </div>
       <div className={`grid ${gridClass} items-stretch`}>{children}</div>
@@ -581,19 +578,16 @@ const SkeletonPodCard: React.FC<{
   spanClass: string;
   featured?: boolean;
   hasFilter?: boolean;
-}> = ({ kind, spanClass, featured = false, hasFilter = true }) => {
+}> = ({ kind, spanClass, hasFilter = true }) => {
   const isKpi = kind === 'kpi-spark' || kind === 'kpi-inverse';
-  const surfaceClass = featured
-    ? 'bg-[var(--hero)] [--sq-stroke:var(--hero-line)]'
-    : 'bg-[var(--card)]';
-  const mutedBoxClass = featured ? '!bg-white/10' : '';
-  const accentBoxClass = featured ? '!bg-[var(--logo)]/35' : '!bg-[var(--pri)]/25';
+  const mutedBoxClass = '';
+  const accentBoxClass = 'opacity-70';
 
   return (
     <div
       data-sq="card"
       data-sq-border="solid"
-      className={`${spanClass} ${surfaceClass} p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--card-body-gap,20px)] ${
+      className={`${spanClass} sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--card-pad,20px)] flex flex-col justify-between gap-[var(--card-body-gap,20px)] ${
  isKpi ? 'min-h-[var(--kpi-min-h,168px)]' : 'min-h-[248px]'
  }`}
     >
@@ -703,7 +697,7 @@ const SkeletonPodCard: React.FC<{
           </div>
         </div>
       ) : kind === 'bubble' ? (
-        <div className="relative h-[var(--chart-h,160px)] border-b border-l border-[var(--atr-divider)] flex items-center justify-around px-[var(--s4,16px)]">
+        <div className="relative h-[var(--chart-h,160px)] flex items-center justify-around px-[var(--s4,16px)]">
           <SkeletonCircle size={28} className={mutedBoxClass} />
           <SkeletonCircle size={40} className={accentBoxClass} />
           <SkeletonCircle size={24} className={mutedBoxClass} />
@@ -732,7 +726,7 @@ const SkeletonPodCard: React.FC<{
           ))}
         </div>
       ) : (
-        <div className="flex items-end justify-between gap-[var(--s3,12px)] h-[var(--chart-h,160px)] pt-[var(--s2,8px)] px-[var(--s1,4px)] border-b border-[var(--atr-divider)]">
+        <div className="flex items-end justify-between gap-[var(--s3,12px)] h-[var(--chart-h,160px)] pt-[var(--s2,8px)] px-[var(--s1,4px)]">
           {[48, 76, 62, 92, 56, 82, 68, 86].map((h, i) => (
             <SkeletonBox
               key={`vb_${i}`}
@@ -764,7 +758,7 @@ const SkeletonDashboardShell: React.FC<SkeletonDashboardShellProps> = ({
   children,
 }) => (
   <div
-    className="flex flex-col gap-[var(--pod-gap,16px)] animate-in fade-in duration-200"
+    className="flex flex-col gap-[var(--section-gap,32px)] animate-in fade-in duration-200"
     role="status"
     aria-label={ariaLabel}
   >

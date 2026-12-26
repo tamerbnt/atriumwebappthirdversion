@@ -3,14 +3,13 @@ import { KpiSparkCard } from './KpiSparkCard';
 import { KpiSparkCardProps } from '../types';
 
 /**
- * Component #2 — Dark-surface inverse KPI variant (.dk KPI posture in Main.dc.html)
- * where downward changes (e.g. churn, no-shows, overdue count, scrap) highlight
- * positively (#5BE3A3) and upward increases trigger coral warning (#EE7452).
+ * Inverse KPI variant where downward changes (e.g. churn, no-shows, overdue count, scrap)
+ * represent positive outcomes and upward increases represent regressions.
  */
 export const KpiMetricInverseCard: React.FC<KpiSparkCardProps> = React.memo(
   ({
-    surface = 'dark',
-    inlineDark = true,
+    surface = 'auto',
+    inlineDark = false,
     higherIsBetter = false,
     ...rest
   }) => {

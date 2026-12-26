@@ -82,7 +82,7 @@ import {
   type DashboardPeriodKey,
 } from './common';
 
-const PALETTE = ['var(--pri)', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#6b655f'];
+const PALETTE = ['var(--ax-c1)', 'var(--ax-c4)', 'var(--ax-c3)', 'var(--ax-c6)', 'var(--ax-c5)', 'var(--ax-on)'];
 
 function parseClockHour(clock?: string): number {
   if (!clock) return 10;
@@ -450,8 +450,8 @@ export function selectRealEstateDashboard(input: RealEstateDashboardInput) {
 
   const bubbleProps = filterPropsByScope(bubbleScope);
   const bubbleGroups: BubbleGroup[] = [
-    { id: 'Sale', label: pickText(language, 'Vente', 'Sale', 'بيع'), color: 'var(--pri)' },
-    { id: 'Rental', label: pickText(language, 'Location', 'Rental', 'كراء'), color: '#3b82f6' },
+    { id: 'Sale', label: pickText(language, 'Vente', 'Sale', 'بيع'), color: 'var(--ax-c1)' },
+    { id: 'Rental', label: pickText(language, 'Location', 'Rental', 'كراء'), color: 'var(--ax-c3)' },
   ];
   const bubblePoints: BubblePoint[] = bubbleProps.map((p) => ({
     id: p.id,

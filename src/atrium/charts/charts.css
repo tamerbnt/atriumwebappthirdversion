@@ -37,6 +37,10 @@
   --ax-c4: var(--muted);
   --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
   --ax-c6: var(--pri-h);
+  --ax-on-c3: #0a0a0a;
+  --ax-on-c4: #ffffff;
+  --ax-on-c5: #0a0a0a;
+  --ax-on-c6: #ffffff;
   --ax-ok: var(--ok-fg);
   --ax-okbg: var(--ok-bg);
   --ax-badbg: var(--atr-hl);
@@ -71,6 +75,10 @@
   --ax-c4: var(--muted);
   --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
   --ax-c6: var(--pri-h);
+  --ax-on-c3: #ffffff;
+  --ax-on-c4: #0a0a0a;
+  --ax-on-c5: #ffffff;
+  --ax-on-c6: #0a0a0a;
   --ax-ok: var(--ok-fg);
   --ax-okbg: var(--ok-bg);
   --ax-badbg: var(--atr-hl);
@@ -107,6 +115,10 @@
   --ax-c4: var(--hero-m);
   --ax-c5: color-mix(in srgb, var(--hero-m) 45%, var(--hero-base, var(--hero)));
   --ax-c6: color-mix(in srgb, var(--brand-on-dark, var(--logo)) 85%, #FFFFFF);
+  --ax-on-c3: #ffffff;
+  --ax-on-c4: #0a0a0a;
+  --ax-on-c5: #ffffff;
+  --ax-on-c6: #0a0a0a;
   --ax-ok: #A7F3D0;
   --ax-okbg: color-mix(in srgb, #6EE7B7 14%, color-mix(in srgb, var(--hero-base, var(--hero)) 72%, #000000));
   --ax-badbg: color-mix(in srgb, var(--brand-on-dark, var(--logo)) 18%, transparent);
@@ -150,6 +162,10 @@
   --ax-c4: var(--muted);
   --ax-c5: color-mix(in srgb, var(--muted) 45%, var(--card));
   --ax-c6: var(--pri-h);
+  --ax-on-c3: #0a0a0a;
+  --ax-on-c4: #ffffff;
+  --ax-on-c5: #0a0a0a;
+  --ax-on-c6: #ffffff;
   --ax-ok: var(--ok-fg);
   --ax-okbg: var(--ok-bg);
   --ax-badbg: var(--atr-hl);

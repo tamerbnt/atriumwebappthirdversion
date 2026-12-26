@@ -97,7 +97,7 @@ export const EducationDashboardView: React.FC = () => {
     funnel: '30d',
     cohorts: '30d',
     grades: '30d',
-  });
+  }, 'education-dashboard');
   const [selectedSessionForRollCall, setSelectedSessionForRollCall] = useState<string | null>(null);
 
   const locale = toChartLocale(language);
@@ -115,9 +115,9 @@ export const EducationDashboardView: React.FC = () => {
   );
   const attendanceSeries = useMemo(
     () => [
-      { id: 'present', label: localizeText(language, 'Présents', 'Present', 'حاضر'), color: '#10b981' },
-      { id: 'late', label: localizeText(language, 'Retards', 'Late', 'متأخر'), color: '#f59e0b' },
-      { id: 'absent', label: localizeText(language, 'Absents', 'Absent', 'غائب'), color: 'var(--danger-solid)' },
+      { id: 'present', label: localizeText(language, 'Présents', 'Present', 'حاضر'), color: 'var(--ax-c1)' },
+      { id: 'late', label: localizeText(language, 'Retards', 'Late', 'متأخر'), color: 'var(--ax-c4)' },
+      { id: 'absent', label: localizeText(language, 'Absents', 'Absent', 'غائب'), color: 'var(--ax-c5)' },
     ],
     [language]
   );
@@ -165,7 +165,7 @@ export const EducationDashboardView: React.FC = () => {
     >
       <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('education', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('education', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -221,7 +221,7 @@ export const EducationDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('education', 'cohorts', language)}>
+      <DashboardPod podId="cohorts" title={getDashboardPodTitle('education', 'cohorts', language)}>
         <DashboardPodGrid layout="split75">
           <StackedBarChart
             className={POD_SPAN.wide7}
@@ -275,7 +275,7 @@ export const EducationDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('education', 'academics', language)}>
+      <DashboardPod podId="academics" title={getDashboardPodTitle('education', 'academics', language)}>
         <DashboardPodGrid layout="equal">
           <HistogramChart
             className={POD_SPAN.full}

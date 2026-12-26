@@ -1,5 +1,4 @@
 import React, { useMemo, useState } from 'react';
-import { MapPin, Plus } from 'lucide-react';
 import {
   ConversionFunnel,
   HistogramChart,
@@ -9,16 +8,13 @@ import {
   StackedBarChart,
   WaterfallChart,
 } from '@/atrium';
-import { useDashboardShellState, useAtriumSelector } from '../../../services/store';
+import { useDashboardShellState } from '../../../services/store';
 import { useTranslation } from '../../../utils/useTranslation';
-import { useBusinessCurrency, useIsReadOnlyAuditor } from '../../../hooks/useIsReadOnlyAuditor';
+import { useBusinessCurrency } from '../../../hooks/useIsReadOnlyAuditor';
 import { useLogisticsData } from './logisticsData';
 import { useSkeletonLoading } from '../../../hooks/useSkeletonLoading';
 import { useCardFilters } from '../../../hooks/useCardFilters';
 import { SkeletonDashboardLogistics } from '../../ui/skeleton/StructuralSkeletons';
-import { AtriumButton } from '../../ui/AtriumButton';
-import { LogisticsShipmentModal } from './LogisticsShipmentModal';
-import { WilayaTariffModal } from './WilayaTariffModal';
 import {
   DashboardBentoFrame,
   DashboardHeader,
@@ -40,12 +36,7 @@ import { getDashboardPodTitle } from '../../../utils/dashboardSelectors/dashboar
 
 export const LogisticsDashboardView: React.FC = () => {
   const { language, isRtl } = useTranslation();
-  const isReadOnlyAuditor = useIsReadOnlyAuditor();
   const businessCurrency = useBusinessCurrency();
-  const activeLogisticsRole = useAtriumSelector((s) => s.activeLogisticsRole);
-  const canManageTariffs =
-    !isReadOnlyAuditor &&
-    ['', 'gerant', 'wilaya_hub_manager', 'dispatcher', 'dispatcher_desk', 'comptable_cod'].includes(activeLogisticsRole || '');
   const {
     theme,
     isSyncing,
@@ -54,7 +45,7 @@ export const LogisticsDashboardView: React.FC = () => {
     lastSyncedAt,
   } = useDashboardShellState();
 
-  const { shipments, discharges, remittances, addShipment } =
+  const { shipments, discharges, remittances } =
     useLogisticsData();
 
   const { showSkeleton, isTimedOut, isOffline } = useSkeletonLoading({
@@ -69,10 +60,8 @@ export const LogisticsDashboardView: React.FC = () => {
     stacked: '30d',
     funnel: '30d',
     weight: '30d',
-  });
+  }, 'logistics-dashboard');
   const [wilayaCriterion, setWilayaCriterion] = useState<'cod' | 'parcels'>('cod');
-  const [isShipModalOpen, setIsShipModalOpen] = useState(false);
-  const [isTariffModalOpen, setIsTariffModalOpen] = useState(false);
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -82,8 +71,8 @@ export const LogisticsDashboardView: React.FC = () => {
   const compactTf = useMemo(() => getCompactTimeframeOptions(language), [language]);
   const stackedSeries = useMemo(
     () => [
-      { id: 'delivered', label: localizeText(language, 'Livrés', 'Delivered', 'تم التسليم'), color: '#10b981' },
-      { id: 'returned', label: localizeText(language, 'Retours', 'Returned', 'مرتجع'), color: 'var(--danger-solid)' },
+      { id: 'delivered', label: localizeText(language, 'Livrés', 'Delivered', 'تم التسليم'), color: 'var(--ax-c1)' },
+      { id: 'returned', label: localizeText(language, 'Retours', 'Returned', 'مرتجع'), color: 'var(--ax-c3)' },
     ],
     [language]
   );
@@ -130,34 +119,9 @@ export const LogisticsDashboardView: React.FC = () => {
       onRetry={retryCloudSync}
       data-testid="logistics-dashboard"
     >
-      <DashboardHeader
-        extraActions={
-          !isReadOnlyAuditor ? (
-            <div className="flex items-center gap-2">
-              {canManageTariffs && (
-                <AtriumButton
-                  variant="secondary"
-                  size="sm"
-                  icon={<MapPin size={16} strokeWidth={2} aria-hidden="true" />}
-                  onClick={() => setIsTariffModalOpen(true)}
-                >
-                  {localizeText(language, 'Tarifs Wilayas', 'Wilaya Tariffs', 'تسعيرات الولايات')}
-                </AtriumButton>
-              )}
-              <AtriumButton
-                variant="primary"
-                size="sm"
-                icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
-                onClick={() => setIsShipModalOpen(true)}
-              >
-                {localizeText(language, 'Nouveau Colis', 'New Shipment', 'طرد جديد')}
-              </AtriumButton>
-            </div>
-          ) : undefined
-        }
-      />
+      <DashboardHeader />
 
-      <DashboardPod title={getDashboardPodTitle('logistics', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('logistics', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -213,7 +177,7 @@ export const LogisticsDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('logistics', 'remittance', language)}>
+      <DashboardPod podId="remittance" title={getDashboardPodTitle('logistics', 'remittance', language)}>
         <DashboardPodGrid layout="split75">
           <StackedBarChart
             className={POD_SPAN.wide7}
@@ -267,7 +231,7 @@ export const LogisticsDashboardView: React.FC = () => {
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('logistics', 'network', language)}>
+      <DashboardPod podId="network" title={getDashboardPodTitle('logistics', 'network', language)}>
         <DashboardPodGrid layout="equal">
           <HistogramChart
             className={POD_SPAN.full}
@@ -342,20 +306,6 @@ export const LogisticsDashboardView: React.FC = () => {
           />
         </DashboardPodGrid>
       </DashboardPod>
-
-      {!isReadOnlyAuditor && (
-        <>
-          <LogisticsShipmentModal
-            isOpen={isShipModalOpen}
-            onClose={() => setIsShipModalOpen(false)}
-            onSave={addShipment}
-          />
-          <WilayaTariffModal
-            isOpen={isTariffModalOpen}
-            onClose={() => setIsTariffModalOpen(false)}
-          />
-        </>
-      )}
     </DashboardBentoFrame>
   );
 };

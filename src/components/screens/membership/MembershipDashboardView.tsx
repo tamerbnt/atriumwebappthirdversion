@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BarChart3, Wallet } from 'lucide-react';
+import React, { useMemo } from 'react';
 import {
   CapacityWaffle,
   ConversionFunnel,
@@ -9,11 +8,6 @@ import {
   KpiSparkCard,
   StackedBarChart,
 } from '@/atrium';
-import { BeadTabs } from '../../ui/live/BeadTabs';
-import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
-import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
-import { useTabTransition } from '../../../hooks/useTabTransition';
-import { MembershipFinanceView } from './MembershipFinanceView';
 import {
   useAtriumSelector,
   useDashboardShellState,
@@ -35,7 +29,7 @@ import { centimesToDzd } from '../../../utils/money';
 import { useTranslation } from '../../../utils/useTranslation';
 import { useSkeletonLoading } from '../../../hooks/useSkeletonLoading';
 import { useCardFilters } from '../../../hooks/useCardFilters';
-import { useBusinessCurrency, useCanAccessScreen } from '../../../hooks/useIsReadOnlyAuditor';
+import { useBusinessCurrency } from '../../../hooks/useIsReadOnlyAuditor';
 import { SkeletonDashboardGym, SkeletonDashboardLowerPod } from '../../ui/skeleton/StructuralSkeletons';
 import {
   DashboardBentoFrame,
@@ -58,27 +52,11 @@ import { getDashboardPodTitle } from '../../../utils/dashboardSelectors/dashboar
 export interface MembershipDashboardViewProps {
   onAddMember?: () => void;
   onOpenVoucherModal?: () => void;
-  initialTab?: 'overview' | 'expenses';
 }
 
-export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = ({
-  initialTab = 'overview',
-}) => {
+export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = () => {
   const { language, isRtl } = useTranslation();
-  const canAccessFinance = useCanAccessScreen('finance');
   const businessCurrency = useBusinessCurrency();
-  const [activeTab, setActiveTab] = useState<'overview' | 'expenses'>(
-    initialTab === 'expenses' && canAccessFinance ? 'expenses' : 'overview'
-  );
-  useEffect(() => {
-    if (initialTab === 'expenses' && canAccessFinance) {
-      setActiveTab('expenses');
-    } else if (initialTab === 'overview') {
-      setActiveTab('overview');
-    }
-  }, [initialTab, canAccessFinance]);
-  const tabTransition = useTabTransition(activeTab, { kind: 'bead' });
-  const settledTab = tabTransition.settledTab;
   const {
     theme,
     isSyncing,
@@ -136,7 +114,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
     heatmap: '30d',
     funnel: 'all',
     cohorts: 'all',
-  });
+  }, 'membership-dashboard');
 
   const locale = toChartLocale(language);
   const featuredSurface = getSurfaceProps(theme, true);
@@ -180,17 +158,17 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
       {
         id: 'plans',
         label: localizeText(language, 'Abonnements & Frais', 'Plans & Renewals', 'الاشتراكات والرسوم'),
-        color: 'var(--pri)',
+        color: 'var(--ax-c1)',
       },
       {
         id: 'coaching',
         label: localizeText(language, 'Coaching privé', 'Personal Coaching', 'التدريب الخاص'),
-        color: '#3b82f6',
+        color: 'var(--ax-c4)',
       },
       {
         id: 'shop_passes',
         label: localizeText(language, 'Boutique, Pass & Terrains', 'Shop, Passes & Courts', 'المتجر، التذاكر والملاعب'),
-        color: '#10b981',
+        color: 'var(--ax-c3)',
       },
     ],
     [language]
@@ -242,6 +220,17 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
     });
   }, [members, memberFreezeLogs, trainerCommissions, rentableUnits, rentalBookings]);
 
+  if (showSkeleton && members.length === 0) {
+    return (
+      <SkeletonDashboardGym
+        isOffline={isOffline}
+        isTimedOut={isTimedOut}
+        lastSyncedAt={lastSyncedAt}
+        onRetry={retryCloudSync}
+      />
+    );
+  }
+
   return (
     <DashboardBentoFrame
       theme={theme}
@@ -255,52 +244,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
     >
       <DashboardHeader />
 
-      {canAccessFinance && (
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <BeadTabs
-            value={activeTab}
-            onValueChange={(val) => setActiveTab(val as 'overview' | 'expenses')}
-            onTransitionSettle={tabTransition.notifySettled}
-            aria-label={localizeText(language, 'Vue club & finances', 'Club Overview & Finances', 'نظرة عامة والمالية')}
-            options={[
-              {
-                value: 'overview',
-                label: localizeText(language, 'Analytique', 'Analytics', 'التحليلات'),
-                icon: <BarChart3 size={16} strokeWidth={2} aria-hidden="true" />,
-              },
-              {
-                value: 'expenses',
-                label: localizeText(language, 'Finances & SCF', 'Finances & SCF', 'المالية والمحاسبة'),
-                icon: <Wallet size={16} strokeWidth={2} aria-hidden="true" />,
-              },
-            ]}
-          />
-        </div>
-      )}
-
-      <TabTransitionPanel
-        isSwitching={tabTransition.isSwitching}
-        revealKey={tabTransition.revealKey}
-        className="flex flex-col gap-[var(--pod-gap,16px)]"
-        skeleton={
-          <VerticalTabSkeleton
-            preset={activeTab === 'expenses' ? 'finance_ledger' : 'analytics_charts'}
-          />
-        }
-      >
-      {settledTab === 'expenses' && canAccessFinance ? (
-        <MembershipFinanceView embedded />
-      ) : showSkeleton && members.length === 0 ? (
-        <SkeletonDashboardGym
-          isOffline={isOffline}
-          isTimedOut={isTimedOut}
-          lastSyncedAt={lastSyncedAt}
-          onRetry={retryCloudSync}
-        />
-      ) : (
-        <>
-
-      <DashboardPod title={getDashboardPodTitle('membership', 'kpis', language)}>
+      <DashboardPod podId="kpis" title={getDashboardPodTitle('membership', 'kpis', language)}>
         <DashboardPodGrid layout="equal">
           <KpiSparkCard
             className={POD_SPAN.half}
@@ -356,7 +300,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
         </DashboardPodGrid>
       </DashboardPod>
 
-      <DashboardPod title={getDashboardPodTitle('membership', 'floor', language)}>
+      <DashboardPod podId="floor" title={getDashboardPodTitle('membership', 'floor', language)}>
         <DashboardPodGrid layout="split84">
           <StackedBarChart
             className={POD_SPAN.wide8}
@@ -413,7 +357,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
       </DashboardPod>
 
       {mountLowerPods ? (
-        <DashboardPod title={getDashboardPodTitle('membership', 'pipeline', language)}>
+        <DashboardPod podId="pipeline" title={getDashboardPodTitle('membership', 'pipeline', language)}>
           <DashboardPodGrid layout="equal">
             <HourlyHeatmap
               className={POD_SPAN.full}
@@ -492,6 +436,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
       )}
 
       <DashboardPod
+        podId="retention"
         title={localizeText(
           language,
           'Rétention, gels & terrains',
@@ -501,7 +446,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
       >
         <div
           data-testid="membership-retention-pod"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-[var(--s4,16px)]"
         >
           {[
             {
@@ -533,7 +478,7 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
               key={metric.label}
               data-sq="card"
               data-sq-border="solid"
-              className="bg-[var(--card)] p-3.5 flex flex-col gap-1"
+              className="sq-elev-card bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] p-[var(--s4,16px)] flex flex-col gap-[var(--s1,4px)]"
             >
               <span className="t-cap text-[var(--muted)] truncate">{metric.label}</span>
               <span className="t-card font-semibold text-[var(--ink)] tabular-nums">
@@ -543,9 +488,6 @@ export const MembershipDashboardView: React.FC<MembershipDashboardViewProps> = (
           ))}
         </div>
       </DashboardPod>
-        </>
-      )}
-      </TabTransitionPanel>
     </DashboardBentoFrame>
   );
 };

@@ -1,6 +1,8 @@
-import React from 'react';
+import React, { useEffect, useId } from 'react';
+import { useDashboardLayout } from './DashboardLayoutContext';
 
 export interface DashboardPodProps {
+  podId?: string;
   title: string;
   subtitle?: string;
   icon?: React.ReactNode;
@@ -13,9 +15,10 @@ export interface DashboardPodProps {
 }
 
 export const DashboardPod: React.FC<DashboardPodProps> = ({
+  podId,
   title,
   subtitle: _deprecatedSubtitle,
-  icon,
+  icon: _icon,
   badge,
   rightControls,
   headerRight,
@@ -23,31 +26,36 @@ export const DashboardPod: React.FC<DashboardPodProps> = ({
   children,
   className = '',
 }) => {
+  const reactId = useId();
+  const layout = useDashboardLayout();
+  const resolvedId = podId || reactId;
+  const registerPod = layout?.registerPod;
+  const unregisterPod = layout?.unregisterPod;
+
+  useEffect(() => {
+    if (!registerPod || !unregisterPod) return;
+    registerPod(resolvedId, title);
+    return () => unregisterPod(resolvedId);
+  }, [registerPod, unregisterPod, resolvedId, title]);
+
+  if (layout?.isPodHidden(resolvedId)) {
+    return null;
+  }
+
+  const orderStyle = layout ? { order: layout.getPodOrderIndex(resolvedId) } : undefined;
   const rightSlot = rightControls || headerRight;
 
   return (
     <section
-      data-sq="panel"
-      data-sq-border="none"
-      className={`relative bg-[var(--pod)] p-[var(--pod-pad,12px)] flex flex-col justify-start min-w-0 ${className}`}
+      data-pod-id={resolvedId}
+      style={orderStyle}
+      className={`relative bg-transparent p-0 flex flex-col justify-start gap-[var(--s4,16px)] min-w-0 ${className}`}
     >
       <div
         data-guide-target={headerGuideTarget}
-        className="flex items-center justify-between gap-[var(--card-head-gap,12px)] flex-wrap"
-        style={{
-          padding: 'var(--pod-head-pad-compact, 2px 12px 10px)',
-        }}
+        className="flex items-center justify-between gap-[var(--s3,12px)] flex-wrap"
       >
-        <div className="flex items-center gap-[var(--card-head-gap,12px)] min-w-0 flex-1">
-          {icon && (
-            <div
-              data-sq="ctl-sm"
-              data-sq-border="none"
-              className="relative w-[var(--tile-sm,32px)] h-[var(--tile-sm,32px)] bg-[var(--tile)] flex items-center justify-center text-[var(--brand-text)] shrink-0"
-            >
-              {icon}
-            </div>
-          )}
+        <div className="flex items-center gap-[var(--s2,8px)] min-w-0 flex-1">
           <div className="min-w-0 flex-1 flex flex-col">
             <div className="flex items-center gap-[var(--s2,8px)] flex-wrap">
               <h2 className="t-pod dark:font-medium text-[var(--ink)]">
@@ -61,7 +69,7 @@ export const DashboardPod: React.FC<DashboardPodProps> = ({
         {rightSlot && <div className="flex items-center gap-[var(--s2,8px)] shrink-0">{rightSlot}</div>}
       </div>
 
-      <div className="flex-1 flex flex-col gap-[var(--card-gap,12px)] justify-start min-w-0">
+      <div className="flex-1 flex flex-col gap-[var(--card-gap-canvas,16px)] justify-start min-w-0">
         {children}
       </div>
     </section>

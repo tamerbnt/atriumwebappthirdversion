@@ -227,9 +227,9 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
     (language === 'ar' ? 'بحث...' : language === 'fr' ? 'Rechercher...' : 'Search...');
 
   const searchControl = (
-    <div data-guide-target="toolbar-search" className="shrink-0 max-w-full">
+    <div data-guide-target="toolbar-search" className="inline-flex items-center shrink-0 max-w-full">
       <ActionTooltip label={defaultSearchPlaceholder} shortcutId="toolbar.local_search" side="bottom">
-        <div className="inline-flex shrink-0 max-w-full">
+        <div className="inline-flex items-center shrink-0 max-w-full">
           <Seek
             value={searchQuery}
             onChange={onSearchChange}
@@ -247,7 +247,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
 
   const statusControl =
     statusOptions && statusOptions.length > 0 && onStatusChange ? (
-      <div data-guide-target="toolbar-status" className="max-w-full overflow-x-auto shrink min-w-0">
+      <div data-guide-target="toolbar-status" className="flex items-center max-w-full overflow-x-auto shrink min-w-0">
         <LiveSegmentedControl
           size="md"
           variant="neutral"
@@ -260,7 +260,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
     ) : null;
 
   const filterControl = onToggleFilterModal ? (
-    <div data-guide-target="toolbar-filters" className="relative shrink-0">
+    <div data-guide-target="toolbar-filters" className="relative inline-flex items-center shrink-0">
       <ActionTooltip
         label={
           language === 'ar'
@@ -308,7 +308,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
   const trailingTools = (
     <div data-toolbar-tools="true" className="flex items-center gap-2 shrink-0">
       {showViewToggle && (
-        <div data-guide-target="toolbar-views" className="shrink-0">
+        <div data-guide-target="toolbar-views" className="inline-flex items-center shrink-0">
           <ActionTooltip
             label={
               language === 'ar'
@@ -342,7 +342,7 @@ export const ScreenCollectionToolbar: React.FC<ScreenCollectionToolbarProps> = R
       )}
       {extraTrailingControls}
       {handleExportPress && (
-        <div data-guide-target="toolbar-export" className="shrink-0">
+        <div data-guide-target="toolbar-export" className="inline-flex items-center shrink-0">
           <ActionTooltip
             label={exportTooltip || exportLabels.idle}
             shortcutId="toolbar.export"
