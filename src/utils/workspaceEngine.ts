@@ -599,7 +599,6 @@ export function getVisibleWorkspaceTabs(params: {
     'goals',
     'alerts',
     'reports',
-    'control',
   ];
 
   return allTabs.map((id) => {
@@ -610,14 +609,11 @@ export function getVisibleWorkspaceTabs(params: {
       visible = stockApplicable;
     } else if (id === 'staff') {
       visible = isStaffApplicable;
-    } else if (id === 'control') {
-      visible = isOwnerOrExecutive || isRegionalManager;
     }
 
     const requiresCrossBranchPlan =
       id !== 'overview' &&
       id !== 'branches' &&
-      id !== 'control' &&
       (mode === 'B' || mode === 'M' || mode === 'G');
 
     const lockedByPlan = requiresCrossBranchPlan && !planAllowsCrossBranch;

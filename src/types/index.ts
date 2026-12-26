@@ -9728,8 +9728,7 @@ export type WorkspaceTabId =
   | 'marketing'
   | 'goals'
   | 'alerts'
-  | 'reports'
-  | 'control';
+  | 'reports';
 
 export type WorkspaceCoreTabId =
   | 'overview'

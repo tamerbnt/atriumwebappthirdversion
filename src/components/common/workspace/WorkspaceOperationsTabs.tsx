@@ -1,15 +1,9 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
 import {
-  ArrowRightLeft,
   ArrowUpRight,
-  Building2,
   Lock,
   Package,
-  Plus,
   Send,
-  ShieldCheck,
-  Users,
-  Wallet,
 } from 'lucide-react';
 import type {
   Branch,
@@ -38,13 +32,9 @@ import { centimesToDzd, dzdToCentimes } from '../../../utils/money';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
-import { LiveSwitch } from '../../ui/live/LiveSwitch';
 import { BeadTabs } from '../../ui/live/BeadTabs';
-import { LiveSelect } from '../../ui/live/LiveSelect';
 import { DashboardPod } from '../dashboard/DashboardPod';
-import { DashboardMetricCard } from '../dashboard/DashboardMetricCard';
 import {
-  ScreenKpiBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   KineticCollectionStage,
@@ -108,11 +98,9 @@ export const WorkspaceCustomersTab: React.FC<{
   onInspectItem,
   onDrilldown,
 }) => {
-  const [selectedBizId, setSelectedBizId] = useState<string>(scopedBusinesses[0]?.id || '');
   const [subView, setSubView] = useState<'customers' | 'leads' | 'segments' | 'feedback'>('customers');
   const subViewTransition = useTabTransition(subView, { kind: 'bead' });
   const displaySubView = subViewTransition.settledTab;
-  const [perPersonView, setPerPersonView] = useState<boolean>(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [balanceFilter, setBalanceFilter] = useState<'all' | 'open_balance' | 'multi_branch'>('all');
   const [segmentFilter, setSegmentFilter] = useState<string>('All');
@@ -140,8 +128,7 @@ export const WorkspaceCustomersTab: React.FC<{
   });
   const displayViewMode = (viewTransition.settledTab === 'grid' ? 'grid' : 'list') as 'list' | 'grid';
 
-  const activeBiz =
-    scopedBusinesses.find((b) => b.id === selectedBizId) || scopedBusinesses[0];
+  const activeBiz = scopedBusinesses[0];
   const bizCurrency = (activeBiz && businessCurrencies[activeBiz.id]) || 'DZD';
 
   const baseRows = useMemo(() => {
@@ -153,9 +140,9 @@ export const WorkspaceCustomersTab: React.FC<{
       crmParties,
       members,
       staff,
-      perPersonView,
+      perPersonView: true,
     });
-  }, [activeBiz, branches, allowedBranchIds, crmParties, members, staff, perPersonView]);
+  }, [activeBiz, branches, allowedBranchIds, crmParties, members, staff]);
 
   const bizBranches = useMemo(
     () =>
@@ -328,7 +315,10 @@ export const WorkspaceCustomersTab: React.FC<{
           : otxt(language, 'Settled', 'À jour', 'مسدد'),
       statusVariant: r.balanceCentimes > 0 ? 'warning' : 'active',
       metricPrimary: fmtAmt(r.lifetimeValueCentimes, bizCurrency),
-      metricSecondary: `${r.branchIds.length} ${otxt(language, 'site(s)', 'site(s)', 'موقع')}`,
+      metricSecondary:
+        r.branchIds.length > 1
+          ? `${r.branchIds.length} ${otxt(language, 'sites', 'sites', 'مواقع')}`
+          : undefined,
       branchName: r.homeBranchName || r.branchNames[0] || '—',
       detailCol1: {
         heading: otxt(language, 'Contact & Privacy', 'Contact & Confidentialité', 'التواصل والخصوصية'),
@@ -472,36 +462,9 @@ export const WorkspaceCustomersTab: React.FC<{
   }, [leadSourceFilter, leadBranchFilter, bizBranches, language]);
 
   return (
-    <div className="space-y-8">
-      {/* Isolated Business Scope strip — calm borderless inline controls */}
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5">
-          <div className="flex items-center gap-2.5">
-            <span className="t-small text-[var(--text-3)] whitespace-nowrap">
-              {otxt(language, 'Customer scope', 'Périmètre client', 'نطاق العملاء')}
-            </span>
-            <LiveSelect
-              tone="soft"
-              size="md"
-              aria-label={otxt(language, 'Isolated Business Scope', 'Établissement', 'المنشأة')}
-              value={activeBiz?.id || ''}
-              onValueChange={setSelectedBizId}
-              options={scopedBusinesses.map((b) => ({
-                value: b.id,
-                label: b.displayName || b.name,
-              }))}
-            />
-          </div>
-
-          <label className="inline-flex items-center gap-2.5 cursor-pointer select-none">
-            <span className="t-small font-medium text-[var(--ink)]">
-              {otxt(language, 'Consolidate branches (per-person)', 'Regrouper par personne', 'دمج فروع نفس النشاط')}
-            </span>
-            <LiveSwitch checked={perPersonView} onCheckedChange={setPerPersonView} />
-          </label>
-        </div>
-
-        {baseRows.some((r) => r.strictPrivacySealed) && (
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
+      {baseRows.some((r) => r.strictPrivacySealed) && (
+        <div className="flex items-center">
           <div
             className="inline-flex items-center gap-1.5 text-[var(--text-2)] t-small"
             title={otxt(
@@ -516,8 +479,8 @@ export const WorkspaceCustomersTab: React.FC<{
               {otxt(language, 'Privacy sealed', 'Secret pro actif', 'السر المهني مفعل')}
             </span>
           </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <BeadTabs
         value={subView}
@@ -549,50 +512,7 @@ export const WorkspaceCustomersTab: React.FC<{
       >
       {displaySubView === 'customers' && (
         <>
-          <div className="space-y-8">
-          <ScreenKpiBanner
-            heading={otxt(
-              language,
-              'Customer Base & Pipeline Health',
-              'Base Clients & Prospects',
-              'قاعدة العملاء والفرص'
-            )}
-            language={language}
-            primaryCard={{
-              label: otxt(language, 'Active Customers', 'Base Clients', 'العملاء'),
-              badgeText: `${multiBranchCount} ${otxt(
-                language,
-                'multi-branch visitors',
-                'multi-succursales',
-                'زوار عدة فروع'
-              )}`,
-              count: activeCount,
-              tone: 'emerald',
-              isActive: balanceFilter === 'multi_branch',
-              onToggle: () =>
-                setBalanceFilter((b) => (b === 'multi_branch' ? 'all' : 'multi_branch')),
-            }}
-            secondaryCard={{
-              label: otxt(language, 'With Open Balance', 'Avec solde dû', 'بأرصدة مفتوحة'),
-              badgeText: otxt(language, 'accounts due', 'comptes dus', 'حسابات مستحقة'),
-              count: withBalanceCount,
-              tone: 'terracotta',
-              isActive: balanceFilter === 'open_balance',
-              onToggle: () =>
-                setBalanceFilter((b) => (b === 'open_balance' ? 'all' : 'open_balance')),
-            }}
-            darkCard={{
-              label: otxt(language, 'Cumulative Lifetime Value', 'Valeur client totale', 'إجمالي قيمة العملاء'),
-              badgePrefix: '',
-              badgeCount: bizLeads.length,
-              badgeSuffix: otxt(language, 'leads', 'prospects', 'محتمل'),
-              valuePrefix: '',
-              valueCount: totalLtvDzd,
-              valueSuffix: ` ${bizCurrency}`,
-              formatValue: (n) => `${Math.round(n).toLocaleString()} ${bizCurrency}`,
-              caption: activeBiz?.displayName || activeBiz?.name || '—',
-            }}
-          />
+          <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
           <ScreenPod>
             <ScreenCollectionToolbar
@@ -630,7 +550,6 @@ export const WorkspaceCustomersTab: React.FC<{
               viewMode={viewMode}
               onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
               onViewTransitionSettle={viewTransition.notifySettled}
-              onExport={() => handleExportCustomersCsv(false)}
               activeChips={activeChips}
               onResetAllFilters={handleResetFilters}
             />
@@ -994,28 +913,32 @@ export const WorkspaceCustomersTab: React.FC<{
       {displaySubView === 'segments' && (
         <DashboardPod
           title={otxt(language, 'Customer Segments Breakdown', 'Segmentation Clientèle', 'شرائح العملاء')}
-          icon={<Users size={20} strokeWidth={1.8} aria-hidden="true" />}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-[var(--card-gap,12px)]">
-            <DashboardMetricCard
-              label={otxt(language, 'VIP / Active Base', 'Actifs / VIP', 'العملاء النشطون')}
-              value={activeCount}
-              badgeText={otxt(language, 'Active directory', 'Base active', 'قاعدة نشطة')}
-              badgeVariant="green"
-            />
-            <DashboardMetricCard
-              label={otxt(language, 'Open Balance Accounts', 'Soldes à recouvrer', 'حسابات بأرصدة مفتوحة')}
-              value={withBalanceCount}
-              badgeText={otxt(language, 'Follow-up needed', 'À relancer', 'يتطلب متابعة')}
-              badgeVariant="neutral"
-            />
-            <DashboardMetricCard
-              label={otxt(language, 'Prospects & Trial Pipeline', 'Prospects / Essais', 'العملاء المحتملون')}
-              value={bizLeads.length}
-              badgeText={activeBiz?.displayName || activeBiz?.name || 'CRM'}
-              badgeVariant="neutral"
-              subtext={otxt(language, 'Active registrations funnel', 'Tunnel d’inscription actif', 'قائمة التسجيلات')}
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-8 pt-2">
+            <div className="space-y-1.5">
+              <div className="t-cap text-[var(--text-3)]">
+                {otxt(language, 'VIP / Active Base', 'Actifs / VIP', 'العملاء النشطون')}
+              </div>
+              <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+                {activeCount}
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <div className="t-cap text-[var(--text-3)]">
+                {otxt(language, 'Open Balance Accounts', 'Soldes à recouvrer', 'حسابات بأرصدة مفتوحة')}
+              </div>
+              <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+                {withBalanceCount}
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <div className="t-cap text-[var(--text-3)]">
+                {otxt(language, 'Prospects & Trial Pipeline', 'Prospects / Essais', 'العملاء المحتملون')}
+              </div>
+              <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+                {bizLeads.length}
+              </div>
+            </div>
           </div>
         </DashboardPod>
       )}
@@ -1028,21 +951,25 @@ export const WorkspaceCustomersTab: React.FC<{
             'Consentement & Canaux',
             'الموافقات وقنوات التواصل'
           )}
-          icon={<ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-[var(--card-gap,12px)]">
-            <DashboardMetricCard
-              label="WhatsApp Opt-In"
-              value={baseRows.filter((r) => r.consentWhatsapp && !r.optOutAll).length}
-              badgeText={otxt(language, 'Active Opt-In', 'Opt-in actif', 'مفعّل')}
-              badgeVariant="green"
-            />
-            <DashboardMetricCard
-              label="Email Opt-In"
-              value={baseRows.filter((r) => r.consentEmail && !r.optOutAll).length}
-              badgeText={`${baseRows.filter((r) => r.optOutAll).length} opt-out`}
-              badgeVariant="neutral"
-            />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8 pt-2">
+            <div className="space-y-1.5">
+              <div className="t-cap text-[var(--text-3)]">WhatsApp Opt-In</div>
+              <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+                {baseRows.filter((r) => r.consentWhatsapp && !r.optOutAll).length}
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              <div className="t-cap text-[var(--text-3)]">Email Opt-In</div>
+              <div className="text-[28px] sm:text-[32px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+                {baseRows.filter((r) => r.consentEmail && !r.optOutAll).length}
+              </div>
+              {baseRows.filter((r) => r.optOutAll).length > 0 && (
+                <div className="t-cap text-[var(--text-3)] tabular-nums">
+                  {baseRows.filter((r) => r.optOutAll).length} opt-out
+                </div>
+              )}
+            </div>
           </div>
         </DashboardPod>
       )}
@@ -1275,7 +1202,7 @@ export const WorkspaceSalesTab: React.FC<{
     (r: WorkspaceSaleRow): KineticRowData => ({
       id: r.id,
       title: r.partyName,
-      subline: `${r.number} · ${r.date}`,
+      subline: r.number,
       categoryLabel: r.businessName,
       statusLabel: r.status,
       statusVariant: isPaidStatus(r.status) ? 'active' : 'warning',
@@ -1345,41 +1272,7 @@ export const WorkspaceSalesTab: React.FC<{
   }, [businessFilter, docTypeFilter, branchFilter, businesses, brMap, docTypeLabel]);
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={otxt(language, 'Group Sales & Tickets', 'Ventes & Facturation Groupe', 'المبيعات والفواتير')}
-        language={language}
-        primaryCard={{
-          label: otxt(language, 'Settled Documents', 'Documents réglés', 'الفواتير المسددة'),
-          badgeText: otxt(language, '↗ Completed', '↗ Encaissés', '↗ مكتملة'),
-          count: paidCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'paid',
-          onToggle: () => setStatusFilter((s) => (s === 'paid' ? 'all' : 'paid')),
-        }}
-        secondaryCard={{
-          label: otxt(language, 'Open / Pending', 'En attente / Ouverts', 'معلقة / مفتوحة'),
-          badgeText: otxt(language, 'awaiting settlement', 'en attente', 'بانتظار التسوية'),
-          count: pendingCount,
-          tone: 'terracotta',
-          isActive: statusFilter === 'pending',
-          onToggle: () => setStatusFilter((s) => (s === 'pending' ? 'all' : 'pending')),
-        }}
-        darkCard={{
-          label: otxt(language, 'Total Sales Volume', 'Volume total des ventes', 'إجمالي المبيعات'),
-          badgePrefix: '',
-          badgeCount: filteredRows.length,
-          badgeSuffix: otxt(language, 'tickets', 'docs', 'فواتير'),
-          valuePrefix: '',
-          valueCount: Math.round(centimesToDzd(netSum)),
-          valueSuffix: ` ${displayCurrency}`,
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${displayCurrency}`,
-          caption: `${otxt(language, 'Average Ticket', 'Panier moyen', 'متوسط الفاتورة')}: ${fmtAmt(
-            avgTicket,
-            displayCurrency
-          )}`,
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -1409,7 +1302,6 @@ export const WorkspaceSalesTab: React.FC<{
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          onExport={() => handleExportCsv(false)}
           activeChips={activeChips}
           onResetAllFilters={handleResetFilters}
         />
@@ -1842,69 +1734,75 @@ export const WorkspaceFinanceTab: React.FC<{
   const overdueTotal = aging.d60 + aging.d90;
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={otxt(language, 'Group Treasury & Aging', 'Trésorerie & Balance Âgée', 'الخزينة وأعمار الذمم')}
-        language={language}
-        primaryCard={{
-          label: otxt(language, 'Cash Inbound', 'Encaissements', 'التدفقات الداخلة'),
-          badgeText: otxt(language, '↗ Realized inflows', '↗ Flux encaissés', '↗ تدفقات محصلة'),
-          count: Math.round(centimesToDzd(cashIn)),
-          tone: 'emerald',
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${displayCurrency}`,
-        }}
-        secondaryCard={{
-          label: otxt(language, 'Overdue >60d', 'Échues >60j', 'متأخرة +60 يوم'),
-          badgeText: otxt(language, 'aging alert', 'retard critique', 'تنبيه تأخير'),
-          count: Math.round(centimesToDzd(overdueTotal)),
-          tone: 'terracotta',
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${displayCurrency}`,
-        }}
-        darkCard={{
-          label: otxt(language, 'Net Payables Exposure', 'Dettes fournisseurs', 'مستحقات الموردين'),
-          badgePrefix: '',
-          badgeCount: cashflowRows.length,
-          badgeSuffix: otxt(language, 'businesses', 'enseignes', 'منشآت'),
-          valuePrefix: '',
-          valueCount: Math.round(centimesToDzd(Math.max(0, payablesCentimes))),
-          valueSuffix: ` ${displayCurrency}`,
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${displayCurrency}`,
-          caption: `${otxt(language, '0–30d Receivables', 'Créances 0–30j', 'ذمم 0-30 يوم')}: ${fmtAmt(
-            aging.current,
-            displayCurrency
-          )}`,
-        }}
-      />
-
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
       <DashboardPod
-        title={otxt(language, 'Receivables Aging Buckets', 'Détail de la Balance Âgée', 'تفصيل أعمار الذمم')}
-        icon={<Wallet size={20} strokeWidth={1.8} aria-hidden="true" />}
+        title={otxt(language, 'Receivables Aging & Treasury', 'Balance Âgée & Trésorerie', 'أعمار الذمم والخزينة')}
       >
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-[var(--card-gap,12px)]">
-          <DashboardMetricCard
-            label={otxt(language, '0–30 Days', '0–30 jours', '0–30 يوم')}
-            value={fmtAmt(aging.current, displayCurrency)}
-            badgeText={otxt(language, 'Current', 'Courant', 'حالي')}
-            badgeVariant="green"
-          />
-          <DashboardMetricCard
-            label={otxt(language, '31–60 Days', '31–60 jours', '31–60 يوم')}
-            value={fmtAmt(aging.d30, displayCurrency)}
-            badgeText={otxt(language, 'Follow-up', 'À suivre', 'للمتابعة')}
-            badgeVariant="neutral"
-          />
-          <DashboardMetricCard
-            label={otxt(language, '61–90 Days', '61–90 jours', '61–90 يوم')}
-            value={fmtAmt(aging.d60, displayCurrency)}
-            badgeText={otxt(language, 'Attention', 'Attention', 'تنبيه')}
-            badgeVariant="neutral"
-          />
-          <DashboardMetricCard
-            label={otxt(language, '>90 Days Overdue', '>90 jours', '+90 يوم متأخرة')}
-            value={fmtAmt(aging.d90, displayCurrency)}
-            badgeText={otxt(language, 'Critical bucket', 'Critique', 'حرج')}
-            badgeVariant={aging.d90 > 0 ? 'red' : 'neutral'}
-          />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-6 pb-6">
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, 'Cash Inbound', 'Encaissements', 'التدفقات الداخلة')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(cashIn, displayCurrency)}
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, 'Overdue >60d', 'Échues >60j', 'متأخرة +60 يوم')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(overdueTotal, displayCurrency)}
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, 'Net Payables', 'Dettes fournisseurs', 'مستحقات الموردين')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(Math.max(0, payablesCentimes), displayCurrency)}
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-6 pt-2">
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, '0–30 Days', '0–30 jours', '0–30 يوم')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(aging.current, displayCurrency)}
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, '31–60 Days', '31–60 jours', '31–60 يوم')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(aging.d30, displayCurrency)}
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, '61–90 Days', '61–90 jours', '61–90 يوم')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(aging.d60, displayCurrency)}
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <div className="t-cap text-[var(--text-3)]">
+              {otxt(language, '>90 Days Overdue', '>90 jours', '+90 يوم متأخرة')}
+            </div>
+            <div className="text-[24px] sm:text-[28px] font-semibold tracking-[-0.03em] leading-none text-[var(--ink)] tabular-nums">
+              {fmtAmt(aging.d90, displayCurrency)}
+            </div>
+            {aging.d90 > 0 && (
+              <div className="t-cap text-[var(--ink)] font-medium">
+                {otxt(language, 'Critical', 'Critique', 'حرج')}
+              </div>
+            )}
+          </div>
         </div>
       </DashboardPod>
 
@@ -1945,23 +1843,6 @@ export const WorkspaceFinanceTab: React.FC<{
           onViewTransitionSettle={viewTransition.notifySettled}
           activeChips={financeActiveChips}
           onResetAllFilters={handleResetFinanceAllFilters}
-          onExport={() => {
-            downloadCsvSafe(
-              `atrium-workspace-finance-${new Date().toISOString().slice(0, 10)}.csv`,
-              [
-                otxt(language, 'Business', 'Établissement', 'المنشأة'),
-                otxt(language, 'Inbound', 'Encaissements', 'التدفقات الداخلة'),
-                otxt(language, 'Receivables', 'Créances', 'الذمم'),
-                otxt(language, 'Branches', 'Succursales', 'الفروع'),
-              ],
-              cashflowRows.map((r) => [
-                r.name,
-                fmtAmt(r.inboundCentimes, displayCurrency),
-                fmtAmt(r.receivableCentimes, displayCurrency),
-                r.branchCount,
-              ])
-            );
-          }}
         />
 
         <TabTransitionPanel
@@ -2312,34 +2193,7 @@ export const WorkspaceStockTab: React.FC<{
   };
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={otxt(language, 'Group Inventory & Transfers', 'Stocks & Transferts Inter-Sites', 'المخزون والتحويلات')}
-        language={language}
-        primaryCard={{
-          label: otxt(language, 'Active Transfers', 'Transferts actifs', 'التحويلات'),
-          badgeText: otxt(language, 'WMS synced', 'Synchronisé WMS', 'متزامن'),
-          count: wmsStockTransfers.length,
-          tone: 'emerald',
-        }}
-        secondaryCard={{
-          label: otxt(language, 'Low Stock Alerts', 'Alertes rupture', 'تنبيهات النقص'),
-          badgeText: otxt(language, 'SKUs below reorder', 'articles critiques', 'أصناف تحت الحد'),
-          count: lowStockProducts.length,
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: otxt(language, 'Stock Valuation', 'Valeur du stock', 'قيمة المخزون'),
-          badgePrefix: '',
-          badgeCount: scopedLots.length,
-          badgeSuffix: otxt(language, 'lots', 'lots', 'دفعة'),
-          valuePrefix: '',
-          valueCount: Math.round(centimesToDzd(valuationCentimes)),
-          valueSuffix: ` ${displayCurrency}`,
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${displayCurrency}`,
-          caption: otxt(language, 'Weighted cost across authorized warehouses', 'Valorisation pondérée multi-entrepôts', 'التقييم الإجمالي للمخزون'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       {multiBranchBusinesses.length > 0 && (
         <DashboardPod
@@ -2349,13 +2203,10 @@ export const WorkspaceStockTab: React.FC<{
             'Transfert de stock inter-succursales',
             'تحويل مخزون بين الفروع'
           )}
-          icon={<ArrowRightLeft size={20} strokeWidth={1.8} aria-hidden="true" />}
         >
           <form
             onSubmit={handleSubmitTransfer}
-            data-sq="card"
-            data-sq-border="solid"
-            className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+            className="pt-2 grid grid-cols-1 sm:grid-cols-5 gap-4 items-end"
           >
             <LabelSelect
               label={otxt(language, 'Business', 'Établissement', 'المنشأة')}
@@ -2393,7 +2244,7 @@ export const WorkspaceStockTab: React.FC<{
                   onChange={setTrfQty}
                 />
               </div>
-              <AtriumButton type="submit" size="md" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
+              <AtriumButton type="submit" size="md" variant="primary">
                 {otxt(language, 'Create', 'Créer', 'إنشاء')}
               </AtriumButton>
             </div>
@@ -2821,34 +2672,7 @@ export const WorkspaceStaffTab: React.FC<{
   }, [roleFilter, businessFilter, branchFilter, contactFilter, bizMap, brMap, language]);
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={otxt(language, 'Group Team & Payroll Health', 'Équipes & Paie Consolidées', 'الفريق ومسير الرواتب')}
-        language={language}
-        primaryCard={{
-          label: otxt(language, 'Active Roster', 'Collaborateurs actifs', 'الموظفون النشطون'),
-          badgeText: otxt(language, '↗ Active duty', '↗ En poste', '↗ على رأس العمل'),
-          count: activeCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'active',
-          onToggle: () => setStatusFilter((s) => (s === 'active' ? 'all' : 'active')),
-        }}
-        secondaryCard={{
-          label: otxt(language, 'Authorized Staff', 'Effectif autorisé', 'إجمالي الفريق'),
-          badgeText: otxt(language, 'across sites', 'tous sites', 'عبر الفروع'),
-          count: visibleStaff.length,
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: otxt(language, 'Processed Payroll Runs', 'Paies traitées', 'دفعات الرواتب'),
-          badgePrefix: '',
-          badgeCount: businesses.length,
-          badgeSuffix: otxt(language, 'businesses', 'enseignes', 'منشآت'),
-          valuePrefix: '',
-          valueCount: activeRuns.length,
-          caption: otxt(language, 'Consolidated payroll cycles', 'Cycles de paie consolidés', 'دورات الرواتب الموحدة'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -2876,7 +2700,6 @@ export const WorkspaceStaffTab: React.FC<{
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          onExport={() => handleExportCsv(false)}
           activeChips={activeChips}
           onResetAllFilters={handleResetFilters}
         />

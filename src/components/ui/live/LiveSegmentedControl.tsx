@@ -250,7 +250,7 @@ export const LiveSegmentedControl = React.memo(forwardRef<HTMLDivElement, LiveSe
           const nextOpt = options[next];
           handleSelect(getOptVal(nextOpt), next);
           playSelectionSound();
-          itemRefs.current[next]?.focus();
+          itemRefs.current[next]?.focus({ preventScroll: true });
         }
       }
     };

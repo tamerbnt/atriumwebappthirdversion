@@ -765,9 +765,16 @@ html[data-atr-motion='off']::view-transition-new(*) {
     text-rendering: auto;
     margin: 0;
     padding: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: auto;
+    -moz-osx-font-smoothing: auto;
     overflow: hidden;
+  }
+
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
   }
 
   input,
@@ -7402,22 +7409,31 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --atr-hl: var(--hover);
   --atr-divider: transparent;
   --focus-ring: color-mix(in srgb, var(--ink) 48%, transparent);
-  --warn-bg: color-mix(in srgb, var(--ink) 6%, var(--card));
+  /* Pure monochrome calm hierarchy — zero green/red/amber/blue accents */
+  --ok-bg: transparent;
+  --ok-fg: var(--text-3);
+  --warn-bg: transparent;
   --warn-fg: var(--text-2);
   --warn-bdr: transparent;
-  --info-bg: color-mix(in srgb, var(--ink) 6%, var(--card));
+  --danger-bg: transparent;
+  --danger-fg: var(--ink);
+  --danger-bdr: transparent;
+  --atr-danger: var(--ink);
+  --info-bg: transparent;
   --info-fg: var(--text-2);
   --info-bdr: transparent;
   --ax-acc: var(--ink);
   --ax-c1: var(--ink);
   --ax-tc1: var(--card);
-  --ax-c3: color-mix(in srgb, var(--ink) 32%, var(--card));
-  --ax-c6: color-mix(in srgb, var(--ink) 80%, var(--card));
-  --ax-badbg: color-mix(in srgb, var(--ink) 6%, var(--card));
-  --sq-stroke: color-mix(in srgb, var(--ink) 8%, transparent);
-  --sq-stroke-card: color-mix(in srgb, var(--ink) 7%, transparent);
-  --sq-stroke-row: color-mix(in srgb, var(--ink) 5%, transparent);
-  --sq-css-row: color-mix(in srgb, var(--ink) 5%, transparent);
+  --ax-c3: color-mix(in srgb, var(--ink) 28%, var(--card));
+  --ax-c6: color-mix(in srgb, var(--ink) 78%, var(--card));
+  --ax-ok: var(--text-2);
+  --ax-okbg: transparent;
+  --ax-badbg: transparent;
+  --sq-stroke: transparent;
+  --sq-stroke-card: transparent;
+  --sq-stroke-row: transparent;
+  --sq-css-row: transparent;
   /* Monochrome Apple-neutral toggles & switches */
   --atr-sw-on-bg: var(--ink);
   --atr-sw-on-border: var(--ink);
@@ -7432,10 +7448,13 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm {
   --on-pri: var(--card);
   --atr-onacc: var(--card);
-  --sq-stroke: rgba(255, 255, 255, 0.09);
-  --sq-stroke-card: rgba(255, 255, 255, 0.08);
-  --sq-stroke-row: rgba(255, 255, 255, 0.06);
-  --sq-css-row: rgba(255, 255, 255, 0.06);
+  --ok-fg: var(--text-3);
+  --danger-fg: var(--ink);
+  --atr-danger: var(--ink);
+  --sq-stroke: transparent;
+  --sq-stroke-card: transparent;
+  --sq-stroke-row: transparent;
+  --sq-css-row: transparent;
   --atr-sw-on-bg: var(--ink);
   --atr-sw-on-border: var(--ink);
   --atr-sw-on-knob: #18181b;
@@ -7480,6 +7499,10 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   padding: 0 !important;
   --sq-stroke: transparent !important;
   box-shadow: none !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
 }
 
 .atr-ws-calm section[data-sq='panel'] > [data-sq-stroke],
@@ -7510,82 +7533,100 @@ html[data-atr-tooltips='off'] .atr-action-tip {
   --sq-stroke: transparent !important;
   box-shadow: none !important;
   gap: 16px !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
 }
 
-/* Single-layer calm cards inside Workspace */
+/* Single-layer borderless calm cards inside Workspace */
 .atr-ws-calm .sq-elev-card {
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 7%, transparent) !important;
+  box-shadow: none !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .sq-elev-card {
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
 }
 
-/* Calm monochrome KPI Horizon Rail */
+/* Calm monochrome pod-free KPI Horizon Rail — typography & spacing only */
 .atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card {
-  --ax-slab: var(--card);
-  --ax-bg: var(--card);
-  --ax-bdr: color-mix(in srgb, var(--ink) 8%, transparent);
+  --ax-slab: transparent;
+  --ax-bg: transparent;
+  --ax-bdr: transparent;
   --ax-acc: var(--ink);
   --ax-c1: var(--ink);
   --ax-tc1: var(--card);
-  --ax-c3: color-mix(in srgb, var(--ink) 28%, var(--card));
-  --ax-badbg: color-mix(in srgb, var(--ink) 6%, var(--card));
-  --ax-shadow-h: 0 6px 20px rgba(0, 0, 0, 0.05);
+  --ax-c3: color-mix(in srgb, var(--ink) 24%, var(--card));
+  --ax-ok: var(--text-2);
+  --ax-okbg: transparent;
+  --ax-badbg: transparent;
+  --ax-shadow-h: none;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card {
-  --ax-slab: color-mix(in srgb, var(--ink) 6%, var(--card));
-  --ax-bg: color-mix(in srgb, var(--ink) 6%, var(--card));
-  --ax-bdr: rgba(255, 255, 255, 0.09);
-  --ax-shadow-h: 0 10px 24px rgba(0, 0, 0, 0.32);
+  --ax-slab: transparent;
+  --ax-bg: transparent;
+  --ax-bdr: transparent;
+  --ax-shadow-h: none;
 }
 
 .atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card > .ax-card-bg {
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 8%, transparent);
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card > .ax-card-bg {
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
 }
 
-/* Harmonize ScreenKpiBanner & neutralize dark/orange hero cards */
+.atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card:hover > .ax-card-bg {
+  background: color-mix(in srgb, var(--ink) 3%, transparent) !important;
+}
+
+:where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-workspace-kpi-rail="true"] .ax-card:hover > .ax-card-bg {
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+/* Strip pod wrapper, borders & colored hero surfaces from ScreenKpiBanner */
 .atr-ws-calm [data-kpi-accordion='true'] {
-  background-color: var(--card) !important;
+  background-color: transparent !important;
   --sq-stroke: transparent !important;
-  border-radius: 20px !important;
-  padding: 18px 20px !important;
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 7%, transparent) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-kpi-accordion='true'] {
-  background-color: color-mix(in srgb, var(--ink) 5%, var(--card)) !important;
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .kpi-acc-spot {
   --spot-color: transparent !important;
   background-image: none !important;
-  background-color: color-mix(in srgb, var(--ink) 3%, var(--card)) !important;
-  --sq-stroke: color-mix(in srgb, var(--ink) 7%, transparent) !important;
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 7%, transparent);
-  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: transparent !important;
+  --sq-stroke: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .kpi-acc-spot {
-  background-color: rgba(255, 255, 255, 0.04) !important;
-  --sq-stroke: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  background-color: transparent !important;
+  --sq-stroke: transparent !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .kpi-acc-spot:hover {
-  background-color: var(--hover) !important;
+  background-color: color-mix(in srgb, var(--ink) 3.5%, transparent) !important;
 }
 
 .atr-ws-calm .kpi-acc-spot[data-active='true'] {
-  background-color: var(--card) !important;
-  --sq-stroke: color-mix(in srgb, var(--ink) 38%, transparent) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent);
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent) !important;
+  --sq-stroke: transparent !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .kpi-acc-spot::before,
@@ -7596,20 +7637,20 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 /* Neutralize dark espresso hero card in ScreenKpiBanner & DarkEspressoCard */
 .atr-ws-calm .kpi-acc-spot[data-tone='dark'],
 .atr-ws-calm [data-surface='dark'][data-sq='card'] {
-  background-color: color-mix(in srgb, var(--ink) 3%, var(--card)) !important;
+  background-color: transparent !important;
   color: var(--ink) !important;
   --hero-t: var(--ink);
   --hero-m: var(--text-2);
   --brand-on-dark: var(--ink);
-  --sq-stroke: color-mix(in srgb, var(--ink) 7%, transparent) !important;
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 7%, transparent) !important;
+  --sq-stroke: transparent !important;
+  box-shadow: none !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .kpi-acc-spot[data-tone='dark'],
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-surface='dark'][data-sq='card'] {
-  background-color: rgba(255, 255, 255, 0.04) !important;
-  --sq-stroke: rgba(255, 255, 255, 0.08) !important;
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08) !important;
+  background-color: transparent !important;
+  --sq-stroke: transparent !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm [data-surface='dark'][data-sq='card'] svg path {
@@ -7648,23 +7689,24 @@ html[data-atr-tooltips='off'] .atr-action-tip {
 }
 
 .atr-ws-calm .row .slab {
+  background-color: transparent !important;
   --sq-stroke: transparent !important;
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: none !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm .row .slab {
-  background-color: color-mix(in srgb, var(--ink) 4%, var(--card)) !important;
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.07);
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .row[data-open='true'] .slab {
   background-color: var(--hover) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 26%, transparent) !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .row[data-sel='true']:not([data-open='true']) .slab {
-  background-color: color-mix(in srgb, var(--ink) 3%, var(--card)) !important;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 34%, transparent) !important;
+  background-color: color-mix(in srgb, var(--ink) 4%, transparent) !important;
+  box-shadow: none !important;
 }
 
 .atr-ws-calm .row:not([data-open='true']):hover .slab::before {
@@ -7784,28 +7826,34 @@ html[data-atr-tooltips='off'] .atr-action-tip {
     inset 0 0.5px 0 rgba(255, 255, 255, 0.16);
 }
 
-/* Remove hard horizontal separation lines inside calm workspace cards & feeds */
+/* Remove hard horizontal separation lines & pod boxes inside calm workspace feeds/trees */
 .atr-ws-calm [data-ws-attention-feed="true"] > * + *,
 .atr-ws-calm [data-ws-tree="true"] > * + * {
   border-top: 0 !important;
 }
 
 .atr-ws-calm [data-ws-calm-surface="true"] {
-  background-color: var(--card);
-  border-radius: var(--r-card, 16px);
-  box-shadow: 0 0 0 0.5px color-mix(in srgb, var(--ink) 7%, transparent);
+  background-color: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding-inline: 0 !important;
 }
 
 :where([data-theme='dark'], [data-atrium-theme='dark'], .dark) .atr-ws-calm [data-ws-calm-surface="true"] {
-  background-color: color-mix(in srgb, var(--ink) 5%, var(--card));
-  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  background-color: transparent !important;
+  box-shadow: none !important;
 }
 
-/* Ensure crisp consistent vertical spacing across all tab root stacks */
+/* Strip any hairline baseline rules from BeadTabs inside calm Workspace */
+.atr-ws-calm .atr-bead-tl[data-calm='true']::after {
+  opacity: 0 !important;
+}
+
+/* Ensure generous airy vertical spacing across all tab root stacks */
 .atr-ws-calm [data-transition-panel] > .space-y-6 {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: var(--pod-gap, 24px);
 }
 
 .atr-ws-calm [data-transition-panel] > .space-y-6 > * {

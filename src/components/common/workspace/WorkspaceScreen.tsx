@@ -1,17 +1,6 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react';
-import {
-  Archive,
-  Building2,
-  ChevronDown,
-  GitBranch,
-  Layers,
-  Lock,
-  Plus,
-  Printer,
-  Sparkles,
-} from 'lucide-react';
+import { ArchiveRestore, ChevronDown, Download, FileText, Lock, Plus } from 'lucide-react';
 import { Menu, type MenuEntry } from '@/atrium/core';
-import { ExportIconButton } from '../../ui/kinetic/ExportIconButton';
 import type { SparkPoint } from '@/atrium';
 import {
   selectCurrentBiKpiDefinitionsFromState,
@@ -74,7 +63,6 @@ const GUIDE_WORKSPACE_TABS: readonly WorkspaceTabId[] = [
   'goals',
   'alerts',
   'reports',
-  'control',
 ];
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { BiAnalyticsTabSkeleton } from '../../ui/skeleton/TabSkeletons';
@@ -126,9 +114,6 @@ const WorkspaceAlertsTab = React.lazy(() =>
 );
 const WorkspaceReportsTab = React.lazy(() =>
   loadStrategyAndControlTabs().then((m) => ({ default: m.WorkspaceReportsTab }))
-);
-const WorkspaceControlTab = React.lazy(() =>
-  loadStrategyAndControlTabs().then((m) => ({ default: m.WorkspaceControlTab }))
 );
 
 function wtxt(lang: SupportedLanguage, en: string, fr: string, ar: string): string {
@@ -183,8 +168,6 @@ function getTabLabel(tabId: WorkspaceTabId, lang: SupportedLanguage): string {
       return wtxt(lang, 'Alerts', 'Alertes', 'التنبيهات');
     case 'reports':
       return wtxt(lang, 'Reports', 'Rapports', 'التقارير');
-    case 'control':
-      return wtxt(lang, 'Control', 'Contrôle', 'التحكم');
   }
 }
 
@@ -259,8 +242,6 @@ export const WorkspaceScreen: React.FC = () => {
     deleteWorkspaceGoal,
     upsertWorkspaceAlert,
     updateWorkspaceAlertStatus,
-    addWorkspaceBranchVisit,
-    upsertRegionalBranchAssignment,
     removeRegionalBranchAssignment,
     decidePlatformApprovalRequest,
     createInterBranchStockTransfer,
@@ -880,8 +861,7 @@ export const WorkspaceScreen: React.FC = () => {
       tabId === 'marketing' ||
       tabId === 'goals' ||
       tabId === 'alerts' ||
-      tabId === 'reports' ||
-      tabId === 'control'
+      tabId === 'reports'
     ) {
       preloadTabModule(loadStrategyAndControlTabs);
     }
@@ -892,10 +872,14 @@ export const WorkspaceScreen: React.FC = () => {
     [businesses, branches]
   );
 
-  const handleLiquidExport = useCallback(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 250));
-    handleExportCsv();
-  }, [handleExportCsv]);
+  const quickCreateLabel = wtxt(
+    language,
+    'Create new branch / business',
+    'Créer un site / commerce',
+    'إنشاء فرع / منشأة'
+  );
+
+  const exportMenuLabel = wtxt(language, 'Export', 'Exporter', 'تصدير');
 
   const quickCreateMenuItems = useMemo<MenuEntry[]>(() => {
     if (!authScope.isOwnerOrExecutive) return [];
@@ -903,25 +887,13 @@ export const WorkspaceScreen: React.FC = () => {
       {
         id: 'new-business',
         label: wtxt(language, 'New Business', 'Nouvel établissement', 'منشأة جديدة'),
-        description: wtxt(
-          language,
-          'Add an activity or company',
-          'Ajouter une nouvelle activité',
-          'إضافة منشأة أو نشاط جديد'
-        ),
-        icon: <Building2 size={20} strokeWidth={1.8} aria-hidden="true" />,
+        icon: <Plus size={16} strokeWidth={1.9} aria-hidden="true" />,
         onSelect: () => openTenantLifecycleModal({ mode: 'create_business' }),
       },
       {
         id: 'new-branch',
         label: wtxt(language, 'New Branch', 'Nouvelle succursale', 'فرع جديد'),
-        description: wtxt(
-          language,
-          'Open a site or agency',
-          'Créer une nouvelle succursale',
-          'إضافة فرع أو موقع جديد'
-        ),
-        icon: <GitBranch size={20} strokeWidth={1.8} aria-hidden="true" />,
+        icon: <Plus size={16} strokeWidth={1.9} aria-hidden="true" />,
         onSelect: () =>
           openTenantLifecycleModal({
             mode: 'create_branch',
@@ -934,7 +906,7 @@ export const WorkspaceScreen: React.FC = () => {
       items.push({
         id: 'restore-archived',
         label: `${wtxt(language, 'Restore Archived', 'Restaurer archives', 'استعادة المؤرشف')} (${archivedCount})`,
-        icon: <Archive size={20} strokeWidth={1.8} aria-hidden="true" />,
+        icon: <ArchiveRestore size={16} strokeWidth={1.8} aria-hidden="true" />,
         onSelect: () => openTenantLifecycleModal({ mode: 'restore_archived' }),
       });
     }
@@ -947,6 +919,24 @@ export const WorkspaceScreen: React.FC = () => {
     state.currentBusinessId,
     archivedCount,
   ]);
+
+  const exportMenuItems = useMemo<MenuEntry[]>(
+    () => [
+      {
+        id: 'export-csv',
+        label: t('phase2_bi_export_csv', language),
+        icon: <Download size={16} strokeWidth={1.8} aria-hidden="true" />,
+        onSelect: handleExportCsv,
+      },
+      {
+        id: 'generate-snapshot',
+        label: t('phase2_bi_generate_snapshot', language),
+        icon: <FileText size={16} strokeWidth={1.8} aria-hidden="true" />,
+        onSelect: () => handleGenerateSnapshotAndA4(),
+      },
+    ],
+    [language, handleExportCsv, handleGenerateSnapshotAndA4]
+  );
 
   const overviewKpiTrends = useMemo(() => {
     if (displayTab !== 'overview') {
@@ -1142,13 +1132,8 @@ export const WorkspaceScreen: React.FC = () => {
         'Consolidation multi-sites',
         'تغطية الباقة متعددة الفروع'
       )}
-      icon={<Lock size={20} strokeWidth={1.8} aria-hidden="true" />}
     >
-      <div
-        data-sq="card"
-        data-sq-border="solid"
-        className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
-      >
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-2">
         <div className="flex items-start gap-3.5 min-w-0">
           <div className="min-w-0">
             <h3 className="t-card text-[var(--ink)]">
@@ -1159,7 +1144,7 @@ export const WorkspaceScreen: React.FC = () => {
                 'يتطلب هذا التبويب صلاحية التقارير متعددة الفروع في باقتك'
               )}
             </h3>
-            <p className="t-small text-[var(--muted)] mt-1">
+            <p className="t-small text-[var(--text-3)] mt-1">
               {wtxt(
                 language,
                 `Current plan: ${subscription?.plan?.name || 'Active Plan'} · Enable cross-branch consolidation to inspect this tab across multiple sites.`,
@@ -1172,7 +1157,6 @@ export const WorkspaceScreen: React.FC = () => {
         <AtriumButton
           variant="primary"
           size="md"
-          icon={<Sparkles size={16} strokeWidth={2} aria-hidden="true" />}
           onClick={() => openDesktopUpgradeModal('branch_limit')}
           className="shrink-0"
         >
@@ -1181,6 +1165,131 @@ export const WorkspaceScreen: React.FC = () => {
       </div>
     </DashboardPod>
   );
+
+  const overviewOpsSummary = useMemo(() => {
+    const bizIds = new Set(portfolio.scopedBusinesses.map((b) => b.id));
+    const brIds = new Set(portfolio.scopedBranches.map((b) => b.id));
+
+    const activeBranchesCount = portfolio.branchRows.filter(
+      (b) => !b.operationalStatus || b.operationalStatus === 'active'
+    ).length;
+
+    const salesDocsCount = state.unifiedDocuments.filter((d) => {
+      if (!bizIds.has(d.businessId)) return false;
+      if (d.branchId && !brIds.has(d.branchId)) return false;
+      return d.status !== 'Draft' && d.status !== 'Voided' && d.status !== 'Canceled';
+    }).length;
+
+    const lowStockCount = state.products.filter(
+      (p) =>
+        (!p.facilityId || brIds.has(p.facilityId)) &&
+        Number(p.stockQuantity || 0) <= Number(p.reorderLevel ?? 5)
+    ).length;
+    const stockValuationCentimes = (state.wmsStockLots || []).reduce((sum, lot) => {
+      if (lot.businessId && !bizIds.has(lot.businessId)) return sum;
+      if (lot.branchId && !brIds.has(lot.branchId)) return sum;
+      const val = (lot.qtyOnHand ?? 0) * ((lot.unitCostCentimes ?? 0) || 0);
+      return sum + Math.max(0, val);
+    }, 0);
+
+    const visibleStaff = state.staff.filter((s) => {
+      if (s.deletedAt) return false;
+      if (s.businessId && !bizIds.has(s.businessId)) return false;
+      const br = s.branchId || s.facilityId;
+      if (br && !brIds.has(br)) return false;
+      return true;
+    });
+    const activeStaffCount = visibleStaff.filter((s) => s.status === 'active').length;
+
+    const openTasksCount = scopedTasks.filter(
+      (t) => t.status !== 'done' && t.status !== 'cancelled'
+    ).length;
+
+    const scopedLeads = state.leads.filter((l) => {
+      if (l.businessId && !bizIds.has(l.businessId)) return false;
+      if (l.facilityId && !brIds.has(l.facilityId)) return false;
+      return true;
+    });
+    const wonLeadsCount = scopedLeads.filter((l) => l.status === 'Approved').length;
+
+    const scopedGoals = state.workspaceGoals.filter(
+      (g) => !g.businessId || bizIds.has(g.businessId)
+    );
+    const avgGoalProgressPct =
+      scopedGoals.length > 0
+        ? Math.round(
+            scopedGoals.reduce((sum, g) => {
+              const pct =
+                g.targetValue > 0 ? Math.min(100, (g.currentValue / g.targetValue) * 100) : 0;
+              return sum + pct;
+            }, 0) / scopedGoals.length
+          )
+        : 0;
+
+    const resolvedAlertsCount = state.workspaceAlerts.filter((a) => a.status === 'resolved').length;
+
+    return {
+      activeBranchesCount,
+      totalBranchesCount: portfolio.branchRows.length,
+      customersCount: portfolio.totals.activeCustomersCount,
+      salesDocsCount,
+      lowStockCount,
+      stockValuationCentimes,
+      activeStaffCount,
+      totalStaffCount: visibleStaff.length,
+      openTasksCount,
+      overdueTasksCount: portfolio.totals.overdueTasksCount,
+      leadsCount: scopedLeads.length,
+      wonLeadsCount,
+      goalsCount: scopedGoals.length,
+      avgGoalProgressPct,
+      resolvedAlertsCount,
+      openAlertsCount: effectiveOpenAlerts.length,
+    };
+  }, [
+    portfolio.scopedBusinesses,
+    portfolio.scopedBranches,
+    portfolio.branchRows,
+    portfolio.totals.activeCustomersCount,
+    portfolio.totals.overdueTasksCount,
+    state.unifiedDocuments,
+    state.products,
+    state.wmsStockLots,
+    state.staff,
+    state.leads,
+    state.workspaceGoals,
+    state.workspaceAlerts,
+    scopedTasks,
+    effectiveOpenAlerts.length,
+  ]);
+
+  const overviewAgingSummary = useMemo(() => {
+    const bizIds = new Set(portfolio.scopedBusinesses.map((b) => b.id));
+    const brIds = new Set(portfolio.scopedBranches.map((b) => b.id));
+    const now = Date.now();
+    let currentCentimes = 0;
+    let d30Centimes = 0;
+    let d60Centimes = 0;
+    let d90Centimes = 0;
+
+    for (const doc of state.unifiedDocuments) {
+      if (!bizIds.has(doc.businessId)) continue;
+      if (doc.branchId && !brIds.has(doc.branchId)) continue;
+      if (doc.docType !== 'facture' || doc.status === 'Paid' || doc.status === 'Draft' || doc.status === 'Voided' || doc.status === 'Canceled') {
+        continue;
+      }
+      const bal = Math.max(0, doc.balanceDueCentimes || 0);
+      if (bal <= 0) continue;
+      const docMs = Date.parse(doc.dueDate || doc.docDate || doc.createdAt);
+      const ageDays = Number.isFinite(docMs) ? Math.max(0, Math.floor((now - docMs) / 86_400_000)) : 0;
+      if (ageDays <= 30) currentCentimes += bal;
+      else if (ageDays <= 60) d30Centimes += bal;
+      else if (ageDays <= 90) d60Centimes += bal;
+      else d90Centimes += bal;
+    }
+
+    return { currentCentimes, d30Centimes, d60Centimes, d90Centimes };
+  }, [portfolio.scopedBusinesses, portfolio.scopedBranches, state.unifiedDocuments]);
 
   const renderTabPanelById = (tabToRender: WorkspaceTabId) => {
     return (
@@ -1198,6 +1307,8 @@ export const WorkspaceScreen: React.FC = () => {
               openAlertsCount: effectiveOpenAlerts.length,
             }}
             kpiTrends={overviewKpiTrends}
+            opsSummary={overviewOpsSummary}
+            agingSummary={overviewAgingSummary}
             businessScorecards={portfolio.businessScorecards}
             branchRows={portfolio.branchRows}
             openAlerts={effectiveOpenAlerts}
@@ -1244,7 +1355,6 @@ export const WorkspaceScreen: React.FC = () => {
             onInspectItem={setInspectRequest}
             onDrilldown={handleDrilldown}
             onOpenLifecycleModal={(params) => openTenantLifecycleModal(params)}
-            onLogVisit={() => setActiveTab('control')}
           />
         )}
 
@@ -1421,34 +1531,6 @@ export const WorkspaceScreen: React.FC = () => {
             onDeleteScheduledReport={(id) => deleteBiSavedReport(id)}
           />
         )}
-
-        {tabToRender === 'control' && (
-          <WorkspaceControlTab
-            language={language}
-            businesses={businesses}
-            branches={branches}
-            staff={state.staff}
-            regionalBranchAssignments={state.regionalBranchAssignments}
-            platformApprovalRequests={state.platformApprovalRequests}
-            workspaceBranchVisits={state.workspaceBranchVisits}
-            openItemId={openItemId}
-            onInspectItem={setInspectRequest}
-            onUpsertRegionalAssignment={(input) => upsertRegionalBranchAssignment(input)}
-            onRemoveRegionalAssignment={(id) => removeRegionalBranchAssignment(id)}
-            onDecideApproval={(input) => decidePlatformApprovalRequest(input)}
-            onAddBranchVisit={(input) => addWorkspaceBranchVisit(input)}
-            onOpenLifecycleModal={(opts) => {
-              if (opts.isOpen && opts.mode) {
-                openTenantLifecycleModal({
-                  mode: opts.mode,
-                  businessId: opts.businessId,
-                  branchId: opts.branchId,
-                  entityType: opts.entityType,
-                });
-              }
-            }}
-          />
-        )}
       </React.Suspense>
     );
   };
@@ -1456,53 +1538,99 @@ export const WorkspaceScreen: React.FC = () => {
   return (
     <div
       data-workspace-layout="unified"
-      className="atr-ws-calm space-y-8 animate-in fade-in duration-200 relative text-[var(--ink)]"
+      data-atrium-theme={state.theme === 'dark' ? 'dark' : 'light'}
+      className="atr-ws-calm ax-scope flex flex-col gap-[var(--pod-gap,24px)] animate-in fade-in duration-200 relative text-[var(--ink)]"
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <ScreenHeaderBar
-        icon={<Layers size={20} strokeWidth={1.8} aria-hidden="true" />}
         title={wtxt(language, 'Reports', 'Rapports', 'التقارير')}
         secondaryActions={
           <>
+            <WorkspaceScopeBar
+              language={language}
+              authorizedBusinesses={authorizedBusinesses}
+              authorizedBranches={authorizedBranches}
+              activeBusinessId={state.currentBusinessId}
+              activeBranchId={state.currentBranchId}
+              selectedBusinessFilter={selectedBusinessFilter}
+              selectedBranchFilter={selectedBranchFilter}
+              onSelectScope={(bizId, brId) => {
+                setSelectedBusinessFilter(bizId);
+                setSelectedBranchFilter(brId);
+              }}
+              preset={preset}
+              onPresetChange={setPreset}
+              customStart={customStart}
+              customEnd={customEnd}
+              onCustomStartChange={setCustomStart}
+              onCustomEndChange={setCustomEnd}
+              basis={basis}
+              onBasisChange={setBasis}
+              displayCurrency={displayCurrency}
+              onDisplayCurrencyChange={setDisplayCurrency}
+              isOwnerOrExecutive={authScope.isOwnerOrExecutive}
+              archivedCount={archivedCount}
+              onRequestSwitch={handleDrilldown}
+              onOpenCreateBranch={(bizId) =>
+                openTenantLifecycleModal({ mode: 'create_branch', businessId: bizId || state.currentBusinessId })
+              }
+              onOpenRestoreArchived={() => openTenantLifecycleModal({ mode: 'restore_archived' })}
+            />
             {authScope.isOwnerOrExecutive && (
               <Menu
-                aria-label={wtxt(language, 'Quick Actions', 'Actions rapides', 'إجراءات سريعة')}
+                aria-label={quickCreateLabel}
                 placement={language === 'ar' ? 'bottom-start' : 'bottom-end'}
                 items={quickCreateMenuItems}
-                trigger={(triggerProps) => (
+                trigger={(triggerProps, { open }) => (
                   <AtriumButton
                     {...triggerProps}
                     variant="outline"
-                    size="md"
-                    icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}
+                    size={44}
                     className="whitespace-nowrap shrink-0"
                     data-workspace-quick-create="true"
                   >
-                    <span className="inline-flex items-center gap-[var(--btn-icon-gap,8px)] whitespace-nowrap">
-                      {wtxt(language, 'Quick Actions', 'Actions rapides', 'إجراءات سريعة')}
-                      <ChevronDown size={16} strokeWidth={2} aria-hidden="true" className="opacity-70" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{quickCreateLabel}</span>
+                      <ChevronDown
+                        size={15}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                        className={`opacity-65 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+                      />
                     </span>
                   </AtriumButton>
                 )}
               />
             )}
             <div data-guide-target="workspace-export" className="shrink-0">
-              <ExportIconButton
-                size={40}
-                language={language}
-                onPress={handleLiquidExport}
-                title={t('phase2_bi_export_csv', language)}
-                aria-label={t('phase2_bi_export_csv', language)}
+              <Menu
+                aria-label={exportMenuLabel}
+                placement={language === 'ar' ? 'bottom-start' : 'bottom-end'}
+                items={exportMenuItems}
+                trigger={(triggerProps, { open }) => (
+                  <AtriumButton
+                    {...triggerProps}
+                    variant="primary"
+                    size={44}
+                    className="whitespace-nowrap shrink-0"
+                    data-action="workspace-a4-snapshot"
+                    data-workspace-export-menu="true"
+                  >
+                    <span className="inline-flex items-center gap-1.5">
+                      <span>{exportMenuLabel}</span>
+                      <ChevronDown
+                        size={15}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                        className={`opacity-80 transition-transform duration-150 ${open ? 'rotate-180' : ''}`}
+                      />
+                    </span>
+                  </AtriumButton>
+                )}
               />
             </div>
           </>
         }
-        primaryAction={{
-          label: t('phase2_bi_generate_snapshot', language),
-          onClick: () => handleGenerateSnapshotAndA4(),
-          icon: <Printer size={16} strokeWidth={2} aria-hidden="true" />,
-          dataAction: 'workspace-a4-snapshot',
-        }}
       />
 
       <div data-workspace-tabs-rail="true" data-guide-target="workspace-tabs" className="relative">
@@ -1515,37 +1643,6 @@ export const WorkspaceScreen: React.FC = () => {
           options={beadTabOptions}
         />
       </div>
-
-      <WorkspaceScopeBar
-        language={language}
-        authorizedBusinesses={authorizedBusinesses}
-        authorizedBranches={authorizedBranches}
-        activeBusinessId={state.currentBusinessId}
-        activeBranchId={state.currentBranchId}
-        selectedBusinessFilter={selectedBusinessFilter}
-        selectedBranchFilter={selectedBranchFilter}
-        onSelectScope={(bizId, brId) => {
-          setSelectedBusinessFilter(bizId);
-          setSelectedBranchFilter(brId);
-        }}
-        preset={preset}
-        onPresetChange={setPreset}
-        customStart={customStart}
-        customEnd={customEnd}
-        onCustomStartChange={setCustomStart}
-        onCustomEndChange={setCustomEnd}
-        basis={basis}
-        onBasisChange={setBasis}
-        displayCurrency={displayCurrency}
-        onDisplayCurrencyChange={setDisplayCurrency}
-        isOwnerOrExecutive={authScope.isOwnerOrExecutive}
-        archivedCount={archivedCount}
-        onRequestSwitch={handleDrilldown}
-        onOpenCreateBranch={(bizId) =>
-          openTenantLifecycleModal({ mode: 'create_branch', businessId: bizId || state.currentBusinessId })
-        }
-        onOpenRestoreArchived={() => openTenantLifecycleModal({ mode: 'restore_archived' })}
-      />
 
       <TabTransitionPanel
         isSwitching={tabTransition.isSwitching}
@@ -1579,10 +1676,6 @@ export const WorkspaceScreen: React.FC = () => {
               entityType: opts.entityType,
             });
           }
-        }}
-        onLogVisitTab={() => {
-          setInspectRequest(null);
-          setActiveTab('control');
         }}
         onTransitionTransfer={(transferId, action) =>
           transitionWmsStockTransfer(transferId, action)

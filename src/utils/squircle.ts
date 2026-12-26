@@ -492,7 +492,11 @@ function flushDirtyQueue(): void {
       continue;
     }
     const attr = el.getAttribute('data-sq');
-    if (!attr || attr === 'none') {
+    const isFlattenedCalmPanel =
+      attr === 'panel' &&
+      (el.tagName === 'SECTION' || el.hasAttribute('data-screen-pod-body')) &&
+      Boolean(el.closest?.('.atr-ws-calm'));
+    if (!attr || attr === 'none' || isFlattenedCalmPanel) {
       cleans.push(el);
       cachedEntries.delete(el);
       continue;

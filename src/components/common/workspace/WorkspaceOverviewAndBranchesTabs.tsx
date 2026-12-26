@@ -1,24 +1,16 @@
-import React, { useCallback, useDeferredValue, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useDeferredValue, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Archive,
   ArrowUpRight,
   BarChart2,
-  Check,
   ChevronDown,
   ChevronRight,
-  ClipboardCheck,
   Edit3,
-  GitBranch,
   Plus,
   Search,
-  Wallet,
 } from 'lucide-react';
-import {
-  KpiMetricInverseCard,
-  KpiSparkCard,
-  type SparkPoint,
-} from '@/atrium';
+import type { SparkPoint } from '@/atrium';
 import type {
   AppTheme,
   AtriumTask,
@@ -38,9 +30,7 @@ import {
 } from '../../../utils/workspaceEngine';
 import { centimesToDzd } from '../../../utils/money';
 import { AtriumButton } from '../../ui/AtriumButton';
-import { getSurfaceProps, toChartLocale } from '../dashboard';
 import {
-  ScreenKpiBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   KineticCollectionStage,
@@ -75,12 +65,61 @@ function fmtMoneyCentimes(centimes: number, currency: string): string {
   return `${val.toLocaleString(undefined, { maximumFractionDigits: 0 })} ${currency}`;
 }
 
+function WorkspaceNavArrow({ compact = false }: { compact?: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`${
+        compact ? 'w-5 h-5' : 'w-6 h-6'
+      } shrink-0 rounded-full inline-flex items-center justify-center text-[var(--text-3)] border border-transparent group-hover/nav:text-[var(--ink)] group-hover/nav:bg-[var(--card)] group-hover/nav:border-[var(--line)] transition-all duration-200`}
+    >
+      <ArrowUpRight
+        size={compact ? 12 : 14}
+        strokeWidth={2}
+        className="transition-transform duration-200 ease-out group-hover/nav:translate-x-[1.5px] group-hover/nav:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover/nav:-translate-x-[1.5px]"
+      />
+    </span>
+  );
+}
+
+const WS_NAV_TEXT_CLS =
+  'border-b border-transparent pb-[1px] group-hover/nav:text-[var(--ink)] group-hover/nav:border-[var(--ink)]/45 transition-colors duration-150';
+
+const WS_NAV_RING_CLS =
+  'focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded-[6px]';
+
 export interface WorkspaceOverviewKpiTrends {
   revenue: SparkPoint[];
   collections: SparkPoint[];
   expenses: SparkPoint[];
   receivables: SparkPoint[];
   margin: SparkPoint[];
+}
+
+export interface WorkspaceOverviewOpsSummary {
+  activeBranchesCount: number;
+  totalBranchesCount: number;
+  customersCount: number;
+  salesDocsCount: number;
+  lowStockCount: number;
+  stockValuationCentimes: number;
+  activeStaffCount: number;
+  totalStaffCount: number;
+  openTasksCount: number;
+  overdueTasksCount: number;
+  leadsCount: number;
+  wonLeadsCount: number;
+  goalsCount: number;
+  avgGoalProgressPct: number;
+  resolvedAlertsCount: number;
+  openAlertsCount: number;
+}
+
+export interface WorkspaceOverviewAgingSummary {
+  currentCentimes: number;
+  d30Centimes: number;
+  d60Centimes: number;
+  d90Centimes: number;
 }
 
 export interface WorkspaceOverviewTabProps {
@@ -102,6 +141,8 @@ export interface WorkspaceOverviewTabProps {
     overdueTasksCount: number;
   };
   kpiTrends?: WorkspaceOverviewKpiTrends;
+  opsSummary?: WorkspaceOverviewOpsSummary;
+  agingSummary?: WorkspaceOverviewAgingSummary;
   businessScorecards: WorkspaceBusinessScorecardRow[];
   branchRows: WorkspaceBranchMetricsRow[];
   openAlerts: WorkspaceAlert[];
@@ -114,7 +155,19 @@ export interface WorkspaceOverviewTabProps {
   onEditBranch?: (businessId: string, branchId: string) => void;
   onUpdateAlertStatus?: (alertId: string, status: 'open' | 'snoozed' | 'resolved', note?: string) => void;
   onToggleTaskDone?: (task: AtriumTask) => void;
-  onOpenTab: (tab: 'branches' | 'finance' | 'alerts' | 'tasks' | 'goals') => void;
+  onOpenTab: (
+    tab:
+      | 'branches'
+      | 'customers'
+      | 'sales'
+      | 'finance'
+      | 'stock'
+      | 'staff'
+      | 'tasks'
+      | 'marketing'
+      | 'goals'
+      | 'alerts'
+  ) => void;
 }
 
 export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.memo(({
@@ -125,7 +178,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
   activeBusinessId,
   activeBranchId,
   totals,
-  kpiTrends,
+  opsSummary,
+  agingSummary,
   businessScorecards,
   branchRows,
   openAlerts,
@@ -161,7 +215,6 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
   const [scorecardSelectedIds, setScorecardSelectedIds] = useState<Set<string>>(() => new Set());
   const [isScorecardFilterOpen, setIsScorecardFilterOpen] = useState(false);
   const scorecardFilterBtnRef = useRef<HTMLButtonElement | null>(null);
-  const kpiRailRef = useRef<HTMLDivElement | null>(null);
 
   const scorecardTransition = useTabTransition(scorecardView, {
     kind: 'segmented',
@@ -188,16 +241,6 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
     }
     return map;
   }, [branchRows]);
-
-  const groupRevenueMax = useMemo(
-    () => Math.max(1, ...businessScorecards.map((sc) => Math.max(0, sc.revenueNormalizedCentimes))),
-    [businessScorecards]
-  );
-
-  const groupRevenueSum = useMemo(
-    () => businessScorecards.reduce((acc, sc) => acc + Math.max(0, sc.revenueNormalizedCentimes), 0),
-    [businessScorecards]
-  );
 
   const toggleTreeExpand = useCallback((bizId: string) => {
     setTreeExpandedIds((prev) => {
@@ -252,98 +295,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
     [dueOrOverdueTasks, businessScorecards, branchRows, language]
   );
 
-  const revenueDzd = Math.round(centimesToDzd(totals.revenueCentimes));
-  const collectionsDzd = Math.round(centimesToDzd(totals.collectionsCentimes));
-  const receivablesDzd = Math.round(centimesToDzd(totals.receivablesCentimes));
-  const expensesDzd = Math.round(centimesToDzd(totals.expensesCentimes));
   const collectionPctRounded = Math.round(totals.collectionRatePct);
   const marginPctRounded = Math.round(totals.marginPct * 10) / 10;
-
-  const chartLocale = toChartLocale(language);
-  const standardSurface = getSurfaceProps(theme, false);
-
-  const [kpiRailOverflow, setKpiRailOverflow] = useState(false);
-  const [kpiActiveIndex, setKpiActiveIndex] = useState(0);
-
-  const syncKpiRailPagination = useCallback(() => {
-    const el = kpiRailRef.current;
-    if (!el) return;
-    const hasOverflow = el.scrollWidth - el.clientWidth > 3;
-    const isRtlRail = typeof getComputedStyle === 'function' && getComputedStyle(el).direction === 'rtl';
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-kpi-rail-card="true"]'));
-    let activeIdx = 0;
-    if (items.length > 0) {
-      const containerRect = el.getBoundingClientRect();
-      let bestDist = Infinity;
-      items.forEach((item, idx) => {
-        const r = item.getBoundingClientRect();
-        const dist = isRtlRail
-          ? Math.abs(containerRect.right - r.right)
-          : Math.abs(r.left - containerRect.left);
-        if (dist < bestDist) {
-          bestDist = dist;
-          activeIdx = idx;
-        }
-      });
-    }
-    setKpiRailOverflow((prev) => (prev === hasOverflow ? prev : hasOverflow));
-    setKpiActiveIndex((prev) => (prev === activeIdx ? prev : activeIdx));
-  }, []);
-
-  useLayoutEffect(() => {
-    const el = kpiRailRef.current;
-    if (!el) return;
-    syncKpiRailPagination();
-    el.addEventListener('scroll', syncKpiRailPagination, { passive: true });
-    let ro: ResizeObserver | undefined;
-    if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(syncKpiRailPagination);
-      ro.observe(el);
-    }
-    return () => {
-      el.removeEventListener('scroll', syncKpiRailPagination);
-      ro?.disconnect();
-    };
-  }, [syncKpiRailPagination, language]);
-
-  const scrollKpiRail = useCallback((visualDirection: -1 | 1) => {
-    const el = kpiRailRef.current;
-    if (!el || typeof el.scrollBy !== 'function') return;
-    const firstCard = el.querySelector<HTMLElement>('[data-kpi-rail-card="true"]');
-    const gapPx = parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap) || 0;
-    const cardStep = firstCard ? firstCard.offsetWidth + gapPx : Math.round(el.clientWidth * 0.72);
-    const step = Math.max(cardStep, Math.round(el.clientWidth * 0.68));
-    el.scrollBy({
-      left: visualDirection * step,
-      behavior: Motion.isReduced || Motion.isInstant ? 'auto' : 'smooth',
-    });
-  }, []);
-
-  const scrollKpiCardIntoView = useCallback((idx: number) => {
-    const el = kpiRailRef.current;
-    if (!el) return;
-    const items = Array.from(el.querySelectorAll<HTMLElement>('[data-kpi-rail-card="true"]'));
-    const target = items[idx];
-    if (!target) return;
-    target.scrollIntoView({
-      behavior: Motion.isReduced || Motion.isInstant ? 'auto' : 'smooth',
-      block: 'nearest',
-      inline: 'start',
-    });
-  }, []);
-
-  const handleKpiRailKeyDown = useCallback(
-    (e: React.KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        scrollKpiRail(-1);
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        scrollKpiRail(1);
-      }
-    },
-    [scrollKpiRail]
-  );
 
   // Concept mode: Member-screen collection pipeline for Business Portfolio Scorecards
   const healthyScorecardsCount = useMemo(
@@ -523,7 +476,10 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
         statusVariant: hasIssues ? 'warning' : 'active',
         metricPrimary: fmtMoneyCentimes(sc.revenueNormalizedCentimes, displayCurrency),
         metricSecondary: `${wtxt(language, 'Goals', 'Objectifs', 'الأهداف')}: ${sc.goalsOnTrackPct}%`,
-        branchName: `${sc.branchCount} ${wtxt(language, 'branch(es)', 'site(s)', 'فروع')} · ${sc.currency}`,
+        branchName:
+          sc.branchCount > 1
+            ? `${sc.branchCount} ${wtxt(language, 'sites', 'sites', 'مواقع')} · ${sc.currency}`
+            : sc.currency,
         detailCol1: {
           heading: wtxt(language, 'Financials', 'Finances', 'المالية'),
           primaryText: `${wtxt(language, 'Revenue', 'CA', 'الإيرادات')}: ${fmtMoneyCentimes(
@@ -751,7 +707,8 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
   );
 
   return (
-    <div className="space-y-10">
+    <div className="flex flex-col gap-10">
+      {/* Row 1: Calm Executive Hero — 3 primary numbers + 1 quiet secondary strip */}
       <section
         data-atrium-theme={theme === 'dark' ? 'dark' : 'light'}
         data-workspace-kpi-rail="true"
@@ -761,9 +718,9 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
           'Indicateurs clés & Trésorerie',
           'مؤشرات الأداء والخزينة'
         )}
-        className="ax-scope space-y-4"
+        className="flex flex-col gap-5 px-0.5"
       >
-        <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
             {mode === 'M' || mode === 'G'
               ? wtxt(language, 'Group Performance Overview', 'Synthèse Performance Groupe', 'ملخص أداء المجموعة')
@@ -773,919 +730,946 @@ export const WorkspaceOverviewTab: React.FC<WorkspaceOverviewTabProps> = React.m
           <button
             type="button"
             onClick={() => onOpenTab('finance')}
-            className="inline-flex items-center gap-1.5 t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className={`group/nav inline-flex items-center gap-1 t-small font-medium text-[var(--text-3)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${WS_NAV_RING_CLS}`}
           >
-            <Wallet size={14} strokeWidth={1.8} aria-hidden="true" />
-            <span>{wtxt(language, 'View Treasury', 'Voir Trésorerie', 'عرض الخزينة')}</span>
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'View Treasury', 'Voir Trésorerie', 'عرض الخزينة')}
+            </span>
+            <WorkspaceNavArrow />
           </button>
         </div>
 
-        <div className="relative">
-          <div
-            ref={kpiRailRef}
-            data-no-scrollbar="true"
-            data-kpi-rail-scroller="true"
-            data-swipe-rail="true"
-            role="region"
-            tabIndex={0}
-            onKeyDown={handleKpiRailKeyDown}
-            aria-label={wtxt(language, 'Swippable KPI cards', 'Cartes KPI défilantes', 'بطاقات المؤشرات')}
-            className="flex gap-[var(--card-gap,12px)] overflow-x-auto no-scrollbar py-2 -my-2 px-0.5 select-none focus:focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded-[var(--r-card,16px)]"
-          >
-              <div
-                data-kpi-rail-card="true"
-                className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-              >
-              <KpiSparkCard
-                title={wtxt(language, 'Group Revenue', 'Chiffre d’affaires', 'إجمالي الإيرادات')}
-                subtitle={wtxt(
-                  language,
-                  'Invoiced & settled sales',
-                  'CA facturé & encaissé',
-                  'الإيرادات المفوترة والمحصلة'
-                )}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                value={revenueDzd}
-                format="currency"
-                currency={displayCurrency}
-                rangeLabel={`${branchRows.length} ${wtxt(
-                  language,
-                  'active branches',
-                  'succursales actives',
-                  'فروع نشطة'
-                )}`}
-                series={kpiTrends?.revenue || []}
-                className="h-full"
-                data-testid="ws-kpi-revenue"
-              />
+        <div
+          data-kpi-rail-scroller="true"
+          data-swipe-rail="true"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-x-10 gap-y-6"
+        >
+          <div data-testid="ws-kpi-revenue" className="space-y-1.5 min-w-0">
+            <div className="t-cap text-[var(--text-3)]">
+              {wtxt(language, 'Group Revenue', 'Chiffre d’affaires', 'إجمالي الإيرادات')}
             </div>
-
-            <div
-              data-kpi-rail-card="true"
-              className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-            >
-              <KpiSparkCard
-                title={wtxt(language, 'Cash Collections', 'Encaissements', 'التحصيلات النقدية')}
-                subtitle={wtxt(
-                  language,
-                  'Treasury & Receivables Snapshot',
-                  'Trésorerie & Créances',
-                  'الخزينة والذمم'
-                )}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                value={collectionsDzd}
-                deltaPercent={totals.collectionRatePct}
-                deltaLabel={wtxt(language, 'collected', 'recouvré', 'محصل')}
-                format="currency"
-                currency={displayCurrency}
-                series={kpiTrends?.collections || []}
-                className="h-full"
-                data-testid="ws-kpi-collections"
-              />
+            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+              {fmtMoneyCentimes(totals.revenueCentimes, displayCurrency)}
             </div>
+          </div>
 
-            <div
-              data-kpi-rail-card="true"
-              className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-            >
-              <KpiSparkCard
-                title={wtxt(language, 'Operating Margin', 'Marge opérationnelle', 'هامش التشغيل')}
-                subtitle={`${wtxt(language, 'Cash Collections', 'Encaissements', 'التحصيلات')}: ${fmtMoneyCentimes(
-                  totals.collectionsCentimes,
-                  displayCurrency
-                )}`}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                value={marginPctRounded}
-                format="percent"
-                rangeLabel={`${collectionPctRounded}% ${wtxt(language, 'collected', 'recouvré', 'محصل')}`}
-                series={kpiTrends?.margin || []}
-                className="h-full"
-                data-testid="ws-kpi-margin"
-              />
+          <div data-testid="ws-kpi-collections" className="space-y-1.5 min-w-0">
+            <div className="t-cap text-[var(--text-3)]">
+              {wtxt(language, 'Cash Collections', 'Encaissements', 'التحصيلات النقدية')}
             </div>
-
-            <div
-              data-kpi-rail-card="true"
-              className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-            >
-              <KpiMetricInverseCard
-                title={wtxt(language, 'Open Receivables', 'Créances clients', 'الذمم المدينة')}
-                subtitle={`${totals.activeCustomersCount} ${wtxt(
-                  language,
-                  'active accounts',
-                  'comptes actifs',
-                  'عميل نشط'
-                )}`}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                higherIsBetter={false}
-                value={receivablesDzd}
-                format="currency"
-                currency={displayCurrency}
-                series={kpiTrends?.receivables || []}
-                className="h-full"
-                data-testid="ws-kpi-receivables"
-              />
+            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+              {fmtMoneyCentimes(totals.collectionsCentimes, displayCurrency)}
             </div>
-
-            <div
-              data-kpi-rail-card="true"
-              className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-            >
-              <KpiMetricInverseCard
-                title={wtxt(language, 'Operating Expenses', 'Charges d’exploitation', 'مصاريف التشغيل')}
-                subtitle={wtxt(
-                  language,
-                  'Consolidated spend baseline',
-                  'Total consolidé des charges',
-                  'إجمالي المصاريف الموحد'
-                )}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                higherIsBetter={false}
-                value={expensesDzd}
-                format="currency"
-                currency={displayCurrency}
-                series={kpiTrends?.expenses || []}
-                className="h-full"
-                data-testid="ws-kpi-expenses"
-              />
+            <div className="t-cap text-[var(--text-3)] tabular-nums">
+              {collectionPctRounded}% {wtxt(language, 'collected', 'recouvré', 'محصل')}
             </div>
+          </div>
 
-            <div
-              data-kpi-rail-card="true"
-              className="shrink-0 snap-start w-[84%] sm:w-[46.5%] lg:w-[31.8%] min-w-[240px]"
-            >
-              <KpiMetricInverseCard
-                title={wtxt(language, 'Owner Attention', 'Points d’attention', 'تتطلب الانتباه')}
-                subtitle={`${totals.overdueTasksCount} ${wtxt(
-                  language,
-                  'overdue tasks',
-                  'tâches en retard',
-                  'مهام متأخرة'
-                )}`}
-                locale={chartLocale}
-                surface={standardSurface.surface}
-                inlineDark={standardSurface.inlineDark}
-                higherIsBetter={false}
-                value={openAlerts.length}
-                format="number"
-                series={[
-                  {
-                    label: wtxt(language, 'Alerts', 'Alertes', 'تنبيهات'),
-                    value: openAlerts.length,
-                  },
-                  {
-                    label: wtxt(language, 'Tasks', 'Tâches', 'مهام'),
-                    value: totals.overdueTasksCount,
-                  },
-                ]}
-                className="h-full"
-                data-testid="ws-kpi-attention"
-              />
+          <div data-testid="ws-kpi-margin" className="space-y-1.5 min-w-0">
+            <div className="t-cap text-[var(--text-3)]">
+              {wtxt(language, 'Operating Margin', 'Marge opérationnelle', 'هامش التشغيل')}
+            </div>
+            <div className="text-[32px] sm:text-[38px] font-semibold tracking-[-0.035em] leading-[1.08] text-[var(--ink)] tabular-nums truncate">
+              {marginPctRounded.toFixed(1)}%
             </div>
           </div>
         </div>
 
-        {kpiRailOverflow && (
-          <div
-            className="flex items-center justify-center gap-1.5 pt-0.5"
-            aria-label={wtxt(language, 'KPI card pages', 'Pagination des cartes KPI', 'ترقيم البطاقات')}
-          >
-            {[0, 1, 2, 3, 4, 5].map((idx) => {
-              const isActive = kpiActiveIndex === idx;
-              return (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`${wtxt(language, 'Card', 'Carte', 'بطاقة')} ${idx + 1}`}
-                  aria-current={isActive ? 'true' : undefined}
-                  onClick={() => scrollKpiCardIntoView(idx)}
-                  className={`h-1.5 rounded-full transition-all duration-200 cursor-pointer border-0 ${
- isActive
- ? 'w-5 bg-[var(--ink)]'
- : 'w-1.5 bg-[color-mix(in_srgb,var(--ink)_18%,transparent)] hover:bg-[color-mix(in_srgb,var(--ink)_38%,transparent)]'
- }`}
-                />
-              );
-            })}
-          </div>
-        )}
-      </section>
-
-      {/* Living Business → Branch Portfolio Directory */}
-      <section data-workspace-scorecards-kinetic="true" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
-          <div className="min-w-0 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-            <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
-              {mode === 'M' || mode === 'G'
-                ? wtxt(language, 'Business Portfolio Scorecards', 'Tableaux de bord par activité', 'بطاقات أداء الأنشطة')
-                : wtxt(language, 'Business Scorecard', 'Tableau de bord de l’activité', 'بطاقة أداء النشاط')}
-            </h2>
-            <span className="t-cap text-[var(--text-3)] tabular-nums">
-              {sortedScorecards.length}{' '}
-              {sortedScorecards.length === 1
-                ? wtxt(language, 'business', 'activité', 'نشاط')
-                : wtxt(language, 'businesses', 'activités', 'أنشطة')}{' '}
-              · {branchRows.length}{' '}
-              {branchRows.length === 1
-                ? wtxt(language, 'site', 'site', 'موقع')
-                : wtxt(language, 'sites', 'sites', 'مواقع')}
+        {/* Quiet secondary inline strip */}
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 pt-1 t-small tabular-nums">
+          <div data-testid="ws-kpi-receivables" className="inline-flex items-baseline gap-2">
+            <span className="text-[var(--text-3)]">
+              {wtxt(language, 'Open Receivables', 'Créances clients', 'الذمم المدينة')}
+            </span>
+            <span className="font-medium text-[var(--ink)]">
+              {fmtMoneyCentimes(totals.receivablesCentimes, displayCurrency)}
             </span>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            {businessScorecards.length >= 3 && scorecardLayout === 'tree' && (
-              <div className="relative hidden sm:block">
-                <Search
-                  size={13}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                  className="absolute start-2.5 top-[9px] text-[var(--text-3)] pointer-events-none"
-                />
-                <input
-                  type="text"
-                  value={scorecardSearch}
-                  onChange={(e) => setScorecardSearch(e.target.value)}
-                  placeholder={wtxt(language, 'Filter businesses...', 'Filtrer activités...', 'تصفية الأنشطة...')}
-                  className="w-[180px] h-8 ps-8 pe-2.5 rounded-lg bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--text-3)] t-small border-0 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
-                />
-              </div>
-            )}
-
-            <LiveSegmentedControl
-              size="sm"
-              variant="neutral"
-              aria-label={wtxt(language, 'Portfolio layout', 'Disposition portefeuille', 'طريقة العرض')}
-              value={scorecardLayout}
-              onValueChange={(v) => setScorecardLayout(v === 'table' ? 'table' : 'tree')}
-              options={[
-                { value: 'tree', label: wtxt(language, 'Tree', 'Arbre', 'شجرة') },
-                { value: 'table', label: wtxt(language, 'Table', 'Tableau', 'جدول') },
-              ]}
-            />
-
-            {(mode === 'B' || mode === 'G') && (
-              <button
-                type="button"
-                onClick={() => onOpenTab('branches')}
-                className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <GitBranch size={14} strokeWidth={1.8} aria-hidden="true" />
-                <span className="hidden sm:inline">
-                  {wtxt(language, 'Compare', 'Comparer', 'مقارنة')}
-                </span>
-              </button>
-            )}
+          <div data-testid="ws-kpi-expenses" className="inline-flex items-baseline gap-2">
+            <span className="text-[var(--text-3)]">
+              {wtxt(language, 'Operating Expenses', 'Charges d’exploitation', 'مصاريف التشغيل')}
+            </span>
+            <span className="font-medium text-[var(--ink)]">
+              {fmtMoneyCentimes(totals.expensesCentimes, displayCurrency)}
+            </span>
           </div>
+
+          <button
+            type="button"
+            data-testid="ws-kpi-attention"
+            onClick={() => onOpenTab('alerts')}
+            className={`group/nav inline-flex items-center gap-1 cursor-pointer ${WS_NAV_RING_CLS}`}
+          >
+            <span className={`inline-flex items-baseline gap-2 ${WS_NAV_TEXT_CLS}`}>
+              <span className="text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors">
+                {wtxt(language, 'Owner Attention', 'Points d’attention', 'تتطلب الانتباه')}
+              </span>
+              <span className="font-medium text-[var(--ink)]">
+                {openAlerts.length}
+              </span>
+              {totals.overdueTasksCount > 0 && (
+                <span className="t-cap text-[var(--text-3)] group-hover/nav:text-[var(--ink)] transition-colors">
+                  · {totals.overdueTasksCount} {wtxt(language, 'overdue tasks', 'tâches en retard', 'مهام متأخرة')}
+                </span>
+              )}
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
         </div>
+      </section>
 
-        {scorecardLayout === 'tree' ? (
-          <div data-ws-calm-surface="true" data-ws-tree="true" className="p-2 sm:p-3 space-y-1">
-            {sortedScorecards.length === 0 ? (
-              <div className="py-10 text-center space-y-2">
-                <p className="t-small text-[var(--text-2)]">
-                  {wtxt(
-                    language,
-                    'No businesses match current filters',
-                    'Aucun établissement dans ce périmètre',
-                    'لا توجد منشآت في النطاق المحدد'
-                  )}
-                </p>
-                {(scorecardHealthFilter !== 'all' || scorecardCurrencyFilter !== 'all' || scorecardSearch) && (
-                  <button
-                    type="button"
-                    onClick={handleResetScorecardFilters}
-                    className="t-small font-medium text-[var(--ink)] underline underline-offset-4 cursor-pointer"
-                  >
-                    {wtxt(language, 'Reset Filters', 'Réinitialiser', 'إعادة ضبط')}
-                  </button>
-                )}
-              </div>
-            ) : (
-              sortedScorecards.map((sc) => {
-                const bizBranches = branchesByBusiness.get(sc.businessId) || [];
-                const isExpanded = treeExpandedIds.has(sc.businessId);
-                const isCurrentBiz = activeBusinessId === sc.businessId && !activeBranchId;
-                const issueCount = sc.openAlertsCount + sc.overdueTasksCount;
-                const shareOfGroupPct =
-                  groupRevenueSum > 0
-                    ? Math.round((Math.max(0, sc.revenueNormalizedCentimes) / groupRevenueSum) * 100)
-                    : 0;
-                const barWidthPct =
-                  groupRevenueMax > 0
-                    ? Math.max(
-                        sc.revenueNormalizedCentimes > 0 ? 4 : 0,
-                        Math.round((Math.max(0, sc.revenueNormalizedCentimes) / groupRevenueMax) * 100)
-                      )
-                    : 0;
-                const maxBranchRev = Math.max(1, ...bizBranches.map((b) => Math.max(0, b.revenueCentimes)));
-                const capMeta = getCategoryCapacityMeta(sc.category, language);
+      {/* Row 2: Calm Two-Column Core — Businesses & Branches | Aging & Needs Attention */}
+      <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.55fr)_minmax(290px,1fr)] gap-10 xl:gap-12 items-start">
+        {/* Left: Businesses & Branches */}
+        <section data-workspace-scorecards-kinetic="true" className="space-y-4 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-3 px-0.5">
+            <div className="min-w-0">
+              <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
+                {mode === 'M' || mode === 'G'
+                  ? wtxt(language, 'Business Portfolio Scorecards', 'Tableaux de bord par activité', 'بطاقات أداء الأنشطة')
+                  : wtxt(language, 'Business Scorecard', 'Tableau de bord de l’activité', 'بطاقة أداء النشاط')}
+              </h2>
+            </div>
 
-                return (
-                  <div key={sc.businessId} className="rounded-xl transition-colors">
-                    {/* Business Row */}
-                    <div
-                      role="button"
-                      tabIndex={0}
-                      aria-expanded={isExpanded}
-                      onClick={(e) => {
-                        if ((e.target as HTMLElement).closest('button')) return;
-                        toggleTreeExpand(sc.businessId);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          toggleTreeExpand(sc.businessId);
-                        }
-                      }}
-                      className="group px-3 sm:px-4 py-3.5 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"
+            <div className="flex items-center gap-2 shrink-0">
+              {businessScorecards.length >= 3 && scorecardLayout === 'tree' && (
+                <div className="relative hidden sm:block">
+                  <Search
+                    size={13}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="absolute start-2.5 top-[9px] text-[var(--text-3)] pointer-events-none"
+                  />
+                  <input
+                    type="text"
+                    value={scorecardSearch}
+                    onChange={(e) => setScorecardSearch(e.target.value)}
+                    placeholder={wtxt(language, 'Filter businesses...', 'Filtrer activités...', 'تصفية الأنشطة...')}
+                    className="w-[168px] h-8 ps-8 pe-2.5 rounded-lg bg-[var(--hover)] text-[var(--ink)] placeholder:text-[var(--text-3)] t-small border-0 focus:outline-none focus:ring-2 focus:ring-[var(--focus-ring)]"
+                  />
+                </div>
+              )}
+
+              <LiveSegmentedControl
+                size="sm"
+                variant="neutral"
+                aria-label={wtxt(language, 'Portfolio layout', 'Disposition portefeuille', 'طريقة العرض')}
+                value={scorecardLayout}
+                onValueChange={(v) => setScorecardLayout(v === 'table' ? 'table' : 'tree')}
+                options={[
+                  { value: 'tree', label: wtxt(language, 'Tree', 'Arbre', 'شجرة') },
+                  { value: 'table', label: wtxt(language, 'Table', 'Tableau', 'جدول') },
+                ]}
+              />
+
+              {(mode === 'B' || mode === 'G') && (
+                <button
+                  type="button"
+                  onClick={() => onOpenTab('branches')}
+                  className={`group/nav inline-flex items-center gap-1 h-8 px-1 t-small font-medium text-[var(--text-3)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${WS_NAV_RING_CLS}`}
+                >
+                  <span className={WS_NAV_TEXT_CLS}>
+                    {wtxt(language, 'Compare', 'Comparer', 'مقارنة')}
+                  </span>
+                  <WorkspaceNavArrow />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {scorecardLayout === 'tree' ? (
+            <div data-ws-calm-surface="true" data-ws-tree="true" className="space-y-1">
+              {sortedScorecards.length === 0 ? (
+                <div className="py-10 text-center space-y-2">
+                  <p className="t-small text-[var(--text-2)]">
+                    {wtxt(
+                      language,
+                      'No businesses match current filters',
+                      'Aucun établissement dans ce périmètre',
+                      'لا توجد منشآت في النطاق المحدد'
+                    )}
+                  </p>
+                  {(scorecardHealthFilter !== 'all' || scorecardCurrencyFilter !== 'all' || scorecardSearch) && (
+                    <button
+                      type="button"
+                      onClick={handleResetScorecardFilters}
+                      className="t-small font-medium text-[var(--ink)] underline underline-offset-4 cursor-pointer"
                     >
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <span className="mt-0.5 text-[var(--text-3)] group-hover:text-[var(--ink)] transition-colors shrink-0">
-                          {isExpanded ? (
-                            <ChevronDown size={16} strokeWidth={1.8} aria-hidden="true" />
-                          ) : (
-                            <ChevronRight size={16} strokeWidth={1.8} aria-hidden="true" className="rtl:rotate-180" />
-                          )}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                            <span className="t-label font-semibold text-[var(--ink)] truncate">
-                              {sc.businessName}
-                            </span>
-                            {isCurrentBiz && (
-                              <span className="t-cap text-[var(--text-3)]">
-                                {wtxt(language, 'Current', 'Actuel', 'الحالي')}
-                              </span>
-                            )}
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 t-cap text-[var(--text-3)] tabular-nums">
-                            <span>{capMeta.label}</span>
-                            <span>·</span>
-                            <span>
-                              {bizBranches.length || sc.branchCount}{' '}
-                              {(bizBranches.length || sc.branchCount) === 1
-                                ? wtxt(language, 'site', 'site', 'موقع')
-                                : wtxt(language, 'sites', 'sites', 'مواقع')}
-                            </span>
-                            <span>·</span>
-                            <span>{sc.currency}</span>
-                            <span>·</span>
-                            <span>
-                              {sc.marginPct.toFixed(1)}% {wtxt(language, 'margin', 'marge', 'هامش')}
-                            </span>
-                            <span>·</span>
-                            <span
-                              className={
-                                issueCount > 0 ? 'text-[var(--atr-danger)] font-medium' : 'text-[var(--ok-fg)]'
-                              }
-                            >
-                              {issueCount > 0
-                                ? `${issueCount} ${wtxt(language, 'to review', 'à revoir', 'للمراجعة')}`
-                                : wtxt(language, 'On track', 'Conforme', 'منتظم')}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
+                      {wtxt(language, 'Reset Filters', 'Réinitialiser', 'إعادة ضبط')}
+                    </button>
+                  )}
+                </div>
+              ) : (
+                sortedScorecards.map((sc) => {
+                  const bizBranches = branchesByBusiness.get(sc.businessId) || [];
+                  const isExpanded = treeExpandedIds.has(sc.businessId);
+                  const isCurrentBiz = activeBusinessId === sc.businessId && !activeBranchId;
+                  const issueCount = sc.openAlertsCount + sc.overdueTasksCount;
 
-                      <div className="flex items-center justify-between sm:justify-end gap-4 ps-6 sm:ps-0 shrink-0">
-                        {/* Proportional Monochrome Revenue Share Bar */}
-                        <div className="hidden md:flex items-center gap-2.5 w-[132px]">
-                          <div className="flex-1 h-[3px] rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-[var(--ink)] transition-all duration-500"
-                              style={{ width: `${barWidthPct}%` }}
-                            />
-                          </div>
-                          <span className="t-cap text-[var(--text-3)] tabular-nums w-8 text-end">
-                            {shareOfGroupPct}%
-                          </span>
-                        </div>
-
-                        <div className="text-end tabular-nums min-w-[108px]">
-                          <div className="t-label font-semibold text-[var(--ink)]">
-                            {fmtMoneyCentimes(sc.revenueNormalizedCentimes, displayCurrency)}
-                          </div>
-                          <div className="t-cap text-[var(--text-3)]">
-                            {sc.collectionEfficiencyPct.toFixed(0)}% {wtxt(language, 'collected', 'recouvré', 'محصل')}
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onInspectItem({
-                                items: scorecardInspectorItems,
-                                activeId: sc.businessId,
-                                opener: e.currentTarget,
-                              });
-                            }}
-                            className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
-                          >
-                            {wtxt(language, 'Inspect', 'Détails', 'معاينة')}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              onDrilldown(sc.businessId, undefined, 'home', sc.businessName);
-                            }}
-                            title={wtxt(language, 'Open Business', 'Ouvrir', 'فتح')}
-                            aria-label={`${wtxt(language, 'Open', 'Ouvrir', 'فتح')} ${sc.businessName}`}
-                            className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
-                          >
-                            <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Inline Expanded Nested Branches */}
-                    <AnimatePresence initial={false}>
-                      {isExpanded && (
-                        <motion.div
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: 'auto' }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: Motion.isReduced || Motion.isInstant ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="ps-7 sm:ps-10 pe-2 sm:pe-3 pb-3 pt-0.5 space-y-0.5">
-                            {bizBranches.length === 0 ? (
-                              <div className="px-3 py-2.5 t-cap text-[var(--text-3)]">
-                                {wtxt(language, 'No branches yet in this scope.', 'Aucun site dans ce périmètre.', 'لا توجد فروع في هذا النطاق.')}
-                              </div>
+                  return (
+                    <div key={sc.businessId} className="rounded-xl transition-colors">
+                      <div
+                        role="button"
+                        tabIndex={0}
+                        aria-expanded={isExpanded}
+                        onClick={(e) => {
+                          if ((e.target as HTMLElement).closest('button')) return;
+                          toggleTreeExpand(sc.businessId);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleTreeExpand(sc.businessId);
+                          }
+                        }}
+                        className="group px-2.5 sm:px-3 py-3 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          <span className="mt-0.5 text-[var(--text-3)] group-hover:text-[var(--ink)] transition-colors shrink-0">
+                            {isExpanded ? (
+                              <ChevronDown size={15} strokeWidth={1.8} aria-hidden="true" />
                             ) : (
-                              bizBranches.map((br) => {
-                                const isCurrentBr = activeBranchId === br.branchId;
-                                const st = br.operationalStatus || 'active';
-                                const stLabel =
-                                  st === 'paused'
-                                    ? wtxt(language, 'Paused', 'Pause', 'متوقف')
-                                    : st === 'ramping'
-                                    ? wtxt(language, 'Ramping', 'Montée', 'افتتاح')
-                                    : wtxt(language, 'Active', 'Actif', 'نشط');
-                                const brBarPct =
-                                  maxBranchRev > 0
-                                    ? Math.max(
-                                        br.revenueCentimes > 0 ? 5 : 0,
-                                        Math.round((Math.max(0, br.revenueCentimes) / maxBranchRev) * 100)
-                                      )
-                                    : 0;
+                              <ChevronRight size={15} strokeWidth={1.8} aria-hidden="true" className="rtl:rotate-180" />
+                            )}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <div className="flex flex-wrap items-baseline gap-x-2">
+                              <span className="t-label font-semibold text-[var(--ink)] truncate">
+                                {sc.businessName}
+                              </span>
+                              {isCurrentBiz && businessScorecards.length > 1 && (
+                                <span className="t-cap text-[var(--text-3)]">
+                                  {wtxt(language, 'Current', 'Actuel', 'الحالي')}
+                                </span>
+                              )}
+                            </div>
+                            <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 t-cap text-[var(--text-3)] tabular-nums">
+                              {(bizBranches.length || sc.branchCount) > 1 && (
+                                <>
+                                  <span>
+                                    {bizBranches.length || sc.branchCount}{' '}
+                                    {wtxt(language, 'sites', 'sites', 'مواقع')}
+                                  </span>
+                                  <span>·</span>
+                                </>
+                              )}
+                              <span>
+                                {sc.marginPct.toFixed(1)}% {wtxt(language, 'margin', 'marge', 'هامش')}
+                              </span>
+                              {issueCount > 0 && (
+                                <>
+                                  <span>·</span>
+                                  <span className="text-[var(--ink)] font-medium">
+                                    {issueCount} {wtxt(language, 'to review', 'à revoir', 'للمراجعة')}
+                                  </span>
+                                </>
+                              )}
+                            </div>
+                          </div>
+                        </div>
 
-                                return (
-                                  <div
-                                    key={br.branchId}
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={(e) => {
-                                      if ((e.target as HTMLElement).closest('button')) return;
-                                      onInspectItem({
-                                        items: branchInspectorItems,
-                                        activeId: br.branchId,
-                                        opener: e.currentTarget,
-                                      });
-                                    }}
-                                    onKeyDown={(e) => {
-                                      if (e.key === 'Enter' || e.key === ' ') {
-                                        e.preventDefault();
+                        <div className="flex items-center justify-between sm:justify-end gap-3 ps-6 sm:ps-0 shrink-0">
+                          <div className="text-end tabular-nums">
+                            <div className="t-label font-semibold text-[var(--ink)]">
+                              {fmtMoneyCentimes(sc.revenueNormalizedCentimes, displayCurrency)}
+                            </div>
+                            <div className="t-cap text-[var(--text-3)]">
+                              {sc.collectionEfficiencyPct.toFixed(0)}% {wtxt(language, 'collected', 'recouvré', 'محصل')}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onInspectItem({
+                                  items: scorecardInspectorItems,
+                                  activeId: sc.businessId,
+                                  opener: e.currentTarget,
+                                });
+                              }}
+                              className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                            >
+                              {wtxt(language, 'Inspect', 'Détails', 'معاينة')}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onDrilldown(sc.businessId, undefined, 'home', sc.businessName);
+                              }}
+                              title={wtxt(language, 'Open Business', 'Ouvrir', 'فتح')}
+                              aria-label={`${wtxt(language, 'Open', 'Ouvrir', 'فتح')} ${sc.businessName}`}
+                              className={`group/nav w-7 h-7 rounded-full inline-flex items-center justify-center text-[var(--text-3)] border border-transparent hover:text-[var(--ink)] hover:bg-[var(--card)] hover:border-[var(--line)] transition-all duration-200 cursor-pointer ${WS_NAV_RING_CLS}`}
+                            >
+                              <ArrowUpRight
+                                size={15}
+                                strokeWidth={2}
+                                aria-hidden="true"
+                                className="transition-transform duration-200 ease-out group-hover/nav:translate-x-[1.5px] group-hover/nav:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover/nav:-translate-x-[1.5px]"
+                              />
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Inline Expanded Nested Branches */}
+                      <AnimatePresence initial={false}>
+                        {isExpanded && (
+                          <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: Motion.isReduced || Motion.isInstant ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <div className="ps-7 sm:ps-9 pe-2 pb-2.5 pt-0.5 space-y-0.5">
+                              {bizBranches.length === 0 ? (
+                                <div className="px-2.5 py-2 t-cap text-[var(--text-3)]">
+                                  {wtxt(language, 'No branches yet in this scope.', 'Aucun site dans ce périmètre.', 'لا توجد فروع في هذا النطاق.')}
+                                </div>
+                              ) : (
+                                bizBranches.map((br) => {
+                                  const isCurrentBr = activeBranchId === br.branchId;
+                                  const st = br.operationalStatus || 'active';
+                                  const stLabel =
+                                    st === 'paused'
+                                      ? wtxt(language, 'Paused', 'Pause', 'متوقف')
+                                      : st === 'ramping'
+                                      ? wtxt(language, 'Ramping', 'Montée', 'افتتاح')
+                                      : wtxt(language, 'Active', 'Actif', 'نشط');
+
+                                  return (
+                                    <div
+                                      key={br.branchId}
+                                      role="button"
+                                      tabIndex={0}
+                                      onClick={(e) => {
+                                        if ((e.target as HTMLElement).closest('button')) return;
                                         onInspectItem({
                                           items: branchInspectorItems,
                                           activeId: br.branchId,
                                           opener: e.currentTarget,
                                         });
-                                      }
-                                    }}
-                                    className="group/br px-3 py-2.5 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between"
-                                  >
-                                    <div className="min-w-0 flex-1">
-                                      <div className="flex flex-wrap items-baseline gap-x-2">
-                                        <span className="t-small font-medium text-[var(--ink)] truncate">
-                                          {br.branchName}
-                                        </span>
-                                        {isCurrentBr && (
-                                          <span className="t-cap text-[var(--text-3)]">
-                                            {wtxt(language, 'Current', 'Actuel', 'الحالي')}
+                                      }}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          onInspectItem({
+                                            items: branchInspectorItems,
+                                            activeId: br.branchId,
+                                            opener: e.currentTarget,
+                                          });
+                                        }
+                                      }}
+                                      className="group/br px-2.5 py-2 rounded-xl hover:bg-[var(--hover)] transition-colors cursor-pointer flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
+                                    >
+                                      <div className="min-w-0 flex-1">
+                                        <div className="flex flex-wrap items-baseline gap-x-2">
+                                          <span className="t-small font-medium text-[var(--ink)] truncate">
+                                            {br.branchName}
                                           </span>
-                                        )}
+                                          {isCurrentBr && bizBranches.length > 1 && (
+                                            <span className="t-cap text-[var(--text-3)]">
+                                              {wtxt(language, 'Current', 'Actuel', 'الحالي')}
+                                            </span>
+                                          )}
+                                        </div>
+                                        <div className="t-cap text-[var(--text-3)] tabular-nums flex flex-wrap items-center gap-x-1.5">
+                                          {st !== 'active' && (
+                                            <>
+                                              <span
+                                                className={
+                                                  st === 'paused'
+                                                    ? 'text-[var(--ink)] font-medium'
+                                                    : 'text-[var(--text-3)]'
+                                                }
+                                              >
+                                                {stLabel}
+                                              </span>
+                                              <span>·</span>
+                                            </>
+                                          )}
+                                          <span>{br.marginPct.toFixed(1)}% {wtxt(language, 'margin', 'marge', 'هامش')}</span>
+                                          {br.auditScore != null && (
+                                            <>
+                                              <span>·</span>
+                                              <span>{br.auditScore}/100</span>
+                                            </>
+                                          )}
+                                        </div>
                                       </div>
-                                      <div className="t-cap text-[var(--text-3)] tabular-nums flex flex-wrap items-center gap-x-1.5">
-                                        <span
-                                          className={
-                                            st === 'paused'
-                                              ? 'text-[var(--atr-danger)]'
-                                              : st === 'active'
-                                              ? 'text-[var(--ok-fg)]'
-                                              : ''
-                                          }
-                                        >
-                                          {stLabel}
+
+                                      <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                                        <span className="t-small font-medium text-[var(--ink)] tabular-nums">
+                                          {fmtMoneyCentimes(br.revenueCentimes, br.currency)}
                                         </span>
-                                        <span>·</span>
-                                        <span>{br.marginPct.toFixed(1)}% {wtxt(language, 'margin', 'marge', 'هامش')}</span>
-                                        {br.auditScore != null && (
-                                          <>
-                                            <span>·</span>
-                                            <span>{br.auditScore}/100</span>
-                                          </>
-                                        )}
-                                      </div>
-                                    </div>
 
-                                    <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
-                                      <div className="hidden md:block w-[92px] h-[2px] rounded-full bg-[color-mix(in_srgb,var(--ink)_10%,transparent)] overflow-hidden">
-                                        <div
-                                          className="h-full rounded-full bg-[color-mix(in_srgb,var(--ink)_55%,transparent)] transition-all duration-500"
-                                          style={{ width: `${brBarPct}%` }}
-                                        />
-                                      </div>
-
-                                      <span className="t-small font-medium text-[var(--ink)] tabular-nums min-w-[100px] text-end">
-                                        {fmtMoneyCentimes(br.revenueCentimes, br.currency)}
-                                      </span>
-
-                                      <div className="flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover/br:opacity-100 sm:focus-within:opacity-100 transition-opacity">
-                                        {isOwnerOrExecutive && onEditBranch && (
+                                        <div className="flex items-center gap-0.5 opacity-100 sm:opacity-0 sm:group-hover/br:opacity-100 sm:focus-within:opacity-100 transition-opacity">
+                                          {isOwnerOrExecutive && onEditBranch && (
+                                            <button
+                                              type="button"
+                                              title={wtxt(language, 'Edit branch', 'Modifier', 'تعديل')}
+                                              aria-label={`${wtxt(language, 'Edit', 'Modifier', 'تعديل')} ${br.branchName}`}
+                                              onClick={(e) => {
+                                                e.stopPropagation();
+                                                onEditBranch(br.businessId, br.branchId);
+                                              }}
+                                              className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                                            >
+                                              <Edit3 size={13} strokeWidth={1.8} aria-hidden="true" />
+                                            </button>
+                                          )}
                                           <button
                                             type="button"
-                                            title={wtxt(language, 'Edit branch', 'Modifier', 'تعديل')}
-                                            aria-label={`${wtxt(language, 'Edit', 'Modifier', 'تعديل')} ${br.branchName}`}
                                             onClick={(e) => {
                                               e.stopPropagation();
-                                              onEditBranch(br.businessId, br.branchId);
+                                              onDrilldown(
+                                                br.businessId,
+                                                br.branchId,
+                                                'home',
+                                                `${br.businessName} · ${br.branchName}`
+                                              );
                                             }}
-                                            className="w-7 h-7 rounded-lg inline-flex items-center justify-center text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                                            className={`group/nav h-7 px-1 t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
                                           >
-                                            <Edit3 size={13} strokeWidth={1.8} aria-hidden="true" />
+                                            <span className={WS_NAV_TEXT_CLS}>
+                                              {wtxt(language, 'Open site', 'Ouvrir', 'فتح')}
+                                            </span>
+                                            <WorkspaceNavArrow compact />
                                           </button>
-                                        )}
-                                        <button
-                                          type="button"
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            onDrilldown(
-                                              br.businessId,
-                                              br.branchId,
-                                              'home',
-                                              `${br.businessName} · ${br.branchName}`
-                                            );
-                                          }}
-                                          className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--chip)] inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap"
-                                        >
-                                          {wtxt(language, 'Open site', 'Ouvrir', 'فتح')}
-                                          <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
-                                        </button>
+                                        </div>
                                       </div>
                                     </div>
-                                  </div>
-                                );
-                              })
-                            )}
+                                  );
+                                })
+                              )}
 
-                            {isOwnerOrExecutive && (
-                              <button
-                                type="button"
-                                onClick={() => onAddBranch(sc.businessId)}
-                                className="mt-1 ms-1 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg t-cap font-medium text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
-                              >
-                                <Plus size={13} strokeWidth={2} aria-hidden="true" />
-                                {wtxt(language, 'Add branch', 'Ajouter une succursale', 'إضافة فرع')}
-                              </button>
-                            )}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                );
-              })
-            )}
-          </div>
-        ) : (
-          <ScreenPod>
-            <ScreenCollectionToolbar
-              title={wtxt(language, 'Compare Activities', 'Comparer les activités', 'مقارنة الأنشطة')}
-              liveRegionText={`${sortedScorecards.length} ${wtxt(language, 'activities', 'activités', 'أنشطة')}`}
-              language={language}
-              searchQuery={scorecardSearch}
-              onSearchChange={setScorecardSearch}
-              searchPlaceholder={wtxt(
-                language,
-                'Search business, sector or currency...',
-                'Rechercher activité, secteur, devise...',
-                'بحث عن نشاط أو قطاع...'
+                              {isOwnerOrExecutive && (
+                                <button
+                                  type="button"
+                                  onClick={() => onAddBranch(sc.businessId)}
+                                  className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg t-cap font-medium text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
+                                >
+                                  <Plus size={13} strokeWidth={2} aria-hidden="true" />
+                                  {wtxt(language, 'Add branch', 'Ajouter une succursale', 'إضافة فرع')}
+                                </button>
+                              )}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                })
               )}
-              statusOptions={[
-                { value: 'all', label: wtxt(language, 'All', 'Tous', 'الكل'), count: businessScorecards.length },
-                {
-                  value: 'healthy',
-                  label: wtxt(language, 'On Track', 'Conformes', 'منتظم'),
-                  count: healthyScorecardsCount,
-                },
-                {
-                  value: 'attention',
-                  label: wtxt(language, 'Attention', 'À suivre', 'تنبيه'),
-                  count: attentionScorecardsCount,
-                },
-              ]}
-              statusValue={scorecardHealthFilter}
-              onStatusChange={(v) => setScorecardHealthFilter(v as 'all' | 'healthy' | 'attention')}
-              hasActiveAdvancedFilters={scorecardCurrencyFilter !== 'all'}
-              activeFiltersCount={scorecardCurrencyFilter !== 'all' ? 1 : 0}
-              isFilterModalOpen={isScorecardFilterOpen}
-              filterButtonRef={scorecardFilterBtnRef}
-              onToggleFilterModal={() => setIsScorecardFilterOpen((p) => !p)}
-              viewMode={scorecardView}
-              onViewModeChange={(m) => setScorecardView(m === 'grid' ? 'grid' : 'list')}
-              onViewTransitionSettle={scorecardTransition.notifySettled}
-              onExport={() => handleExportScorecardsCsv(false)}
-              activeChips={scorecardActiveChips}
-              onResetAllFilters={handleResetScorecardFilters}
-            />
-
-            <TabTransitionPanel
-              isSwitching={scorecardTransition.isSwitching}
-              revealKey={scorecardTransition.revealKey}
-              skeleton={
-                <VerticalTabSkeleton
-                  preset={scorecardView === 'grid' ? 'collection_grid' : 'collection_table'}
-                />
-              }
-            >
-              <KineticCollectionStage<WorkspaceBusinessScorecardRow>
-                items={sortedScorecards}
-                keyExtractor={(sc) => sc.businessId}
-                columns={scorecardColumns}
-                getRowData={getScorecardRowData}
-                viewMode={displayScorecardMode}
-                filterKey={`${scorecardHealthFilter}|${scorecardCurrencyFilter}|${deferredScorecardSearch}`}
-                expandedIds={scorecardExpandedIds}
-                selectedIds={scorecardSelectedIds}
-                openItemId={openItemId}
-                sortBy={scorecardSortBy}
-                sortDir={scorecardSortDir}
+            </div>
+          ) : (
+            <ScreenPod>
+              <ScreenCollectionToolbar
+                title={wtxt(language, 'Compare Activities', 'Comparer les activités', 'مقارنة الأنشطة')}
+                liveRegionText={`${sortedScorecards.length} ${wtxt(language, 'activities', 'activités', 'أنشطة')}`}
                 language={language}
-                ariaLabel={wtxt(
+                searchQuery={scorecardSearch}
+                onSearchChange={setScorecardSearch}
+                searchPlaceholder={wtxt(
                   language,
-                  'Business portfolio scorecards',
-                  'Tableaux de bord par activité',
-                  'بطاقات أداء الأنشطة'
+                  'Search business, sector or currency...',
+                  'Rechercher activité, secteur, devise...',
+                  'بحث عن نشاط أو قطاع...'
                 )}
-                emptyState={{
-                  variant: 'island',
-                  tone: 'neutral',
-                  icon: <EMPTY_STATE_ICONS.Funnel />,
-                  title: wtxt(
-                    language,
-                    'No businesses match current filters',
-                    'Aucun établissement dans ce périmètre',
-                    'لا توجد منشآت في النطاق المحدد'
-                  ),
-                  primaryAction:
-                    scorecardHealthFilter !== 'all' ||
-                    scorecardCurrencyFilter !== 'all' ||
-                    scorecardSearch
-                      ? {
-                          label: wtxt(language, 'Reset Filters', 'Réinitialiser', 'إعادة ضبط'),
-                          onClick: handleResetScorecardFilters,
-                        }
-                      : undefined,
-                }}
-                onPruneSelection={handlePruneScorecardSelection}
-                onToggleSelectAll={handleToggleSelectAllScorecards}
-                onToggleSort={handleToggleScorecardSort}
-                onSelectRow={handleSelectScorecardRow}
-                onToggleExpand={handleToggleScorecardExpand}
-                onOpenDetails={handleOpenScorecardInspector}
-                getFanActions={getScorecardFanActions}
-                getDetailActions={getScorecardDetailActions}
+                statusOptions={[
+                  { value: 'all', label: wtxt(language, 'All', 'Tous', 'الكل'), count: businessScorecards.length },
+                  {
+                    value: 'healthy',
+                    label: wtxt(language, 'On Track', 'Conformes', 'منتظم'),
+                    count: healthyScorecardsCount,
+                  },
+                  {
+                    value: 'attention',
+                    label: wtxt(language, 'Attention', 'À suivre', 'تنبيه'),
+                    count: attentionScorecardsCount,
+                  },
+                ]}
+                statusValue={scorecardHealthFilter}
+                onStatusChange={(v) => setScorecardHealthFilter(v as 'all' | 'healthy' | 'attention')}
+                hasActiveAdvancedFilters={scorecardCurrencyFilter !== 'all'}
+                activeFiltersCount={scorecardCurrencyFilter !== 'all' ? 1 : 0}
+                isFilterModalOpen={isScorecardFilterOpen}
+                filterButtonRef={scorecardFilterBtnRef}
+                onToggleFilterModal={() => setIsScorecardFilterOpen((p) => !p)}
+                viewMode={scorecardView}
+                onViewModeChange={(m) => setScorecardView(m === 'grid' ? 'grid' : 'list')}
+                onViewTransitionSettle={scorecardTransition.notifySettled}
+                activeChips={scorecardActiveChips}
+                onResetAllFilters={handleResetScorecardFilters}
               />
-            </TabTransitionPanel>
-          </ScreenPod>
-        )}
 
-        <KineticFilterModal
-          isOpen={isScorecardFilterOpen}
-          onClose={() => setIsScorecardFilterOpen(false)}
-          triggerRef={scorecardFilterBtnRef}
-          language={language}
-          displayCount={sortedScorecards.length}
-          entityPluralLabel={wtxt(language, 'activities', 'activités', 'أنشطة')}
-          hasActiveFilters={scorecardHealthFilter !== 'all' || scorecardCurrencyFilter !== 'all'}
-          onResetFilters={handleResetScorecardFilters}
-          sections={scorecardFilterSections}
-        />
+              <TabTransitionPanel
+                isSwitching={scorecardTransition.isSwitching}
+                revealKey={scorecardTransition.revealKey}
+                skeleton={
+                  <VerticalTabSkeleton
+                    preset={scorecardView === 'grid' ? 'collection_grid' : 'collection_table'}
+                  />
+                }
+              >
+                <KineticCollectionStage<WorkspaceBusinessScorecardRow>
+                  items={sortedScorecards}
+                  keyExtractor={(sc) => sc.businessId}
+                  columns={scorecardColumns}
+                  getRowData={getScorecardRowData}
+                  viewMode={displayScorecardMode}
+                  filterKey={`${scorecardHealthFilter}|${scorecardCurrencyFilter}|${deferredScorecardSearch}`}
+                  expandedIds={scorecardExpandedIds}
+                  selectedIds={scorecardSelectedIds}
+                  openItemId={openItemId}
+                  sortBy={scorecardSortBy}
+                  sortDir={scorecardSortDir}
+                  language={language}
+                  ariaLabel={wtxt(
+                    language,
+                    'Business portfolio scorecards',
+                    'Tableaux de bord par activité',
+                    'بطاقات أداء الأنشطة'
+                  )}
+                  emptyState={{
+                    variant: 'island',
+                    tone: 'neutral',
+                    icon: <EMPTY_STATE_ICONS.Funnel />,
+                    title: wtxt(
+                      language,
+                      'No businesses match current filters',
+                      'Aucun établissement dans ce périmètre',
+                      'لا توجد منشآت في النطاق المحدد'
+                    ),
+                    primaryAction:
+                      scorecardHealthFilter !== 'all' ||
+                      scorecardCurrencyFilter !== 'all' ||
+                      scorecardSearch
+                        ? {
+                            label: wtxt(language, 'Reset Filters', 'Réinitialiser', 'إعادة ضبط'),
+                            onClick: handleResetScorecardFilters,
+                          }
+                        : undefined,
+                  }}
+                  onPruneSelection={handlePruneScorecardSelection}
+                  onToggleSelectAll={handleToggleSelectAllScorecards}
+                  onToggleSort={handleToggleScorecardSort}
+                  onSelectRow={handleSelectScorecardRow}
+                  onToggleExpand={handleToggleScorecardExpand}
+                  onOpenDetails={handleOpenScorecardInspector}
+                  getFanActions={getScorecardFanActions}
+                  getDetailActions={getScorecardDetailActions}
+                />
+              </TabTransitionPanel>
+            </ScreenPod>
+          )}
 
-        <KineticFloatingBulkBar
-          selectedCount={scorecardSelectedIds.size}
-          language={language}
-          onExport={() => handleExportScorecardsCsv(true)}
-          onClear={() => setScorecardSelectedIds(new Set())}
-        />
-      </section>
+          <KineticFilterModal
+            isOpen={isScorecardFilterOpen}
+            onClose={() => setIsScorecardFilterOpen(false)}
+            triggerRef={scorecardFilterBtnRef}
+            language={language}
+            displayCount={sortedScorecards.length}
+            entityPluralLabel={wtxt(language, 'activities', 'activités', 'أنشطة')}
+            hasActiveFilters={scorecardHealthFilter !== 'all' || scorecardCurrencyFilter !== 'all'}
+            onResetFilters={handleResetScorecardFilters}
+            sections={scorecardFilterSections}
+          />
 
-      {/* Adaptive Unified "Needs Attention" Feed */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
-          <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)]">
-            {wtxt(language, 'Needs Attention', 'À surveiller', 'يتطلب المتابعة')}
-          </h2>
+          <KineticFloatingBulkBar
+            selectedCount={scorecardSelectedIds.size}
+            language={language}
+            onExport={() => handleExportScorecardsCsv(true)}
+            onClear={() => setScorecardSelectedIds(new Set())}
+          />
+        </section>
 
-          <div className="flex items-center gap-4 t-small text-[var(--text-3)]">
-            <button
-              type="button"
-              onClick={() => onOpenTab('alerts')}
-              className="hover:text-[var(--ink)] transition-colors cursor-pointer"
-            >
-              {wtxt(language, 'Alerts', 'Alertes', 'التنبيهات')}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenTab('tasks')}
-              className="hover:text-[var(--ink)] transition-colors cursor-pointer"
-            >
-              {wtxt(language, 'Tasks', 'Tâches', 'المهام')}
-            </button>
-          </div>
-        </div>
-
-        {attentionFeed.length === 0 ? (
-          <div
-            data-ws-calm-surface="true"
-            className="px-5 py-4 flex flex-wrap items-center justify-between gap-2"
-          >
-            <p className="t-small text-[var(--text-2)] tabular-nums">
-              {wtxt(
+        {/* Right: Receivables Aging + Needs Attention */}
+        <aside className="flex flex-col gap-9 min-w-0">
+          {agingSummary && (
+            <section
+              aria-label={wtxt(
                 language,
-                'All sites are running smoothly · 0 open alerts · 0 overdue tasks',
-                'Tous les sites fonctionnent normalement · 0 alerte · 0 tâche en retard',
-                'جميع الفروع تعمل بسلاسة · 0 تنبيه · 0 مهمة متأخرة'
+                'Receivables Aging Balance',
+                'Balance âgée des créances',
+                'أعمار الذمم المدينة'
               )}
-            </p>
-            <span className="t-cap text-[var(--ok-fg)] font-medium">
-              {wtxt(language, 'All clear', 'Tout est calme', 'الوضع مستقر')}
-            </span>
-          </div>
-        ) : (
-          <div
-            data-ws-calm-surface="true"
-            data-ws-attention-feed="true"
-            className="p-2 sm:p-3 space-y-0.5"
-          >
-            {attentionFeed.map((entry) => {
-              const isOpen = openItemId === entry.rawId;
-              return (
-                <div
-                  key={entry.id}
-                  role="button"
-                  tabIndex={0}
-                  onClick={(e) => {
-                    if ((e.target as HTMLElement).closest('button')) return;
-                    if (entry.kind === 'alert') {
-                      onInspectItem({
-                        items: alertInspectorItems,
-                        activeId: entry.alert.id,
-                        opener: e.currentTarget,
-                      });
-                    } else {
-                      onInspectItem({
-                        items: taskInspectorItems,
-                        activeId: entry.task.id,
-                        opener: e.currentTarget,
-                      });
-                    }
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      if (entry.kind === 'alert') {
-                        onInspectItem({
-                          items: alertInspectorItems,
-                          activeId: entry.alert.id,
-                          opener: e.currentTarget,
-                        });
-                      } else {
-                        onInspectItem({
-                          items: taskInspectorItems,
-                          activeId: entry.task.id,
-                          opener: e.currentTarget,
-                        });
-                      }
-                    }
-                  }}
-                  className={`group px-3 sm:px-4 py-3 rounded-xl cursor-pointer transition-colors flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between ${
- isOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
- }`}
+              className="space-y-3"
+            >
+              <div className="flex items-baseline justify-between gap-2 px-0.5">
+                <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)] truncate">
+                  {wtxt(language, 'Receivables Aging', 'Balance âgée', 'أعمار الذمم')}
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => onOpenTab('finance')}
+                  className={`group/nav inline-flex items-center gap-1 t-small font-medium text-[var(--text-3)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap shrink-0 ${WS_NAV_RING_CLS}`}
                 >
-                  <div className="min-w-0 flex-1">
-                    <div className="t-small font-medium text-[var(--ink)] truncate">
-                      {entry.title}
-                    </div>
-                    <div className="mt-0.5 t-cap text-[var(--text-3)] flex flex-wrap items-center gap-x-1.5 tabular-nums">
-                      {entry.branchName && (
-                        <>
-                          <span>{entry.branchName}</span>
-                          <span>·</span>
-                        </>
-                      )}
-                      <span className={entry.isUrgent ? 'text-[var(--atr-danger)] font-medium' : ''}>
-                        {entry.severityLabel}
-                      </span>
-                      <span>·</span>
-                      <span>
-                        {entry.kind === 'alert'
-                          ? wtxt(language, 'Alert', 'Alerte', 'تنبيه')
-                          : wtxt(language, 'Task', 'Tâche', 'مهمة')}
-                      </span>
-                      {entry.metaDetail && (
-                        <>
-                          <span>·</span>
-                          <span className="truncate max-w-[200px]">{entry.metaDetail}</span>
-                        </>
-                      )}
-                    </div>
-                  </div>
+                  <span className={WS_NAV_TEXT_CLS}>
+                    {wtxt(language, 'View details', 'Voir le détail', 'عرض التفاصيل')}
+                  </span>
+                  <WorkspaceNavArrow />
+                </button>
+              </div>
 
-                  <div className="flex items-center gap-1 self-end sm:self-auto shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
-                    {entry.kind === 'alert' && onUpdateAlertStatus && (
-                      <>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onUpdateAlertStatus(entry.alert.id, 'snoozed', 'Snoozed from Overview');
-                          }}
-                          className="h-7 px-2 rounded-lg t-cap text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
-                        >
-                          {wtxt(language, 'Snooze', 'Reporter', 'تأجيل')}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onUpdateAlertStatus(entry.alert.id, 'resolved', 'Resolved from Overview');
-                          }}
-                          className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--ok-fg)] hover:bg-[var(--chip)] transition-colors cursor-pointer inline-flex items-center gap-1"
-                        >
-                          <Check size={13} strokeWidth={2} aria-hidden="true" />
-                          {wtxt(language, 'Resolve', 'Résoudre', 'حل')}
-                        </button>
-                      </>
-                    )}
-                    {entry.kind === 'task' && onToggleTaskDone && (
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onToggleTaskDone(entry.task);
-                        }}
-                        className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--ok-fg)] hover:bg-[var(--chip)] transition-colors cursor-pointer inline-flex items-center gap-1"
-                      >
-                        <Check size={13} strokeWidth={2} aria-hidden="true" />
-                        {wtxt(language, 'Done', 'Terminé', 'إنجاز')}
-                      </button>
-                    )}
-                    <button
-                      type="button"
+              <div className="space-y-2 px-0.5 t-small tabular-nums">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[var(--text-3)]">
+                    {wtxt(language, '0–30 days', '0–30 jours', '0–30 يوم')}
+                  </span>
+                  <span className="text-[var(--ink)] font-medium">
+                    {fmtMoneyCentimes(agingSummary.currentCentimes, displayCurrency)}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[var(--text-3)]">
+                    {wtxt(language, '31–60 days', '31–60 jours', '31–60 يوم')}
+                  </span>
+                  <span className="text-[var(--ink)] font-medium">
+                    {fmtMoneyCentimes(agingSummary.d30Centimes, displayCurrency)}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[var(--text-3)]">
+                    {wtxt(language, '61–90 days', '61–90 jours', '61–90 يوم')}
+                  </span>
+                  <span className="text-[var(--ink)] font-medium">
+                    {fmtMoneyCentimes(agingSummary.d60Centimes, displayCurrency)}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className={agingSummary.d90Centimes > 0 ? 'text-[var(--ink)] font-medium' : 'text-[var(--text-3)]'}>
+                    {wtxt(language, '>90 days', '>90 jours', '+90 يوم')}
+                  </span>
+                  <span className={agingSummary.d90Centimes > 0 ? 'text-[var(--ink)] font-semibold' : 'text-[var(--ink)] font-medium'}>
+                    {fmtMoneyCentimes(agingSummary.d90Centimes, displayCurrency)}
+                  </span>
+                </div>
+              </div>
+            </section>
+          )}
+
+          <section className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 px-0.5">
+              <h2 className="t-pod font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                {wtxt(language, 'Needs Attention', 'À surveiller', 'يتطلب المتابعة')}
+              </h2>
+
+              <div className="flex items-center gap-3.5 t-small text-[var(--text-3)]">
+                <button
+                  type="button"
+                  onClick={() => onOpenTab('alerts')}
+                  className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+                >
+                  <span className={WS_NAV_TEXT_CLS}>
+                    {wtxt(language, 'Alerts', 'Alertes', 'التنبيهات')}
+                  </span>
+                  <WorkspaceNavArrow compact />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenTab('tasks')}
+                  className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+                >
+                  <span className={WS_NAV_TEXT_CLS}>
+                    {wtxt(language, 'Tasks', 'Tâches', 'المهام')}
+                  </span>
+                  <WorkspaceNavArrow compact />
+                </button>
+              </div>
+            </div>
+
+            {attentionFeed.length === 0 ? (
+              <div
+                data-ws-calm-surface="true"
+                className="py-1 px-0.5"
+              >
+                <p className="t-small text-[var(--text-3)]">
+                  {wtxt(language, 'All clear', 'Tout est calme', 'الوضع مستقر')}
+                </p>
+              </div>
+            ) : (
+              <div
+                data-ws-calm-surface="true"
+                data-ws-attention-feed="true"
+                className="space-y-1"
+              >
+                {attentionFeed.map((entry) => {
+                  const isOpen = openItemId === entry.rawId;
+                  return (
+                    <div
+                      key={entry.id}
+                      role="button"
+                      tabIndex={0}
                       onClick={(e) => {
-                        e.stopPropagation();
+                        if ((e.target as HTMLElement).closest('button')) return;
                         if (entry.kind === 'alert') {
-                          onDrilldown(entry.alert.businessId, entry.alert.branchId, 'home', entry.alert.title);
+                          onInspectItem({
+                            items: alertInspectorItems,
+                            activeId: entry.alert.id,
+                            opener: e.currentTarget,
+                          });
                         } else {
-                          const taskCat =
-                            businessScorecards.find((b) => b.businessId === entry.task.businessId)?.category ||
-                            'membership_session';
-                          onDrilldown(
-                            entry.task.businessId,
-                            entry.task.branchId || undefined,
-                            resolveWorkspaceDrilldownScreen(taskCat, 'task'),
-                            entry.task.title
-                          );
+                          onInspectItem({
+                            items: taskInspectorItems,
+                            activeId: entry.task.id,
+                            opener: e.currentTarget,
+                          });
                         }
                       }}
-                      className="h-7 px-2 rounded-lg t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] hover:bg-[var(--chip)] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          if (entry.kind === 'alert') {
+                            onInspectItem({
+                              items: alertInspectorItems,
+                              activeId: entry.alert.id,
+                              opener: e.currentTarget,
+                            });
+                          } else {
+                            onInspectItem({
+                              items: taskInspectorItems,
+                              activeId: entry.task.id,
+                              opener: e.currentTarget,
+                            });
+                          }
+                        }
+                      }}
+                      className={`group px-2.5 py-2.5 rounded-xl cursor-pointer transition-colors flex flex-col gap-1.5 ${
+                        isOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+                      }`}
                     >
-                      {wtxt(language, 'Open site', 'Ouvrir', 'فتح')}
-                      <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </section>
+                      <div className="min-w-0">
+                        <div className="t-small font-medium text-[var(--ink)] truncate">
+                          {entry.title}
+                        </div>
+                        <div className="mt-0.5 t-cap text-[var(--text-3)] flex flex-wrap items-center gap-x-1.5 tabular-nums">
+                          {entry.branchName && (
+                            <>
+                              <span>{entry.branchName}</span>
+                              <span>·</span>
+                            </>
+                          )}
+                          <span className={entry.isUrgent ? 'text-[var(--ink)] font-medium' : ''}>
+                            {entry.severityLabel}
+                          </span>
+                          {entry.metaDetail && (
+                            <>
+                              <span>·</span>
+                              <span className="truncate max-w-[160px]">{entry.metaDetail}</span>
+                            </>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1 shrink-0 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
+                        {entry.kind === 'alert' && onUpdateAlertStatus && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onUpdateAlertStatus(entry.alert.id, 'snoozed', 'Snoozed from Overview');
+                              }}
+                              className="h-6 px-2 rounded-lg t-cap text-[var(--text-3)] hover:text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                            >
+                              {wtxt(language, 'Snooze', 'Reporter', 'تأجيل')}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onUpdateAlertStatus(entry.alert.id, 'resolved', 'Resolved from Overview');
+                              }}
+                              className="h-6 px-2 rounded-lg t-cap font-medium text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                            >
+                              {wtxt(language, 'Resolve', 'Résoudre', 'حل')}
+                            </button>
+                          </>
+                        )}
+                        {entry.kind === 'task' && onToggleTaskDone && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleTaskDone(entry.task);
+                            }}
+                            className="h-6 px-2 rounded-lg t-cap font-medium text-[var(--ink)] hover:bg-[var(--chip)] transition-colors cursor-pointer"
+                          >
+                            {wtxt(language, 'Done', 'Terminé', 'إنجاز')}
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            if (entry.kind === 'alert') {
+                              onDrilldown(entry.alert.businessId, entry.alert.branchId, 'home', entry.alert.title);
+                            } else {
+                              const taskCat =
+                                businessScorecards.find((b) => b.businessId === entry.task.businessId)?.category ||
+                                'membership_session';
+                              onDrilldown(
+                                entry.task.businessId,
+                                entry.task.branchId || undefined,
+                                resolveWorkspaceDrilldownScreen(taskCat, 'task'),
+                                entry.task.title
+                              );
+                            }
+                          }}
+                          className={`group/nav h-6 px-1 t-cap font-medium text-[var(--text-2)] hover:text-[var(--ink)] inline-flex items-center gap-0.5 transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+                        >
+                          <span className={WS_NAV_TEXT_CLS}>
+                            {wtxt(language, 'Open site', 'Ouvrir', 'فتح')}
+                          </span>
+                          <WorkspaceNavArrow compact />
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
+        </aside>
+      </div>
+
+      {/* Row 3: Quiet Operations Pulse — clickable text summary strip */}
+      {opsSummary && (
+        <section
+          aria-label={wtxt(
+            language,
+            'Cross-tab operational KPIs',
+            'Indicateurs opérationnels consolidés',
+            'مؤشرات الأقسام الموحدة'
+          )}
+          className="pt-2 px-0.5 flex flex-wrap items-center gap-x-5 gap-y-2 t-small tabular-nums text-[var(--text-3)]"
+        >
+          <button
+            type="button"
+            onClick={() => onOpenTab('branches')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Branches', 'Succursales', 'الفروع')}{' '}
+              <span className="font-medium text-[var(--ink)]">
+                {opsSummary.activeBranchesCount}/{opsSummary.totalBranchesCount}
+              </span>
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('customers')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Customers', 'Clients', 'العملاء')}{' '}
+              <span className="font-medium text-[var(--ink)]">{opsSummary.customersCount}</span>
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('sales')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Sales', 'Ventes', 'المبيعات')}{' '}
+              <span className="font-medium text-[var(--ink)]">{opsSummary.salesDocsCount}</span>
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('stock')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Inventory', 'Stocks', 'المخزون')}{' '}
+              <span className="font-medium text-[var(--ink)]">
+                {fmtMoneyCentimes(opsSummary.stockValuationCentimes, displayCurrency)}
+              </span>
+              {opsSummary.lowStockCount > 0 && (
+                <span className="text-[var(--ink)] font-medium">
+                  {' '}· {opsSummary.lowStockCount} {wtxt(language, 'low', 'bas', 'ناقص')}
+                </span>
+              )}
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('staff')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Team', 'Équipes', 'الفريق')}{' '}
+              <span className="font-medium text-[var(--ink)]">
+                {opsSummary.activeStaffCount}/{opsSummary.totalStaffCount}
+              </span>
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('tasks')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Tasks', 'Tâches', 'المهام')}{' '}
+              <span className="font-medium text-[var(--ink)]">{opsSummary.openTasksCount}</span>
+              {opsSummary.overdueTasksCount > 0 && (
+                <span className="text-[var(--ink)] font-medium">
+                  {' '}· {opsSummary.overdueTasksCount} {wtxt(language, 'overdue', 'en retard', 'متأخرة')}
+                </span>
+              )}
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('marketing')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Leads', 'Prospects', 'المحتملون')}{' '}
+              <span className="font-medium text-[var(--ink)]">{opsSummary.leadsCount}</span>
+              {opsSummary.wonLeadsCount > 0 && (
+                <span>
+                  {' '}· {opsSummary.wonLeadsCount} {wtxt(language, 'won', 'convertis', 'محولون')}
+                </span>
+              )}
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenTab('goals')}
+            className={`group/nav inline-flex items-center gap-0.5 hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap ${WS_NAV_RING_CLS}`}
+          >
+            <span className={WS_NAV_TEXT_CLS}>
+              {wtxt(language, 'Goals', 'Objectifs', 'الأهداف')}{' '}
+              <span className="font-medium text-[var(--ink)]">{opsSummary.avgGoalProgressPct}%</span>
+              <span>
+                {' '}({opsSummary.goalsCount})
+              </span>
+            </span>
+            <WorkspaceNavArrow compact />
+          </button>
+        </section>
+      )}
     </div>
   );
 });
@@ -1707,7 +1691,6 @@ export interface WorkspaceBranchesTabProps {
     branchId?: string;
     entityType?: 'business' | 'branch';
   }) => void;
-  onLogVisit: (businessId: string, branchId: string) => void;
 }
 
 export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
@@ -1719,7 +1702,6 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
   onInspectItem,
   onDrilldown,
   onOpenLifecycleModal,
-  onLogVisit,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'ramping' | 'paused' | 'attention'>('all');
@@ -2018,24 +2000,23 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
       return {
         id: row.branchId,
         title: row.branchName,
-        subline: `${row.branchCode || 'BR'} · ${workweekLabel} · ${sharePct}% ${wtxt(language, 'share', 'part', 'حصة')}${
-          row.dataSource === 'snapshot_cache'
-            ? ` · ${wtxt(language, 'Cached', 'Cache', 'مخزن')}`
-            : ''
-        }`,
+        subline: [
+          row.branchCode || '',
+          workweekLabel,
+          branchRows.length > 1 ? `${sharePct}% ${wtxt(language, 'share', 'part', 'حصة')}` : '',
+          row.dataSource === 'snapshot_cache' ? wtxt(language, 'Cached', 'Cache', 'مخزن') : '',
+        ]
+          .filter(Boolean)
+          .join(' · '),
         categoryLabel: row.businessName,
         statusLabel,
         statusVariant,
         metricPrimary: fmtMoneyCentimes(row.revenueCentimes, row.currency),
-        metricSecondary: `${row.marginPct.toFixed(1)}% · ${
+        metricSecondary:
           row.gapToTargetPct != null
-            ? `${row.gapToTargetPct >= 0 ? '+' : ''}${row.gapToTargetPct}%`
-            : wtxt(language, 'No target', 'Sans cible', 'بلا هدف')
-        }`,
-        branchName:
-          row.auditScore != null
-            ? `${row.auditScore}/100`
-            : wtxt(language, 'No audit', 'Sans audit', 'بلا تدقيق'),
+            ? `${row.marginPct.toFixed(1)}% · ${row.gapToTargetPct >= 0 ? '+' : ''}${row.gapToTargetPct}%`
+            : `${row.marginPct.toFixed(1)}%`,
+        branchName: row.auditScore != null ? `${row.auditScore}/100` : '—',
         branchCode: row.branchCode || undefined,
         detailCol1: {
           heading: wtxt(language, 'Unit Economics', 'Performance Unitaire', 'أداء الوحدة'),
@@ -2072,11 +2053,11 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
           primaryText: `${row.businessName} · ${workweekLabel}`,
           secondaryText: row.lastSyncedAt
             ? `${wtxt(language, 'Last sync', 'Dernière sync', 'آخر مزامنة')}: ${row.lastSyncedAt.slice(0, 10)}`
-            : wtxt(language, 'Live operational state', 'État opérationnel en direct', 'حالة تشغيلية حية'),
+            : undefined,
         },
       };
     },
-    [language, totalRevenueDzd]
+    [language, totalRevenueDzd, branchRows.length]
   );
 
   const getFanActions = useCallback(
@@ -2087,12 +2068,6 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
           label: wtxt(language, 'Open Branch', 'Ouvrir', 'فتح الفرع'),
           icon: <ArrowUpRight size={20} strokeWidth={1.8} aria-hidden="true" />,
           onClick: () => onDrilldown(row.businessId, row.branchId, 'home'),
-        },
-        {
-          id: 'visit',
-          label: wtxt(language, 'Log Visit', 'Visite', 'تسجيل زيارة'),
-          icon: <ClipboardCheck size={20} strokeWidth={1.8} aria-hidden="true" />,
-          onClick: () => onLogVisit(row.businessId, row.branchId),
         },
       ];
       if (isOwnerOrExecutive) {
@@ -2110,7 +2085,7 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
       }
       return acts;
     },
-    [language, isOwnerOrExecutive, onDrilldown, onLogVisit, onOpenLifecycleModal]
+    [language, isOwnerOrExecutive, onDrilldown, onOpenLifecycleModal]
   );
 
   const getDetailActions = useCallback(
@@ -2121,12 +2096,6 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
           label: wtxt(language, 'Open Branch', 'Ouvrir', 'فتح الفرع'),
           icon: <ArrowUpRight size={20} strokeWidth={1.8} aria-hidden="true" />,
           onClick: () => onDrilldown(row.businessId, row.branchId, 'home'),
-        },
-        {
-          id: 'visit',
-          label: wtxt(language, 'Log Visit', 'Visite', 'تسجيل زيارة'),
-          icon: <ClipboardCheck size={20} strokeWidth={1.8} aria-hidden="true" />,
-          onClick: () => onLogVisit(row.businessId, row.branchId),
         },
       ];
       if (isOwnerOrExecutive) {
@@ -2159,49 +2128,13 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
       }
       return acts;
     },
-    [language, isOwnerOrExecutive, onDrilldown, onLogVisit, onOpenLifecycleModal]
+    [language, isOwnerOrExecutive, onDrilldown, onOpenLifecycleModal]
   );
 
   const mainCurrency = branchRows[0]?.currency || 'DZD';
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={wtxt(
-          language,
-          'Branch Operations & Footprint',
-          'Réseau & Santé des Succursales',
-          'شبكة الفروع والأداء التشغيلي'
-        )}
-        language={language}
-        primaryCard={{
-          label: wtxt(language, 'Active Branches', 'Succursales actives', 'الفروع النشطة'),
-          badgeText: wtxt(language, '↗ Operating normally', '↗ En service', '↗ تعمل بشكل طبيعي'),
-          count: activeBranchesCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'active',
-          onToggle: () => setStatusFilter((s) => (s === 'active' ? 'all' : 'active')),
-        }}
-        secondaryCard={{
-          label: wtxt(language, 'Ramping or Paused', 'Montée / Pause', 'افتتاح جديد / متوقف'),
-          badgeText: wtxt(language, 'sites to monitor', 'sites à suivre', 'فروع للمتابعة'),
-          count: attentionBranchesCount,
-          tone: 'terracotta',
-          isActive: statusFilter === 'attention',
-          onToggle: () => setStatusFilter((s) => (s === 'attention' ? 'all' : 'attention')),
-        }}
-        darkCard={{
-          label: wtxt(language, 'Consolidated Branch Revenue', 'Chiffre d’affaires consolidé', 'إجمالي إيرادات الفروع'),
-          badgePrefix: '',
-          badgeCount: branchRows.length,
-          badgeSuffix: wtxt(language, 'branches', 'sites', 'فروع'),
-          valuePrefix: '',
-          valueCount: totalRevenueDzd,
-          valueSuffix: ` ${mainCurrency}`,
-          formatValue: (n) => `${Math.round(n).toLocaleString()} ${mainCurrency}`,
-          caption: `${wtxt(language, 'Average Operating Margin', 'Marge moyenne', 'متوسط الهامش')}: ${avgMarginPct.toFixed(1)}%`,
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -2245,7 +2178,6 @@ export const WorkspaceBranchesTab: React.FC<WorkspaceBranchesTabProps> = ({
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          onExport={() => handleExportCsv(false)}
           extraTrailingControls={
             isOwnerOrExecutive ? (
               <div className="flex items-center gap-1.5 shrink-0">

@@ -5,7 +5,6 @@ import {
   BellRing,
   Check,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
   Edit3,
   FileSpreadsheet,
@@ -222,7 +221,6 @@ export interface WorkspaceSlideOverInspectorProps {
     contextTitle?: string
   ) => void;
   onOpenLifecycleModal: (opts: Partial<TenantLifecycleModalState> & { isOpen?: boolean }) => void;
-  onLogVisitTab: () => void;
   onTransitionTransfer: (transferId: string, action: 'dispatch' | 'receive') => void;
   onUpsertAlert: (input: {
     businessId: string;
@@ -284,7 +282,6 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
   onSelectItem,
   onRequestSwitch,
   onOpenLifecycleModal,
-  onLogVisitTab,
   onTransitionTransfer,
   onUpsertAlert,
   onUpdateAlertStatus,
@@ -331,8 +328,8 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
       };
     }
 
-    const okText = 'bg-transparent text-[var(--ok-fg)] px-0 font-medium';
-    const dangerText = 'bg-transparent text-[var(--atr-danger)] px-0 font-medium';
+    const okText = 'bg-transparent text-[var(--text-3)] px-0 font-normal';
+    const dangerText = 'bg-transparent text-[var(--ink)] px-0 font-semibold';
     const neutralText = 'bg-transparent text-[var(--text-2)] px-0 font-medium';
     const calmAvatar = 'var(--ink)';
     const sentenceCase = (s?: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : '');
@@ -742,15 +739,6 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
                 onClick: () =>
                   onRequestSwitch(br.businessId, br.branchId, 'home', `${br.businessName} · ${br.branchName}`),
               },
-              {
-                id: 'log_visit',
-                label: dtxt(language, 'Log Visit', 'Visite audit', 'تسجيل زيارة'),
-                icon: <ClipboardCheck size={20} strokeWidth={1.8} aria-hidden="true" />,
-                onClick: () => {
-                  onClose();
-                  onLogVisitTab();
-                },
-              },
             ];
             if (isOwnerOrExecutive) {
               quickActions.push({
@@ -945,7 +933,7 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
                   caption={`${dtxt(language, 'Open balance', 'Solde dû', 'الرصيد المفتوح')}: ${fmtDzd(
                     c.balanceCentimes,
                     activeItem.currency
-                  )} · ${c.branchIds.length} ${dtxt(language, 'site(s)', 'site(s)', 'فروع')}`}
+                  )}${c.branchIds.length > 1 ? ` · ${c.branchIds.length} ${dtxt(language, 'sites', 'sites', 'فروع')}` : ''}`}
                   action={{
                     label: dtxt(language, 'Switch & Open Customer', 'Ouvrir dans l’établissement', 'الفتح في المنشأة'),
                     onClick: () => onRequestSwitch(c.businessId, c.homeBranchId, screen, c.fullName),
@@ -1762,7 +1750,6 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
       onRequestSwitch,
       onOpenLifecycleModal,
       onClose,
-      onLogVisitTab,
       onUpdateAlertStatus,
       alertNoteDraft,
       onUpsertAlert,

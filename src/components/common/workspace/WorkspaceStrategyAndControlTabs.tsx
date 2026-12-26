@@ -1,28 +1,20 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
-  AlertOctagon,
   ArchiveRestore,
   ArrowUpRight,
-  BellRing,
   Check,
   CheckCircle2,
-  ClipboardCheck,
   Clock,
-  FileSpreadsheet,
   Globe,
   LayoutGrid,
   List,
   Megaphone,
-  Plus,
   Printer,
-  ShieldCheck,
-  Sliders,
   Target,
   Trash2,
   X,
 } from 'lucide-react';
-import { ExportIconButton } from '../../ui/kinetic/ExportIconButton';
 import { AtriumButton } from '../../ui/AtriumButton';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
@@ -30,7 +22,6 @@ import { LabelTextarea } from '../../ui/LabelTextarea';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
 import { DashboardPod } from '../dashboard/DashboardPod';
 import {
-  ScreenKpiBanner,
   ScreenPod,
   ScreenCollectionToolbar,
   KineticCollectionStage,
@@ -369,36 +360,7 @@ export const WorkspaceTasksTab: React.FC<{
   }, [priorityFilter, kindFilter, dueFilter, businessFilter, bizMap, language]);
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={stxt(language, 'Cross-Branch Tasks & Execution', 'Exécution & Tâches Multi-Sites', 'المهام عبر الفروع')}
-        language={language}
-        primaryCard={{
-          label: stxt(language, 'Open Tasks', 'Tâches ouvertes', 'المهام المفتوحة'),
-          badgeText: stxt(language, '↗ Active backlog', '↗ En cours', '↗ قيد التنفيذ'),
-          count: openCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'open',
-          onToggle: () => setStatusFilter((s) => (s === 'open' ? 'all' : 'open')),
-        }}
-        secondaryCard={{
-          label: stxt(language, 'Overdue & Blocked', 'En retard / Bloquées', 'متأخرة ومتوقفة'),
-          badgeText: `${blockedCount} ${stxt(language, 'blocked', 'bloquées', 'متوقفة')}`,
-          count: overdueCount,
-          tone: 'terracotta',
-          isActive: statusFilter === 'overdue',
-          onToggle: () => setStatusFilter((s) => (s === 'overdue' ? 'open' : 'overdue')),
-        }}
-        darkCard={{
-          label: stxt(language, 'CRM Follow-ups', 'Relances CRM', 'متابعات العملاء'),
-          badgePrefix: '',
-          badgeCount: doneCount,
-          badgeSuffix: stxt(language, 'done', 'terminées', 'مكتملة'),
-          valuePrefix: '',
-          valueCount: crmRows.length,
-          caption: stxt(language, 'Linked customer follow-ups across sites', 'Suivis clients liés aux succursales', 'متابعات العملاء عبر الفروع'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -422,7 +384,6 @@ export const WorkspaceTasksTab: React.FC<{
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          onExport={() => handleExportCsv(false)}
           activeChips={activeChips}
           onResetAllFilters={handleResetFilters}
         />
@@ -451,7 +412,7 @@ export const WorkspaceTasksTab: React.FC<{
               return {
                 id: task.id,
                 title: task.title,
-                subline: task.description || biz?.displayName || biz?.name || '—',
+                subline: task.description || '',
                 categoryLabel: task.priority.toUpperCase(),
                 statusLabel:
                   task.status === 'done'
@@ -821,36 +782,7 @@ export const WorkspaceMarketingTab: React.FC<{
   }, [categoryFilter, leadStageFilter, language]);
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={stxt(language, 'Group Marketing & Lead Funnels', 'Marketing & Acquisition Groupe', 'التسويق واستقطاب العملاء')}
-        language={language}
-        primaryCard={{
-          label: stxt(language, 'Converted / Won', 'Convertis', 'المحولون'),
-          badgeText: `${conversionPct}% ${stxt(language, 'conversion', 'conversion', 'تحويل')}`,
-          count: wonCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'converted',
-          onToggle: () => setStatusFilter((s) => (s === 'converted' ? 'all' : 'converted')),
-        }}
-        secondaryCard={{
-          label: stxt(language, 'Total Leads Pipeline', 'Total Prospects', 'إجمالي العملاء المحتملين'),
-          badgeText: stxt(language, 'across storefronts', 'tous sites', 'عبر المواقع'),
-          count: scopedLeads.length,
-          tone: 'terracotta',
-          isActive: statusFilter === 'with_leads',
-          onToggle: () => setStatusFilter((s) => (s === 'with_leads' ? 'all' : 'with_leads')),
-        }}
-        darkCard={{
-          label: stxt(language, 'Active Storefronts', 'Sites Web Actifs', 'المواقع الإلكترونية'),
-          badgePrefix: '',
-          badgeCount: conversionPct,
-          badgeSuffix: '% CVR',
-          valuePrefix: '',
-          valueCount: scopedBusinesses.length,
-          caption: stxt(language, 'Published business storefronts & CRM', 'Vitrines publiques et CRM connecté', 'مواقع المنشآت والربط التسويقي'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <ScreenPod>
         <ScreenCollectionToolbar
@@ -883,25 +815,6 @@ export const WorkspaceMarketingTab: React.FC<{
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
           activeChips={marketingActiveChips}
-          onExport={() => {
-            downloadCsvSafe(
-              `atrium-workspace-marketing-${new Date().toISOString().slice(0, 10)}.csv`,
-              [
-                stxt(language, 'Business', 'Établissement', 'المنشأة'),
-                stxt(language, 'Leads', 'Prospects', 'المحتملون'),
-                stxt(language, 'Pending', 'En attente', 'معلق'),
-                stxt(language, 'Approved', 'Approuvés', 'مقبول'),
-                stxt(language, 'Declined', 'Refusés', 'مرفوض'),
-              ],
-              byBusiness.map((r) => [
-                r.business.displayName || r.business.name,
-                r.total,
-                r.pendingCount,
-                r.wonCount,
-                r.declinedCount,
-              ])
-            );
-          }}
           onResetAllFilters={handleResetMarketingAllFilters}
         />
 
@@ -1274,47 +1187,14 @@ export const WorkspaceGoalsTab: React.FC<{
   };
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={stxt(language, 'Strategic OKRs & Targets', 'Objectifs Stratégiques & Cibles', 'الأهداف الاستراتيجية')}
-        language={language}
-        primaryCard={{
-          label: stxt(language, 'On-Track Objectives', 'Objectifs en bonne voie', 'أهداف على المسار'),
-          badgeText: stxt(language, '↗ ≥60% achieved', '↗ ≥60% atteints', '↗ ≥60% محقق'),
-          count: onTrackCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'on_track',
-          onToggle: () => setStatusFilter((s) => (s === 'on_track' ? 'all' : 'on_track')),
-        }}
-        secondaryCard={{
-          label: stxt(language, 'Needs Acceleration', 'À renforcer', 'تحتاج متابعة'),
-          badgeText: stxt(language, '<60% achieved', '<60% atteints', '<60% محقق'),
-          count: atRiskCount,
-          tone: 'terracotta',
-          isActive: statusFilter === 'at_risk',
-          onToggle: () => setStatusFilter((s) => (s === 'at_risk' ? 'all' : 'at_risk')),
-        }}
-        darkCard={{
-          label: stxt(language, 'Average Attainment', 'Progression moyenne', 'متوسط الإنجاز'),
-          badgePrefix: '',
-          badgeCount: scopedBusinesses.length,
-          badgeSuffix: stxt(language, 'businesses', 'enseignes', 'منشآت'),
-          valuePrefix: '',
-          valueCount: avgProgress,
-          valueSuffix: '%',
-          caption: stxt(language, 'Weekly OKR check-in rollup', 'Consolidation hebdomadaire des cibles', 'ملخص التقدم الأسبوعي للأهداف'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <DashboardPod
         title={stxt(language, 'New OKR / Target', 'Nouvel objectif', 'هدف جديد')}
-        icon={<Target size={20} strokeWidth={1.8} aria-hidden="true" />}
       >
         <form
           onSubmit={handleCreateGoal}
-          data-sq="card"
-          data-sq-border="solid"
-          className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-3 items-end"
+          className="pt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 items-end"
         >
           <div className="lg:col-span-2">
             <LabelInput
@@ -1350,7 +1230,7 @@ export const WorkspaceGoalsTab: React.FC<{
                 onChange={setPeriodLabel}
               />
             </div>
-            <AtriumButton type="submit" size="md" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />} className="shrink-0">
+            <AtriumButton type="submit" size="md" variant="primary" className="shrink-0">
               {stxt(language, 'Save', 'Créer', 'حفظ')}
             </AtriumButton>
           </div>
@@ -1397,27 +1277,6 @@ export const WorkspaceGoalsTab: React.FC<{
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
           activeChips={goalsActiveChips}
-          onExport={() => {
-            downloadCsvSafe(
-              `atrium-workspace-goals-${new Date().toISOString().slice(0, 10)}.csv`,
-              [
-                stxt(language, 'Objective', 'Objectif', 'الهدف'),
-                stxt(language, 'Business', 'Établissement', 'المنشأة'),
-                stxt(language, 'Period', 'Période', 'الفترة'),
-                stxt(language, 'Current', 'Actuel', 'الحالي'),
-                stxt(language, 'Target', 'Cible', 'المستهدف'),
-                stxt(language, 'Check-in Note', 'Note', 'ملاحظة'),
-              ],
-              filteredGoals.map((g) => [
-                g.title,
-                (g.businessId && (bizMap.get(g.businessId)?.displayName || bizMap.get(g.businessId)?.name)) || 'Group',
-                g.periodLabel,
-                g.currentValue,
-                g.targetValue,
-                g.lastCheckinNote || '',
-              ])
-            );
-          }}
           onResetAllFilters={handleResetGoalsAllFilters}
         />
 
@@ -1448,7 +1307,7 @@ export const WorkspaceGoalsTab: React.FC<{
               return {
                 id: goal.id,
                 title: goal.title,
-                subline: goal.lastCheckinNote || stxt(language, 'Click to inspect & log weekly check-in', 'Cliquer pour inspecter & noter', 'اضغط للمعاينة والتحديث'),
+                subline: goal.lastCheckinNote || '',
                 categoryLabel: goal.periodLabel,
                 statusLabel: `${pct}%`,
                 statusVariant: pct >= 60 ? 'active' : 'warning',
@@ -1865,42 +1724,16 @@ export const WorkspaceAlertsTab: React.FC<{
   );
 
   return (
-    <div className="space-y-8">
-      <ScreenKpiBanner
-        heading={stxt(language, 'Operational Signals & Exceptions', 'Signaux & Gestion des Alertes', 'التنبيهات والمخالفات')}
-        language={language}
-        primaryCard={{
-          label: stxt(language, 'Resolved Alerts', 'Alertes résolues', 'التنبيهات المحلولة'),
-          badgeText: stxt(language, '↗ Closed cleanly', '↗ Traitées', '↗ تم حلها'),
-          count: resolvedCount,
-          tone: 'emerald',
-          isActive: statusFilter === 'resolved',
-          onToggle: () => setStatusFilter((s) => (s === 'resolved' ? 'all' : 'resolved')),
-        }}
-        secondaryCard={{
-          label: stxt(language, 'Live Anomalies Detected', 'Signaux en direct', 'تنبيهات فورية'),
-          badgeText: `${openSavedCount} ${stxt(language, 'tracked open', 'suivies', 'قيد المتابعة')}`,
-          count: liveAnomalies.length,
-          tone: 'terracotta',
-        }}
-        darkCard={{
-          label: stxt(language, 'Tracked Queue Total', 'File des alertes', 'إجمالي سجل التنبيهات'),
-          badgePrefix: '',
-          badgeCount: openSavedCount,
-          badgeSuffix: stxt(language, 'open', 'ouvertes', 'مفتوحة'),
-          valuePrefix: '',
-          valueCount: savedAlerts.length,
-          caption: stxt(language, 'Threshold rules monitored across branches', 'Règles de seuils surveillées en continu', 'قواعد مراقبة الفروع'),
-        }}
-      />
+    <div className="flex flex-col gap-[var(--pod-gap,24px)]">
 
       <DashboardPod
         title={stxt(language, 'Live Branch Exception Signals', 'Signaux d’anomalie en direct', 'تنبيهات الفروع الفورية')}
-        icon={<BellRing size={20} strokeWidth={1.8} aria-hidden="true" />}
         badge={
-          <span className="t-small text-[var(--text-3)] tabular-nums">
-            {liveAnomalies.length}
-          </span>
+          liveAnomalies.length > 0 ? (
+            <span className="t-small text-[var(--text-3)] tabular-nums">
+              {liveAnomalies.length}
+            </span>
+          ) : undefined
         }
         rightControls={
           <LiveSegmentedControl
@@ -1948,8 +1781,6 @@ export const WorkspaceAlertsTab: React.FC<{
                       key={anom.key}
                       role="button"
                       tabIndex={0}
-                      data-sq="card"
-                      data-sq-border="solid"
                       onClick={(e) => inspectLiveAnomaly(anom.key, e.currentTarget)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -1957,41 +1788,32 @@ export const WorkspaceAlertsTab: React.FC<{
                           inspectLiveAnomaly(anom.key, e.currentTarget);
                         }
                       }}
-                      className={`sq-elev-card p-[var(--card-pad,18px)] flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
+                      className={`px-3 py-3.5 rounded-xl flex flex-col justify-between gap-3 cursor-pointer transition-colors ${
  isOpenItem
- ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
- : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
  }`}
                     >
-                      <div className="flex items-start justify-between gap-2.5">
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <span
-                            className={`inline-flex items-center justify-center shrink-0 mt-0.5 ${
- anom.severity === 'critical'
- ? 'text-[var(--atr-danger)]'
- : 'text-[var(--text-2)]'
- }`}
-                          >
-                            <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <div className="t-card text-[var(--ink)] leading-snug">{anom.title}</div>
-                            <div className="t-cap text-[var(--muted)] mt-0.5 truncate">
-                              {biz?.displayName || biz?.name || '—'} · {anom.ruleCode}
-                            </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <div className={`t-card leading-snug ${anom.severity === 'critical' ? 'font-semibold text-[var(--ink)]' : 'text-[var(--ink)]'}`}>
+                            {anom.title}
+                          </div>
+                          <div className="t-cap text-[var(--text-3)] mt-0.5 truncate">
+                            {biz?.displayName || biz?.name || '—'} · {anom.ruleCode}
                           </div>
                         </div>
                         <span
-                          className={`t-small font-medium shrink-0 tabular-nums ${
+                          className={`t-small shrink-0 tabular-nums ${
  anom.severity === 'critical'
- ? 'text-[var(--atr-danger)]'
- : 'text-[var(--text-2)]'
+ ? 'text-[var(--ink)] font-semibold'
+ : 'text-[var(--text-2)] font-medium'
  }`}
                         >
                           {anom.metricValue}
                         </span>
                       </div>
-                      <div className="pt-2 flex items-center justify-end">
+                      <div className="pt-1 flex items-center justify-end">
                         <AtriumButton
                           size="xs"
                           variant="outline"
@@ -2015,7 +1837,7 @@ export const WorkspaceAlertsTab: React.FC<{
                 })}
               </div>
             ) : (
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1">
                 {liveAnomalies.map((anom) => {
                   const isOpenItem = openItemId === anom.key;
                   return (
@@ -2023,8 +1845,6 @@ export const WorkspaceAlertsTab: React.FC<{
                       key={anom.key}
                       role="button"
                       tabIndex={0}
-                      data-sq="row"
-                      data-sq-border="solid"
                       onClick={(e) => inspectLiveAnomaly(anom.key, e.currentTarget)}
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
@@ -2032,23 +1852,16 @@ export const WorkspaceAlertsTab: React.FC<{
                           inspectLiveAnomaly(anom.key, e.currentTarget);
                         }
                       }}
-                      className={`px-4 py-3 flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
+                      className={`px-3 py-3 rounded-xl flex flex-wrap items-center justify-between gap-3 cursor-pointer transition-colors ${
  isOpenItem
- ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
- : 'bg-[var(--card)] hover:bg-[var(--hover)]'
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
  }`}
                     >
-                      <div className="flex items-center gap-3 min-w-0">
-                        <span
-                          className={`inline-flex items-center justify-center shrink-0 ${
- anom.severity === 'critical'
- ? 'text-[var(--atr-danger)]'
- : 'text-[var(--text-2)]'
- }`}
-                        >
-                          <AlertOctagon size={16} strokeWidth={2} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <span className={`t-label text-[var(--ink)] ${anom.severity === 'critical' ? 'font-semibold' : 'font-medium'}`}>
+                          {anom.title}
                         </span>
-                        <span className="t-label font-semibold text-[var(--ink)]">{anom.title}</span>
                       </div>
                       <AtriumButton
                         size="xs"
@@ -2440,16 +2253,6 @@ export const WorkspaceReportsTab: React.FC<{
     [currentBusiness, evaluations, agingBuckets, branchComparison, activePrintTemplate, language]
   );
 
-  const exportLabels = useMemo(
-    () => ({
-      idle: stxt(language, 'Export CSV', 'Exporter CSV', 'تصدير CSV'),
-      busy: stxt(language, 'Exporting...', 'Exportation...', 'جاري التصدير'),
-      done: stxt(language, 'Exported', 'Exporté', 'تم التصدير'),
-      error: stxt(language, 'Failed', 'Échec', 'فشل'),
-    }),
-    [language]
-  );
-
   const filteredReports = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return savedReports.filter((r) => {
@@ -2588,35 +2391,10 @@ export const WorkspaceReportsTab: React.FC<{
           'Registre KPI & Rapports planifiés',
           'سجل المؤشرات والتقارير المجدولة'
         )}
-        icon={<Sliders size={20} strokeWidth={1.8} aria-hidden="true" />}
-        rightControls={
-          <div className="flex items-center gap-2">
-            <ExportIconButton
-              size={40}
-              language={language}
-              onPress={async () => {
-                await new Promise((r) => setTimeout(r, 200));
-                onExportCsv();
-              }}
-              title={exportLabels.idle}
-              aria-label={exportLabels.idle}
-            />
-            <AtriumButton
-              size="md"
-              variant="primary"
-              icon={<Printer size={16} strokeWidth={2} aria-hidden="true" />}
-              onClick={() => onGenerateSnapshotAndA4()}
-            >
-              {stxt(language, 'Save A4 Snapshot', 'Capture A4', 'لقطة A4')}
-            </AtriumButton>
-          </div>
-        }
       >
         <form
           onSubmit={handleCreateSchedule}
-          data-sq="card"
-          data-sq-border="solid"
-          className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end"
+          className="pt-2 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end"
         >
           <LabelInput
             label={stxt(language, 'Report Title', 'Titre du rapport', 'عنوان التقرير')}
@@ -2641,7 +2419,7 @@ export const WorkspaceReportsTab: React.FC<{
             onChange={setReportRecipients}
             placeholder="owner@company.dz"
           />
-          <AtriumButton type="submit" size="md" variant="primary" icon={<Plus size={16} strokeWidth={2} aria-hidden="true" />}>
+          <AtriumButton type="submit" size="md" variant="primary">
             {stxt(language, 'Save Schedule', 'Planifier', 'حفظ الجدولة')}
           </AtriumButton>
         </form>
@@ -2697,7 +2475,6 @@ export const WorkspaceReportsTab: React.FC<{
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
           activeChips={reportsActiveChips}
-          onExport={onExportCsv}
           onResetAllFilters={handleResetReportsAllFilters}
         />
 
@@ -3321,7 +3098,6 @@ export const WorkspaceControlTab: React.FC<{
             'Accès régional par succursale',
             'صلاحيات مديري الفروع'
           )}
-          icon={<ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
           rightControls={
             <div className="flex items-center gap-2">
               {archivedCount > 0 && (() => {
@@ -3336,10 +3112,8 @@ export const WorkspaceControlTab: React.FC<{
                     <button
                       type="button"
                       data-no-liquid="true"
-                      data-sq="ctl-sm"
-                      data-sq-border="solid"
                       onClick={() => onOpenLifecycleModal({ isOpen: true, mode: 'restore_archived' })}
-                      className="w-8 h-8 bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
+                      className="w-8 h-8 rounded-full hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
                       title={restoreLabel}
                       aria-label={restoreLabel}
                     >
@@ -3368,11 +3142,7 @@ export const WorkspaceControlTab: React.FC<{
             </div>
           }
         >
-          <div
-            data-sq="card"
-            data-sq-border="solid"
-            className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] space-y-3"
-          >
+          <div className="pt-2 space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
               <LabelSelect
                 label={stxt(language, 'Staff Member', 'Collaborateur', 'الموظف')}
@@ -3432,8 +3202,6 @@ export const WorkspaceControlTab: React.FC<{
                           key={a.id}
                           role="button"
                           tabIndex={0}
-                          data-sq={rbacTransition.settledTab === 'grid' ? 'card' : 'row'}
-                          data-sq-border="solid"
                           onClick={(e) => inspectAssignment(a.id, e.currentTarget)}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
@@ -3441,17 +3209,17 @@ export const WorkspaceControlTab: React.FC<{
                               inspectAssignment(a.id, e.currentTarget);
                             }
                           }}
-                          className={`px-3.5 py-2.5 flex items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
+                          className={`px-3 py-2.5 rounded-xl flex items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
  isOpenItem
- ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
- : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
  }`}
                         >
                           <div className="min-w-0">
                             <div className="t-label font-semibold text-[var(--ink)] truncate">
                               {member?.fullName || a.staffId}
                             </div>
-                            <div className="t-cap text-[var(--muted)] truncate">
+                            <div className="t-cap text-[var(--text-3)] truncate">
                               → {br?.name || a.branchId}
                             </div>
                           </div>
@@ -3462,7 +3230,7 @@ export const WorkspaceControlTab: React.FC<{
                               onRemoveRegionalAssignment(a.id);
                             }}
                             aria-label="Revoke branch access"
-                            className="p-1 text-[var(--muted)] hover:text-[var(--danger-fg)] cursor-pointer shrink-0"
+                            className="p-1 text-[var(--text-3)] hover:text-[var(--ink)] cursor-pointer shrink-0"
                           >
                             <X size={16} strokeWidth={2} aria-hidden="true" />
                           </button>
@@ -3479,11 +3247,12 @@ export const WorkspaceControlTab: React.FC<{
         {/* Cross-Branch Approvals Queue Pod */}
         <DashboardPod
           title={stxt(language, 'Pending Owner Approvals', 'Approbations en attente', 'الموافقات المعلقة')}
-          icon={<CheckCircle2 size={16} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
           badge={
-            <span className="t-small text-[var(--text-3)] tabular-nums">
-              {pendingApprovals.length}
-            </span>
+            pendingApprovals.length > 0 ? (
+              <span className="t-small text-[var(--text-3)] tabular-nums">
+                {pendingApprovals.length}
+              </span>
+            ) : undefined
           }
           rightControls={
             <LiveSegmentedControl
@@ -3499,15 +3268,11 @@ export const WorkspaceControlTab: React.FC<{
             />
           }
         >
-          <div
-            data-sq="card"
-            data-sq-border="solid"
-            className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)]"
-          >
+          <div className="pt-2">
             {pendingApprovals.length === 0 ? (
               <EmptyState
                 variant="compact"
-                tone="positive"
+                tone="neutral"
                 icon={<EMPTY_STATE_ICONS.CalendarCheck />}
                 title={stxt(
                   language,
@@ -3529,8 +3294,8 @@ export const WorkspaceControlTab: React.FC<{
                 <div
                   className={
                     approvalsTransition.settledTab === 'grid'
-                      ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5'
-                      : 'space-y-2'
+                      ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
+                      : 'space-y-1.5'
                   }
                 >
                   {pendingApprovals.map((req) => {
@@ -3540,8 +3305,6 @@ export const WorkspaceControlTab: React.FC<{
                         key={req.id}
                         role="button"
                         tabIndex={0}
-                        data-sq={approvalsTransition.settledTab === 'grid' ? 'card' : 'row'}
-                        data-sq-border="solid"
                         onClick={(e) => inspectApproval(req.id, e.currentTarget)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
@@ -3549,10 +3312,10 @@ export const WorkspaceControlTab: React.FC<{
                             inspectApproval(req.id, e.currentTarget);
                           }
                         }}
-                        className={`px-3.5 py-3 flex flex-wrap items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
+                        className={`px-3 py-3 rounded-xl flex flex-wrap items-center justify-between gap-2 t-small cursor-pointer transition-colors ${
  isOpenItem
- ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
- : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
  }`}
                       >
                         <div className="min-w-0">
@@ -3614,7 +3377,6 @@ export const WorkspaceControlTab: React.FC<{
           'Journal des visites & audits',
           'سجل زيارات وتقييم الفروع'
         )}
-        icon={<ClipboardCheck size={20} strokeWidth={1.8} aria-hidden="true" />}
         rightControls={
           <LiveSegmentedControl
             size="sm"
@@ -3631,9 +3393,7 @@ export const WorkspaceControlTab: React.FC<{
       >
         <form
           onSubmit={handleLogVisit}
-          data-sq="card"
-          data-sq-border="solid"
-          className="sq-elev-card p-[var(--card-pad,20px)] bg-[var(--card)] space-y-3"
+          className="pt-2 space-y-5"
         >
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-start">
             <LabelSelect
@@ -3686,8 +3446,6 @@ export const WorkspaceControlTab: React.FC<{
                         key={v.id}
                         role="button"
                         tabIndex={0}
-                        data-sq={visitsTransition.settledTab === 'grid' ? 'card' : 'row'}
-                        data-sq-border="solid"
                         onClick={(e) => inspectVisit(v.id, e.currentTarget)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
@@ -3695,22 +3453,22 @@ export const WorkspaceControlTab: React.FC<{
                             inspectVisit(v.id, e.currentTarget);
                           }
                         }}
-                        className={`px-3.5 py-2.5 flex items-center justify-between gap-2.5 t-small cursor-pointer transition-colors ${
+                        className={`px-3 py-2.5 rounded-xl flex items-center justify-between gap-2.5 t-small cursor-pointer transition-colors ${
  isOpenItem
- ? 'bg-[var(--hover)] ring-1 ring-[color-mix(in_srgb,var(--ink)_24%,transparent)]'
- : 'bg-[var(--hover)]/60 hover:bg-[var(--hover)]'
+ ? 'bg-[var(--hover)]'
+ : 'hover:bg-[var(--hover)]'
  }`}
                       >
                         <div className="min-w-0">
                           <div className="t-label font-semibold text-[var(--ink)] truncate">
                             {br?.name || v.branchId} · {v.visitDate}
                           </div>
-                          <div className="t-cap text-[var(--muted)] line-clamp-2">{v.summary}</div>
+                          <div className="t-cap text-[var(--text-3)] line-clamp-2">{v.summary}</div>
                         </div>
                         {v.auditScore != null && (
                           <span
-                            className={`t-small font-semibold tabular-nums shrink-0 ${
- v.auditScore >= 75 ? 'text-[var(--ok-fg)]' : 'text-[var(--text-2)]'
+                            className={`t-small tabular-nums shrink-0 ${
+ v.auditScore >= 75 ? 'text-[var(--ink)] font-semibold' : 'text-[var(--text-3)] font-medium'
  }`}
                           >
                             {v.auditScore}/100
