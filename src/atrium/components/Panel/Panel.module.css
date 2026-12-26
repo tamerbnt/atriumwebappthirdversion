@@ -27,12 +27,11 @@
   letter-spacing: var(--tr-13);
   outline: none;
   visibility: hidden;
-  clip-path: inset(0 0 100% 0);
+  opacity: 0;
   transform-origin: top;
 }
 .panel[data-side='up'] {
   transform-origin: bottom;
-  clip-path: inset(100% 0 0 0);
 }
 
 .panel svg {

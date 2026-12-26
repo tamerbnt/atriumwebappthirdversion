@@ -266,6 +266,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={cx(s.root, s[tone], iconOnly && s.icon, isCapsule && s.capsule, className)}
       data-atr-liquid=""
       data-atr-tone={tone}
+      data-atr-icon-only={iconOnly ? 'true' : undefined}
+      data-atr-labeled={!iconOnly ? 'true' : undefined}
       data-sq={sqToken}
       data-sq-border={sqBorder}
       {...sp}

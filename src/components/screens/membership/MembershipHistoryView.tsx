@@ -12,8 +12,6 @@ import {
   AlertCircle,
   Ticket,
   ShieldCheck,
-  Dumbbell,
-  Calendar,
 } from 'lucide-react';
 import {
   useAtriumSelector,
@@ -98,17 +96,19 @@ import {
 
 type ActivityCategory =
   | 'all'
+  | 'notifications'
+  | 'archived_tasks'
+  | 'undos';
+
+type MembershipActivityStream =
   | 'pos'
   | 'subscriptions'
   | 'passes_courts'
-  | 'checkins_freezes'
-  | 'undos'
-  | 'archived_tasks'
-  | 'notifications';
+  | 'checkins_freezes';
 
 interface MembershipActivityItem {
   id: string;
-  stream: Exclude<ActivityCategory, 'all' | 'undos' | 'archived_tasks' | 'notifications'>;
+  stream: MembershipActivityStream;
   kindLabel: string;
   reference: string;
   partyName: string;
@@ -225,6 +225,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   );
   useHistoryTabRequest(handleRequestedHistoryTab);
   const [searchQuery, setSearchQuery] = useState('');
+  const [streamFilter, setStreamFilter] = useState<'All' | MembershipActivityStream>('All');
   const [methodFilter, setMethodFilter] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
   const [branchFilter, setBranchFilter] = useState('All');
@@ -592,9 +593,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   const filteredActivities = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return activityItems.filter((item) => {
-      if (activityCategory !== 'all' && activityCategory !== 'undos' && item.stream !== activityCategory) {
-        return false;
-      }
+      if (streamFilter !== 'All' && item.stream !== streamFilter) return false;
       if (statusFilter === 'Settled' && item.status !== 'Settled') return false;
       if (statusFilter === 'Refunded' && item.status !== 'Refunded') return false;
       if (methodFilter !== 'All' && item.tender !== methodFilter) return false;
@@ -610,7 +609,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
       }
       return true;
     });
-  }, [activityItems, activityCategory, statusFilter, methodFilter, branchFilter, searchQuery]);
+  }, [activityItems, streamFilter, statusFilter, methodFilter, branchFilter, searchQuery]);
 
   const sortedActivities = useMemo(() => {
     return [...filteredActivities].sort((a, b) => {
@@ -696,6 +695,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   }, [sortedActivities, businessCurrency]);
 
   const handleResetFilters = useCallback(() => {
+    setStreamFilter('All');
     setStatusFilter('All');
     setMethodFilter('All');
     setBranchFilter('All');
@@ -703,8 +703,12 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
     setIsFilterModalOpen(false);
   }, []);
 
-  const hasActiveAdvancedFilters = methodFilter !== 'All' || branchFilter !== 'All';
-  const activeFiltersCount = (methodFilter !== 'All' ? 1 : 0) + (branchFilter !== 'All' ? 1 : 0);
+  const hasActiveAdvancedFilters =
+    streamFilter !== 'All' || methodFilter !== 'All' || branchFilter !== 'All';
+  const activeFiltersCount =
+    (streamFilter !== 'All' ? 1 : 0) +
+    (methodFilter !== 'All' ? 1 : 0) +
+    (branchFilter !== 'All' ? 1 : 0);
 
   const columns = useMemo<ColumnDefinition<MembershipActivityItem>[]>(
     () => [
@@ -831,8 +835,37 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
     [isAr, isEn, activityItems.length, kpiMetrics.settledCount, kpiMetrics.refundedCount]
   );
 
+  const getStreamLabel = useCallback(
+    (stream: MembershipActivityStream) => {
+      if (stream === 'pos') return isAr ? 'نقطة البيع' : isEn ? 'Pro-Shop POS' : 'Boutique POS';
+      if (stream === 'subscriptions') return isAr ? 'الاشتراكات والرسوم' : isEn ? 'Subscriptions & Fees' : 'Cotisations & Frais';
+      if (stream === 'passes_courts') return isAr ? 'التذاكر والملاعب' : isEn ? 'Day Passes & Courts' : 'Entrées & Terrains';
+      return isAr ? 'الحضور والتجميد' : isEn ? 'Check-Ins & Freezes' : 'Passages & Gels';
+    },
+    [isAr, isEn]
+  );
+
   const filterSections = useMemo<KineticFilterSection[]>(
     () => [
+      {
+        id: 'stream',
+        label: isAr ? 'مصدر النشاط' : isEn ? 'Activity Type' : "Type d'activité",
+        value: streamFilter,
+        onChange: (val) => setStreamFilter(val as 'All' | MembershipActivityStream),
+        kind: 'tiles',
+        columns: 2,
+        options: [
+          {
+            value: 'All',
+            label: isAr ? 'كل النشاط' : isEn ? 'All Activity' : "Toute l'activité",
+            count: categoryCounts.all,
+          },
+          { value: 'pos', label: getStreamLabel('pos'), count: categoryCounts.pos },
+          { value: 'subscriptions', label: getStreamLabel('subscriptions'), count: categoryCounts.subscriptions },
+          { value: 'passes_courts', label: getStreamLabel('passes_courts'), count: categoryCounts.passes_courts },
+          { value: 'checkins_freezes', label: getStreamLabel('checkins_freezes'), count: categoryCounts.checkins_freezes },
+        ],
+      },
       {
         id: 'branch',
         label: isAr ? 'الفرع' : isEn ? 'Branch' : 'Branche',
@@ -864,11 +897,18 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
         ],
       },
     ],
-    [isAr, isEn, branchFilter, activityItems.length, branchOptionsWithCounts, methodFilter]
+    [isAr, isEn, streamFilter, categoryCounts, getStreamLabel, branchFilter, activityItems.length, branchOptionsWithCounts, methodFilter]
   );
 
   const activeChips = useMemo<ActiveFilterChip[]>(() => {
     const chips: ActiveFilterChip[] = [];
+    if (streamFilter !== 'All') {
+      chips.push({
+        key: 'stream',
+        label: getStreamLabel(streamFilter),
+        onRemove: () => setStreamFilter('All'),
+      });
+    }
     if (branchFilter !== 'All') chips.push({ key: 'branch', label: branchFilter, onRemove: () => setBranchFilter('All') });
     if (methodFilter !== 'All') {
       chips.push({
@@ -878,7 +918,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
       });
     }
     return chips;
-  }, [branchFilter, methodFilter, getLocalizedTender]);
+  }, [streamFilter, getStreamLabel, branchFilter, methodFilter, getLocalizedTender]);
 
   const getRowMeta = useCallback(
     (item: MembershipActivityItem): Partial<KineticRowData> => {
@@ -1111,7 +1151,10 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
               formatValue: (n) => formatMoney(n, businessCurrency),
               tone: 'emerald',
               isActive: statusFilter === 'Settled',
-              onToggle: () => setStatusFilter((p) => (p === 'Settled' ? 'All' : 'Settled')),
+              onToggle: () => {
+                if (activityCategory !== 'all') setActivityCategory('all');
+                setStatusFilter((p) => (p === 'Settled' ? 'All' : 'Settled'));
+              },
             }}
             secondaryCard={{
               label: isAr ? 'نسبة الدفع النقدي' : isEn ? 'Cash Tender Ratio' : 'Part des espèces',
@@ -1119,7 +1162,10 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
               count: kpiMetrics.cashShare,
               tone: 'terracotta',
               isActive: statusFilter === 'Refunded',
-              onToggle: () => setStatusFilter((p) => (p === 'Refunded' ? 'All' : 'Refunded')),
+              onToggle: () => {
+                if (activityCategory !== 'all') setActivityCategory('all');
+                setStatusFilter((p) => (p === 'Refunded' ? 'All' : 'Refunded'));
+              },
             }}
             darkCard={{
               label: isAr ? 'إجمالي السجلات' : isEn ? 'Activity Records' : 'Écritures & Passages',
@@ -1152,39 +1198,13 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
         options={[
           {
             value: 'all',
-            label: isAr ? 'كل النشاط' : isEn ? 'All Activity' : "Toute l'activité",
+            label: isAr ? 'الكل' : isEn ? 'All' : 'Tout',
             count: categoryCounts.all,
-            icon: <History size={15} strokeWidth={2} aria-hidden="true" />,
           },
           {
-            value: 'pos',
-            label: isAr ? 'نقطة البيع' : isEn ? 'Pro-Shop POS' : 'Boutique POS',
-            count: categoryCounts.pos,
-            icon: <Receipt size={15} strokeWidth={2} aria-hidden="true" />,
-          },
-          {
-            value: 'subscriptions',
-            label: isAr ? 'الاشتراكات والرسوم' : isEn ? 'Subscriptions & Fees' : 'Cotisations & Frais',
-            count: categoryCounts.subscriptions,
-            icon: <Dumbbell size={15} strokeWidth={2} aria-hidden="true" />,
-          },
-          {
-            value: 'passes_courts',
-            label: isAr ? 'التذاكر والملاعب' : isEn ? 'Day Passes & Courts' : 'Entrées & Terrains',
-            count: categoryCounts.passes_courts,
-            icon: <Ticket size={15} strokeWidth={2} aria-hidden="true" />,
-          },
-          {
-            value: 'checkins_freezes',
-            label: isAr ? 'الحضور والتجميد' : isEn ? 'Check-Ins & Freezes' : 'Passages & Gels',
-            count: categoryCounts.checkins_freezes,
-            icon: <Calendar size={15} strokeWidth={2} aria-hidden="true" />,
-          },
-          {
-            value: 'undos',
-            label: isAr ? 'سجل التراجع' : isEn ? 'Undo Log' : 'Annulations',
-            count: undoController.undoneCount,
-            icon: <RotateCcw size={15} strokeWidth={2} aria-hidden="true" />,
+            value: 'notifications',
+            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
+            count: notificationsCount,
           },
           {
             value: 'archived_tasks',
@@ -1192,9 +1212,9 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
             count: archivedTasksCount,
           },
           {
-            value: 'notifications',
-            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
-            count: notificationsCount,
+            value: 'undos',
+            label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
+            count: undoController.undoneCount,
           },
         ]}
       />
@@ -1210,7 +1230,7 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
           <React.Suspense
             fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
           >
-            <NotificationHistoryTab />
+            <NotificationHistoryTab embedded />
           </React.Suspense>
         ) : (
         <>
@@ -1327,10 +1347,10 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
               emptyTitle={isAr ? 'لا توجد سجلات' : isEn ? 'No activity records found' : 'Aucune activité enregistrée'}
               emptyDescription={
                 isAr
-                  ? 'جرب تغيير التصنيف أو مسح المرشحات'
+                  ? 'جرب تغيير المرشحات أو مسح البحث.'
                   : isEn
-                  ? 'Try switching category tabs or clearing filters.'
-                  : 'Essayez de changer de filtre ou de catégorie.'
+                  ? 'Try adjusting or clearing your filters.'
+                  : 'Essayez de modifier ou de réinitialiser les filtres.'
               }
               onResetFilters={handleResetFilters}
               hasActiveFilters={hasActiveAdvancedFilters || statusFilter !== 'All' || searchQuery.trim().length > 0}

@@ -155,11 +155,10 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
   const filteredText = isAr ? 'مُصفّى' : isFr ? 'Filtré' : 'Filtered';
   const resetText = isAr ? 'إعادة' : isFr ? 'Effacer' : 'Reset';
 
-  const hasWarning = !hasActiveFilter && warningBadgeCount > 0;
+  const hasWarning = warningBadgeCount > 0;
 
-  const triggerActiveClasses = hasActiveFilter
-    ? 'bg-[var(--hover)] border-[var(--ink)]/20 text-[var(--ink)]'
-    : 'bg-[var(--card)] hover:bg-[var(--hover)] border-[var(--line)] text-[var(--ink)]';
+  const triggerClasses =
+    'bg-[var(--card)] hover:bg-[var(--hover)] border-[var(--line)] text-[var(--ink)]';
 
   const handleClose = useCallback(() => setOpen(false), []);
   const handleToggleOpen = useCallback(() => setOpen((prev) => !prev), []);
@@ -186,7 +185,7 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={handleToggleOpen}
-        className={`relative inline-flex items-center justify-center gap-2 h-[44px] min-h-[44px] px-4 rounded-[12px] border t-body font-medium tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[var(--pri)] focus-visible:outline-offset-2 ${triggerActiveClasses}`}
+        className={`relative inline-flex items-center justify-center gap-2 h-[44px] min-h-[44px] px-4 rounded-[12px] border t-body font-medium tracking-[-0.01em] whitespace-nowrap shrink-0 cursor-pointer select-none transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[var(--pri)] focus-visible:outline-offset-2 ${triggerClasses}`}
       >
         <span>{buttonLabel}</span>
         {hasWarning && (
@@ -212,20 +211,15 @@ export const ScreenKpisDropdown: React.FC<ScreenKpisDropdownProps> = React.memo(
         width={348}
         focus={null}
         onRequestClose={handleClose}
-        className="!p-0 max-w-[calc(100vw-24px)]"
+        className="atr-pop-squircle-shell !p-0 max-w-[calc(100vw-24px)]"
         style={{
-          overflow: 'visible',
           borderRadius: '20px',
         }}
       >
         <div
-          data-sq="panel"
+          data-sq="20"
           data-sq-border="solid"
           className="relative w-full bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-3.5 flex flex-col gap-1.5 text-[var(--ink)] select-none"
-          style={{
-            boxShadow:
-              '0 18px 42px -12px rgba(23, 19, 15, 0.16), 0 4px 12px -4px rgba(23, 19, 15, 0.08)',
-          }}
         >
           {/* Borderless Header — exact calm reference scale */}
           <div className="flex items-baseline justify-between gap-3 px-2.5 pt-1 pb-2">

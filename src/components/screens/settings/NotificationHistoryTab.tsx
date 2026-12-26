@@ -1,22 +1,28 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Archive,
-  ArrowUpRight,
   Bell,
   Check,
   CheckCheck,
   ChevronDown,
   CircleCheck,
   CircleX,
-  History,
   Info,
   MailOpen,
-  RotateCcw,
-  Search,
   Trash2,
   TriangleAlert,
   type LucideIcon,
 } from 'lucide-react';
+import { ScreenLinkInline } from '../../common/ScreenLink';
+import { CollectionEmptyState } from '../../ui/collection';
+import {
+  ActiveFilterChip,
+  KineticFilterModal,
+  KineticFilterSection,
+  ScreenCollectionToolbar,
+} from '../../ui/kinetic';
+import { LiveButton, LiveIconButton, SegmentedOption } from '../../ui/live';
+import { ActionTooltip } from '../../ui/shortcuts';
 import {
   useAtriumSelector,
   shallowEqualObjects,
@@ -62,16 +68,19 @@ const ICON_COLOR_BY_TYPE: Record<string, string> = {
   success: 'text-[var(--ok-fg)]',
   error: 'text-[var(--atr-danger)]',
   warning: 'text-[var(--atr-warn)]',
-  info: 'text-[var(--text-2)]',
+  info: 'text-[var(--muted)]',
 };
 
 export interface NotificationHistoryTabProps {
   focusSection?: string | null;
   onClearFocus?: () => void;
+  /** When hosted inside the History screen tabs, hide duplicate header and footer chrome. */
+  embedded?: boolean;
 }
 
 export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
   onClearFocus,
+  embedded = false,
 }) => {
   const {
     allNotifications,
@@ -97,7 +106,9 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
   const [categoryFilter, setCategoryFilter] = useState<CategoryFilter>('all');
-  const [dateRange, setDateRange] = useState<DateRangeFilter>('30d');
+  const [dateRange, setDateRange] = useState<DateRangeFilter>('all');
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+  const filterButtonRef = useRef<HTMLButtonElement | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
@@ -243,231 +254,274 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
     setScreen(nav.targetScreen as any);
   };
 
-  const statusTabs: Array<{ id: StatusFilter; label: string }> = [
-    { id: 'all', label: t('notif_status_all', language) },
-    { id: 'unread', label: t('notif_status_unread', language) },
-    { id: 'read', label: t('notif_status_read', language) },
-    { id: 'archived', label: t('notif_status_archived', language) },
-  ];
+  const readCount = useMemo(
+    () => workspaceItems.filter((n) => n.read && !n.archivedAt).length,
+    [workspaceItems]
+  );
+  const archivedCount = useMemo(
+    () => workspaceItems.filter((n) => Boolean(n.archivedAt)).length,
+    [workspaceItems]
+  );
+  const hasAdvancedFilters = categoryFilter !== 'all' || dateRange !== 'all';
+  const activeFiltersCount =
+    (categoryFilter !== 'all' ? 1 : 0) + (dateRange !== 'all' ? 1 : 0);
 
-  const categoryTabs: Array<{ id: CategoryFilter; label: string }> = [
-    { id: 'all', label: t('notif_filter_all', language) },
-    { id: 'alert', label: t('notif_filter_alerts', language) },
-    { id: 'activity', label: t('notif_filter_activity', language) },
-    { id: 'system', label: t('notif_filter_system', language) },
-  ];
+  const statusOptions = useMemo<SegmentedOption[]>(
+    () => [
+      {
+        value: 'all',
+        label: t('notif_status_all', language),
+        count: workspaceItems.length,
+      },
+      {
+        value: 'unread',
+        label: t('notif_status_unread', language),
+        count: unreadCount,
+      },
+      {
+        value: 'read',
+        label: t('notif_status_read', language),
+        count: readCount,
+      },
+      {
+        value: 'archived',
+        label: t('notif_status_archived', language),
+        count: archivedCount,
+      },
+    ],
+    [language, workspaceItems.length, unreadCount, readCount, archivedCount]
+  );
 
-  const rangeTabs: Array<{ id: DateRangeFilter; label: string }> = [
-    { id: 'today', label: t('notif_range_today', language) },
-    { id: '7d', label: t('notif_range_7d', language) },
-    { id: '30d', label: t('notif_range_30d', language) },
-    { id: 'all', label: t('notif_range_all', language) },
-  ];
+  const categoryLabelMap = useMemo<Record<CategoryFilter, string>>(
+    () => ({
+      all: t('notif_filter_all', language),
+      alert: t('notif_filter_alerts', language),
+      activity: t('notif_filter_activity', language),
+      system: t('notif_filter_system', language),
+    }),
+    [language]
+  );
+
+  const rangeLabelMap = useMemo<Record<DateRangeFilter, string>>(
+    () => ({
+      today: t('notif_range_today', language),
+      '7d': t('notif_range_7d', language),
+      '30d': t('notif_range_30d', language),
+      all: t('notif_range_all', language),
+    }),
+    [language]
+  );
+
+  const filterSections = useMemo<KineticFilterSection[]>(
+    () => [
+      {
+        id: 'category',
+        label: language === 'ar' ? 'الفئة' : language === 'en' ? 'Category' : 'Catégorie',
+        value: categoryFilter,
+        resetValue: 'all',
+        kind: 'segmented',
+        onChange: (val) => setCategoryFilter(val as CategoryFilter),
+        options: [
+          { value: 'all', label: categoryLabelMap.all },
+          { value: 'alert', label: categoryLabelMap.alert },
+          { value: 'activity', label: categoryLabelMap.activity },
+          { value: 'system', label: categoryLabelMap.system },
+        ],
+      },
+      {
+        id: 'dateRange',
+        label: language === 'ar' ? 'الفترة' : language === 'en' ? 'Period' : 'Période',
+        value: dateRange,
+        resetValue: 'all',
+        kind: 'segmented',
+        onChange: (val) => setDateRange(val as DateRangeFilter),
+        options: [
+          { value: 'all', label: rangeLabelMap.all },
+          { value: 'today', label: rangeLabelMap.today },
+          { value: '7d', label: rangeLabelMap['7d'] },
+          { value: '30d', label: rangeLabelMap['30d'] },
+        ],
+      },
+    ],
+    [language, categoryFilter, dateRange, categoryLabelMap, rangeLabelMap]
+  );
+
+  const activeChips = useMemo<ActiveFilterChip[]>(() => {
+    const chips: ActiveFilterChip[] = [];
+    if (categoryFilter !== 'all') {
+      chips.push({
+        key: 'category',
+        label: categoryLabelMap[categoryFilter],
+        onRemove: () => setCategoryFilter('all'),
+      });
+    }
+    if (dateRange !== 'all') {
+      chips.push({
+        key: 'dateRange',
+        label: rangeLabelMap[dateRange],
+        onRemove: () => setDateRange('all'),
+      });
+    }
+    return chips;
+  }, [categoryFilter, dateRange, categoryLabelMap, rangeLabelMap]);
+
+  const emptyLocale: 'fr' | 'en' | 'ar' =
+    language === 'ar' ? 'ar' : language === 'en' ? 'en' : 'fr';
+
+  const trailingControls =
+    unreadCount > 0 || (historyCount > 0 && !confirmingClear) ? (
+      <>
+        {unreadCount > 0 && (
+          <ActionTooltip label={t('notif_mark_all_read', language)} side="bottom">
+            <LiveIconButton
+              type="button"
+              size={36}
+              shape="squircle"
+              tone="ghost"
+              onClick={handleMarkAllRead}
+              aria-label={t('notif_mark_all_read', language)}
+              icon={<CheckCheck size={16} strokeWidth={2} aria-hidden="true" />}
+            />
+          </ActionTooltip>
+        )}
+        {historyCount > 0 && !confirmingClear && (
+          <ActionTooltip label={t('notif_clear_history', language)} side="bottom">
+            <LiveIconButton
+              type="button"
+              size={36}
+              shape="squircle"
+              tone="ghost"
+              onClick={() => setConfirmingClear(true)}
+              aria-label={t('notif_clear_history', language)}
+              className="hover:text-[var(--danger-fg)]"
+              icon={<Trash2 size={16} strokeWidth={2} aria-hidden="true" />}
+            />
+          </ActionTooltip>
+        )}
+      </>
+    ) : undefined;
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className="flex flex-col gap-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h2 className="t-dialog font-semibold text-[var(--ink)]">
-            {t('notif_history_title', language)}
-          </h2>
-          <div className="t-cap text-[var(--text-3)] tabular-nums flex items-center gap-1.5 pt-0.5">
-            <span>{t('notif_unread_summary', language, { count: String(unreadCount) })}</span>
-            <span aria-hidden="true">·</span>
-            <span>{workspaceItems.length}</span>
-            {currentBusiness?.name && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>{currentBusiness.name}</span>
-              </>
-            )}
+    <div dir={isRtl ? 'rtl' : 'ltr'} className="flex flex-col gap-6 sm:gap-8">
+      {/* Standalone header only (omitted when embedded inside History screen tabs) */}
+      {!embedded && (
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="flex flex-col gap-1">
+            <h2 className="t-dialog font-semibold text-[var(--ink)]">
+              {t('notif_history_title', language)}
+            </h2>
+            <p className="t-small text-[var(--muted)]">
+              {t('notif_unread_summary', language, { count: String(unreadCount) })}
+            </p>
           </div>
         </div>
+      )}
 
-        <div className="flex items-center gap-2 shrink-0">
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              onClick={handleMarkAllRead}
-              className="px-3.5 py-2 rounded-[10px] bg-[var(--chip)] text-[var(--ink)] t-small font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer hover:opacity-90"
-            >
-              <CheckCheck size={15} strokeWidth={2} aria-hidden="true" />
-              <span>{t('notif_mark_all_read', language)}</span>
-            </button>
-          )}
-          {historyCount > 0 && !confirmingClear && (
-            <button
-              type="button"
-              onClick={() => setConfirmingClear(true)}
-              className="px-3.5 py-2 rounded-[10px] border border-[var(--atr-divider)] text-[var(--text-2)] hover:text-[var(--atr-danger)] t-small font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <Trash2 size={15} strokeWidth={2} aria-hidden="true" />
-              <span>{t('notif_clear_history', language)}</span>
-            </button>
-          )}
-        </div>
-      </div>
+      {/* Standard History Toolbar */}
+      <ScreenCollectionToolbar
+        ariaLabel={t('notif_history_title', language)}
+        liveRegionText={`${filteredItems.length}`}
+        language={language}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder={t('notif_history_search_placeholder', language)}
+        statusOptions={statusOptions}
+        statusValue={statusFilter}
+        onStatusChange={(val) =>
+          setStatusFilter(
+            val === 'unread' || val === 'read' || val === 'archived' ? val : 'all'
+          )
+        }
+        hasActiveAdvancedFilters={hasAdvancedFilters}
+        activeFiltersCount={activeFiltersCount}
+        isFilterModalOpen={isFilterModalOpen}
+        filterButtonRef={filterButtonRef}
+        onToggleFilterModal={() => setIsFilterModalOpen((prev) => !prev)}
+        viewMode="list"
+        onViewModeChange={() => {}}
+        showViewToggle={false}
+        extraTrailingControls={trailingControls}
+        activeChips={activeChips}
+        onResetAllFilters={() => {
+          resetFilters();
+          setIsFilterModalOpen(false);
+        }}
+      />
 
       {/* Inline Clear History Confirmation */}
       {confirmingClear && (
-        <div className="p-3.5 rounded-[var(--r-card,16px)] bg-[var(--chip)] flex flex-wrap items-center justify-between gap-3">
+        <div
+          data-sq="row"
+          data-sq-border="solid"
+          className="relative bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] px-4 py-3 flex flex-wrap items-center justify-between gap-3"
+        >
           <span className="t-small font-medium text-[var(--ink)]">
             {t('notif_confirm_clear_history', language)}
           </span>
-          <div className="flex items-center gap-2">
-            <button
+          <div className="flex items-center gap-2 shrink-0">
+            <LiveButton
               type="button"
+              size="sm"
+              tone="ghost"
               onClick={() => setConfirmingClear(false)}
-              className="px-3 py-1.5 rounded-[10px] t-small text-[var(--text-2)] hover:text-[var(--ink)] cursor-pointer"
             >
               {t('notif_cancel', language)}
-            </button>
-            <button
+            </LiveButton>
+            <LiveButton
               type="button"
+              size="sm"
+              tone="outline"
+              data-atr-danger="true"
               onClick={handleClearHistory}
-              className="px-3.5 py-1.5 rounded-[10px] bg-[var(--atr-danger)] text-[var(--on-danger)] t-small font-semibold cursor-pointer"
             >
               {t('notif_confirm', language)}
-            </button>
+            </LiveButton>
           </div>
         </div>
       )}
 
-      {/* Search & Segmented Filters */}
-      <div className="flex flex-col gap-3 pb-1 border-b border-[var(--atr-divider)]">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="relative flex-1 min-w-[220px]">
-            <Search
-              size={15}
-              strokeWidth={2}
-              aria-hidden="true"
-              className="absolute top-1/2 -translate-y-1/2 start-3 text-[var(--text-3)] pointer-events-none"
-            />
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={t('notif_history_search_placeholder', language)}
-              className="w-full ps-9 pe-3 py-2 rounded-[10px] bg-[var(--card)] border border-[var(--atr-divider)] t-small text-[var(--ink)] placeholder:text-[var(--text-3)] focus:outline-none focus:border-[var(--brand-accent)]"
-            />
-          </div>
-
-          <div className="flex items-center gap-0.5 p-0.5 rounded-[10px] bg-[var(--chip)]">
-            {statusTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-[8px] t-cap font-medium whitespace-nowrap cursor-pointer transition-colors ${
- statusFilter === tab.id
- ? 'bg-[var(--card)] text-[var(--ink)] shadow-2xs'
- : 'text-[var(--text-2)] hover:text-[var(--ink)]'
- }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-          <div className="flex flex-wrap items-center gap-1">
-            {categoryTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setCategoryFilter(tab.id)}
-                className={`px-2.5 py-1 rounded-[8px] t-cap whitespace-nowrap cursor-pointer transition-colors ${
- categoryFilter === tab.id
- ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
- : 'text-[var(--text-2)] hover:text-[var(--ink)]'
- }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1">
-            {rangeTabs.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setDateRange(tab.id)}
-                className={`px-2.5 py-1 rounded-[8px] t-cap whitespace-nowrap cursor-pointer transition-colors ${
- dateRange === tab.id
- ? 'bg-[var(--chip)] text-[var(--ink)] font-semibold'
- : 'text-[var(--text-2)] hover:text-[var(--ink)]'
- }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Non-blocking Server Fetch Error Banner */}
-      {loadError && (
-        <div
-          role="alert"
-          className="px-4 py-3 rounded-[var(--r-card,16px)] border border-[var(--atr-danger)]/30 bg-[var(--card)] flex items-center justify-between gap-3"
-        >
-          <span className="t-small text-[var(--ink)]">
-            {t('notif_history_load_error', language)}
-          </span>
-          <button
-            type="button"
-            onClick={() => void fetchServerHistory()}
-            className="px-3 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--ink)] t-cap font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            <RotateCcw size={13} strokeWidth={2} aria-hidden="true" />
-            <span>{t('notif_history_retry', language)}</span>
-          </button>
-        </div>
-      )}
-
-      {/* Main Flat List */}
-      <div className="rounded-[var(--r-card,16px)] border border-[var(--atr-divider)] bg-[var(--card)] overflow-hidden divide-y divide-[var(--atr-divider)]">
-        {isLoading && filteredItems.length === 0 ? (
-          <div className="divide-y divide-[var(--atr-divider)]" aria-busy="true">
-            {[0, 1, 2, 3].map((idx) => (
-              <div key={idx} className="px-4 py-3.5 flex items-center gap-3 animate-shimmer">
-                <div className="w-5 h-5 rounded-md bg-[var(--chip)] shrink-0" />
-                <div className="flex-1 flex flex-col gap-1.5">
-                  <div className="h-3.5 w-48 rounded bg-[var(--chip)]" />
-                  <div className="h-3 w-72 max-w-full rounded bg-[var(--chip)]" />
-                </div>
-                <div className="h-3 w-16 rounded bg-[var(--chip)] shrink-0" />
+      {/* Main Content */}
+      {isLoading && filteredItems.length === 0 ? (
+        <div className="flex flex-col gap-[var(--row-gap,8px)]" aria-busy="true">
+          {[0, 1, 2, 3].map((idx) => (
+            <div
+              key={idx}
+              data-sq="row"
+              data-sq-border="solid"
+              className="bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] px-4 py-3 flex items-center gap-3 animate-shimmer"
+            >
+              <div className="w-9 h-9 rounded-[10px] bg-[var(--chip)] shrink-0" />
+              <div className="flex-1 flex flex-col gap-1.5">
+                <div className="h-3.5 w-48 rounded bg-[var(--chip)]" />
+                <div className="h-3 w-64 max-w-full rounded bg-[var(--chip)]" />
               </div>
-            ))}
-          </div>
-        ) : filteredItems.length === 0 ? (
-          <div className="px-6 py-12 flex flex-col items-center text-center gap-2">
-            <span className="w-11 h-11 rounded-[12px] bg-[var(--chip)] flex items-center justify-center text-[var(--text-2)]">
-              <History size={20} strokeWidth={1.8} aria-hidden="true" />
-            </span>
-            <p className="t-label font-semibold text-[var(--ink)]">
-              {hasFilters
+              <div className="h-3 w-14 rounded bg-[var(--chip)] shrink-0" />
+            </div>
+          ))}
+        </div>
+      ) : filteredItems.length === 0 ? (
+        <div className="w-full min-h-[350px] flex flex-col">
+          <CollectionEmptyState
+            icon={<Bell size={22} strokeWidth={1.7} aria-hidden="true" />}
+            title={
+              hasFilters
                 ? t('notif_empty_filtered', language)
-                : t('notif_empty_history', language)}
-            </p>
-            <p className="t-small text-[var(--text-3)] max-w-[360px]">
-              {t('notif_empty_history_desc', language)}
-            </p>
-            {hasFilters && (
-              <button
-                type="button"
-                onClick={resetFilters}
-                className="mt-2 px-3.5 py-2 rounded-[10px] bg-[var(--chip)] text-[var(--ink)] t-small font-medium cursor-pointer hover:opacity-90"
-              >
-                {t('notif_reset_filters', language)}
-              </button>
-            )}
-          </div>
-        ) : (
-          filteredItems.map((notif) => {
+                : t('notif_empty_history', language)
+            }
+            description={t('notif_empty_history_desc', language)}
+            searchQuery={searchQuery}
+            onClearSearch={() => setSearchQuery('')}
+            hasActiveFilters={hasFilters}
+            onResetFilters={resetFilters}
+            totalCount={workspaceItems.length > 0 ? workspaceItems.length : undefined}
+            isError={Boolean(loadError)}
+            onRetry={() => void fetchServerHistory()}
+            locale={emptyLocale}
+          />
+        </div>
+      ) : (
+        <div role="list" className="flex flex-col gap-[var(--row-gap,8px)]">
+          {filteredItems.map((notif) => {
             const isExpanded = expandedId === notif.id;
             const isUnread = !notif.read;
             const Icon = ICON_BY_TYPE[notif.type] || Info;
@@ -477,112 +531,100 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
             const sourceLabel = resolveNotificationSourceLabel(notif, activeCategory, language);
             const severityLabel = resolveNotificationSeverityLabel(notif.type, language);
             const nav = resolveNotificationNavigation(notif, activeCategory, permState, language);
-            const statusText = notif.archivedAt
-              ? t('notif_status_archived', language)
-              : notif.read
-              ? t('notif_status_read', language)
-              : t('notif_status_unread', language);
             const occurrences = Array.isArray(notif.occurrences) ? notif.occurrences : [];
 
             return (
               <div
                 key={notif.id}
-                className={isUnread ? 'bg-[var(--card)]' : 'bg-transparent'}
+                role="listitem"
+                data-sq="row"
+                data-sq-border="solid"
+                className="relative bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] overflow-hidden transition-colors"
               >
                 <button
                   type="button"
                   aria-expanded={isExpanded}
                   onClick={() => handleToggleExpand(notif)}
-                  className="w-full text-start px-4 py-3 flex items-center gap-3 hover:bg-[var(--chip)]/50 transition-colors cursor-pointer"
+                  className="w-full text-start px-[var(--row-inset,14px)] py-[var(--s3,12px)] flex items-center gap-[var(--av-to-text,12px)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
                 >
-                  <span className={`shrink-0 ${iconColor}`}>
-                    <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
+                  <span
+                    className={`relative w-9 h-9 rounded-[10px] bg-[var(--chip)] grid place-items-center shrink-0 ${iconColor}`}
+                    aria-hidden="true"
+                  >
+                    <Icon size={17} strokeWidth={1.85} />
+                    {isUnread && (
+                      <span className="absolute -top-0.5 -end-0.5 w-2 h-2 rounded-full bg-[var(--ink)] ring-2 ring-[var(--card)]" />
+                    )}
                   </span>
 
-                  <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+                  <div className="flex-1 min-w-0 flex flex-col gap-[var(--name-sub-gap,2px)]">
                     <div className="flex items-center gap-2 min-w-0">
                       <span
                         className={`t-label truncate ${
- isUnread
- ? 'font-semibold text-[var(--ink)]'
- : 'font-normal text-[var(--text-1)]'
- }`}
+                          isUnread
+                            ? 'font-semibold text-[var(--ink)]'
+                            : 'font-medium text-[var(--ink)]/85'
+                        }`}
                       >
                         {notif.title}
                       </span>
                       {count > 1 && (
-                        <span className="t-cap font-semibold tabular-nums text-[var(--text-2)] shrink-0">
+                        <span className="t-cap font-medium tabular-nums text-[var(--muted)] shrink-0">
                           {t('notif_count_badge', language, { count: String(count) })}
                         </span>
                       )}
                     </div>
-                    <div className="t-cap text-[var(--text-3)] flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
-                      <span>{sourceLabel}</span>
-                      {notif.entityLabel && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span>{notif.entityLabel}</span>
-                        </>
-                      )}
-                      <span aria-hidden="true">·</span>
-                      <span>{statusText}</span>
+                    <div className="t-cap text-[var(--muted)] truncate">
+                      {notif.entityLabel ? `${sourceLabel} · ${notif.entityLabel}` : sourceLabel}
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2.5 shrink-0">
                     <time
                       dateTime={new Date(ts).toISOString()}
                       title={formatNotificationExactTime(ts, language)}
-                      className="t-cap text-[var(--text-3)] tabular-nums whitespace-nowrap"
+                      className="t-cap text-[var(--muted)] tabular-nums whitespace-nowrap"
                     >
                       {formatNotificationRelativeTime(ts, language)}
                     </time>
                     <ChevronDown
                       size={15}
-                      strokeWidth={2}
+                      strokeWidth={1.9}
                       aria-hidden="true"
-                      className={`text-[var(--text-3)] transition-transform duration-150 ${
- isExpanded ? 'rotate-180' : ''
- }`}
+                      className={`text-[var(--muted)] transition-transform duration-150 ${
+                        isExpanded ? 'rotate-180' : ''
+                      }`}
                     />
                   </div>
                 </button>
 
                 {isExpanded && (
-                  <div className="px-4 pb-4 ps-[45px] flex flex-col gap-3">
-                    <p className="t-small text-[var(--text-1)] leading-relaxed whitespace-pre-wrap break-words max-w-[75ch]">
+                  <div className="px-[var(--row-inset,14px)] pb-[var(--s3,12px)] pt-3 border-t border-[var(--line)] ps-[62px] flex flex-col gap-3">
+                    <p className="t-small text-[var(--ink)]/90 leading-relaxed whitespace-pre-wrap break-words max-w-[75ch]">
                       {notif.message}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 t-cap text-[var(--text-3)]">
-                      <span>
-                        {t('notif_details_status', language)}: {severityLabel}
-                      </span>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 t-cap text-[var(--muted)] tabular-nums">
+                      <span>{severityLabel}</span>
                       <span aria-hidden="true">·</span>
-                      <span>
-                        {t('notif_details_source', language)}: {sourceLabel}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="tabular-nums">
-                        {t('notif_details_time', language)}: {formatNotificationExactTime(ts, language)}
-                      </span>
+                      <span>{formatNotificationExactTime(ts, language)}</span>
                     </div>
 
                     {count > 1 && occurrences.length > 0 && (
-                      <div className="pt-2.5 border-t border-[var(--atr-divider)] flex flex-col gap-1.5">
-                        <span className="t-cap font-semibold text-[var(--text-2)] tabular-nums">
+                      <div className="pt-2.5 border-t border-[var(--line)] flex flex-col gap-1.5">
+                        <span className="t-cap font-medium text-[var(--muted)] tabular-nums">
                           {t('notif_occurrences', language, { count: String(count) })}
                         </span>
-                        <ul className="divide-y divide-[var(--atr-divider)] max-h-[180px] overflow-y-auto">
+                        <ul className="divide-y divide-[var(--line)] max-h-[180px] overflow-y-auto">
                           {occurrences.map((occ) => (
                             <li
                               key={occ.id}
-                              className="py-1.5 flex items-start justify-between gap-3 t-cap text-[var(--text-2)]"
+                              className="py-1.5 flex items-start justify-between gap-3 t-cap text-[var(--ink)]/85"
                             >
                               <span className="min-w-0 break-words">
                                 {occ.message || occ.entityLabel || notif.title}
                               </span>
-                              <span className="tabular-nums text-[var(--text-3)] shrink-0 whitespace-nowrap">
+                              <span className="tabular-nums text-[var(--muted)] shrink-0 whitespace-nowrap">
                                 {formatNotificationExactTime(occ.timestamp, language)}
                               </span>
                             </li>
@@ -593,18 +635,23 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
 
                     <div className="flex flex-wrap items-center gap-2 pt-0.5">
                       {nav.allowed && (
-                        <button
-                          type="button"
+                        <ScreenLinkInline
+                          label={nav.label}
                           onClick={(e) => handleOpenNav(notif, e)}
-                          className="px-3 py-1.5 rounded-[10px] bg-[var(--pri)] text-[var(--on-pri)] t-cap font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer hover:opacity-90"
-                        >
-                          <span>{nav.label}</span>
-                          <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                        </button>
+                        />
                       )}
 
-                      <button
+                      <LiveButton
                         type="button"
+                        size="sm"
+                        tone="soft"
+                        leading={
+                          notif.read ? (
+                            <MailOpen size={13} strokeWidth={1.9} aria-hidden="true" />
+                          ) : (
+                            <Check size={13} strokeWidth={2} aria-hidden="true" />
+                          )
+                        }
                         onClick={() => {
                           const nextRead = !notif.read;
                           const sid = markNotificationAsRead(notif.id, nextRead);
@@ -612,59 +659,62 @@ export const NotificationHistoryTab: React.FC<NotificationHistoryTabProps> = ({
                             void notificationsService.markNotificationReadOnServer(sid, nextRead);
                           }
                         }}
-                        className="px-3 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--ink)] t-cap flex items-center gap-1 whitespace-nowrap cursor-pointer"
                       >
-                        {notif.read ? (
-                          <>
-                            <MailOpen size={13} strokeWidth={1.9} aria-hidden="true" />
-                            <span>{t('notif_mark_unread', language)}</span>
-                          </>
-                        ) : (
-                          <>
-                            <Check size={13} strokeWidth={2} aria-hidden="true" />
-                            <span>{t('notif_mark_read', language)}</span>
-                          </>
-                        )}
-                      </button>
+                        {notif.read
+                          ? t('notif_mark_unread', language)
+                          : t('notif_mark_read', language)}
+                      </LiveButton>
 
                       {!notif.archivedAt && (
-                        <button
+                        <LiveButton
                           type="button"
+                          size="sm"
+                          tone="ghost"
+                          leading={<Archive size={13} strokeWidth={1.9} aria-hidden="true" />}
                           onClick={() => {
                             const sid = archiveNotification(notif.id);
                             if (sid) {
                               void notificationsService.archiveNotificationsOnServer([sid]);
                             }
                           }}
-                          className="px-3 py-1.5 rounded-[10px] bg-[var(--chip)] text-[var(--text-2)] hover:text-[var(--ink)] t-cap flex items-center gap-1 whitespace-nowrap cursor-pointer"
                         >
-                          <Archive size={13} strokeWidth={1.9} aria-hidden="true" />
-                          <span>{t('notif_archive', language)}</span>
-                        </button>
+                          {t('notif_archive', language)}
+                        </LiveButton>
                       )}
                     </div>
                   </div>
                 )}
               </div>
             );
-          })
-        )}
-      </div>
-
-      {/* Clear cross-link to Reminder Engine outbound delivery logs (no overlap) */}
-      {canOpenOrgSettings && remindersEligible && (
-        <div className="pt-1 flex flex-wrap items-center justify-between gap-2 t-small text-[var(--text-2)]">
-          <span>{t('notif_history_reminders_note', language)}</span>
-          <button
-            type="button"
-            onClick={() => openSettingsTabAction('reminders')}
-            className="text-[var(--ink)] font-medium hover:underline flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
-          >
-            <Bell size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{t('notif_history_open_reminders', language)}</span>
-          </button>
+          })}
         </div>
       )}
+
+      {/* Standalone reminders cross-link only */}
+      {!embedded && canOpenOrgSettings && remindersEligible && (
+        <div className="pt-1 flex flex-wrap items-center justify-between gap-2 t-small text-[var(--muted)]">
+          <span>{t('notif_history_reminders_note', language)}</span>
+          <ScreenLinkInline
+            label={t('notif_history_open_reminders', language)}
+            onClick={() => openSettingsTabAction('reminders')}
+          />
+        </div>
+      )}
+
+      <KineticFilterModal
+        isOpen={isFilterModalOpen}
+        onClose={() => setIsFilterModalOpen(false)}
+        triggerRef={filterButtonRef}
+        language={language}
+        displayCount={filteredItems.length}
+        entityPluralLabel={t('notif_title', language).toLowerCase()}
+        hasActiveFilters={hasAdvancedFilters}
+        onResetFilters={() => {
+          setCategoryFilter('all');
+          setDateRange('all');
+        }}
+        sections={filterSections}
+      />
     </div>
   );
 };

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { AlertTriangle, FileText, Pause, Play, ShieldCheck } from 'lucide-react';
+import { ScreenLinkInline } from '../../common/ScreenLink';
 import {
   AreaTrendChart,
   ConversionFunnel,
@@ -318,13 +319,10 @@ export const FreelanceDashboardView: React.FC = () => {
               ) : null}
             </div>
             {canAccessFinance && (
-              <AtriumButton
-                variant="outline"
-                size="sm"
+              <ScreenLinkInline
+                label={t('free_depth_ae_config_btn', language)}
                 onClick={() => setScreen('finance')}
-              >
-                {t('free_depth_ae_config_btn', language)}
-              </AtriumButton>
+              />
             )}
           </div>
 

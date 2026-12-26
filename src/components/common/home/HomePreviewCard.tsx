@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ScreenLinkArrow, ScreenLinkInline, ScreenLinkRow } from '../ScreenLink';
 import {
   setActivePmSubScreenAction,
   setScreenAction,
@@ -59,51 +59,15 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
 
   if (inNavGroup) {
     return (
-      <button
-        type="button"
-        data-no-liquid="true"
-        data-sq="row"
-        data-sq-border="none"
+      <ScreenLinkRow
+        title={config.title}
+        hint={config.statusHint}
+        alignHintMinWidth
         onClick={navigate}
-        data-testid={`home-preview-${config.id}`}
-        aria-label={`${strings.openModule} ${config.title}`}
-        className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] ${styles.ring} ${className}`}
-      >
-        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
-          {config.title}
-        </span>
-
-        <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
-          {config.statusHint ? (
-            typeof config.statusHint === 'string' ? (
-              <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
-                {config.statusHint}
-              </span>
-            ) : (
-              <span className="inline-flex items-baseline gap-1.5 leading-none border-b border-transparent pb-[1px] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap">
-                <span className="t-label font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
-                  {config.statusHint.value}
-                </span>
-                {config.statusHint.label ? (
-                  <span className="min-w-[72px] sm:min-w-[76px] text-start t-label font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
-                    {config.statusHint.label}
-                  </span>
-                ) : null}
-              </span>
-            )
-          ) : null}
-          <span
-            aria-hidden="true"
-            className="w-7 h-7 shrink-0 rounded-full inline-flex items-center justify-center text-[var(--text-3)] border border-transparent group-hover/row:text-[var(--ink)] group-hover/row:bg-[var(--card)] group-hover/row:border-[var(--line)] transition-all duration-200"
-          >
-            <ArrowUpRight
-              size={15}
-              strokeWidth={2}
-              className="transition-transform duration-200 ease-out group-hover/row:translate-x-[1.5px] group-hover/row:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover/row:-translate-x-[1.5px]"
-            />
-          </span>
-        </span>
-      </button>
+        testId={`home-preview-${config.id}`}
+        ariaLabel={`${strings.openModule} ${config.title}`}
+        className={className}
+      />
     );
   }
 
@@ -130,15 +94,12 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
             </span>
           </button>
 
-          <button
-            type="button"
-            data-no-liquid="true"
+          <ScreenLinkInline
+            label={strings.openModule}
+            tone="muted"
+            ariaLabel={`${strings.openModule} ${config.title}`}
             onClick={navigate}
-            aria-label={`${strings.openModule} ${config.title}`}
-            className={`t-label font-medium text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer whitespace-nowrap shrink-0 transition-colors ${styles.ring} rounded-[var(--r-check,6px)]`}
-          >
-            {strings.openModule}
-          </button>
+          />
         </div>
 
         {/* Top 3 Live Rows or Flat Empty Text (Zero Nested Box) */}
@@ -204,14 +165,10 @@ export const HomePreviewCard: React.FC<HomePreviewCardProps> = React.memo(({
         <div
           className={`pt-[var(--s3,12px)] border-t flex items-baseline justify-end gap-3 shrink-0 ${styles.divider}`}
         >
-          <button
-            type="button"
-            data-no-liquid="true"
+          <ScreenLinkInline
+            label={config.viewAllLabel || strings.viewAll}
             onClick={navigate}
-            className={`inline-flex items-center t-label font-semibold text-[var(--ink)] hover:underline cursor-pointer whitespace-nowrap shrink-0 ${styles.ring} rounded-[var(--r-check,6px)]`}
-          >
-            {config.viewAllLabel || strings.viewAll}
-          </button>
+          />
         </div>
       )}
     </div>
@@ -256,38 +213,15 @@ export const HomeCompactStrip: React.FC<HomeCompactStripProps> = ({
 
   if (inNavGroup) {
     return (
-      <button
-        type="button"
-        data-no-liquid="true"
-        data-sq="row"
-        data-sq-border="none"
+      <ScreenLinkRow
+        title={config.title}
+        hint={config.statusText}
+        alignHintMinWidth
         onClick={navigate}
-        data-testid={`home-strip-${config.id}`}
-        aria-label={`${strings.openModule} ${config.title}`}
-        className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] ${styles.ring} ${className}`}
-      >
-        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
-          {config.title}
-        </span>
-
-        <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
-          {config.statusText ? (
-            <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate min-w-[72px] sm:min-w-[76px] text-end">
-              {config.statusText}
-            </span>
-          ) : null}
-          <span
-            aria-hidden="true"
-            className="w-7 h-7 shrink-0 rounded-full inline-flex items-center justify-center text-[var(--text-3)] border border-transparent group-hover/row:text-[var(--ink)] group-hover/row:bg-[var(--card)] group-hover/row:border-[var(--line)] transition-all duration-200"
-          >
-            <ArrowUpRight
-              size={15}
-              strokeWidth={2}
-              className="transition-transform duration-200 ease-out group-hover/row:translate-x-[1.5px] group-hover/row:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover/row:-translate-x-[1.5px]"
-            />
-          </span>
-        </span>
-      </button>
+        testId={`home-strip-${config.id}`}
+        ariaLabel={`${strings.openModule} ${config.title}`}
+        className={className}
+      />
     );
   }
 
@@ -299,23 +233,21 @@ export const HomeCompactStrip: React.FC<HomeCompactStripProps> = ({
       data-sq-border="solid"
       onClick={navigate}
       data-testid={`home-strip-${config.id}`}
-      className={`group/card rounded-[var(--r-panel,24px)] sq-elev-card sq-elev-card-hover relative overflow-hidden w-full text-start px-[var(--card-pad,20px)] py-[var(--s3,12px)] flex items-baseline justify-between gap-3 transition-colors duration-200 cursor-pointer shrink-0 text-[var(--ink)] ${styles.card} ${styles.ring} ${className}`}
+      className={`group/row rounded-[var(--r-panel,24px)] sq-elev-card sq-elev-card-hover relative overflow-hidden w-full text-start px-[var(--card-pad,20px)] py-[var(--s3,12px)] flex items-center justify-between gap-3 transition-colors duration-200 cursor-pointer shrink-0 text-[var(--ink)] ${styles.card} ${styles.ring} ${className}`}
     >
-      <div className="flex items-baseline gap-2.5 min-w-0 flex-1">
+      <div className="flex items-center gap-2.5 min-w-0 flex-1">
         <span className="t-card font-medium tracking-[-0.01em] normal-case text-[var(--ink)] truncate">
           {config.title}
         </span>
       </div>
 
-      <div className="flex items-baseline gap-3 shrink-0">
+      <div className="flex items-center gap-2 shrink-0 -me-1">
         {config.statusText && (
-          <span className="hidden sm:inline t-label font-normal text-[var(--muted)] tabular-nums whitespace-nowrap border-b border-transparent pb-[1px] group-hover/card:text-[var(--ink)] group-hover/card:border-[var(--ink)]/45 transition-colors">
+          <span className="hidden sm:inline t-label font-normal text-[var(--muted)] tabular-nums whitespace-nowrap border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors">
             {config.statusText}
           </span>
         )}
-        <span className="t-label font-medium text-[var(--muted)] group-hover/card:text-[var(--ink)] whitespace-nowrap transition-colors">
-          {strings.openModule}
-        </span>
+        <ScreenLinkArrow size="md" />
       </div>
     </button>
   );

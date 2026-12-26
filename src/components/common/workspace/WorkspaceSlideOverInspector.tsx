@@ -20,6 +20,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { ScreenLinkRow } from '../ScreenLink';
 import type {
   AtriumTask,
   BiKpiDefinition,
@@ -1500,11 +1501,12 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
           const sc = activeItem.scorecard;
           return (
             <InspectorSection index={0} title={dtxt(language, 'Workspace Switch & Management', 'Basculer & gérer', 'الانتقال والإدارة')}>
-              <InspectorWideButton
-                label={dtxt(language, 'Switch & Open Business', 'Basculer vers cette activité', 'الانتقال إلى المنشأة')}
-                icon={<ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />}
-                onClick={() => onRequestSwitch(sc.businessId, undefined, 'home', sc.businessName)}
-              />
+              <div className="rounded-[16px] bg-[var(--card)] border border-[var(--line)] overflow-hidden">
+                <ScreenLinkRow
+                  title={dtxt(language, 'Switch & Open Business', 'Basculer vers cette activité', 'الانتقال إلى المنشأة')}
+                  onClick={() => onRequestSwitch(sc.businessId, undefined, 'home', sc.businessName)}
+                />
+              </div>
               {isOwnerOrExecutive && (
                 <InspectorWideButton
                   label={dtxt(language, 'Create New Branch', 'Ajouter une succursale', 'إضافة فرع جديد')}
@@ -1522,13 +1524,14 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
           const br = activeItem.branchRow;
           return (
             <InspectorSection index={0} title={dtxt(language, 'Branch Operations', 'Actions succursale', 'عمليات الفرع')}>
-              <InspectorWideButton
-                label={dtxt(language, 'Switch & Open Branch', 'Basculer vers cette succursale', 'الانتقال لهذا الفرع')}
-                icon={<ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />}
-                onClick={() =>
-                  onRequestSwitch(br.businessId, br.branchId, 'home', `${br.businessName} · ${br.branchName}`)
-                }
-              />
+              <div className="rounded-[16px] bg-[var(--card)] border border-[var(--line)] overflow-hidden">
+                <ScreenLinkRow
+                  title={dtxt(language, 'Switch & Open Branch', 'Basculer vers cette succursale', 'الانتقال لهذا الفرع')}
+                  onClick={() =>
+                    onRequestSwitch(br.businessId, br.branchId, 'home', `${br.businessName} · ${br.branchName}`)
+                  }
+                />
+              </div>
               {isOwnerOrExecutive && (
                 <>
                   <InspectorWideButton
@@ -1581,12 +1584,12 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
                   }
                 />
               )}
-              <InspectorWideButton
-                label={dtxt(language, 'Open Facility Context', 'Ouvrir la succursale', 'الانتقال إلى الفرع')}
-                icon={<ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />}
-                tone="neutral"
-                onClick={() => onRequestSwitch(al.businessId, al.branchId, 'home', al.title)}
-              />
+              <div className="rounded-[16px] bg-[var(--card)] border border-[var(--line)] overflow-hidden">
+                <ScreenLinkRow
+                  title={dtxt(language, 'Open Facility Context', 'Ouvrir la succursale', 'الانتقال إلى الفرع')}
+                  onClick={() => onRequestSwitch(al.businessId, al.branchId, 'home', al.title)}
+                />
+              </div>
             </InspectorSection>
           );
         }
@@ -1717,18 +1720,19 @@ export const WorkspaceSlideOverInspector: React.FC<WorkspaceSlideOverInspectorPr
           return (
             <InspectorSection index={0} title={dtxt(language, 'Quick Navigation', 'Navigation rapide', 'تنقل سريع')}>
               {switchTarget ? (
-                <InspectorWideButton
-                  label={dtxt(language, 'Switch & Open Facility', 'Basculer vers le site', 'الانتقال إلى الفرع')}
-                  icon={<ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" />}
-                  onClick={() =>
-                    onRequestSwitch(
-                      switchTarget!.businessId,
-                      switchTarget!.branchId,
-                      switchTarget!.screen,
-                      headerMeta.title
-                    )
-                  }
-                />
+                <div className="rounded-[16px] bg-[var(--card)] border border-[var(--line)] overflow-hidden">
+                  <ScreenLinkRow
+                    title={dtxt(language, 'Switch & Open Facility', 'Basculer vers le site', 'الانتقال إلى الفرع')}
+                    onClick={() =>
+                      onRequestSwitch(
+                        switchTarget!.businessId,
+                        switchTarget!.branchId,
+                        switchTarget!.screen,
+                        headerMeta.title
+                      )
+                    }
+                  />
+                </div>
               ) : (
                 <InspectorWideButton
                   label={dtxt(language, 'Close Inspector', 'Fermer la fiche', 'إغلاق اللوحة')}

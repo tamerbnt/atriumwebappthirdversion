@@ -154,7 +154,7 @@ function SidebarInner({
   const rawActiveIdx = items.findIndex((it) => it.id === activeId);
   const activeItemGroupId = rawActiveIdx >= 0 ? items[rawActiveIdx]?.groupId : undefined;
   const isActiveHiddenByGroup =
-    visualOpen && Boolean(activeItemGroupId) && collapsedSet.has(activeItemGroupId!);
+    Boolean(activeItemGroupId) && collapsedSet.has(activeItemGroupId!);
   const activeIdx = isActiveHiddenByGroup ? -1 : rawActiveIdx;
   const activeIdxRef = useRef(activeIdx);
   activeIdxRef.current = activeIdx;
@@ -550,7 +550,7 @@ function SidebarInner({
               return section.entries.map(({ item, index }) => renderNavItem(item, index, false));
             }
             const isGroupExpanded = !collapsedSet.has(section.groupId);
-            const hiddenByGroup = visualOpen && !isGroupExpanded;
+            const hiddenByGroup = !isGroupExpanded;
             const panelId = `sb-group-panel-${section.groupId}`;
             const hasActiveInGroup = section.entries.some(({ item }) => item.id === activeId);
             const hasMissionInGroup = section.entries.some(({ item }) => Boolean(item.missionPending));

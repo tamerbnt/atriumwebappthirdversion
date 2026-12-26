@@ -102,18 +102,22 @@ export class PanelBody implements Body {
     const p = this.panel.style;
     if (lv < 0.003 && !this.open) {
       p.visibility = 'hidden';
+      p.opacity = '0';
       if (this.chev) this.chev.style.transform = '';
       return;
     }
     p.visibility = 'visible';
-    const hide = Math.max(0, this.H * (1 - lv));
-    p.clipPath =
-      lv >= 0.999 && this.open
-        ? 'none'
-        : this.side === 'down'
-          ? `inset(0 0 ${f(hide)}px 0 round ${f(this.R)}px)`
-          : `inset(${f(hide)}px 0 0 0 round ${f(this.R)}px)`;
-    p.transform = lv > 1 ? `scaleY(${f(1 + (lv - 1) * 0.5)})` : '';
+    // Keep clipPath='none' so box-shadow is never sliced off or flashed on settle
+    p.clipPath = 'none';
+    const lvSettledOpen = this.open && Math.abs(lv - 1) < 0.002 && Math.abs(this.lv.v) < 0.02;
+    p.opacity = lvSettledOpen ? '1' : f(clamp(lv, 0, 1));
+    if (lvSettledOpen) {
+      p.transform = '';
+    } else {
+      const yOffset = (1 - clamp(lv, 0, 1.15)) * (this.side === 'down' ? -6 : 6);
+      const sc = clamp(0.97 + lv * 0.03, 0.95, 1.015);
+      p.transform = `translate3d(0, ${f(yOffset)}px, 0) scale(${f(sc)})`;
+    }
     const h = this.hl.style;
     h.opacity = f(clamp(this.ho.x, 0, 1));
     h.height = `${f(Math.max(0, this.hh.x) + clamp(Math.abs(this.hy.v) * 0.03, 0, 10))}px`;

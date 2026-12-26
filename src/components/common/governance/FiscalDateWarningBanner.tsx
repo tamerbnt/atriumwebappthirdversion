@@ -1,7 +1,8 @@
 import React from 'react';
-import { AlertTriangle, CalendarClock, Lock, ExternalLink } from 'lucide-react';
+import { AlertTriangle, CalendarClock, Lock } from 'lucide-react';
 import { useFiscalDateWarning } from '../../../hooks/useOrganizationGovernance';
 import { useAtriumActions, useAtriumSelector } from '../../../services/store';
+import { ScreenLinkInline } from '../ScreenLink';
 
 interface FiscalDateWarningBannerProps {
   dateIso?: string | null;
@@ -49,14 +50,10 @@ export const FiscalDateWarningBanner: React.FC<FiscalDateWarningBannerProps> = (
           <p className="t-cap font-medium leading-snug">{evaluation.message}</p>
         </div>
       </div>
-      <button
-        type="button"
+      <ScreenLinkInline
+        label={isAr ? 'الإعدادات' : isFr ? 'Clôture' : 'Settings'}
         onClick={() => openSettingsTab('business_fiscal', 'fiscal_closure', 'fiscal_closure')}
-        className="shrink-0 inline-flex items-center gap-1 t-cap font-semibold underline underline-offset-2 opacity-85 hover:opacity-100 cursor-pointer"
-      >
-        <span>{isAr ? 'الإعدادات' : isFr ? 'Clôture' : 'Settings'}</span>
-        <ExternalLink size={16} strokeWidth={2} aria-hidden="true" />
-      </button>
+      />
     </div>
   );
 };

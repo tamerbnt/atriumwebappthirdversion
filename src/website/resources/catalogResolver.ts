@@ -1,66 +1,36 @@
-import type { BusinessSiteRecord, SiteCatalogItem, SiteSyncConfig } from '../../types/index';
+import type { BusinessCategory, BusinessSiteRecord, SiteCatalogItem } from '../../types';
 
-export const DEFAULT_SITE_SYNC_CONFIG: SiteSyncConfig = {
-  autoSyncCatalog: true,
-  syncLiveStock: true,
-};
+export interface SiteSyncConfig {
+  syncPrices: boolean;
+  syncStock: boolean;
+  syncAvailability: boolean;
+  syncTitles: boolean;
+}
 
-export function getSiteSyncConfig(site: Pick<BusinessSiteRecord, 'settings' | 'draftContent'>): SiteSyncConfig {
-  const fromSettings = site.settings?.syncConfig;
-  const fromDraft = (site.draftContent as unknown as Record<string, unknown> | undefined)?._syncConfig as
+export function getSiteSyncConfig(site?: Partial<BusinessSiteRecord> | null): SiteSyncConfig {
+  const raw = (site?.draftContent as Record<string, unknown> | undefined)?._syncConfig as
     | Partial<SiteSyncConfig>
     | undefined;
   return {
-    autoSyncCatalog:
-      typeof fromSettings?.autoSyncCatalog === 'boolean'
-        ? fromSettings.autoSyncCatalog
-        : typeof fromDraft?.autoSyncCatalog === 'boolean'
-          ? fromDraft.autoSyncCatalog
-          : true,
-    syncLiveStock:
-      typeof fromSettings?.syncLiveStock === 'boolean'
-        ? fromSettings.syncLiveStock
-        : typeof fromDraft?.syncLiveStock === 'boolean'
-          ? fromDraft.syncLiveStock
-          : true,
+    syncPrices: raw?.syncPrices !== false,
+    syncStock: raw?.syncStock !== false,
+    syncAvailability: raw?.syncAvailability !== false,
+    syncTitles: raw?.syncTitles === true,
   };
 }
 
-export function getCatalogSyncKey(item: Pick<SiteCatalogItem, 'sourceTable' | 'sourceId'>): string {
-  return `${item.sourceTable}::${item.sourceId}`;
-}
-
-export interface EffectiveCatalogItem extends SiteCatalogItem {
-  /** True when live ERP updates are frozen for this item (either globally or per item). */
-  isSyncFrozen: boolean;
-  /** True when live stock quantities/availability should be enforced & displayed. */
-  showLiveStock: boolean;
-}
-
-/**
- * Single source of truth for resolving catalog items across SSR rendering, Studio Preview,
- * and server checkout validation:
- * - Visual design, layout, copy, and sections come from the published snapshot (gated behind Publish).
- * - Prices come live from `site.catalogItems` when `autoSyncCatalog` & item `syncEnabled` are ON.
- * - Stock comes live from `site.catalogItems` only when `syncLiveStock` & item `syncEnabled` are ON.
- * - When sync is paused globally or for one item, its last published/synced price & stock stay frozen
- *   while remaining visible and orderable.
- */
-export function resolveEffectiveCatalogForSite(site: BusinessSiteRecord): EffectiveCatalogItem[] {
-  const syncCfg = getSiteSyncConfig(site);
-  const published = Array.isArray(site.versions)
-    ? site.versions.find((v) => v.id === site.publishedVersionId)?.snapshot
-    : undefined;
-  const publishedCatalog = Array.isArray(published?.catalogItems) ? published!.catalogItems : [];
-  const publishedById = new Map<string, SiteCatalogItem>();
-  const publishedByKey = new Map<string, SiteCatalogItem>();
-  for (const item of publishedCatalog) {
-    publishedById.set(item.id, item);
-    publishedByKey.set(getCatalogSyncKey(item), item);
+export function getCatalogSyncKey(item: Pick<SiteCatalogItem, 'sourceTable' | 'sourceId' | 'id'>): string {
+  if (item.sourceTable && item.sourceId) {
+    return `${item.sourceTable}:${item.sourceId}`;
   }
+  return String(item.id || '');
+}
 
-  const draftMeta = ((site.draftContent as unknown as Record<string, unknown> | undefined)?._catalogSyncMeta ||
-    {}) as Record<
+export function resolveEffectiveCatalogForSite(site: BusinessSiteRecord): SiteCatalogItem[] {
+  const syncCfg = getSiteSyncConfig(site);
+  const metaMap = (
+    (site?.draftContent as Record<string, unknown> | undefined)?._catalogSyncMeta || {}
+  ) as Record<
     string,
     {
       syncEnabled?: boolean;
@@ -74,128 +44,59 @@ export function resolveEffectiveCatalogForSite(site: BusinessSiteRecord): Effect
     }
   >;
 
-  const liveCatalog = Array.isArray(site.catalogItems) ? site.catalogItems : [];
-  const resolved: EffectiveCatalogItem[] = [];
-  const seenKeys = new Set<string>();
-
-  for (const live of liveCatalog) {
-    const key = getCatalogSyncKey(live);
-    if (seenKeys.has(key)) continue;
-    seenKeys.add(key);
-
-    const meta = draftMeta[key];
-    const pub = publishedById.get(live.id) || publishedByKey.get(key);
+  return (site.catalogItems || []).map((item) => {
+    const key = getCatalogSyncKey(item);
+    const meta = metaMap[key];
     const itemSyncEnabled =
-      typeof live.syncEnabled === 'boolean'
-        ? live.syncEnabled
+      typeof item.syncEnabled === 'boolean'
+        ? item.syncEnabled
         : typeof meta?.syncEnabled === 'boolean'
           ? meta.syncEnabled
           : true;
-    const isFrozen = !syncCfg.autoSyncCatalog || !itemSyncEnabled;
-    const showLiveStock = syncCfg.syncLiveStock && !isFrozen;
 
-    // Visibility is always respected from live toggle so owners can show/hide immediately.
-    // When paused, prefer the snapshot captured at pause time, then published snapshot, then live.
-    const frozenPrice =
-      typeof live.frozenPriceCentimes === 'number'
-        ? live.frozenPriceCentimes
-        : typeof meta?.frozenPriceCentimes === 'number'
-          ? meta.frozenPriceCentimes
-          : pub?.priceCentimes;
-    const priceCentimes = isFrozen && typeof frozenPrice === 'number' ? frozenPrice : live.priceCentimes;
+    const effectivePrice =
+      !itemSyncEnabled && typeof (item.frozenPriceCentimes ?? meta?.frozenPriceCentimes) === 'number'
+        ? (item.frozenPriceCentimes ?? meta?.frozenPriceCentimes ?? item.priceCentimes)
+        : item.priceCentimes;
 
-    const frozenPor =
-      typeof live.frozenPriceOnRequest === 'boolean'
-        ? live.frozenPriceOnRequest
-        : typeof meta?.frozenPriceOnRequest === 'boolean'
-          ? meta.frozenPriceOnRequest
-          : pub?.priceOnRequest;
-    const priceOnRequest =
-      typeof live.priceOnRequestManual === 'boolean'
-        ? live.priceOnRequestManual
-        : typeof meta?.priceOnRequestManual === 'boolean'
-          ? meta.priceOnRequestManual
-          : isFrozen && typeof frozenPor === 'boolean'
-            ? frozenPor
-            : live.priceOnRequest;
+    const effectiveStock =
+      !itemSyncEnabled && (item.frozenStockQty !== undefined || meta?.frozenStockQty !== undefined)
+        ? (item.frozenStockQty !== undefined ? item.frozenStockQty : meta?.frozenStockQty)
+        : item.stockQty;
 
-    const frozenStock =
-      live.frozenStockQty !== undefined
-        ? live.frozenStockQty
-        : meta?.frozenStockQty !== undefined
-          ? meta.frozenStockQty
-          : pub?.stockQty;
-    const stockQty = showLiveStock
-      ? live.stockQty
-      : frozenStock !== undefined
-        ? frozenStock
-        : syncCfg.syncLiveStock
-          ? live.stockQty
-          : null;
+    const effectiveAvailable =
+      !itemSyncEnabled && typeof (item.frozenAvailable ?? meta?.frozenAvailable) === 'boolean'
+        ? Boolean(item.frozenAvailable ?? meta?.frozenAvailable)
+        : item.available;
 
-    const frozenAvail =
-      typeof live.frozenAvailable === 'boolean'
-        ? live.frozenAvailable
-        : typeof meta?.frozenAvailable === 'boolean'
-          ? meta.frozenAvailable
-          : pub?.available;
-    const available = showLiveStock
-      ? live.available
-      : typeof frozenAvail === 'boolean'
-        ? frozenAvail
-        : syncCfg.syncLiveStock
-          ? live.available
-          : true;
+    const effectivePriceOnRequest =
+      typeof (item.priceOnRequestManual ?? meta?.priceOnRequestManual) === 'boolean'
+        ? Boolean(item.priceOnRequestManual ?? meta?.priceOnRequestManual)
+        : !itemSyncEnabled && typeof (item.frozenPriceOnRequest ?? meta?.frozenPriceOnRequest) === 'boolean'
+          ? Boolean(item.frozenPriceOnRequest ?? meta?.frozenPriceOnRequest)
+          : item.priceOnRequest;
 
-    resolved.push({
-      ...live,
-      titleFr: live.customTitleFr || meta?.customTitleFr || live.titleFr,
-      titleAr: live.customTitleAr || meta?.customTitleAr || live.titleAr,
-      priceCentimes,
-      priceOnRequest,
-      stockQty,
-      available,
+    return {
+      ...item,
       syncEnabled: itemSyncEnabled,
-      isSyncFrozen: isFrozen,
-      showLiveStock,
-    });
-  }
-
-  // Only keep published-only items when global auto-sync is frozen; when auto-sync is ON,
-  // removed ERP items should NOT linger as ghost items on the storefront.
-  if (!syncCfg.autoSyncCatalog) {
-    for (const pub of publishedCatalog) {
-      const key = getCatalogSyncKey(pub);
-      if (seenKeys.has(key)) continue;
-      seenKeys.add(key);
-      resolved.push({
-        ...pub,
-        syncEnabled: false,
-        isSyncFrozen: true,
-        showLiveStock: false,
-      });
-    }
-  }
-
-  return resolved.sort((a, b) => (a.sortOrder || 0) - (b.sortOrder || 0));
+      titleFr: (!syncCfg.syncTitles && (item.customTitleFr || meta?.customTitleFr)) || item.titleFr,
+      titleAr: (!syncCfg.syncTitles && (item.customTitleAr || meta?.customTitleAr)) || item.titleAr,
+      priceCentimes: effectivePrice,
+      stockQty: effectiveStock,
+      available: effectiveAvailable,
+      priceOnRequest: effectivePriceOnRequest,
+      showLiveStock: itemSyncEnabled && syncCfg.syncStock,
+    };
+  });
 }
 
-/**
- * Computes authoritative unit price for a catalog item, applying server-verified B2B volume
- * tiers when applicable (`trading_commercial` wholesale pricing).
- */
 export function resolveCatalogUnitPriceCentimes(params: {
-  item: Pick<SiteCatalogItem, 'priceCentimes' | 'priceOnRequest'>;
-  category: BusinessSiteRecord['context'];
-  tradeVariant?: string | null;
-  quantity: number;
+  item: SiteCatalogItem;
+  category?: BusinessCategory;
+  tradeVariant?: string;
+  quantity?: number;
 }): number {
-  if (params.item.priceOnRequest) return 0;
-  const base = Math.max(0, Math.round(Number(params.item.priceCentimes || 0)));
-  if (base <= 0) return 0;
-  if (params.category === 'trading_commercial' && params.tradeVariant !== 'price_on_request') {
-    if (params.quantity >= 50) return Math.round(base * 0.8);
-    if (params.quantity >= 10) return Math.round(base * 0.9);
-  }
-  return base;
+  const { item } = params;
+  if (item.priceOnRequest) return 0;
+  return Math.max(0, Math.round(Number(item.priceCentimes || 0)));
 }

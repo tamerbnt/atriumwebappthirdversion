@@ -9,6 +9,7 @@ import { isExecutiveRole, type SetupEvaluationContext } from '../../../utils/bus
 import { useTranslation } from '../../../utils/useTranslation';
 import { useHomeRole } from './HomeShell';
 import { getHomeStrings } from './homeLocalization';
+import { ScreenLinkArrow, ScreenLinkInline } from '../ScreenLink';
 
 export interface HomeSetupPodProps {
   roleKey?: string;
@@ -94,14 +95,11 @@ export const HomeSetupPod: React.FC<HomeSetupPodProps> = ({
             {progress.completedCount}/{progress.totalCount} ({progress.percent}%)
           </span>
         </div>
-        <button
-          type="button"
-          data-no-liquid="true"
+        <ScreenLinkInline
+          label={strings.setupEditInSettings}
+          tone="muted"
           onClick={() => openSettingsTabAction('business_fiscal')}
-          className="atr-setup-ghost h-[30px] px-3 rounded-full t-small whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
-        >
-          {strings.setupEditInSettings}
-        </button>
+        />
       </div>
 
       <div data-testid="home-row-setup" className="flex flex-col gap-[var(--s3,12px)] min-w-0">
@@ -129,7 +127,7 @@ export const HomeSetupPod: React.FC<HomeSetupPodProps> = ({
                 }
                 openSettingsTabAction(step.targetTab, step.targetSection ?? null);
               }}
-              className="group/step relative rounded-[var(--r-panel,24px)] sq-elev-card sq-elev-card-hover text-start p-[var(--card-pad,20px)] flex flex-col justify-between gap-3 transition-colors duration-150 cursor-pointer min-w-0 bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] hover:bg-[var(--hover)]"
+              className="group/row relative rounded-[var(--r-panel,24px)] sq-elev-card sq-elev-card-hover text-start p-[var(--card-pad,20px)] flex flex-col justify-between gap-3 transition-colors duration-150 cursor-pointer min-w-0 bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] hover:bg-[var(--hover)]"
             >
               <div className="flex flex-col gap-1.5">
                 <span className="inline-flex items-baseline gap-1.5 t-small text-[var(--muted)]">
@@ -149,8 +147,11 @@ export const HomeSetupPod: React.FC<HomeSetupPodProps> = ({
                 </p>
               </div>
 
-              <div className="pt-2 border-t border-[var(--line)] text-start text-[var(--ink)] t-small font-semibold truncate">
-                {step.actionLabel}
+              <div className="pt-2 border-t border-[var(--line)] flex items-center justify-between gap-2 text-[var(--ink)]">
+                <span className="t-small font-medium truncate border-b border-transparent pb-[1px] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150">
+                  {step.actionLabel}
+                </span>
+                <ScreenLinkArrow size="sm" />
               </div>
             </button>
           ))}

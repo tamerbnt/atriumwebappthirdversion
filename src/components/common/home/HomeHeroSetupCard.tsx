@@ -11,6 +11,7 @@ import type { BusinessCategory, HomeSetupProgress, HomeSetupStep } from '../../.
 import { useTranslation } from '../../../utils/useTranslation';
 import { checkReducedMotion } from '../../ui/kinetic/kineticMotion';
 import { getHomeStrings, l3 } from './homeLocalization';
+import { ScreenLinkInline } from '../ScreenLink';
 
 export type SetupCardMode = 'setup_steps' | 'celebration' | 'priority_fallback';
 
@@ -555,17 +556,12 @@ export const HomeHeroSetupCard: React.FC<HomeHeroSetupCardProps> = ({
               </div>
             )}
 
-            <button
-              type="button"
-              data-no-liquid="true"
-              data-no-drag="true"
-              aria-label={strings.setupSettingsAria}
-              title={strings.setupEditInSettings}
+            <ScreenLinkInline
+              label={l3(language, 'Paramètres', 'Settings', 'الإعدادات')}
+              tone="muted"
+              ariaLabel={strings.setupSettingsAria}
               onClick={() => openSettingsTabAction('business_fiscal')}
-              className="atr-setup-ghost rounded-full font-medium whitespace-nowrap flex items-center justify-center cursor-pointer shrink-0 h-[32px] px-3 t-label focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2"
-            >
-              {l3(language, 'Paramètres', 'Settings', 'الإعدادات')}
-            </button>
+            />
           </div>
 
           {/* Main Stage: Flush-Start Step Slide or Celebration */}

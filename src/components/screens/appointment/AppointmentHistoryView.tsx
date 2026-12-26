@@ -74,13 +74,9 @@ import {
 
 type SalonHistorySourceTab =
   | 'all'
-  | 'appointments'
-  | 'chairs_hammam'
-  | 'boutique'
-  | 'packages_cards'
-  | 'undo'
+  | 'notifications'
   | 'archived_tasks'
-  | 'notifications';
+  | 'undo';
 type SalonHistoryKind = 'appointment' | 'sale' | 'package' | 'gift_card';
 type SalonHistoryChannel = 'appointment' | 'chair' | 'hammam' | 'package' | 'gift_card' | 'boutique';
 
@@ -408,11 +404,6 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
     return historyEntries.filter((e) => {
-      if (sourceTab === 'appointments' && e.channel !== 'appointment') return false;
-      if (sourceTab === 'chairs_hammam' && e.channel !== 'chair' && e.channel !== 'hammam') return false;
-      if (sourceTab === 'boutique' && e.channel !== 'boutique') return false;
-      if (sourceTab === 'packages_cards' && e.channel !== 'package' && e.channel !== 'gift_card') return false;
-
       if (statusFilter === 'Completed') {
         if (ACTIVE_APT_STATUSES.has(e.status) || NEGATIVE_STATUSES.has(e.status)) return false;
       }
@@ -445,7 +436,6 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
     });
   }, [
     historyEntries,
-    sourceTab,
     statusFilter,
     selectedMethodFilter,
     selectedChannelFilter,
@@ -540,15 +530,11 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
   const sourceTabItems = useMemo(
     () => [
       { value: 'all' as const, label: L('All', 'Tout', 'الكل'), count: historyStats.totalCount },
-      { value: 'appointments' as const, label: L('Appointments', 'Rendez-vous', 'المواعيد'), count: historyStats.appointmentsCount },
-      { value: 'chairs_hammam' as const, label: L('Chairs & Hammam', 'Fauteuils & Hammam', 'الكراسي والحمام'), count: historyStats.chairsHammamCount },
-      { value: 'boutique' as const, label: L('Boutique POS', 'Boutique POS', 'المتجر'), count: historyStats.boutiqueCount },
-      { value: 'packages_cards' as const, label: L('Packages & Gift Cards', 'Forfaits & Cartes', 'الباقات والبطاقات'), count: historyStats.packagesCardsCount },
-      { value: 'undo' as const, label: L('Undo Log', 'Annulations', 'سجل التراجع'), count: appointmentUndoCount },
-      { value: 'archived_tasks' as const, label: L('Task Archive', 'Archive tâches', 'أرشيف المهام'), count: archivedTasksCount },
       { value: 'notifications' as const, label: L('Notifications', 'Notifications', 'الإشعارات'), count: notificationsCount },
+      { value: 'archived_tasks' as const, label: L('Task Archive', 'Archive tâches', 'أرشيف المهام'), count: archivedTasksCount },
+      { value: 'undo' as const, label: L('Undos', 'Annulations', 'الإلغاءات'), count: appointmentUndoCount },
     ],
-    [L, historyStats, appointmentUndoCount, archivedTasksCount, notificationsCount]
+    [L, historyStats.totalCount, notificationsCount, archivedTasksCount, appointmentUndoCount]
   );
 
   const filterSections = useMemo<KineticFilterSection[]>(
@@ -869,7 +855,10 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
           count: historyStats.completedCount,
           tone: 'emerald',
           isActive: statusFilter === 'Completed',
-          onToggle: () => setStatusFilter((p) => (p === 'Completed' ? 'All' : 'Completed')),
+          onToggle: () => {
+            if (sourceTab !== 'all') setSourceTab('all');
+            setStatusFilter((p) => (p === 'Completed' ? 'All' : 'Completed'));
+          },
         }}
         secondaryCard={{
           label: isAr ? 'في الكرسي الآن' : isEn ? 'In Chair Now' : 'Au Fauteuil',
@@ -878,7 +867,7 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
           tone: 'terracotta',
           isActive: statusFilter === 'InChair',
           onToggle: () => {
-            if (isUndoTab) setSourceTab('all');
+            if (sourceTab !== 'all') setSourceTab('all');
             setStatusFilter((p) => (p === 'InChair' ? 'All' : 'InChair'));
           },
         }}
@@ -920,7 +909,7 @@ export const AppointmentHistoryView: React.FC = React.memo(() => {
           <React.Suspense
             fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
           >
-            <NotificationHistoryTab />
+            <NotificationHistoryTab embedded />
           </React.Suspense>
         ) : (
         <>

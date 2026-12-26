@@ -234,15 +234,29 @@ export function VerticalHistoryScaffold<T>({
         icon={icon}
         title={title}
         kpis={
-          displayHistoryTab === 'history' ? (
-            <ScreenKpisDropdownFromBanner
-              heading={kpiHeading}
-              language={language}
-              primaryCard={primaryCard}
-              secondaryCard={secondaryCard}
-              darkCard={darkCard}
-            />
-          ) : undefined
+          <ScreenKpisDropdownFromBanner
+            heading={kpiHeading}
+            language={language}
+            primaryCard={{
+              ...primaryCard,
+              onToggle: primaryCard.onToggle
+                ? () => {
+                    if (sectionTab !== 'history') setSectionTab('history');
+                    primaryCard.onToggle?.();
+                  }
+                : undefined,
+            }}
+            secondaryCard={{
+              ...secondaryCard,
+              onToggle: secondaryCard.onToggle
+                ? () => {
+                    if (sectionTab !== 'history') setSectionTab('history');
+                    secondaryCard.onToggle?.();
+                  }
+                : undefined,
+            }}
+            darkCard={darkCard}
+          />
         }
         primaryAction={primaryAction}
       />
@@ -262,13 +276,13 @@ export function VerticalHistoryScaffold<T>({
         options={[
           {
             value: 'history',
-            label: isAr ? 'سجل العمليات' : isEn ? 'Records' : 'Registre',
+            label: isAr ? 'الكل' : isEn ? 'All' : 'Tout',
             count: totalItemCount ?? items.length,
           },
           {
-            value: 'annulations',
-            label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
-            count: undoController.undoneCount,
+            value: 'notifications',
+            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
+            count: notificationsCount,
           },
           {
             value: 'archived_tasks',
@@ -276,9 +290,9 @@ export function VerticalHistoryScaffold<T>({
             count: archivedTasksCount,
           },
           {
-            value: 'notifications',
-            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
-            count: notificationsCount,
+            value: 'annulations',
+            label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
+            count: undoController.undoneCount,
           },
         ]}
       />
@@ -312,7 +326,7 @@ export function VerticalHistoryScaffold<T>({
           <React.Suspense
             fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
           >
-            <NotificationHistoryTab />
+            <NotificationHistoryTab embedded />
           </React.Suspense>
         ) : (
         <>

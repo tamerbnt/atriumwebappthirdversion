@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Button, Segmented } from '@/atrium/core';
 import { EmptyState } from '../../../atrium/components/EmptyState';
+import { ScreenLinkRow } from '../../common/ScreenLink';
 import {
   KineticEmptyStateMotion,
   KineticSlideOverInspector,
@@ -570,8 +571,19 @@ export const TaskSlideOverInspector: React.FC<TaskSlideOverInspectorProps> = Rea
                   value={item.linkLabel || item.linkType || L('None', 'Aucun', 'لا يوجد')}
                   copyText={item.linkLabel || item.linkId || undefined}
                   onCopied={onCopied}
-                  isLast
+                  isLast={!canJumpToLink(item)}
                 />
+                {canJumpToLink(item) && (
+                  <div className="-mx-4 sm:-mx-5 -mb-1 border-t border-[var(--atr-divider)]">
+                    <ScreenLinkRow
+                      size="sm"
+                      title={L('Open Linked Record', 'Ouvrir le dossier lié', 'فتح السجل المرتبط')}
+                      hint={item.linkLabel || item.linkType || undefined}
+                      onClick={() => onJumpToLink(item)}
+                      className="!rounded-none"
+                    />
+                  </div>
+                )}
               </InspectorCard>
             </InspectorSection>
 

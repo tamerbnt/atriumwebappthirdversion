@@ -1,6 +1,6 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import { setScreenAction } from '../../../services/store';
+import { ScreenLinkRow } from '../ScreenLink';
 import type { HomeKioskConfig } from './homeTypes';
 import { useHomeAccess } from './HomeShell';
 import { useHomeNavGroup } from './HomeOperationalRow';
@@ -31,51 +31,15 @@ export const HomeKioskCard: React.FC<HomeKioskCardProps> = ({
 
   if (inNavGroup) {
     return (
-      <button
-        type="button"
-        data-no-liquid="true"
-        data-sq="row"
-        data-sq-border="none"
+      <ScreenLinkRow
+        title={config.title}
+        hint={config.statusHint}
+        alignHintMinWidth
         onClick={handleLaunch}
-        data-testid={`home-kiosk-${config.id}`}
-        aria-label={config.ctaLabel || config.title}
-        className={`group/row w-full px-4 sm:px-5 py-3 flex items-center justify-between gap-3 text-start hover:bg-[var(--hover)] active:bg-[var(--hover)] transition-colors duration-150 cursor-pointer min-w-0 text-[var(--ink)] focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${className}`}
-      >
-        <span className="t-card font-medium leading-[1.3] tracking-[-0.01em] text-[var(--ink)] truncate flex-1 min-w-0">
-          {config.title}
-        </span>
-
-        <span className="shrink-0 flex items-center gap-2 min-w-0 max-w-[55%] -me-1">
-          {config.statusHint ? (
-            typeof config.statusHint === 'string' ? (
-              <span className="t-label font-normal tabular-nums leading-none text-[var(--muted)] border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap truncate">
-                {config.statusHint}
-              </span>
-            ) : (
-              <span className="inline-flex items-baseline gap-1.5 leading-none border-b border-transparent pb-[1px] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150 whitespace-nowrap">
-                <span className="t-label font-medium tabular-nums text-[var(--ink)]/75 group-hover/row:text-[var(--ink)] transition-colors duration-150 text-end">
-                  {config.statusHint.value}
-                </span>
-                {config.statusHint.label ? (
-                  <span className="min-w-[72px] sm:min-w-[76px] text-start t-label font-normal text-[var(--muted)] group-hover/row:text-[var(--ink)] transition-colors duration-150">
-                    {config.statusHint.label}
-                  </span>
-                ) : null}
-              </span>
-            )
-          ) : null}
-          <span
-            aria-hidden="true"
-            className="w-7 h-7 shrink-0 rounded-full inline-flex items-center justify-center text-[var(--text-3)] border border-transparent group-hover/row:text-[var(--ink)] group-hover/row:bg-[var(--card)] group-hover/row:border-[var(--line)] transition-all duration-200"
-          >
-            <ArrowUpRight
-              size={15}
-              strokeWidth={2}
-              className="transition-transform duration-200 ease-out group-hover/row:translate-x-[1.5px] group-hover/row:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover/row:-translate-x-[1.5px]"
-            />
-          </span>
-        </span>
-      </button>
+        testId={`home-kiosk-${config.id}`}
+        ariaLabel={config.ctaLabel || config.title}
+        className={className}
+      />
     );
   }
 

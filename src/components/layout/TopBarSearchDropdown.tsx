@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Search } from 'lucide-react';
+import { ScreenLinkArrow } from '../common/ScreenLink';
 import { computePosition } from '../../atrium/components/Panel/position';
 import {
   getGlobalState,
@@ -297,7 +298,6 @@ const TopBarSearchDropdownBody = React.forwardRef<
         role="listbox"
         dir={isRtl ? 'rtl' : 'ltr'}
         data-atr-search-dropdown="true"
-        data-sq="panel"
         aria-label={language === 'ar' ? 'نتائج البحث' : language === 'fr' ? 'Résultats de recherche' : 'Search results'}
         style={{
           position: 'fixed',
@@ -305,17 +305,25 @@ const TopBarSearchDropdownBody = React.forwardRef<
           left: `${coords.left}px`,
           width: `${coords.width}px`,
           zIndex: 'var(--atr-z-popover, 10050)' as unknown as number,
-          background: 'var(--atr-pop, var(--atr-card))',
+          borderRadius: '20px',
           boxShadow: 'var(--atr-shadow-pop)',
-          borderRadius: 'var(--r-table, 20px)',
-          ['--sq-stroke' as string]: 'var(--sq-stroke-pop)',
         }}
-        className="flex flex-col max-h-[min(72dvh,480px)] overflow-hidden text-[var(--ink)] border border-[var(--atr-line)]"
+        className="flex flex-col max-h-[min(72dvh,480px)]"
         onMouseDown={(e) => {
           // Keep focus inside TopBar Seek input while clicking rows/buttons inside dropdown
           e.preventDefault();
         }}
       >
+        <div
+          data-sq="20"
+          data-sq-border="solid"
+          style={{
+            background: 'var(--atr-pop, var(--atr-card))',
+            borderRadius: '20px',
+            ['--sq-stroke' as string]: 'var(--sq-stroke-pop)',
+          }}
+          className="flex flex-col min-h-0 max-h-[min(72dvh,480px)] overflow-hidden text-[var(--ink)]"
+        >
         {/* Scrollable grouped list */}
         <div className="overflow-y-auto overscroll-contain p-[var(--s2,8px)] flex flex-col gap-[var(--s2,8px)]">
           {flatMatches.length === 0 ? (
@@ -368,7 +376,7 @@ const TopBarSearchDropdownBody = React.forwardRef<
                         data-sq="row"
                         onMouseEnter={() => setActiveIndex(rowIndex)}
                         onClick={() => handleSelectPrimary(match)}
-                        className={`group flex items-center justify-between gap-[var(--s2,8px)] px-[var(--s2,8px)] py-[7px] rounded-[var(--r-row,12px)] cursor-pointer transition-colors ${
+                        className={`group/row group flex items-center justify-between gap-[var(--s2,8px)] px-[var(--s2,8px)] py-[7px] rounded-[var(--r-row,12px)] cursor-pointer transition-colors ${
  isSelected
  ? 'bg-[var(--atr-hl)] text-[var(--ink)]'
  : 'hover:bg-[var(--hover)] text-[var(--muted)]'
@@ -420,28 +428,48 @@ const TopBarSearchDropdownBody = React.forwardRef<
                         </div>
 
                         {match.doc.trailingAction && (
-                          <button
-                            type="button"
-                            data-sq="tile"
-                            data-no-liquid="true"
-                            aria-label={tooltip}
-                            title={tooltip}
-                            onMouseDown={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                            }}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              handleSelectTrailing(match);
-                            }}
-                            className={`w-[28px] h-[28px] rounded-[8px] flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
+                          match.doc.trailingAction.verb === 'run' ? (
+                            <button
+                              type="button"
+                              data-no-liquid="true"
+                              aria-label={tooltip}
+                              title={tooltip}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleSelectTrailing(match);
+                              }}
+                              className="shrink-0 inline-flex items-center justify-center cursor-pointer"
+                            >
+                              <ScreenLinkArrow size="sm" active={isSelected} />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              data-sq="tile"
+                              data-no-liquid="true"
+                              aria-label={tooltip}
+                              title={tooltip}
+                              onMouseDown={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                              }}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleSelectTrailing(match);
+                              }}
+                              className={`w-[28px] h-[28px] rounded-[8px] flex items-center justify-center shrink-0 transition-colors cursor-pointer ${
  isSelected
  ? 'bg-[var(--card)] text-[var(--brand-text)] shadow-2xs'
  : 'bg-transparent text-[var(--muted)] hover:bg-[var(--card)] hover:text-[var(--brand-text)]'
  }`}
-                          >
-                            {renderTrailingVerbIcon(match.doc.trailingAction.verb, 14)}
-                          </button>
+                            >
+                              {renderTrailingVerbIcon(match.doc.trailingAction.verb, 14)}
+                            </button>
+                          )
                         )}
                       </div>
                     );
@@ -476,6 +504,7 @@ const TopBarSearchDropdownBody = React.forwardRef<
               </span>
             )}
           </div>
+        </div>
         </div>
       </div>,
       document.body

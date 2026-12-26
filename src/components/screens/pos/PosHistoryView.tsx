@@ -23,8 +23,10 @@ import { SkeletonCollectionScreen } from '../../ui/skeleton/StructuralSkeletons'
 import { useTabTransition, COLLECTION_MORPH_MODES } from '../../../hooks/useTabTransition';
 import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
-import { useUndoHistory } from '../../../services/undoEngine';
-import { EmbeddedUndoHistoryPanel } from '../../ui/EmbeddedUndoHistoryPanel';
+import {
+  EmbeddedUndoHistoryPanel,
+  useUndoToolbarController,
+} from '../../ui/EmbeddedUndoHistoryPanel';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import { ArchivedTasksHistoryPanel, useArchivedTasksCount } from '../../common/history/ArchivedTasksHistoryPanel';
 import { useHistoryTabRequest, useNotificationHistoryCount } from '../../common/history/historyNavigation';
@@ -91,20 +93,17 @@ export const PosHistoryView: React.FC = () => {
       shallowEqualObjects
     );
 
-  const { entries: undoEntries } = useUndoHistory(currentBusinessId, currentBranchId);
-  const posUndoCount = useMemo(
-    () =>
-      undoEntries.filter(
-        (e) =>
-          (e.vertical === 'pos_inventory' || e.vertical === 'settings') &&
-          e.status === 'undone'
-      ).length,
-    [undoEntries]
-  );
+  const undoController = useUndoToolbarController({
+    businessId: currentBusinessId,
+    branchId: currentBranchId,
+    vertical: 'pos_inventory',
+    language,
+  });
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [historySectionTab, setHistorySectionTab] = useState<'sales' | 'archived_tasks' | 'notifications'>('sales');
+  const [historySectionTab, setHistorySectionTab] = useState<'sales' | 'notifications' | 'archived_tasks' | 'annulations'>('sales');
+  const isUndoTab = historySectionTab === 'annulations';
   const archivedTasksCount = useArchivedTasksCount(currentBusinessId, currentBranchId);
   const notificationsCount = useNotificationHistoryCount(currentBusinessId, currentBranchId);
   const handleRequestedHistoryTab = useCallback(
@@ -176,7 +175,7 @@ export const PosHistoryView: React.FC = () => {
     const q = searchQuery.trim().toLowerCase();
     return allSales.filter((sale) => {
       const status = sale.status || 'Completed';
-      if (statusFilter !== 'all' && statusFilter !== 'annulations' && status !== statusFilter) {
+      if (statusFilter !== 'all' && status !== statusFilter) {
         return false;
       }
       if (paymentFilter !== 'all' && sale.paymentMethod !== paymentFilter) {
@@ -282,13 +281,8 @@ export const PosHistoryView: React.FC = () => {
       { value: 'Completed', label: isAr ? 'مكتملة' : isEn ? 'Completed' : 'Encaissés' },
       { value: 'Refunded', label: isAr ? 'مسترجعة' : isEn ? 'Refunded' : 'Remboursés' },
       { value: 'Voided', label: isAr ? 'ملغاة' : isEn ? 'Voided' : 'Annulés' },
-      {
-        value: 'annulations',
-        label: isAr ? 'التراجع والعمليات' : isEn ? 'Undos' : 'Annulations',
-        count: posUndoCount,
-      },
     ],
-    [isAr, isEn, allSales.length, posUndoCount]
+    [isAr, isEn, allSales.length]
   );
 
   const filterSections = useMemo<KineticFilterSection[]>(
@@ -573,7 +567,10 @@ export const PosHistoryView: React.FC = () => {
           count: saleStats.completedCount,
           tone: 'emerald',
           isActive: statusFilter === 'Completed',
-          onToggle: () => setStatusFilter((p) => (p === 'Completed' ? 'all' : 'Completed')),
+          onToggle: () => {
+            if (historySectionTab !== 'sales') setHistorySectionTab('sales');
+            setStatusFilter((p) => (p === 'Completed' ? 'all' : 'Completed'));
+          },
         }}
         secondaryCard={{
           label: isAr ? 'المسترجعة والملغاة' : isEn ? 'Refunded & Voided' : 'Avoirs & Annulations',
@@ -581,7 +578,10 @@ export const PosHistoryView: React.FC = () => {
           count: saleStats.refundedOrVoidedCount,
           tone: 'terracotta',
           isActive: statusFilter === 'Refunded' || statusFilter === 'Voided',
-          onToggle: () => setStatusFilter((p) => (p === 'Refunded' ? 'all' : 'Refunded')),
+          onToggle: () => {
+            if (historySectionTab !== 'sales') setHistorySectionTab('sales');
+            setStatusFilter((p) => (p === 'Refunded' ? 'all' : 'Refunded'));
+          },
         }}
         darkCard={{
           label: isAr ? 'صافي دفتر المبيعات' : isEn ? 'Net Sales Ledger' : 'Journal Net des Ventes',
@@ -606,13 +606,18 @@ export const PosHistoryView: React.FC = () => {
       <BeadTabs
         calm
         value={historySectionTab}
-        onValueChange={(v) => setHistorySectionTab(v as 'sales' | 'archived_tasks' | 'notifications')}
+        onValueChange={(v) => setHistorySectionTab(v as 'sales' | 'notifications' | 'archived_tasks' | 'annulations')}
         aria-label={isAr ? 'السجل' : isEn ? 'History' : 'Historique'}
         options={[
           {
             value: 'sales',
-            label: isAr ? 'المبيعات' : isEn ? 'Sales & Undos' : 'Ventes & Annulations',
+            label: isAr ? 'الكل' : isEn ? 'All' : 'Tout',
             count: allSales.length,
+          },
+          {
+            value: 'notifications',
+            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
+            count: notificationsCount,
           },
           {
             value: 'archived_tasks',
@@ -620,9 +625,9 @@ export const PosHistoryView: React.FC = () => {
             count: archivedTasksCount,
           },
           {
-            value: 'notifications',
-            label: isAr ? 'الإشعارات' : isEn ? 'Notifications' : 'Notifications',
-            count: notificationsCount,
+            value: 'annulations',
+            label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
+            count: undoController.undoneCount,
           },
         ]}
       />
@@ -638,49 +643,58 @@ export const PosHistoryView: React.FC = () => {
           <React.Suspense
             fallback={<VerticalTabSkeleton preset="collection_table" rowCount={5} />}
           >
-            <NotificationHistoryTab />
+            <NotificationHistoryTab embedded />
           </React.Suspense>
         ) : (
         <>
         <ScreenCollectionToolbar
           ariaLabel={
-            isAr
+            isUndoTab
+              ? undoController.title
+              : isAr
               ? 'السجل الزمني للمبيعات والفواتير'
               : isEn
               ? 'Chronological Sales Ledger'
               : 'Grand Livre Chronologique des Ventes'
           }
-          liveRegionText={`${sortedSales.length} tickets`}
+          liveRegionText={isUndoTab ? undoController.liveRegionText : `${sortedSales.length} tickets`}
           language={language}
           searchQuery={searchQuery}
           onSearchChange={setSearchQuery}
           searchPlaceholder={
-            isAr
+            isUndoTab
+              ? undoController.searchPlaceholder
+              : isAr
               ? 'بحث برقم التذكرة، العميل أو الصنف...'
               : isEn
               ? 'Search ticket, customer, product...'
               : 'Rechercher ticket, client, article...'
           }
-          statusOptions={statusOptions}
-          statusValue={statusFilter}
-          onStatusChange={setStatusFilter}
-          hasActiveAdvancedFilters={statusFilter !== 'annulations' && hasActiveAdvancedFilters}
-          activeFiltersCount={statusFilter === 'annulations' ? 0 : activeFiltersCount}
-          isFilterModalOpen={statusFilter !== 'annulations' && isFilterModalOpen}
+          statusOptions={isUndoTab ? undoController.statusOptions : statusOptions}
+          statusValue={isUndoTab ? undoController.statusFilter : statusFilter}
+          onStatusChange={
+            isUndoTab
+              ? (v) => undoController.setStatusFilter(v === 'available' ? 'available' : 'undone')
+              : setStatusFilter
+          }
+          extraTrailingControls={isUndoTab ? undoController.trailingControls : undefined}
+          hasActiveAdvancedFilters={!isUndoTab && hasActiveAdvancedFilters}
+          activeFiltersCount={isUndoTab ? 0 : activeFiltersCount}
+          isFilterModalOpen={!isUndoTab && isFilterModalOpen}
           filterButtonRef={filterButtonRef}
           onToggleFilterModal={
-            statusFilter === 'annulations' ? undefined : () => setIsFilterModalOpen((p) => !p)
+            isUndoTab ? undefined : () => setIsFilterModalOpen((p) => !p)
           }
           viewMode={viewMode}
           onViewModeChange={(m) => setViewMode(m === 'grid' ? 'grid' : 'list')}
           onViewTransitionSettle={viewTransition.notifySettled}
-          showViewToggle={statusFilter !== 'annulations'}
-          onExport={statusFilter === 'annulations' ? undefined : handleExportSalesCSV}
-          activeChips={statusFilter === 'annulations' ? [] : activeChips}
-          onResetAllFilters={statusFilter === 'annulations' ? undefined : handleResetFilters}
+          showViewToggle={!isUndoTab}
+          onExport={isUndoTab ? undefined : handleExportSalesCSV}
+          activeChips={isUndoTab ? [] : activeChips}
+          onResetAllFilters={isUndoTab ? undefined : handleResetFilters}
         />
 
-        {statusFilter === 'annulations' ? (
+        {isUndoTab ? (
           <EmbeddedUndoHistoryPanel
             businessId={currentBusinessId}
             branchId={currentBranchId}
@@ -688,6 +702,11 @@ export const PosHistoryView: React.FC = () => {
             language={language}
             externalSearchQuery={searchQuery}
             onExternalSearchChange={setSearchQuery}
+            statusFilter={undoController.statusFilter}
+            onStatusFilterChange={undoController.setStatusFilter}
+            scopeMode={undoController.scopeMode}
+            onScopeModeChange={undoController.setScopeMode}
+            showToolbar={false}
           />
         ) : (
           <TabTransitionPanel

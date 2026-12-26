@@ -1,79 +1,31 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import {
-  getAppliedMotionTier,
-  subscribeMotionTierChange,
-  type MotionTier,
-} from '../../utils/motionCoordinator';
+import { getAppliedMotionTier, subscribeMotionTierChange } from '../../utils/motionCoordinator';
 
-interface MotionContextValue {
+interface WebsiteMotionContextValue {
   reducedMotion: boolean;
-  setReducedMotionOverride: (value: boolean | null) => void;
-  toggleReducedMotion: () => void;
-  scrollContainerRef?: React.RefObject<HTMLElement | null>;
 }
 
-const MotionReducedContext = createContext<MotionContextValue>({
-  reducedMotion: false,
-  setReducedMotionOverride: () => {},
-  toggleReducedMotion: () => {},
-});
+const WebsiteMotionContext = createContext<WebsiteMotionContextValue>({ reducedMotion: false });
 
-function readDomMotionTier(): MotionTier {
-  if (typeof document !== 'undefined') {
-    const attr = document.documentElement.getAttribute('data-atr-motion');
-    if (attr === 'off' || attr === 'lite' || attr === 'full') return attr;
-  }
-  return getAppliedMotionTier();
-}
-
-export const MotionReducedProvider: React.FC<{
-  children: React.ReactNode;
-  forcedReduced?: boolean;
-  scrollContainerRef?: React.RefObject<HTMLElement | null>;
-}> = ({ children, forcedReduced, scrollContainerRef }) => {
-  const [systemReduced, setSystemReduced] = useState<boolean>(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
-  const [motionTier, setMotionTier] = useState<MotionTier>(readDomMotionTier);
-  const [override, setOverride] = useState<boolean | null>(null);
+export const MotionReducedProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [reducedMotion, setReducedMotion] = useState<boolean>(
+    () => getAppliedMotionTier() === 'off'
+  );
 
   useEffect(() => {
-    const unsubTier = subscribeMotionTierChange((tier) => {
-      setMotionTier(tier);
+    const unsubscribe = subscribeMotionTierChange((tier) => {
+      setReducedMotion(tier === 'off');
     });
-    setMotionTier(readDomMotionTier());
-
-    if (typeof window === 'undefined' || !window.matchMedia) {
-      return unsubTier;
-    }
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onChange = (e: MediaQueryListEvent) => setSystemReduced(e.matches);
-    mq.addEventListener?.('change', onChange);
-    return () => {
-      unsubTier();
-      mq.removeEventListener?.('change', onChange);
-    };
+    return unsubscribe;
   }, []);
 
-  const reducedMotion =
-    forcedReduced ?? override ?? (motionTier === 'off' || motionTier === 'lite' || systemReduced);
-
   return (
-    <MotionReducedContext.Provider
-      value={{
-        reducedMotion,
-        setReducedMotionOverride: setOverride,
-        toggleReducedMotion: () =>
-          setOverride((prev) => !(prev ?? (motionTier !== 'full' || systemReduced))),
-        scrollContainerRef,
-      }}
-    >
+    <WebsiteMotionContext.Provider value={{ reducedMotion }}>
       {children}
-    </MotionReducedContext.Provider>
+    </WebsiteMotionContext.Provider>
   );
 };
 
-export function useWebsiteMotion(): MotionContextValue {
-  return useContext(MotionReducedContext);
+export function useWebsiteMotion(): WebsiteMotionContextValue {
+  return useContext(WebsiteMotionContext);
 }

@@ -119,9 +119,14 @@ export const SidebarMembershipCard: React.FC<SidebarMembershipCardProps> = React
 
             <span
               aria-hidden="true"
-              className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-[7px] bg-[var(--rail-h)] text-[var(--rail-ic)] group-hover:text-[var(--hero-t)] transition-colors"
+              className="shrink-0 inline-flex items-center justify-center w-7 h-7 rounded-full border border-transparent bg-[var(--rail-h)] text-[var(--rail-ic)] group-hover:text-[var(--hero-t)] group-hover:border-white/25 transition-all duration-200"
             >
-              <ArrowUpRight size={16} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
+              <ArrowUpRight
+                size={15}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="transition-transform duration-200 ease-out group-hover:translate-x-[1.5px] group-hover:-translate-y-[1.5px] rtl:scale-x-[-1] rtl:group-hover:-translate-x-[1.5px]"
+              />
             </span>
           </span>
         </button>

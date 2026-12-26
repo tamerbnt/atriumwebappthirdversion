@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useCallback } from 'react';
-import { Undo2, Redo2, Trash2, Clock, Layers } from 'lucide-react';
+import { Undo2, Redo2, Trash2, Clock, Layers, Plus, Pencil, RefreshCw } from 'lucide-react';
 import {
   useUndoHistory,
   getVerticalDisplayName,
@@ -19,8 +19,6 @@ import {
   ScreenPod,
   ScreenCollectionToolbar,
   KineticEmptyStateMotion,
-  KINETIC_STATUS_PILLS,
-  computeInitialsColor,
 } from './kinetic';
 
 export type UndoStatusFilter = 'undone' | 'available';
@@ -98,20 +96,20 @@ function formatClockTime(ts: number): string {
   });
 }
 
-function getOpInitials(op: UndoHistoryEntry['operationType']): string {
+function renderOpIcon(op: UndoHistoryEntry['operationType']) {
   switch (op) {
     case 'create':
-      return 'CR';
+      return <Plus size={16} strokeWidth={1.9} aria-hidden="true" />;
     case 'edit':
-      return 'MD';
+      return <Pencil size={15} strokeWidth={1.9} aria-hidden="true" />;
     case 'status':
-      return 'ST';
+      return <RefreshCw size={15} strokeWidth={1.9} aria-hidden="true" />;
     case 'delete':
-      return 'SP';
+      return <Trash2 size={15} strokeWidth={1.9} aria-hidden="true" />;
     case 'bulk':
-      return 'LT';
+      return <Layers size={15} strokeWidth={1.9} aria-hidden="true" />;
     default:
-      return 'OP';
+      return <Clock size={15} strokeWidth={1.9} aria-hidden="true" />;
   }
 }
 
@@ -219,7 +217,7 @@ export const UndoToolbarTrailingControls: React.FC<UndoToolbarControlsProps> = (
       {canClear && onClearHistory && (
         <LiveIconButton
           type="button"
-          size={40}
+          size={36}
           shape="squircle"
           tone="ghost"
           onClick={onClearHistory}
@@ -440,12 +438,13 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
 
   const listContent =
     filteredEntries.length === 0 ? (
-      <div className="py-4">
+      <div className="w-full min-h-[350px] flex flex-col">
         <KineticEmptyStateMotion motionKey={`undo-empty-${statusFilter}-${hasSearch ? 'q' : 'idle'}-${language}`}>
           <EmptyState
-            variant="compact"
+            variant="island"
             tone="neutral"
-            icon={<Clock size={20} strokeWidth={1.8} aria-hidden="true" />}
+            width={440}
+            icon={<Clock size={22} strokeWidth={1.7} aria-hidden="true" />}
             title={emptyTitle}
             description={emptyDescription}
             primaryAction={emptyAction}
@@ -460,8 +459,6 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
           const isBusy = busyId === entry.id;
           const verticalLabel = getVerticalDisplayName(entry.vertical, language);
           const opLabel = getOperationDisplayName(entry.operationType, language);
-          const avatarBg = computeInitialsColor(verticalLabel);
-          const avatarFg = avatarBg === 'var(--pri)' ? 'var(--on-pri)' : '#FFFFFF';
           const eventTs = isUndone && entry.undoneAt ? entry.undoneAt : entry.createdAt;
           const relTime = formatRelativeTime(eventTs, language);
           const clockTime = formatClockTime(eventTs);
@@ -472,11 +469,21 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
             ? t.l3('خطأ', 'Erreur', 'Error')
             : t.l3('قابل للتراجع', 'Annulable', 'Reversible');
 
-          const statusClass = isUndone
-            ? KINETIC_STATUS_PILLS.neutral
+          const statusDotClass = isUndone
+            ? 'bg-[var(--muted)]/50'
             : isError
-            ? KINETIC_STATUS_PILLS.blocked
-            : KINETIC_STATUS_PILLS.warning;
+            ? 'bg-[var(--atr-danger)]'
+            : 'bg-[var(--atr-warn)]';
+
+          const statusTextClass = isError
+            ? 'text-[var(--danger-fg)]'
+            : 'text-[var(--muted)]';
+
+          const metaParts = [verticalLabel, opLabel];
+          if (entry.entityLabel) metaParts.push(entry.entityLabel);
+          if (entry.affectedCount && entry.affectedCount > 1) {
+            metaParts.push(`${entry.affectedCount} ${t.l3('عناصر', 'éléments', 'items')}`);
+          }
 
           const isReplayable = entry.replayable !== false;
           const canUndoAction = !isReadOnlyAuditor && !isUndone && isReplayable;
@@ -490,45 +497,28 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
               data-sq-border="solid"
               className="relative bg-[var(--card)] [--sq-stroke:var(--sq-css-row)] px-[var(--row-inset,14px)] py-[var(--s3,12px)] flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)] transition-colors hover:bg-[var(--hover)]"
             >
-              {/* Left: Avatar + Operation summary + unboxed metadata */}
+              {/* Left: Calm icon tile + summary + single metadata line */}
               <div className="flex items-center gap-[var(--av-to-text,12px)] min-w-0 flex-1">
                 <span
-                  className="w-[var(--av-table,40px)] h-[var(--av-table,40px)] rounded-full grid place-items-center t-label font-semibold shrink-0 select-none"
-                  style={{ backgroundColor: avatarBg, color: avatarFg }}
+                  className="w-9 h-9 rounded-[10px] bg-[var(--chip)] text-[var(--muted)] grid place-items-center shrink-0"
                   aria-hidden="true"
                 >
-                  {getOpInitials(entry.operationType)}
+                  {renderOpIcon(entry.operationType)}
                 </span>
 
                 <div className="flex flex-col gap-[var(--name-sub-gap,2px)] min-w-0 flex-1">
                   <p
                     className={`t-label truncate ${
- isUndone
- ? 'text-[var(--muted)] line-through font-medium'
- : 'text-[var(--ink)] font-semibold'
- }`}
+                      isUndone
+                        ? 'text-[var(--muted)] font-medium'
+                        : 'text-[var(--ink)] font-semibold'
+                    }`}
                     title={entry.summary}
                   >
                     {entry.summary}
                   </p>
-                  <div className="flex items-center gap-1.5 t-cap text-[var(--muted)] flex-wrap">
-                    <span className="text-[var(--ink)]/80 font-medium">{verticalLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{opLabel}</span>
-                    {entry.entityLabel && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="truncate max-w-[180px]">{entry.entityLabel}</span>
-                      </>
-                    )}
-                    {entry.affectedCount && entry.affectedCount > 1 && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">
-                          {entry.affectedCount} {t.l3('عناصر', 'éléments', 'items')}
-                        </span>
-                      </>
-                    )}
+                  <div className="flex items-center gap-1.5 t-cap text-[var(--muted)] min-w-0">
+                    <span className="truncate">{metaParts.join(' · ')}</span>
                     {isError && entry.lastError && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -541,14 +531,15 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
                 </div>
               </div>
 
-              {/* Right: Status + Timestamp + Action */}
-              <div className="flex items-center justify-between sm:justify-end gap-[var(--s3,12px)] shrink-0">
-                <span className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small whitespace-nowrap ${statusClass}`}>
-                  {statusLabel}
+              {/* Right: Subtle status + timestamp + action */}
+              <div className="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <span className={`inline-flex items-center gap-1.5 t-cap font-medium whitespace-nowrap ${statusTextClass}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${statusDotClass}`} aria-hidden="true" />
+                  <span>{statusLabel}</span>
                 </span>
 
                 <div className="flex flex-col items-end gap-[var(--name-sub-gap,2px)] min-w-[76px] tabular-nums">
-                  <span className="t-label font-medium text-[var(--ink)] whitespace-nowrap">{relTime}</span>
+                  <span className="t-cap font-medium text-[var(--ink)] whitespace-nowrap">{relTime}</span>
                   <span className="t-cap text-[var(--muted)] whitespace-nowrap">{clockTime}</span>
                 </div>
 
@@ -559,10 +550,10 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
                     tone="soft"
                     disabled={isBusy}
                     onClick={() => void handleUndo(entry.id)}
-                    className="whitespace-nowrap inline-flex items-center gap-1.5 shrink-0"
+                    leading={<Undo2 size={14} strokeWidth={1.9} aria-hidden="true" />}
+                    className="whitespace-nowrap shrink-0"
                   >
-                    <Undo2 size={14} strokeWidth={2} aria-hidden="true" />
-                    <span>{getUndoButtonLabel(language)}</span>
+                    {getUndoButtonLabel(language)}
                   </LiveButton>
                 )}
 
@@ -573,14 +564,15 @@ export const EmbeddedUndoHistoryPanel: React.FC<EmbeddedUndoHistoryPanelProps> =
                     tone="ghost"
                     disabled={isBusy}
                     onClick={() => void handleRedo(entry.id)}
-                    className="whitespace-nowrap inline-flex items-center gap-1.5 shrink-0"
+                    leading={<Redo2 size={14} strokeWidth={1.9} aria-hidden="true" />}
+                    className="whitespace-nowrap shrink-0"
                   >
-                    <Redo2 size={14} strokeWidth={2} aria-hidden="true" />
-                    <span>{getRedoButtonLabel(language)}</span>
+                    {getRedoButtonLabel(language)}
                   </LiveButton>
                 )}
+
                 {!isReplayable && !isUndone && (
-                  <span className="t-cap text-[var(--muted)] whitespace-nowrap px-2">
+                  <span className="t-cap text-[var(--muted)] whitespace-nowrap px-1">
                     {t.l3('للعرض فقط', 'Audit uniquement', 'Audit only')}
                   </span>
                 )}

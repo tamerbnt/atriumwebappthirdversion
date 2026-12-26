@@ -553,8 +553,8 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
             <Button
               type="button"
               tone={archivableCount > 0 ? 'accent' : 'soft'}
-              size="md"
-              leading={<Archive size={16} strokeWidth={1.9} aria-hidden="true" />}
+              size={36}
+              leading={<Archive size={15} strokeWidth={1.9} aria-hidden="true" />}
               onClick={handleArchiveOld}
               data-testid="history-archive-old-tasks-btn"
             >
@@ -597,6 +597,7 @@ export const ArchivedTasksHistoryPanel: React.FC<ArchivedTasksHistoryPanelProps>
         getRowMeta={getRowMeta}
         getFanActions={getFanActions}
         getDetailActions={getDetailActions}
+        emptyIcon={<Archive size={22} strokeWidth={1.7} aria-hidden="true" />}
         emptyTitle={L(
           'No archived tasks yet',
           'Aucune tâche archivée',

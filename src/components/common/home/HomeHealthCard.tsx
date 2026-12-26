@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { PanelBody } from '@/atrium/components/Panel/panelBody';
 import type { SupportedLanguage } from '../../../types/index';
 import { useTranslation } from '../../../utils/useTranslation';
+import { ScreenLinkRow } from '../ScreenLink';
 import { l3 } from './homeLocalization';
 
 export type HomeHealthState = 'healthy' | 'attention' | 'unhealthy' | 'setup';
@@ -79,6 +81,7 @@ interface PopoverCoords {
   bottom?: number;
   left: number;
   width: number;
+  side: 'up' | 'down';
 }
 
 function computePopoverCoords(
@@ -107,10 +110,184 @@ function computePopoverCoords(
   const openAbove = spaceBelow < 220 && spaceAbove > spaceBelow;
 
   if (openAbove) {
-    return { bottom: vh - rect.top + gap, left, width };
+    return { bottom: vh - rect.top + gap, left, width, side: 'up' };
   }
-  return { top: rect.bottom + gap, left, width };
+  return { top: rect.bottom + gap, left, width, side: 'down' };
 }
+
+interface HealthDropdownPanelProps {
+  open: boolean;
+  coords: PopoverCoords | null;
+  dir: 'rtl' | 'ltr';
+  testId: string;
+  title: string;
+  count: number;
+  maxListHeightClass: string;
+  portalRef: React.RefObject<HTMLDivElement | null>;
+  onClosed: () => void;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}
+
+/**
+ * Portaled dropdown using the exact same PanelBody liquid reveal & spring-tracked
+ * hover highlight blob as the top-bar profile Menu, with zero separation lines —
+ * typography and spacing alone define hierarchy.
+ */
+const HealthDropdownPanel: React.FC<HealthDropdownPanelProps> = ({
+  open,
+  coords,
+  dir,
+  testId,
+  title,
+  count,
+  maxListHeightClass,
+  portalRef,
+  onClosed,
+  footer,
+  children,
+}) => {
+  const hlRef = useRef<HTMLSpanElement | null>(null);
+  const bodyRef = useRef<PanelBody | null>(null);
+  const openRef = useRef(open);
+  openRef.current = open;
+  const closedRef = useRef(onClosed);
+  closedRef.current = onClosed;
+
+  const side = coords?.side ?? 'down';
+  const hasCoords = Boolean(coords);
+
+  useLayoutEffect(() => {
+    if (!hasCoords) return;
+    const panel = portalRef.current;
+    const hl = hlRef.current;
+    if (!panel || !hl) return;
+    const body = new PanelBody(panel, hl, null, () => closedRef.current());
+    body.side = side;
+    bodyRef.current = body;
+    body.measure();
+    body.render();
+    if (openRef.current) body.setOpen(true);
+    return () => {
+      body.dispose();
+      bodyRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hasCoords]);
+
+  useLayoutEffect(() => {
+    const body = bodyRef.current;
+    if (!body) return;
+    body.side = side;
+    let closeFallbackTimer: ReturnType<typeof setTimeout> | null = null;
+    if (open) {
+      body.setOpen(true);
+    } else {
+      body.setOpen(false);
+      closeFallbackTimer = setTimeout(() => {
+        if (!openRef.current) closedRef.current();
+      }, 450);
+    }
+    return () => {
+      if (closeFallbackTimer !== null) clearTimeout(closeFallbackTimer);
+    };
+  }, [open, side, hasCoords]);
+
+  const rowOf = (t: EventTarget | null): HTMLElement | null => {
+    const el = t as HTMLElement | null;
+    const row =
+      el && typeof el.closest === 'function'
+        ? (el.closest('[data-atr-item]') as HTMLElement | null)
+        : null;
+    return row && !(row as HTMLButtonElement).disabled ? row : null;
+  };
+
+  const track = (row: HTMLElement | null) => {
+    bodyRef.current?.setHover(row ? [row.offsetTop, row.offsetHeight] : null);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const panel = portalRef.current;
+    if (!panel) return;
+    const items = Array.from(
+      panel.querySelectorAll<HTMLElement>('[data-atr-item]:not(:disabled)')
+    );
+    const n = items.length;
+    if (!n) return;
+    const idx = items.indexOf(document.activeElement as HTMLElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      items[idx < 0 ? 0 : (idx + 1) % n].focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      items[idx < 0 ? n - 1 : (idx + n - 1) % n].focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      items[0].focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      items[n - 1].focus();
+    }
+  };
+
+  if (typeof document === 'undefined' || !coords) return null;
+
+  const panelStyle: React.CSSProperties = {
+    position: 'fixed',
+    top: coords.top,
+    bottom: coords.bottom,
+    left: coords.left,
+    width: coords.width,
+    zIndex: 9990,
+    pointerEvents: open ? 'auto' : 'none',
+    transformOrigin: side === 'up' ? 'bottom' : 'top',
+    visibility: 'hidden',
+    opacity: 0,
+  };
+
+  return createPortal(
+    <div
+      ref={portalRef}
+      role="menu"
+      style={panelStyle}
+      dir={dir}
+      data-side={side}
+      data-atr-popover-open={open ? 'true' : undefined}
+      data-testid={testId}
+      onKeyDown={handleKeyDown}
+      className="rounded-[20px] bg-[var(--atr-pop,var(--card))] text-[var(--ink)] shadow-[var(--atr-shadow-pop)] p-2 overflow-hidden outline-none"
+    >
+      <div className="px-3 pt-2.5 pb-2 flex items-baseline justify-between gap-3">
+        <span className="t-label font-semibold text-[var(--muted)] truncate">
+          {title}
+        </span>
+        <span className="t-label font-medium tabular-nums text-[var(--text-3)] shrink-0">
+          {count}
+        </span>
+      </div>
+
+      <div
+        className={`relative ${maxListHeightClass} overflow-y-auto`}
+        onPointerOver={(e) => track(rowOf(e.target))}
+        onPointerLeave={() => track(null)}
+        onFocus={(e) => {
+          const row = rowOf(e.target);
+          if (row) track(row);
+        }}
+      >
+        <span
+          ref={hlRef}
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-0 rounded-[12px] bg-[var(--atr-hl)] opacity-0 pointer-events-none"
+        />
+        {children}
+      </div>
+
+      {footer && <div className="px-1 pt-2 pb-1">{footer}</div>}
+    </div>,
+    document.body
+  );
+};
 
 export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
   state,
@@ -125,6 +302,7 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
 }) => {
   const { language, isRtl } = useTranslation();
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [renderedMenu, setRenderedMenu] = useState<string | null>(null);
   const [popoverCoords, setPopoverCoords] = useState<PopoverCoords | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const portalRef = useRef<HTMLDivElement | null>(null);
@@ -134,21 +312,29 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
   const visibleStatsRef = useRef(visibleStats);
   visibleStatsRef.current = visibleStats;
 
+  const activeKey = openMenu ?? renderedMenu;
+
+  useEffect(() => {
+    if (openMenu) {
+      setRenderedMenu(openMenu);
+    }
+  }, [openMenu]);
+
   const updateCoords = useCallback(() => {
-    if (!openMenu) {
+    if (!activeKey) {
       setPopoverCoords(null);
       return;
     }
-    const trigger = triggerRefs.current[openMenu] || null;
+    const trigger = triggerRefs.current[activeKey] || null;
     let align: 'start' | 'center' | 'end' = 'start';
-    if (openMenu === '__checks__') {
+    if (activeKey === '__checks__') {
       align = 'end';
     } else {
-      const statIdx = visibleStatsRef.current.findIndex((s) => s.id === openMenu);
+      const statIdx = visibleStatsRef.current.findIndex((s) => s.id === activeKey);
       align = statIdx === 2 ? 'end' : statIdx === 1 ? 'center' : 'start';
     }
     setPopoverCoords(computePopoverCoords(trigger, align, isRtl));
-  }, [openMenu, isRtl]);
+  }, [activeKey, isRtl]);
 
   useLayoutEffect(() => {
     updateCoords();
@@ -189,21 +375,15 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
   const passingCount = checks.filter((c) => c.state === 'healthy').length;
   const totalChecks = checks.length;
   const isChecksOpen = openMenu === '__checks__';
+  const showChecksPanel = activeKey === '__checks__';
   const activeStat =
-    openMenu && openMenu !== '__checks__'
-      ? visibleStats.find((s) => s.id === openMenu) || null
+    activeKey && activeKey !== '__checks__'
+      ? visibleStats.find((s) => s.id === activeKey) || null
       : null;
 
-  const portalStyle: React.CSSProperties | undefined = popoverCoords
-    ? {
-        position: 'fixed',
-        top: popoverCoords.top,
-        bottom: popoverCoords.bottom,
-        left: popoverCoords.left,
-        width: popoverCoords.width,
-        zIndex: 9990,
-      }
-    : undefined;
+  const handlePanelClosed = useCallback(() => {
+    setRenderedMenu((prev) => (openMenu ? prev : null));
+  }, [openMenu]);
 
   return (
     <div
@@ -256,23 +436,17 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
           <span
             aria-hidden="true"
             className={`inline-block w-1.5 h-1.5 border-e border-b border-current transition-transform duration-150 ${
- isChecksOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
- }`}
+              isChecksOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
+            }`}
           />
         </button>
       </div>
 
       {/* Main Verdict Stage — compact proportions matching HomeHeroSetupCard */}
       <div className="relative z-10 flex flex-col items-start justify-center text-start w-full gap-1.5 my-auto py-1">
-        <h2
-          className="t-dialog text-[var(--ink)]"
-        >
-          {headline}
-        </h2>
+        <h2 className="t-dialog text-[var(--ink)]">{headline}</h2>
 
-        <p className="t-body text-[var(--muted)] max-w-[44ch] line-clamp-2">
-          {summary}
-        </p>
+        <p className="t-body text-[var(--muted)] max-w-[44ch] line-clamp-2">{summary}</p>
 
         <div className="mt-1.5 flex items-center justify-start">
           <button
@@ -316,8 +490,8 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                     }
                   }}
                   className={`w-full -mx-2 px-2 py-1.5 rounded-[12px] flex flex-col items-start gap-0.5 text-start transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 ${
- isStatOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
- }`}
+                    isStatOpen ? 'bg-[var(--hover)]' : 'hover:bg-[var(--hover)]'
+                  }`}
                 >
                   <span className="t-kpi-m tabular-nums text-[var(--ink)] truncate">
                     {stat.value}
@@ -328,8 +502,10 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                       <span
                         aria-hidden="true"
                         className={`inline-block w-1.5 h-1.5 border-e border-b border-current shrink-0 transition-transform duration-150 ${
- isStatOpen ? '-rotate-[135deg] translate-y-[1px]' : 'rotate-45 -translate-y-[1px]'
- }`}
+                          isStatOpen
+                            ? '-rotate-[135deg] translate-y-[1px]'
+                            : 'rotate-45 -translate-y-[1px]'
+                        }`}
                       />
                     )}
                   </span>
@@ -349,36 +525,52 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
         })}
       </div>
 
-      {/* Portaled Dropdown Panel — escapes card/squircle clipping completely */}
-      {typeof document !== 'undefined' && isChecksOpen && portalStyle
-        ? createPortal(
-            <div
-              ref={portalRef}
-              role="menu"
-              style={portalStyle}
-              dir={isRtl ? 'rtl' : 'ltr'}
-              data-testid="home-health-checks-panel"
-              className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] shadow-[0_18px_48px_rgba(0,0,0,0.16)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.62)] overflow-hidden"
-            >
-              <div className="px-4 py-2.5 border-b border-[var(--line)] flex items-baseline justify-between gap-2">
-                <span className="t-label font-semibold text-[var(--ink)]">
-                  {l3(language, 'Critères de santé', 'Health criteria', 'معايير السلامة')}
-                </span>
-                <span className="t-label tabular-nums text-[var(--muted)]">
-                  {passingCount}/{totalChecks}
-                </span>
-              </div>
-              <ul className="divide-y divide-[var(--line)] max-h-[260px] overflow-y-auto">
-                {checks.map((check) => {
-                  const content = (
-                    <>
+      {/* Portaled Checks Dropdown — liquid hover blob, zero separator lines */}
+      {showChecksPanel && (
+        <HealthDropdownPanel
+          key="__checks__"
+          open={isChecksOpen}
+          coords={popoverCoords}
+          dir={isRtl ? 'rtl' : 'ltr'}
+          testId="home-health-checks-panel"
+          title={l3(language, 'Critères de santé', 'Health criteria', 'معايير السلامة')}
+          count={totalChecks}
+          maxListHeightClass="max-h-[260px]"
+          portalRef={portalRef}
+          onClosed={handlePanelClosed}
+        >
+          <ul className="space-y-1 pb-1">
+            {checks.map((check) => {
+              const dot = (
+                <span
+                  aria-hidden="true"
+                  className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[check.state]}`}
+                />
+              );
+
+              return (
+                <li key={check.id}>
+                  {check.onClick ? (
+                    <ScreenLinkRow
+                      size="sm"
+                      hoverMode="blob"
+                      role="menuitem"
+                      dataAtrItem
+                      leading={dot}
+                      title={check.label}
+                      subtitle={check.detail}
+                      hint={getStateTagLabel(check.state, language)}
+                      onClick={() => {
+                        setOpenMenu(null);
+                        check.onClick?.();
+                      }}
+                    />
+                  ) : (
+                    <div className="relative w-full px-3 py-2.5 rounded-[12px] flex items-center justify-between gap-3 text-start">
                       <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                        <span
-                          aria-hidden="true"
-                          className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[check.state]}`}
-                        />
+                        {dot}
                         <div className="min-w-0 flex flex-col gap-0.5 text-start">
-                          <span className="t-body font-semibold text-[var(--ink)] truncate">
+                          <span className="t-body font-medium leading-[1.3] text-[var(--ink)] truncate">
                             {check.label}
                           </span>
                           <span className="t-label font-normal text-[var(--muted)] truncate">
@@ -389,122 +581,76 @@ export const HomeHealthCard: React.FC<HomeHealthCardProps> = ({
                       <span className="t-label text-[var(--muted)] shrink-0 whitespace-nowrap">
                         {getStateTagLabel(check.state, language)}
                       </span>
-                    </>
-                  );
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </HealthDropdownPanel>
+      )}
 
-                  return (
-                    <li key={check.id}>
-                      {check.onClick ? (
-                        <button
-                          type="button"
-                          role="menuitem"
-                          data-no-liquid="true"
-                          onClick={() => {
-                            setOpenMenu(null);
-                            check.onClick?.();
-                          }}
-                          className="w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-[var(--hover)] transition-colors cursor-pointer text-start focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-inset"
-                        >
-                          {content}
-                        </button>
-                      ) : (
-                        <div className="w-full px-4 py-3 flex items-center justify-between gap-3 text-start">
-                          {content}
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>,
-            document.body
-          )
-        : null}
-
-      {typeof document !== 'undefined' && activeStat && portalStyle
-        ? createPortal(
-            <div
-              ref={portalRef}
-              role="menu"
-              style={portalStyle}
-              dir={isRtl ? 'rtl' : 'ltr'}
-              data-testid={`home-health-dropdown-${activeStat.id}`}
-              className="rounded-[18px] bg-[var(--card)] border border-[var(--line)] text-[var(--ink)] shadow-[0_18px_48px_rgba(0,0,0,0.16)] dark:shadow-[0_22px_60px_rgba(0,0,0,0.62)] overflow-hidden"
-            >
-              <div className="px-4 py-2.5 border-b border-[var(--line)] flex items-baseline justify-between gap-2">
-                <span className="t-label font-semibold text-[var(--ink)] truncate">
-                  {activeStat.dropdownTitle || activeStat.label}
-                </span>
-                <span className="t-label tabular-nums text-[var(--muted)] shrink-0">
-                  {activeStat.dropdownItems?.length || 0}
-                </span>
-              </div>
-
-              {activeStat.dropdownItems && activeStat.dropdownItems.length > 0 ? (
-                <ul className="divide-y divide-[var(--line)] max-h-[240px] overflow-y-auto">
-                  {activeStat.dropdownItems.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-no-liquid="true"
-                        onClick={() => {
-                          setOpenMenu(null);
-                          item.onClick();
-                        }}
-                        className="w-full px-4 py-3 flex items-center justify-between gap-3 hover:bg-[var(--hover)] transition-colors cursor-pointer text-start focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-inset"
-                      >
-                        <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                          <span
-                            aria-hidden="true"
-                            className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[item.state]}`}
-                          />
-                          <div className="min-w-0 flex flex-col gap-0.5">
-                            <span className="t-body font-semibold text-[var(--ink)] truncate">
-                              {item.primary}
-                            </span>
-                            {item.secondary && (
-                              <span className="t-label font-normal text-[var(--muted)] truncate tabular-nums">
-                                {item.secondary}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        {item.trailing && (
-                          <span className="t-label text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
-                            {item.trailing}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <div className="px-4 py-4 t-label font-normal text-[var(--muted)]">
-                  {activeStat.dropdownEmptyLabel ||
-                    l3(language, 'Aucun élément.', 'Nothing here right now.', 'لا توجد عناصر.')}
-                </div>
-              )}
-
-              {activeStat.dropdownFooterLabel && activeStat.onDropdownFooterClick && (
-                <div className="px-4 py-2.5 border-t border-[var(--line)]">
-                  <button
-                    type="button"
-                    data-no-liquid="true"
+      {/* Portaled Stat Dropdown — liquid hover blob, zero separator lines */}
+      {activeStat && (
+        <HealthDropdownPanel
+          key={activeStat.id}
+          open={openMenu === activeStat.id}
+          coords={popoverCoords}
+          dir={isRtl ? 'rtl' : 'ltr'}
+          testId={`home-health-dropdown-${activeStat.id}`}
+          title={activeStat.dropdownTitle || activeStat.label}
+          count={activeStat.dropdownItems?.length || 0}
+          maxListHeightClass="max-h-[240px]"
+          portalRef={portalRef}
+          onClosed={handlePanelClosed}
+          footer={
+            activeStat.dropdownFooterLabel && activeStat.onDropdownFooterClick ? (
+              <ScreenLinkRow
+                size="sm"
+                title={activeStat.dropdownFooterLabel}
+                onClick={() => {
+                  setOpenMenu(null);
+                  activeStat.onDropdownFooterClick?.();
+                }}
+                className="hover:bg-[var(--atr-hl)] active:bg-[var(--atr-hl)]"
+              />
+            ) : undefined
+          }
+        >
+          {activeStat.dropdownItems && activeStat.dropdownItems.length > 0 ? (
+            <ul className="space-y-1 pb-1">
+              {activeStat.dropdownItems.map((item) => (
+                <li key={item.id}>
+                  <ScreenLinkRow
+                    size="sm"
+                    hoverMode="blob"
+                    role="menuitem"
+                    dataAtrItem
+                    leading={
+                      <span
+                        aria-hidden="true"
+                        className={`inline-block w-2 h-2 rounded-full shrink-0 ${STATE_DOT_CLASS[item.state]}`}
+                      />
+                    }
+                    title={item.primary}
+                    subtitle={item.secondary}
+                    hint={item.trailing}
                     onClick={() => {
                       setOpenMenu(null);
-                      activeStat.onDropdownFooterClick?.();
+                      item.onClick();
                     }}
-                    className="t-label font-semibold text-[var(--ink)] hover:underline cursor-pointer"
-                  >
-                    {activeStat.dropdownFooterLabel}
-                  </button>
-                </div>
-              )}
-            </div>,
-            document.body
-          )
-        : null}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div className="px-3 py-4 t-label font-normal text-[var(--muted)]">
+              {activeStat.dropdownEmptyLabel ||
+                l3(language, 'Aucun élément.', 'Nothing here right now.', 'لا توجد عناصر.')}
+            </div>
+          )}
+        </HealthDropdownPanel>
+      )}
     </div>
   );
 };

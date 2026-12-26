@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StatusDot } from '@/atrium/core';
 import { setActivePmSubScreenAction, setScreenAction } from '../../../services/store';
-import { AtriumButton } from '../../ui/AtriumButton';
+import { ScreenLinkInline } from '../ScreenLink';
 import {
   Sp,
   TUNES,
@@ -310,14 +310,10 @@ export const HomeKineticEventRow: React.FC<HomeKineticEventRowProps> = React.mem
                   </p>
                 )}
                 {hasNavigation && (
-                  <AtriumButton
-                    variant="outline"
-                    size="sm"
+                  <ScreenLinkInline
+                    label={event.ctaLabel || openLabel}
                     onClick={handleNavigate}
-                    className="whitespace-nowrap shrink-0"
-                  >
-                    {event.ctaLabel || openLabel}
-                  </AtriumButton>
+                  />
                 )}
               </div>
             </div>

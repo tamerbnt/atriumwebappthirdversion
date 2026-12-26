@@ -10,7 +10,6 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   AlertCircle,
-  ArrowUpRight,
   Check,
   CheckCircle2,
   CheckSquare,
@@ -19,6 +18,7 @@ import {
   ListChecks,
   Plus,
 } from 'lucide-react';
+import { ScreenLinkInline } from '../common/ScreenLink';
 import {
   useAtriumSelector,
   useAtriumActions,
@@ -858,19 +858,15 @@ const TaskDropdownBody: React.FC<TaskDropdownBodyProps> = ({
           </button>
 
           {canOpenTasksScreen && (
-            <button
-              type="button"
-              data-no-liquid=""
+            <ScreenLinkInline
+              tone="muted"
+              leading={<CheckSquare size={14} strokeWidth={1.9} aria-hidden="true" />}
+              label={L('All tasks', 'Toutes les tâches', 'كل المهام')}
               onClick={() => {
                 setScreen('tasks');
                 onClose();
               }}
-              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <CheckSquare size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>{L('All tasks', 'Toutes les tâches', 'كل المهام')}</span>
-              <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" className="rtl:-scale-x-100" />
-            </button>
+            />
           )}
         </div>
       </div>

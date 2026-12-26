@@ -677,9 +677,12 @@ export class PopoverMenuController implements SpringBody {
 
   private lastVis = '';
   private lastClip = '';
+  private lastOpacity = '';
   private lastPanelTf = '';
   private lastHlKey = '';
   private lastChevTf = '';
+  private panelWillChange = false;
+  private hlWillChange = false;
 
   constructor(panel: HTMLElement, hl: HTMLElement, chev: HTMLElement | null, onClosed: () => void) {
     this.panel = panel;
@@ -707,6 +710,7 @@ export class PopoverMenuController implements SpringBody {
           this.render();
           return;
         }
+        this.setPanelWillChange(true);
         this.render();
       } else {
         this.hover = null;
@@ -716,9 +720,22 @@ export class PopoverMenuController implements SpringBody {
           this.onClosed();
           return;
         }
+        this.setPanelWillChange(true);
       }
       wakeBody(this);
     }
+  }
+
+  private setPanelWillChange(active: boolean) {
+    if (this.panelWillChange === active) return;
+    this.panelWillChange = active;
+    this.panel.style.willChange = active ? 'transform, opacity' : '';
+  }
+
+  private setHlWillChange(active: boolean) {
+    if (this.hlWillChange === active) return;
+    this.hlWillChange = active;
+    this.hl.style.willChange = active ? 'transform, opacity' : '';
   }
 
   setHover(item: HTMLElement | [number, number] | null) {
@@ -735,6 +752,7 @@ export class PopoverMenuController implements SpringBody {
       this.hh.v = 0;
     }
     this.hover = coords;
+    this.setHlWillChange(true);
     wakeBody(this);
   }
 
@@ -763,6 +781,10 @@ export class PopoverMenuController implements SpringBody {
         ps.visibility = 'hidden';
         this.lastVis = 'hidden';
       }
+      if (this.lastOpacity !== '0') {
+        ps.opacity = '0';
+        this.lastOpacity = '0';
+      }
       if (this.chev && this.lastChevTf !== '') {
         this.chev.style.transform = '';
         this.lastChevTf = '';
@@ -773,21 +795,29 @@ export class PopoverMenuController implements SpringBody {
       ps.visibility = 'visible';
       this.lastVis = 'visible';
     }
-    const curtain = Math.max(0, this.H * (1 - e));
-    const clip =
-      e >= 0.999 && this.open
-        ? 'none'
-        : this.side === 'down'
-          ? `inset(0 0 ${fmt(curtain)}px 0 round ${fmt(this.R)}px)`
-          : `inset(${fmt(curtain)}px 0 0 0 round ${fmt(this.R)}px)`;
-    if (clip !== this.lastClip) {
-      ps.clipPath = clip;
-      this.lastClip = clip;
+    // Keep clipPath='none' so box-shadow / drop-shadow are never sliced off or flashed on settle
+    if (this.lastClip !== 'none') {
+      ps.clipPath = 'none';
+      this.lastClip = 'none';
     }
-    const ptf = e > 1 ? `scaleY(${fmt(1 + (e - 1) * 0.5)})` : '';
+    const lvSettledOpen = this.open && Math.abs(e - 1) < 0.002 && Math.abs(this.lv.v) < 0.02;
+    const opStr = lvSettledOpen ? '1' : fmt(clamp(e, 0, 1));
+    if (opStr !== this.lastOpacity) {
+      ps.opacity = opStr;
+      this.lastOpacity = opStr;
+    }
+    let ptf = '';
+    if (!lvSettledOpen) {
+      const yOffset = (1 - clamp(e, 0, 1.15)) * (this.side === 'down' ? -6 : 6);
+      const sc = clamp(0.97 + e * 0.03, 0.95, 1.015);
+      ptf = `translate3d(0, ${fmt(yOffset)}px, 0) scale(${fmt(sc)})`;
+    }
     if (ptf !== this.lastPanelTf) {
       ps.transform = ptf;
       this.lastPanelTf = ptf;
+    }
+    if (lvSettledOpen && this.panelWillChange) {
+      this.setPanelWillChange(false);
     }
 
     const op = fmt(clamp(this.ho.x, 0, 1));
@@ -824,8 +854,14 @@ export class PopoverMenuController implements SpringBody {
   }
 
   onWake() {
-    this.panel.style.willChange = 'clip-path, transform';
-    this.hl.style.willChange = 'transform, opacity';
+    // Only promote panel layer while the open/close spring is actually moving;
+    // hovering items must never toggle will-change on the shadowed panel itself.
+    if (!this.lv.calm() || this.lv.t !== (this.open ? 1 : 0)) {
+      this.setPanelWillChange(true);
+    }
+    if (!this.hy.calm() || !this.hh.calm() || !this.ho.calm() || this.hover !== null) {
+      this.setHlWillChange(true);
+    }
   }
 
   isVisible(): boolean {
@@ -833,16 +869,16 @@ export class PopoverMenuController implements SpringBody {
   }
 
   onSleep() {
-    this.panel.style.willChange = '';
-    this.hl.style.willChange = '';
+    this.setPanelWillChange(false);
+    this.setHlWillChange(false);
     if (!this.open) {
       this.onClosed();
     }
   }
 
   dispose() {
-    this.panel.style.willChange = '';
-    this.hl.style.willChange = '';
+    this.setPanelWillChange(false);
+    this.setHlWillChange(false);
     removeBody(this);
   }
 }

@@ -363,7 +363,7 @@
   will-change: transform, opacity;
 }
 
-/* Smooth accordion panel matching SettingsAccordionRow easing; forced open in icon-rail mode so icons stay accessible */
+/* Smooth accordion panel matching SettingsAccordionRow easing; respects collapsed group state in both expanded and rail modes */
 .groupPanel {
   display: grid;
   grid-template-rows: 0fr;
@@ -379,12 +379,6 @@
   transition:
     grid-template-rows 200ms cubic-bezier(0.22, 1, 0.36, 1),
     visibility 0s linear 0s;
-}
-
-.root:not([data-open]) .groupPanel {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: none;
 }
 
 .groupInner {
@@ -415,8 +409,8 @@
   pointer-events: none;
 }
 
-.root:not([data-open]) .groupPanel[data-open='false'] .groupList {
-  pointer-events: auto;
+.groupPanel[data-open='false'] .ico {
+  pointer-events: none;
 }
 
 /* 3-part GPU pills aligned inside .list (x=0..44 collapsed [12..56 outer], x=0..212 expanded [12..224 outer]) */
@@ -529,8 +523,13 @@
   pointer-events: none;
 }
 
-.root:not([data-open]) .ico {
+.root:not([data-open]) .groupPanel[data-open='true'] .ico,
+.root:not([data-open]) .list > .navLi .ico {
   pointer-events: auto;
+}
+
+.root:not([data-open]) .groupPanel[data-open='false'] .ico {
+  pointer-events: none;
 }
 
 .list[data-live='true'] .item {

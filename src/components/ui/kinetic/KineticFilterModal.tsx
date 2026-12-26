@@ -190,21 +190,16 @@ export const KineticFilterModal: React.FC<KineticFilterModalProps> = React.memo(
       width={348}
       focus={null}
       onRequestClose={onClose}
-      className="!p-0 max-w-[calc(100vw-24px)]"
+      className="atr-pop-squircle-shell !p-0 max-w-[calc(100vw-24px)]"
       style={{
-        overflow: 'visible',
         maxHeight: 'none',
         borderRadius: '20px',
       }}
     >
       <div
-        data-sq="panel"
+        data-sq="20"
         data-sq-border="solid"
         className="relative w-full max-h-[min(620px,calc(100dvh-24px))] bg-[var(--atr-pop)] [--sq-stroke:var(--sq-stroke-pop)] rounded-[20px] p-5 flex flex-col gap-5 text-[var(--ink)] overflow-hidden select-none"
-        style={{
-          boxShadow:
-            '0 18px 42px -12px rgba(23, 19, 15, 0.16), 0 4px 12px -4px rgba(23, 19, 15, 0.08)',
-        }}
       >
         {/* Borderless Header — visual separation via typography and whitespace */}
         <div className="flex items-baseline justify-between gap-3 px-0.5 pt-0.5 shrink-0">

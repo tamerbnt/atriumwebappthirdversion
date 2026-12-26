@@ -5,6 +5,7 @@ import { useTranslation } from '../../../utils/useTranslation';
 import { formatHomeHeroDate, l3 } from './homeLocalization';
 import type { HomeAnchorStat } from './homeTypes';
 import { useHomeAccess } from './HomeShell';
+import { ScreenLinkArrow } from '../ScreenLink';
 
 export interface HomeAnchorCardProps {
   eyebrow?: string;
@@ -98,13 +99,16 @@ export const HomeAnchorCard: React.FC<HomeAnchorCardProps> = ({
  isInteractive ? 'sq-elev-card-hover hover:bg-[var(--hover)]' : ''
  } bg-[var(--card)] p-4 sm:p-5 card-opt border-0 [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] text-start flex flex-col justify-between gap-3 relative overflow-hidden transition-all duration-150`}
     >
-      {/* Top metadata row: Eyebrow + Short Date */}
-      <div className="relative z-10 flex items-baseline justify-between gap-3">
+      {/* Top metadata row: Eyebrow + Short Date + nav indicator */}
+      <div className="relative z-10 flex items-center justify-between gap-3">
         <span className="t-label font-medium tracking-normal normal-case text-[var(--muted)] truncate">
           {resolvedEyebrow}
         </span>
-        <span className="t-label font-normal tracking-normal normal-case text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums">
-          {resolvedDate}
+        <span className="flex items-center gap-1.5 shrink-0 -me-1">
+          <span className="t-label font-normal tracking-normal normal-case text-[var(--muted)] whitespace-nowrap shrink-0 tabular-nums border-b border-transparent pb-[1px] group-hover/row:text-[var(--ink)] group-hover/row:border-[var(--ink)]/45 transition-colors duration-150">
+            {resolvedDate}
+          </span>
+          {isInteractive ? <ScreenLinkArrow size="sm" /> : null}
         </span>
       </div>
 
@@ -151,7 +155,7 @@ export const HomeAnchorCard: React.FC<HomeAnchorCardProps> = ({
       type="button"
       data-no-liquid="true"
       onClick={handleClick}
-      className={`h-full w-full flex flex-col text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded-[var(--r-panel,24px)] ${className}`}
+      className={`group/row h-full w-full flex flex-col text-start cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--ink)] focus-visible:outline-offset-2 rounded-[var(--r-panel,24px)] ${className}`}
     >
       {cardBody}
     </button>

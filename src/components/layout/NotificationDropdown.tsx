@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Archive,
-  ArrowUpRight,
   Bell,
   Check,
   CheckCheck,
@@ -19,6 +18,7 @@ import {
   TriangleAlert,
   type LucideIcon,
 } from 'lucide-react';
+import { ScreenLinkInline } from '../common/ScreenLink';
 import {
   useAtriumSelector,
   shallowEqualObjects,
@@ -697,15 +697,11 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
                       {/* Action Row — clean no-fill icon/text controls */}
                       <div className="pt-1 flex flex-wrap items-center gap-2">
                         {nav.allowed && (
-                          <button
-                            type="button"
-                            data-no-liquid=""
+                          <ScreenLinkInline
+                            label={nav.label}
                             onClick={(e) => handleOpenNav(notif, e)}
-                            className="py-1 px-2 -ms-2 rounded-[8px] text-[var(--ink)] hover:bg-[var(--hover)] t-cap font-semibold flex items-center gap-1 whitespace-nowrap cursor-pointer transition-colors"
-                          >
-                            <span>{nav.label}</span>
-                            <ArrowUpRight size={13} strokeWidth={2} aria-hidden="true" />
-                          </button>
+                            className="-ms-2"
+                          />
                         )}
 
                         <button
@@ -747,51 +743,41 @@ const NotificationDropdownBody: React.FC<BodyProps> = ({ onClose, anchorRef }) =
           )}
         </div>
 
-        {/* Footer Links: Clean borderless neutral links */}
-        <div className="px-5 pt-3 pb-4 flex items-center justify-between gap-3">
-          <button
-            type="button"
-            data-no-liquid=""
-            data-testid="notif-open-history-btn"
+        {/* Footer Links: unified Espaces du Club inline links */}
+        <div className="px-4 pt-3 pb-4 flex items-center justify-between gap-2">
+          <ScreenLinkInline
+            testId="notif-open-history-btn"
+            leading={<History size={14} strokeWidth={2} aria-hidden="true" />}
+            label={t('notif_view_full_history', language)}
             onClick={() => {
               requestHistoryTab('notifications');
               setScreen('history');
               onClose();
             }}
-            className="t-small font-semibold text-[var(--ink)] hover:opacity-70 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-opacity"
-          >
-            <History size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{t('notif_view_full_history', language)}</span>
-          </button>
+          />
 
           {canOpenOrgSettings && remindersEligible ? (
-            <button
-              type="button"
-              data-no-liquid=""
-              data-testid="notif-manage-reminders-btn"
+            <ScreenLinkInline
+              testId="notif-manage-reminders-btn"
+              tone="muted"
+              leading={<Bell size={14} strokeWidth={1.9} aria-hidden="true" />}
+              label={t('notif_reminder_rules', language)}
               onClick={() => {
                 openSettingsTabAction('reminders');
                 onClose();
               }}
-              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <Bell size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>{t('notif_reminder_rules', language)}</span>
-            </button>
+            />
           ) : (
-            <button
-              type="button"
-              data-no-liquid=""
-              data-testid="notif-open-preferences-btn"
+            <ScreenLinkInline
+              testId="notif-open-preferences-btn"
+              tone="muted"
+              leading={<Bell size={14} strokeWidth={1.9} aria-hidden="true" />}
+              label={t('notif_app_preferences', language)}
               onClick={() => {
                 setScreen('preferences');
                 onClose();
               }}
-              className="t-small font-medium text-[var(--text-2)] hover:text-[var(--ink)] flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
-            >
-              <Bell size={14} strokeWidth={1.9} aria-hidden="true" />
-              <span>{t('notif_app_preferences', language)}</span>
-            </button>
+            />
           )}
         </div>
       </div>
