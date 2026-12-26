@@ -187,14 +187,6 @@ export const SettingsMessagingTab: React.FC<SettingsMessagingTabProps> = ({
           data-sq="panel"
           className="bg-[var(--panel)] p-[var(--pod-pad,16px)] flex flex-col gap-3"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <h2 className="t-pod text-[var(--ink)]">
-                {L('WhatsApp Messaging & Templates', 'Messagerie WhatsApp & Modèles', 'قوالب وإعدادات واتساب')}
-              </h2>
-            </div>
-          </div>
-
           <div className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <span className="t-small font-semibold text-[var(--ink)]">
               {L(

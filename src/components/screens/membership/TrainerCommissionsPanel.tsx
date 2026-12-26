@@ -17,6 +17,10 @@ import { KineticModalShell } from '../../ui/kinetic/KineticModalShell';
 import { LabelInput } from '../../ui/LabelInput';
 import { LabelSelect } from '../../ui/LabelSelect';
 import { ScreenPod } from '../../ui/kinetic/ScreenPod';
+import { EmptyState } from '../../../atrium/components/EmptyState';
+import { KineticEmptyStateMotion } from '../../ui/kinetic';
+import { LiveIconButton } from '../../ui/live/LiveIconButton';
+import { ActionTooltip } from '../../ui/shortcuts';
 
 export interface TrainerCommissionsPanelProps {
   staffList: StaffMember[];
@@ -187,15 +191,33 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
       </div>
 
       {trainerCommissions.length === 0 ? (
-        <p className="t-small text-[var(--muted)] py-4">
-          {L(
-            'Record per-session or PT package commissions for coaches; posted items are automatically included in payroll slips.',
-            'Enregistrez les commissions PT ou cours collectifs des coachs pour les inclure automatiquement dans les bulletins de paie.',
-            'سجّل عمولات التدريب الشخصي أو الحصص لإدراجها تلقائياً في كشوف الرواتب.'
-          )}
-        </p>
+        <div className="w-full min-h-[240px] flex flex-col pt-3">
+          <KineticEmptyStateMotion motionKey={`trainer-comm-empty-${language}`}>
+            <EmptyState
+              variant="island"
+              tone="neutral"
+              width={440}
+              icon={<Send size={22} strokeWidth={1.7} aria-hidden="true" />}
+              title={L('No trainer commissions', 'Aucune commission', 'لا توجد عمولات')}
+              description={L(
+                'Record per-session or PT package commissions for coaches; posted items are automatically included in payroll slips.',
+                'Enregistrez les commissions PT ou cours collectifs des coachs pour les inclure automatiquement dans les bulletins de paie.',
+                'سجّل عمولات التدريب الشخصي أو الحصص لإدراجها تلقائياً في كشوف الرواتب.'
+              )}
+              primaryAction={
+                !isReadOnlyAuditor
+                  ? {
+                      label: L('Record Commission', 'Nouvelle commission', 'تسجيل عمولة'),
+                      icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
+                      onClick: openCreateModal,
+                    }
+                  : undefined
+              }
+            />
+          </KineticEmptyStateMotion>
+        </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)] pt-3">
           {trainerCommissions.slice(0, 12).map((comm) => {
             const coachName =
               comm.staffName ||
@@ -209,7 +231,7 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
               <div
                 key={comm.id}
                 data-sq="card"
-                className="p-4 bg-[var(--panel)] flex flex-col justify-between gap-2.5"
+                className="p-[var(--card-pad,20px)] card-opt bg-[var(--card)] flex flex-col justify-between gap-2.5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
@@ -223,22 +245,20 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
                       {comm.earnedDate}
                     </div>
                   </div>
-                  <div className="text-end shrink-0 space-y-1">
+                  <div className="text-end shrink-0 flex flex-col items-end gap-1">
                     <div className={`t-label font-semibold tabular-nums ${isCancelled ? 'line-through text-[var(--muted)]' : 'text-[var(--brand-text)]'}`}>
                       +{formatMoney(centimesToDzd(comm.commissionCentimes), currency)}
                     </div>
                     <span
-                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full t-small font-semibold ${
- isPaid
- ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300'
- : isPosted
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : isCancelled
- ? 'bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300'
- : 'bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300'
- }`}
+                      className={`inline-flex items-center gap-1 h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
+                        isPaid || isPosted
+                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                          : isCancelled
+                          ? 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+                          : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                      }`}
                     >
-                      {(isPaid || isPosted) && <CheckCircle2 size={15} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
+                      {(isPaid || isPosted) && <CheckCircle2 size={14} strokeWidth={2.2} data-icon-role="status-check" aria-hidden="true" />}
                       {isPaid
                         ? L('Paid', 'Payée', 'مدفوعة')
                         : isPosted
@@ -251,39 +271,50 @@ export const TrainerCommissionsPanel: React.FC<TrainerCommissionsPanelProps> = (
                 </div>
 
                 {!isReadOnlyAuditor && !isPaid && (
-                  <div className="flex items-center justify-end gap-1.5 pt-2 border-t border-[var(--atr-divider)]">
+                  <div className="flex items-center justify-end gap-1 pt-2 border-t border-[var(--atr-divider)]">
                     {isPending && (
-                      <button
-                        type="button"
-                        data-testid={`edit-commission-${comm.id}`}
-                        onClick={() => openEditModal(comm)}
-                        className="p-1.5 rounded-lg text-[var(--muted)] hover:text-[var(--ink)] hover:bg-[var(--hover)] cursor-pointer"
-                        aria-label={L('Edit commission', 'Modifier commission', 'تعديل العمولة')}
-                      >
-                        <Edit2 size={14} strokeWidth={2} aria-hidden="true" />
-                      </button>
+                      <ActionTooltip label={L('Edit commission', 'Modifier commission', 'تعديل العمولة')} side="top">
+                        <LiveIconButton
+                          type="button"
+                          size={32}
+                          shape="squircle"
+                          tone="ghost"
+                          data-testid={`edit-commission-${comm.id}`}
+                          onClick={() => openEditModal(comm)}
+                          aria-label={L('Edit commission', 'Modifier commission', 'تعديل العمولة')}
+                          icon={<Edit2 size={14} strokeWidth={2} aria-hidden="true" />}
+                        />
+                      </ActionTooltip>
                     )}
                     {(isPending || isPosted) && (
-                      <button
-                        type="button"
-                        data-testid={`cancel-commission-${comm.id}`}
-                        onClick={() => cancelTrainerCommission(comm.id)}
-                        className="p-1.5 rounded-lg text-amber-700 hover:bg-amber-50 dark:text-amber-300 dark:hover:bg-amber-950/30 cursor-pointer"
-                        aria-label={L('Cancel commission', 'Annuler commission', 'إلغاء العمولة')}
-                      >
-                        <Ban size={14} strokeWidth={2} aria-hidden="true" />
-                      </button>
+                      <ActionTooltip label={L('Cancel commission', 'Annuler commission', 'إلغاء العمولة')} side="top">
+                        <LiveIconButton
+                          type="button"
+                          size={32}
+                          shape="squircle"
+                          tone="ghost"
+                          data-testid={`cancel-commission-${comm.id}`}
+                          onClick={() => cancelTrainerCommission(comm.id)}
+                          aria-label={L('Cancel commission', 'Annuler commission', 'إلغاء العمولة')}
+                          icon={<Ban size={14} strokeWidth={2} aria-hidden="true" />}
+                          className="text-[var(--warn-fg)]"
+                        />
+                      </ActionTooltip>
                     )}
                     {(isPending || isCancelled) && (
-                      <button
-                        type="button"
-                        data-testid={`delete-commission-${comm.id}`}
-                        onClick={() => deleteTrainerCommission(comm.id)}
-                        className="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950/30 cursor-pointer"
-                        aria-label={L('Delete commission', 'Supprimer commission', 'حذف العمولة')}
-                      >
-                        <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
-                      </button>
+                      <ActionTooltip label={L('Delete commission', 'Supprimer commission', 'حذف العمولة')} side="top">
+                        <LiveIconButton
+                          type="button"
+                          size={32}
+                          shape="squircle"
+                          tone="ghost"
+                          data-testid={`delete-commission-${comm.id}`}
+                          onClick={() => deleteTrainerCommission(comm.id)}
+                          aria-label={L('Delete commission', 'Supprimer commission', 'حذف العمولة')}
+                          icon={<Trash2 size={14} strokeWidth={2} aria-hidden="true" />}
+                          className="text-[var(--danger-fg)]"
+                        />
+                      </ActionTooltip>
                     )}
                   </div>
                 )}

@@ -7,6 +7,8 @@ import {
   KineticFilterModal,
   KineticFilterSection,
 } from '../../ui/kinetic';
+import { LiveIconButton } from '../../ui/live/LiveIconButton';
+import { ActionTooltip } from '../../ui/shortcuts';
 
 interface StaffActionToolbarProps {
   title?: string;
@@ -225,17 +227,27 @@ export const StaffActionToolbar: React.FC<StaffActionToolbarProps> = React.memo(
 
   const pointageTrigger =
     canCreate && onOpenPointage ? (
-      <button
-        type="button"
-        data-no-liquid="true"
-        data-sq="ctl"
-        onClick={onOpenPointage}
-        className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] flex items-center justify-center cursor-pointer transition-colors bg-[var(--card)] text-[var(--brand-text)] hover:bg-[var(--hover)] shrink-0"
-        title={isAr ? 'كشك البصمة السريع' : isEn ? 'Quick Attendance Clock-In' : 'Kiosk Pointage NFC / PIN'}
-        aria-label={isAr ? 'تسجيل الحضور' : isEn ? 'Clock In' : 'Pointage'}
+      <ActionTooltip
+        label={
+          isAr
+            ? 'كشك البصمة السريع'
+            : isEn
+            ? 'Quick Attendance Clock-In'
+            : 'Kiosk Pointage NFC / PIN'
+        }
+        side="bottom"
       >
-        <QrCode size={16} strokeWidth={2} aria-hidden="true" />
-      </button>
+        <LiveIconButton
+          type="button"
+          size={36}
+          shape="squircle"
+          tone="ghost"
+          onClick={onOpenPointage}
+          aria-label={isAr ? 'تسجيل الحضور' : isEn ? 'Clock In' : 'Pointage'}
+          icon={<QrCode size={16} strokeWidth={2} aria-hidden="true" />}
+          className="shrink-0"
+        />
+      </ActionTooltip>
     ) : undefined;
 
   return (

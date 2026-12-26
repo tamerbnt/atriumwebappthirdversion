@@ -45,6 +45,7 @@ import { LabelSelect } from '../../ui/LabelSelect';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import { ArchivedTasksHistoryPanel, useArchivedTasksCount } from '../../common/history/ArchivedTasksHistoryPanel';
 import { useHistoryTabRequest, useNotificationHistoryCount } from '../../common/history/historyNavigation';
+import { StaffHistorySubView } from '../../common/staff/StaffHistorySubView';
 
 const NotificationHistoryTab = React.lazy(() =>
   import('../settings/NotificationHistoryTab').then((m) => ({
@@ -98,6 +99,7 @@ type ActivityCategory =
   | 'all'
   | 'notifications'
   | 'archived_tasks'
+  | 'staff_history'
   | 'undos';
 
 type MembershipActivityStream =
@@ -165,6 +167,10 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
     memberCheckIns,
     memberFreezeLogs,
     members,
+    allStaff,
+    staffPayrollRuns,
+    staffPayrollSlips,
+    staffAttendanceLogs,
     branches,
     currentBusinessId,
     currentBranchId,
@@ -184,6 +190,10 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
       memberCheckIns: selectCurrentMemberCheckInsFromState(s),
       memberFreezeLogs: selectCurrentMemberFreezeLogsFromState(s),
       members: selectCurrentMembersFromState(s),
+      allStaff: s.staff,
+      staffPayrollRuns: s.staffPayrollRuns,
+      staffPayrollSlips: s.staffPayrollSlips,
+      staffAttendanceLogs: s.staffAttendanceLogs,
       branches: s.branches,
       currentBusinessId: s.currentBusinessId,
       currentBranchId: s.currentBranchId,
@@ -254,6 +264,19 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
   const branchesById = useMemo(() => buildBranchesByIdMap(branches), [branches]);
   const membersById = useMemo(() => new Map(members.map((m) => [m.id, m])), [members]);
   const unitsById = useMemo(() => new Map(rentableUnits.map((u) => [u.id, u])), [rentableUnits]);
+  const facilityStaff = useMemo(
+    () =>
+      (allStaff || []).filter((s) => {
+        if (s.facilityId && currentBranchId) {
+          return s.facilityId === currentBranchId || s.branchId === currentBranchId;
+        }
+        return true;
+      }),
+    [allStaff, currentBranchId]
+  );
+  const safePayrollRuns = staffPayrollRuns || [];
+  const safePayrollSlips = staffPayrollSlips || [];
+  const safeAttendanceLogs = staffAttendanceLogs || [];
 
   const memberPartyLookup = useMemo(() => {
     const ids = new Set<string>();
@@ -1212,6 +1235,11 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
             count: archivedTasksCount,
           },
           {
+            value: 'staff_history',
+            label: isAr ? 'الفريق والرواتب' : isEn ? 'Staff & Payroll' : 'Équipe & Paie',
+            count: safePayrollRuns.length + safeAttendanceLogs.length,
+          },
+          {
             value: 'undos',
             label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
             count: undoController.undoneCount,
@@ -1232,6 +1260,14 @@ export const MembershipHistoryView: React.FC = React.memo(() => {
           >
             <NotificationHistoryTab embedded />
           </React.Suspense>
+        ) : activityCategory === 'staff_history' ? (
+          <StaffHistorySubView
+            staffList={facilityStaff}
+            payrollRuns={safePayrollRuns}
+            payrollSlips={safePayrollSlips}
+            attendanceLogs={safeAttendanceLogs}
+            language={language}
+          />
         ) : (
         <>
         <ScreenCollectionToolbar

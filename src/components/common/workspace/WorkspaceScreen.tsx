@@ -1543,7 +1543,7 @@ export const WorkspaceScreen: React.FC = () => {
       dir={language === 'ar' ? 'rtl' : 'ltr'}
     >
       <ScreenHeaderBar
-        title={wtxt(language, 'Reports', 'Rapports', 'التقارير')}
+        title={wtxt(language, 'Workspace', 'Espace de travail', 'مساحة العمل')}
         secondaryActions={
           <>
             <WorkspaceScopeBar

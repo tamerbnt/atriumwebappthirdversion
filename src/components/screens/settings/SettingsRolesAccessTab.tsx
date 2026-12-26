@@ -372,42 +372,34 @@ export const SettingsRolesAccessTab: React.FC<SettingsRolesAccessTabProps> = ({
           data-sq="panel"
           className="bg-[var(--panel)] p-[var(--pod-pad,16px)] flex flex-col gap-[var(--s4,16px)]"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-[var(--s3,12px)]">
-            <div className="flex items-center gap-[var(--s3,12px)]">
-              <h2 className="t-pod text-[var(--ink)]">
-                {L('Roles & Screen Access', 'Rôles & Accès Écrans', 'الأدوار وصلاحيات الشاشات')}
-              </h2>
+          {canEdit && (hasRoleOverrides || hasAnyWorkspaceOverrides) && (
+            <div className="flex flex-wrap items-center justify-end gap-2 shrink-0">
+              {hasRoleOverrides && (
+                <AtriumButton
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  data-testid="roles-access-reset-role"
+                  icon={<RotateCcw size={15} strokeWidth={2} aria-hidden="true" />}
+                  onClick={handleResetRole}
+                >
+                  {L('Reset role', 'Réinitialiser ce rôle', 'إعادة ضبط الدور')}
+                </AtriumButton>
+              )}
+              {hasAnyWorkspaceOverrides && (
+                <AtriumButton
+                  type="button"
+                  variant="secondary"
+                  size="sm"
+                  data-testid="roles-access-reset-all"
+                  icon={<RotateCcw size={15} strokeWidth={2} aria-hidden="true" />}
+                  onClick={handleResetAll}
+                >
+                  {L('Reset all', 'Tout réinitialiser', 'إعادة ضبط الكل')}
+                </AtriumButton>
+              )}
             </div>
-
-            {canEdit && (hasRoleOverrides || hasAnyWorkspaceOverrides) && (
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                {hasRoleOverrides && (
-                  <AtriumButton
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    data-testid="roles-access-reset-role"
-                    icon={<RotateCcw size={15} strokeWidth={2} aria-hidden="true" />}
-                    onClick={handleResetRole}
-                  >
-                    {L('Reset role', 'Réinitialiser ce rôle', 'إعادة ضبط الدور')}
-                  </AtriumButton>
-                )}
-                {hasAnyWorkspaceOverrides && (
-                  <AtriumButton
-                    type="button"
-                    variant="secondary"
-                    size="sm"
-                    data-testid="roles-access-reset-all"
-                    icon={<RotateCcw size={15} strokeWidth={2} aria-hidden="true" />}
-                    onClick={handleResetAll}
-                  >
-                    {L('Reset all', 'Tout réinitialiser', 'إعادة ضبط الكل')}
-                  </AtriumButton>
-                )}
-              </div>
-            )}
-          </div>
+          )}
 
           {/* Role Select (same standard/advanced structure as Create Staff; business size lives on Entreprise tab) */}
           <div className="max-w-md">

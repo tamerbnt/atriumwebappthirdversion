@@ -29,7 +29,7 @@ const SHARED_SCREEN_TITLES: Record<string, LocalizedLabel> = {
   history: L('History', 'Historique', 'السجل'),
   tasks: L('Tasks', 'Tâches', 'المهام'),
   website: L('Website', 'Site Web', 'الموقع'),
-  bi_reports: L('Reports', 'Rapports', 'التقارير'),
+  bi_reports: L('Workspace', 'Espace de travail', 'مساحة العمل'),
   settings: L('Settings', 'Paramètres', 'الإعدادات'),
   preferences: L('Preferences', 'Préférences', 'التفضيلات'),
 };

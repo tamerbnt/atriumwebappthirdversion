@@ -7,9 +7,11 @@ import React, {
   useState,
 } from 'react';
 import QRCode from 'qrcode';
-import { ArrowUpRight, BarChart2, CheckCircle2, Copy, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Layers, Lock, MousePointerClick, Package, Palette, PanelRightOpen, PhoneCall, Power, RefreshCw, Rocket, Share2, ShieldAlert, ShoppingBag, Trash2, Unlock, Upload, XCircle } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Copy, ExternalLink, Eye, EyeOff, Globe, Image as ImageIcon, Layers, Lock, MousePointerClick, Package, Palette, PhoneCall, Power, RefreshCw, Rocket, Share2, ShieldAlert, ShoppingBag, Trash2, Unlock, Upload, XCircle } from 'lucide-react';
 import { Button, Segmented, Toggle } from '@/atrium/core';
 import { BeadTabs } from '../../ui/live/BeadTabs';
+import { LiveIconButton } from '../../ui/live/LiveIconButton';
+import { ActionTooltip } from '../../ui/shortcuts';
 import {
   SettingsAccordionRow,
   useSettingsExpandGroup,
@@ -2731,7 +2733,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
     );
   }
 
-  const utmEntries = Object.entries(site.analytics.utmSources || {});
   const showDraftIndicator =
     !isScopedInboxOnly && (site.status === 'draft' || hasUnpublishedChanges);
 
@@ -2871,18 +2872,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                   type="button"
                   tone="soft"
                   size="md"
-                  leading={<PanelRightOpen size={16} strokeWidth={2} aria-hidden="true" />}
-                  onClick={(e) => {
-                    drawerOpenerRef.current = e.currentTarget;
-                    setIsPreviewDrawerOpen(true);
-                  }}
-                >
-                  {L('Versions & QR', 'Versions & QR', 'النسخ وQR')}
-                </Button>
-                <Button
-                  type="button"
-                  tone="soft"
-                  size="md"
                   leading={<Power size={16} strokeWidth={2} aria-hidden="true" />}
                   disabled={site.status === 'suspended'}
                   onClick={handleToggleOnline}
@@ -2999,51 +2988,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                 ))}
               </div>
             </div>
-
-            {/* Collapsible UTM Traffic Sources (quiet when empty) */}
-            <SettingsAccordionRow
-              id="utm_sources"
-              icon={<BarChart2 size={18} strokeWidth={1.8} aria-hidden="true" />}
-              title={L('UTM Traffic Sources', 'Sources UTM & Campagnes', 'مصادر الزيارات UTM')}
-              meta={
-                utmEntries.length > 0
-                  ? `${utmEntries.length} ${L('sources', 'sources', 'مصادر')}`
-                  : L('0 tracked', '0 suivie', '0')
-              }
-              isExpanded={brandAccordion.isExpanded('utm_sources')}
-              onToggle={brandAccordion.toggle}
-            >
-              {utmEntries.length === 0 ? (
-                <div className="min-h-[330px] flex flex-col">
-                  <KineticEmptyStateMotion motionKey="utm_sources_empty">
-                    <EmptyState
-                      variant="island"
-                      tone="neutral"
-                      width={420}
-                      ghostRows={3}
-                      icon={<BarChart2 size={20} strokeWidth={1.8} aria-hidden="true" />}
-                      title={L('No campaigns tracked yet', 'Aucune campagne suivie', 'لا توجد حملات بعد')}
-                      description={L(
-                        'Append ?utm_source=instagram or ?utm_source=facebook to your storefront link to compare social ad ROI.',
-                        'Ajoutez ?utm_source=instagram ou facebook à votre lien pour comparer vos sources.',
-                        'أضف ?utm_source=instagram لقياس أداء الحملات.'
-                      )}
-                    />
-                  </KineticEmptyStateMotion>
-                </div>
-              ) : (
-                <div className="divide-y divide-[var(--line)]">
-                  {utmEntries.map(([source, count]) => (
-                    <div key={source} className="py-2.5 flex items-center justify-between gap-3">
-                      <span className="t-small font-semibold text-[var(--ink)]">{source}</span>
-                      <span className="px-2 py-0.5 rounded-[8px] bg-[var(--atr-hl)] text-[var(--brand-text)] t-cap font-semibold tabular-nums">
-                        {count}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </SettingsAccordionRow>
 
             {/* Compact Single-Panel Switcher for Vertical Inscriptions & Offerings */}
             {supportsInscriptionsMerge && inboxOfferingOptions.length > 0 && (
@@ -3224,18 +3168,18 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                     activeChips={inboxFilterChips}
                     extraTrailingControls={
                       !isScopedInboxOnly ? (
-                        <button
-                          type="button"
-                          data-no-liquid="true"
-                          data-sq="ctl"
-                          data-sq-border="solid"
-                          onClick={() => handleCopyLink(publicSiteUrl)}
-                          className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                          title={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
-                          aria-label={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
-                        >
-                          <Copy size={16} strokeWidth={2} aria-hidden="true" />
-                        </button>
+                        <ActionTooltip label={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')} side="bottom">
+                          <LiveIconButton
+                            type="button"
+                            size={36}
+                            shape="squircle"
+                            tone="ghost"
+                            onClick={() => handleCopyLink(publicSiteUrl)}
+                            aria-label={L('Copy Public Link', 'Copier lien public', 'نسخ الرابط العام')}
+                            icon={<Copy size={16} strokeWidth={2} aria-hidden="true" />}
+                            className="shrink-0"
+                          />
+                        </ActionTooltip>
                       ) : undefined
                     }
                     onResetAllFilters={() => {
@@ -3877,8 +3821,7 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
               {/* 3C: FULL-WIDTH 1-COLUMN CATALOG & PHOTO GALLERY */}
               {displayStudioSubTab === 'catalog' && (
                 <div data-guide-target="website-catalog" className="flex flex-col gap-5">
-                  {/* Slim ERP Sync + Items / Gallery Toggle Bar */}
-                  {(() => {
+                  {(catalogSectionMode === 'items' || template.isRegulatedLight) && (() => {
                     const syncCfg = (site.settings.syncConfig as {
                       autoSyncCatalog?: boolean;
                       syncLiveStock?: boolean;
@@ -3889,58 +3832,6 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                     const autoSyncCatalog = syncCfg.autoSyncCatalog !== false;
                     const syncLiveStock = syncCfg.syncLiveStock !== false;
                     return (
-                      <div
-                        data-sq="panel"
-                        data-sq-border="solid"
-                        className="rounded-[var(--r-panel,24px)] sq-elev-card px-[var(--card-pad,20px)] py-[var(--s3,12px)] bg-[var(--card)] [--sq-stroke:var(--sq-stroke-card)] text-[var(--ink)] flex flex-wrap items-center justify-between gap-4"
-                      >
-                        <div className="flex flex-wrap items-center gap-5">
-                          <div className="flex items-center gap-2.5">
-                            <Toggle
-                              checked={autoSyncCatalog}
-                              onCheckedChange={(checked) => handleUpdateSyncConfig({ autoSyncCatalog: checked })}
-                              aria-label={L('Auto-sync prices & catalog', 'Synchro auto prix & catalogue', 'مزامنة الأسعار والكتالوج تلقائياً')}
-                            />
-                            <div className="min-w-0">
-                              <div className="t-small font-semibold text-[var(--ink)]">
-                                {L('Auto-sync prices', 'Synchro auto prix', 'مزامنة الأسعار')}
-                              </div>
-                            </div>
-                          </div>
-                          <div className="flex items-center gap-2.5">
-                            <Toggle
-                              checked={syncLiveStock}
-                              disabled={!autoSyncCatalog}
-                              onCheckedChange={(checked) => handleUpdateSyncConfig({ syncLiveStock: checked })}
-                              aria-label={L('Sync & show live stock', 'Afficher le stock en direct', 'مزامنة وعرض المخزون المباشر')}
-                            />
-                            <div className="min-w-0">
-                              <div className="t-small font-semibold text-[var(--ink)]">
-                                {L('Live stock', 'Stock en direct', 'المخزون المباشر')}
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                          {!template.isRegulatedLight && (
-                            <Segmented
-                              aria-label={L('Catalog View', 'Vue Catalogue', 'عرض الكتالوج')}
-                              size="sm"
-                              value={catalogSectionMode}
-                              onValueChange={(v) => setCatalogSectionMode(v as 'items' | 'gallery')}
-                              options={[
-                                { value: 'items', label: L('ERP Items', 'Articles ERP', 'عناصر النظام') },
-                                { value: 'gallery', label: L('Photo Gallery', 'Galerie photos', 'معرض الصور') },
-                              ]}
-                            />
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })()}
-
-                  {(catalogSectionMode === 'items' || template.isRegulatedLight) && (
                     <ScreenPod variant="plain" podRole="list">
                       <div
                         data-sq="panel"
@@ -3984,18 +3875,72 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                           setCatalogPriceFilter('all');
                         }}
                         extraTrailingControls={
-                          <button
-                            type="button"
-                            data-no-liquid="true"
-                            data-sq="ctl"
-                            data-sq-border="solid"
-                            onClick={handleResyncCatalog}
-                            className="w-[var(--btn-h,40px)] h-[var(--btn-h,40px)] bg-[var(--card)] hover:bg-[var(--hover)] text-[var(--ink)] inline-flex items-center justify-center cursor-pointer transition-colors shrink-0"
-                            title={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
-                            aria-label={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
-                          >
-                            <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className={isResyncingCatalog ? 'animate-spin' : ''} />
-                          </button>
+                          <div className="flex items-center gap-2">
+                            <div
+                              data-sq="ctl"
+                              className="h-[36px] px-3 rounded-[12px] bg-[var(--seg-track,color-mix(in_srgb,var(--ink)_6.5%,transparent))] inline-flex items-center gap-2.5 shrink-0"
+                            >
+                              <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                                <span
+                                  onClick={() => handleUpdateSyncConfig({ autoSyncCatalog: !autoSyncCatalog })}
+                                  className="t-cap font-medium text-[var(--ink)] select-none cursor-pointer"
+                                >
+                                  {L('Auto-sync prices', 'Synchro auto prix', 'مزامنة الأسعار')}
+                                </span>
+                                <Toggle
+                                  size={26}
+                                  checked={autoSyncCatalog}
+                                  onCheckedChange={(checked) => handleUpdateSyncConfig({ autoSyncCatalog: checked })}
+                                  aria-label={L('Auto-sync prices & catalog', 'Synchro auto prix & catalogue', 'مزامنة الأسعار والكتالوج تلقائياً')}
+                                />
+                              </div>
+                              <span className="h-4 w-px bg-[var(--line)] shrink-0" aria-hidden="true" />
+                              <div
+                                className={`flex items-center gap-2 shrink-0 whitespace-nowrap transition-opacity ${
+                                  !autoSyncCatalog ? 'opacity-50' : ''
+                                }`}
+                              >
+                                <span
+                                  onClick={() => {
+                                    if (!autoSyncCatalog) return;
+                                    handleUpdateSyncConfig({ syncLiveStock: !syncLiveStock });
+                                  }}
+                                  className={`t-cap font-medium text-[var(--ink)] select-none ${
+                                    autoSyncCatalog ? 'cursor-pointer' : 'cursor-not-allowed'
+                                  }`}
+                                >
+                                  {L('Live stock', 'Stock en direct', 'المخزون المباشر')}
+                                </span>
+                                <Toggle
+                                  size={26}
+                                  checked={syncLiveStock}
+                                  disabled={!autoSyncCatalog}
+                                  onCheckedChange={(checked) => handleUpdateSyncConfig({ syncLiveStock: checked })}
+                                  aria-label={L('Sync & show live stock', 'Afficher le stock en direct', 'مزامنة وعرض المخزون المباشر')}
+                                />
+                              </div>
+                            </div>
+                            <ActionTooltip label={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')} side="bottom">
+                              <LiveIconButton
+                                type="button"
+                                size={36}
+                                shape="squircle"
+                                tone="ghost"
+                                disabled={isResyncingCatalog}
+                                onClick={handleResyncCatalog}
+                                aria-label={L('Sync ERP', 'Synchro ERP', 'تحديث الأسعار')}
+                                icon={
+                                  <RefreshCw
+                                    size={16}
+                                    strokeWidth={2}
+                                    aria-hidden="true"
+                                    className={isResyncingCatalog ? 'animate-spin' : ''}
+                                  />
+                                }
+                                className="shrink-0"
+                              />
+                            </ActionTooltip>
+                          </div>
                         }
                       />
 
@@ -4195,7 +4140,8 @@ export const WebsiteStudioWorkspace: React.FC<WebsiteStudioWorkspaceProps> = ({ 
                       />
                       </div>
                     </ScreenPod>
-                  )}
+                    );
+                  })()}
 
                   {catalogSectionMode === 'gallery' && !template.isRegulatedLight && (
                     <ScreenPod variant="plain">

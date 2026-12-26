@@ -3,7 +3,6 @@ import {
   Users,
   Clock,
   DollarSign,
-  History,
   MapPin,
   Fingerprint,
   Edit3,
@@ -21,7 +20,6 @@ import { StaffMember } from '../../../types/index';
 import { useAtriumSelector, selectCurrentBranchFromState } from '../../../services/store';
 import { StaffAttendanceSubView } from '../../common/staff/StaffAttendanceSubView';
 import { StaffPayrollSubView } from '../../common/staff/StaffPayrollSubView';
-import { StaffHistorySubView } from '../../common/staff/StaffHistorySubView';
 import { TrainerCommissionsPanel } from './TrainerCommissionsPanel';
 import { BeadTabs } from '../../ui/live/BeadTabs';
 import { formatMoney } from '../../../utils/rules';
@@ -449,12 +447,6 @@ export const MembershipStaffView: React.FC<any> = () => {
                 tooltip: isAr ? 'الرواتب والأجور وكشوف الأجر' : isEn ? 'Payroll & Slips' : 'Salaires & Paie',
                 icon: <DollarSign size={16} strokeWidth={2} aria-hidden="true" />,
               },
-              {
-                value: 'history',
-                label: isAr ? 'الأرشيف' : isEn ? 'History' : 'Historique',
-                tooltip: isAr ? 'الأرشيف والسجلات الإدارية' : isEn ? 'History & Audits' : 'Historique & Audit',
-                icon: <History size={16} strokeWidth={2} aria-hidden="true" />,
-              },
             ]}
           />
         }
@@ -667,18 +659,6 @@ export const MembershipStaffView: React.FC<any> = () => {
             language={language}
           />
         </div>
-      )}
-
-      {displaySubTab === 'history' && (
-        <ScreenPod variant="plain">
-          <StaffHistorySubView
-            staffList={foundation.facilityStaff}
-            payrollRuns={foundation.staffPayrollRuns}
-            payrollSlips={foundation.staffPayrollSlips}
-            attendanceLogs={foundation.staffAttendanceLogs}
-            language={language}
-          />
-        </ScreenPod>
       )}
       </TabTransitionPanel>
 

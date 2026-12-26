@@ -23,6 +23,8 @@ import { LabelSelect } from '../../ui/LabelSelect';
 import { LiveSegmentedControl } from '../../ui/live/LiveSegmentedControl';
 import { UniversalDataCollection, ColumnDefinition } from '../../ui/collection';
 import {
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdown,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -169,37 +171,37 @@ export const StaffAttendanceSubView: React.FC<StaffAttendanceSubViewProps> = ({
     switch (status) {
       case 'present':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/12 dark:bg-emerald-500/18 px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--ok-fg)] bg-[var(--ok-bg)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
       case 'late':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-amber-700 dark:text-amber-300 bg-amber-500/12 dark:bg-amber-500/18 px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--warn-fg)] bg-[var(--warn-bg)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
       case 'half_day':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-blue-700 dark:text-blue-300 bg-blue-500/12 dark:bg-blue-500/18 px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--info-fg)] bg-[var(--info-bg)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
       case 'absent_justified':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-purple-700 dark:text-purple-300 bg-purple-500/12 dark:bg-purple-500/18 px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--ink)] bg-[var(--chip)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
       case 'absent_unjustified':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-red-700 dark:text-red-300 bg-red-500/12 dark:bg-red-500/18 px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--danger-fg)] bg-[var(--danger-bg)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
       case 'vacation':
         return (
-          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--ink)] bg-[var(--chip)] px-[var(--pill-px,10px)] rounded-full">
+          <span className="inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] t-small font-semibold text-[var(--muted)] bg-[var(--chip)] px-[var(--pill-px,10px)] rounded-full">
             {getStatusText(status)}
           </span>
         );
@@ -534,116 +536,108 @@ export const StaffAttendanceSubView: React.FC<StaffAttendanceSubViewProps> = ({
     return filteredStaff.find((s) => s.id === selectedStaff.id) || selectedStaff;
   }, [selectedStaff, filteredStaff]);
 
+  const attendanceRate = Math.round((presentCount / Math.max(1, staffList.length)) * 100);
+  const weekStartLabel = isAr ? weekDays[0].labelAR : isEn ? weekDays[0].labelEN : weekDays[0].labelFR;
+  const weekEndLabel = isAr ? weekDays[5].labelAR : isEn ? weekDays[5].labelEN : weekDays[5].labelFR;
+
   return (
     <div className="flex flex-col gap-[var(--s4,16px)]">
-      <div className="sq-elev-card">
-        <div
-          data-sq="card"
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)] p-[var(--card-pad,20px)] card-opt bg-[var(--card)]"
-        >
-          <div className="flex items-center gap-[var(--s3,12px)]">
-            <div
-              data-sq="ctl"
-              data-sq-border="none"
-              className="flex items-center gap-[var(--s1,4px)] bg-[var(--chip)] p-[var(--seg-l-pad,4px)] h-[var(--seg-l-h,40px)]"
-            >
-              <button
-                type="button"
-                onClick={() => setCurrentWeekOffset((prev) => prev - 1)}
-                data-sq="thumb"
-                data-sq-border="none"
-                className="w-[var(--seg-thumb-h,32px)] h-[var(--seg-thumb-h,32px)] flex items-center justify-center hover:bg-[var(--card)] text-[var(--ink)] transition-colors cursor-pointer"
-              >
-                <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
-              </button>
-              <span className="t-label font-semibold px-[var(--s2,8px)] text-[var(--ink)] tabular-nums">
-                {isAr ? 'أسبوع العمل' : isEn ? 'Week' : 'Semaine du'} {weekDays[0].labelFR} – {weekDays[5].labelFR}
-              </span>
-              <button
-                type="button"
-                onClick={() => setCurrentWeekOffset((prev) => prev + 1)}
-                data-sq="thumb"
-                data-sq-border="none"
-                className="w-[var(--seg-thumb-h,32px)] h-[var(--seg-thumb-h,32px)] flex items-center justify-center hover:bg-[var(--card)] text-[var(--ink)] transition-colors cursor-pointer"
-              >
-                <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
-              </button>
-            </div>
-            {currentWeekOffset !== 0 && (
-              <button
-                type="button"
-                onClick={() => setCurrentWeekOffset(0)}
-                className="t-btn text-[var(--brand-text)] hover:underline cursor-pointer"
-              >
-                {isAr ? 'العودة لليوم' : isEn ? 'Current week' : 'Semaine actuelle'}
-              </button>
-            )}
-          </div>
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdown
+          language={language}
+          headerTitle={isAr ? 'مؤشرات الحضور' : isEn ? 'Attendance Overview' : 'Indicateurs Pointage'}
+          warningBadgeCount={lateCount}
+          hasActiveFilter={statusFilter !== 'all'}
+          onReset={statusFilter !== 'all' ? () => setStatusFilter('all') : undefined}
+          primaryRows={[
+            {
+              id: 'present',
+              label: isAr ? 'الحضور' : isEn ? 'Present' : 'Présents',
+              value: `${presentCount} / ${staffList.length}`,
+              tone: presentCount > 0 ? 'ok' : 'neutral',
+              isActive: statusFilter === 'present',
+              onClick: () => setStatusFilter(statusFilter === 'present' ? 'all' : 'present'),
+            },
+            {
+              id: 'late',
+              label: isAr ? 'التأخير' : isEn ? 'Late' : 'Retards',
+              value: lateCount,
+              tone: lateCount > 0 ? 'warn' : 'neutral',
+            },
+          ]}
+          splitRows={[
+            {
+              id: 'leave',
+              label: isAr ? 'العطل' : isEn ? 'On Leave' : 'En Congé',
+              value: onLeaveCount,
+              tone: onLeaveCount > 0 ? 'info' : 'neutral',
+              isActive: statusFilter === 'leave',
+              onClick: () => setStatusFilter(statusFilter === 'leave' ? 'all' : 'leave'),
+            },
+            {
+              id: 'rate',
+              label: isAr ? 'الالتزام' : isEn ? 'Rate' : 'Assiduité',
+              value: `${attendanceRate}%`,
+              tone: 'brand',
+            },
+          ]}
+        />
+      </ScreenHeaderKpisPortal>
 
-          <div className="flex items-center gap-[var(--s2,8px)]">
-            <AtriumButton
-              variant="secondary"
-              size="md"
-              onClick={() => setIsManualModalOpen(true)}
-              icon={<span className="inline-flex items-center justify-center shrink-0 text-[var(--muted)]"><Plus size={16} strokeWidth={2} aria-hidden="true" /></span>}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)]">
+        <div className="flex items-center gap-[var(--s2,8px)] flex-wrap">
+          <div className="inline-flex items-center gap-1 bg-[var(--seg-track,color-mix(in_srgb,var(--ink)_6.5%,transparent))] p-1 h-[36px] rounded-[12px]">
+            <button
+              type="button"
+              onClick={() => setCurrentWeekOffset((prev) => prev - 1)}
+              aria-label={isAr ? 'الأسبوع السابق' : isEn ? 'Previous week' : 'Semaine précédente'}
+              className="w-[28px] h-[28px] rounded-[8px] flex items-center justify-center hover:bg-[var(--card)] text-[var(--ink)] transition-colors cursor-pointer"
             >
-              <span>{isAr ? 'تسجيل يدوي' : isEn ? 'Manual Log' : 'Saisie Manuelle'}</span>
-            </AtriumButton>
-
-            <AtriumButton
-              variant="primary"
-              size="md"
-              onClick={onOpenKiosk}
-              icon={<QrCode size={16} strokeWidth={2} aria-hidden="true" />}
-              className="shadow-xs"
+              <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <span className="t-cap font-semibold px-2 text-[var(--ink)] tabular-nums whitespace-nowrap">
+              {isAr ? 'أسبوع العمل' : isEn ? 'Week' : 'Semaine du'} {weekStartLabel} – {weekEndLabel}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentWeekOffset((prev) => prev + 1)}
+              aria-label={isAr ? 'الأسبوع التالي' : isEn ? 'Next week' : 'Semaine suivante'}
+              className="w-[28px] h-[28px] rounded-[8px] flex items-center justify-center hover:bg-[var(--card)] text-[var(--ink)] transition-colors cursor-pointer"
             >
-              <span>{isAr ? 'كشك الحضور' : isEn ? 'Clock Kiosk' : 'Borne Badge'}</span>
-            </AtriumButton>
+              <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
           </div>
+          {currentWeekOffset !== 0 && (
+            <button
+              type="button"
+              onClick={() => setCurrentWeekOffset(0)}
+              className="t-cap font-medium text-[var(--brand-text)] hover:underline cursor-pointer px-1"
+            >
+              {isAr ? 'العودة لليوم' : isEn ? 'Current week' : 'Semaine actuelle'}
+            </button>
+          )}
         </div>
-      </div>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-[var(--card-gap,12px)]">
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
+        <div className="flex items-center gap-2 shrink-0">
+          <Button
+            type="button"
+            tone="soft"
+            size={36}
+            onClick={() => setIsManualModalOpen(true)}
           >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'الحضور' : isEn ? 'Present' : 'Présents'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--ok-fg)] tabular-nums flex items-baseline gap-[var(--num-unit-gap,6px)]">
-              <span>{presentCount}</span>
-              <span className="t-unit text-[var(--muted)]">/ {staffList.length}</span>
-            </p>
-          </div>
-        </div>
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
+            <Plus size={16} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+            <span>{isAr ? 'تسجيل يدوي' : isEn ? 'Manual Log' : 'Saisie Manuelle'}</span>
+          </Button>
+
+          <Button
+            type="button"
+            tone="accent"
+            size={36}
+            onClick={onOpenKiosk}
           >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'التأخير' : isEn ? 'Late' : 'Retards'}</p>
-            <p className="t-kpi-m mt-auto text-amber-600 dark:text-amber-400 tabular-nums">{lateCount}</p>
-          </div>
-        </div>
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'العطل' : isEn ? 'On Leave' : 'En Congé'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--ink)] tabular-nums">{onLeaveCount}</p>
-          </div>
-        </div>
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'الالتزام' : isEn ? 'Rate' : 'Assiduité'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--brand-text)] tabular-nums">
-              {Math.round((presentCount / Math.max(1, staffList.length)) * 100)}%
-            </p>
-          </div>
+            <QrCode size={16} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+            <span>{isAr ? 'كشك الحضور' : isEn ? 'Clock Kiosk' : 'Borne Badge'}</span>
+          </Button>
         </div>
       </div>
 

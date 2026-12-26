@@ -190,7 +190,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
     if (deskPerms.canUseCaisse && !isReadOnlyAuditor) {
       opts.push({
         id: 'boutique',
-        label: isRtl ? 'المتجر والصندوق' : language === 'en' ? 'Pro-Shop Caisse' : 'Boutique & Caisse',
+        label: isRtl ? 'الصندوق' : 'Caisse',
         icon: <ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />,
       });
     }
@@ -783,6 +783,7 @@ export const GymFrontDeskKiosk: React.FC = React.memo(() => {
         {kioskTabTransition.settledTab === 'boutique' && deskPerms.canUseCaisse && !isReadOnlyAuditor ? (
           <BoutiqueWorkspace
             hideHeader
+            caisseOnly
             category="membership_session"
             catalogItems={boutiqueCatalogItems}
           />

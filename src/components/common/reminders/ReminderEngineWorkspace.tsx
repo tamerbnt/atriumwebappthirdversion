@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Clock, ExternalLink, FileText, Info, MessageCircle, Moon, Play, RefreshCw, RotateCcw, Search, Send, ShieldBan, AlertTriangle, CheckCircle2, Wifi } from 'lucide-react';
+import { Clock, ExternalLink, FileText, Info, MessageCircle, Moon, RefreshCw, Search, ShieldBan, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import {
   shallowEqualObjects,
   useAtriumActions,
@@ -97,9 +97,6 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
     saveReminderQuietHours,
     upsertReminderRule,
     toggleReminderRule,
-    resetReminderSeedForBusiness,
-    runReminderEngineScan,
-    flushDeferredReminders,
     markReminderWhatsAppChecklistSent,
     getApiAuthHeaders,
     trackFunnelEventClient,
@@ -456,100 +453,6 @@ export const ReminderEngineWorkspace: React.FC<ReminderEngineWorkspaceProps> = (
       data-guide-target="settings-reminders"
       className="flex flex-col gap-[var(--card-gap,12px)] select-text"
     >
-      {/* Compact Header Action Strip + Gateway Readiness */}
-      <div
-        data-sq="panel"
-        className="bg-[var(--panel)] p-[var(--pod-pad,14px)] flex flex-col gap-[var(--s3,12px)]"
-      >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s3,12px)]">
-          <div className="flex items-center gap-[var(--s3,12px)] min-w-0">
-            <h2 className="t-pod text-[var(--ink)] truncate">
-              {t('phase2_reminder_title', language)}
-            </h2>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <AtriumButton
-              type="button"
-              size="sm"
-              data-testid="reminder-run-scan-btn"
-              disabled={readOnly}
-              onClick={() => runReminderEngineScan()}
-            >
-              <Play size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{t('phase2_reminder_run_scan', language)}</span>
-            </AtriumButton>
-
-            <Button
-              type="button"
-              tone="soft"
-              size={36}
-              data-testid="reminder-flush-deferred-btn"
-              disabled={readOnly}
-              onClick={() => flushDeferredReminders()}
-            >
-              <Send size={16} strokeWidth={2} aria-hidden="true" />
-              <span className="tabular-nums">
-                {t('phase2_reminder_flush_deferred', language)} ({deferredCount})
-              </span>
-            </Button>
-
-            <Button
-              type="button"
-              tone="soft"
-              size={36}
-              data-testid="reminder-reset-rules-btn"
-              disabled={readOnly}
-              onClick={() => resetReminderSeedForBusiness()}
-            >
-              <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{L('Reset', 'Réinitialiser', 'إعادة ضبط')}</span>
-            </Button>
-          </div>
-        </div>
-
-        {/* Live CRM Channel Readiness Strip */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-[var(--atr-divider)]">
-          <span className="inline-flex items-center gap-1.5 t-cap text-[var(--muted)]">
-            <Wifi size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{L('Dispatch channels:', 'Canaux actifs :', 'قنوات الإرسال :')}</span>
-          </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-[var(--ok-bg)] text-[var(--ok-fg)] t-cap font-medium inline-flex items-center gap-1">
-            <CheckCircle2 size={13} aria-hidden="true" />
-            <span>In-App · {L('Always ready', 'Prêt', 'جاهز')}</span>
-          </span>
-          <span className="px-2.5 py-0.5 rounded-md bg-[var(--ok-bg)] text-[var(--ok-fg)] t-cap font-medium inline-flex items-center gap-1">
-            <MessageCircle size={13} aria-hidden="true" />
-            <span>WhatsApp · {L('Click-to-WhatsApp Checklist', 'Liste manuelle Click-to-WhatsApp', 'قائمة النقر إلى واتساب')}</span>
-          </span>
-          <span
-            className={`px-2.5 py-0.5 rounded-md t-cap font-medium inline-flex items-center gap-1 ${
- gatewayReadiness.email
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : gatewayReadiness.emailNeedsAttention
- ? 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
- : 'bg-[var(--chip)] text-[var(--muted)]'
- }`}
-          >
-            {gatewayReadiness.email ? (
-              <CheckCircle2 size={13} aria-hidden="true" />
-            ) : (
-              <AlertTriangle size={13} aria-hidden="true" />
-            )}
-            <span>
-              Email ·{' '}
-              {!gatewayReadiness.loaded
-                ? L('Checking…', 'Vérification…', 'جاري الفحص…')
-                : gatewayReadiness.email
-                ? L('Brevo connected', 'Brevo connecté', 'Brevo متصل')
-                : gatewayReadiness.emailNeedsAttention
-                ? L('Needs attention', 'Attention requise', 'يتطلب الانتباه')
-                : L('Not connected', 'Non connecté', 'غير متصل')}
-            </span>
-          </span>
-        </div>
-      </div>
-
       {/* Row 1: Quiet Hours Schedule */}
       <SettingsAccordionRow
         id="reminder_quiet_hours"

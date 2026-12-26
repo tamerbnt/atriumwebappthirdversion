@@ -462,13 +462,7 @@ export const SettingsGuideDocsTab: React.FC<SettingsGuideDocsTabProps> = ({
     >
       {/* Header — Home screen typography, spacing, and monochrome surface rules */}
       <div className="flex flex-col gap-[var(--card-gap,12px)]">
-        <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-[var(--s4,16px)] min-w-0">
-          <div className="flex flex-col gap-[var(--s2,8px)] min-w-0 text-start">
-            <h2 className="t-kpi-m font-semibold normal-case text-[var(--ink)] truncate">
-              {pack?.overviewTitle[language] || headingCopy.title}
-            </h2>
-          </div>
-
+        <header className="flex flex-row items-center justify-end gap-[var(--s4,16px)] min-w-0">
           <div className="flex items-center gap-[10px] sm:gap-[12px] shrink-0">
             <span className="t-label font-medium tabular-nums text-[var(--muted)] px-2">
               {Math.round(overallRatio * 100)}%

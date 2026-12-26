@@ -604,14 +604,6 @@ export const SettingsBusinessFiscalTab: React.FC<SettingsBusinessFiscalTabProps>
     <div className="flex flex-col gap-[var(--card-gap,12px)]">
       {/* Mon Entreprise Organization Governance Sub-navigation (6 consolidated tabs, reactive to category) */}
       <div data-guide-target="settings-business-subtabs" className="flex flex-col gap-1.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <h2 className="t-pod text-[var(--text-1)]">
-            {L('My Organization', 'Mon entreprise', 'مؤسستي')} · {previewBrandName}
-          </h2>
-          <span className="t-cap font-semibold text-[var(--muted)]">
-            {isAr ? blueprint.labelAr : isFr ? blueprint.labelFr : blueprint.labelEn}
-          </span>
-        </div>
         <BeadTabs
           value={activeSubTab}
           onValueChange={(val) => {

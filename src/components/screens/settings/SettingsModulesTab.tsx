@@ -270,102 +270,27 @@ export const SettingsModulesTab: React.FC<SettingsModulesTabProps> = ({
     orgCapabilities.isModuleEnabled(v.id)
   ).length;
 
-  // All configurable modules across Cross-App, Channels, and Vertical Packs for the live indicator strip
-  const configurableIndicators = useMemo(
-    () => [
-      ...catalog.crossApp.map((m) => ({
-        id: m.id,
-        label: m.label[langKey] || m.label.en,
-        active: orgCapabilities.isModuleEnabled(m.id),
-      })),
-      ...catalog.channels.map((c) => {
-        const modId = CHANNEL_TO_MODULE_ID[c.channelKey];
-        return {
-          id: modId,
-          label: c.label[langKey] || c.label.en,
-          active: orgCapabilities.channels[c.channelKey],
-        };
-      }),
-      ...catalog.verticalPacks.map((v) => ({
-        id: v.id,
-        label: v.label[langKey] || v.label.en,
-        active: orgCapabilities.isModuleEnabled(v.id),
-      })),
-    ],
-    [catalog, langKey, orgCapabilities]
-  );
-
-  const totalConfigurableCount = configurableIndicators.length;
-  const activeConfigurableCount = configurableIndicators.filter((i) => i.active).length;
-
   const handleToggleCardInfo = (cardKey: string) => {
     setOpenInfoCardId((prev) => (prev === cardKey ? null : cardKey));
   };
 
   return (
     <div data-guide-target="settings-modules" className="flex flex-col gap-[var(--card-gap,12px)]">
-      {/* Category Context & Live Module Count Banner */}
-      <section
-        data-sq="card"
-        data-sq-border="none"
-        className="p-[var(--s4,16px)] sm:p-[var(--card-pad,20px)] bg-[var(--panel)] flex flex-col md:flex-row md:items-center justify-between gap-4"
-      >
-        <div className="flex flex-col gap-1 min-w-0 text-start">
-          <p className="t-cap font-semibold uppercase tracking-[0.04em] text-[var(--muted)]">
-            {sectorContext.title[langKey]} · {terms.facility[langKey]}
-          </p>
-          <h2 className="t-pod font-semibold text-[var(--ink)]">
+      {!canEdit && (
+        <div
+          data-sq="card"
+          data-sq-border="solid"
+          className="px-4 py-3 rounded-[var(--r-card,16px)] bg-[var(--panel)] border border-[var(--line)]"
+        >
+          <p className="t-cap font-semibold text-[var(--warn-fg)] text-start">
             {L(
-              'Workspace Screens, Hardware & Sector Packs',
-              'Écrans, Périphériques & Packs du Secteur',
-              'شاشات مساحة العمل، الأجهزة وحزم النشاط'
+              'Read-only preview: executive permissions are required to activate or hide modules.',
+              'Aperçu en lecture seule : les droits dirigeant sont requis pour modifier les modules.',
+              'معاينة للقراءة فقط: يلزم صلاحيات الإدارة لتعديل الوحدات.'
             )}
-          </h2>
-          {!canEdit && (
-            <p className="t-cap font-semibold text-[var(--warn-fg)] mt-1">
-              {L(
-                'Read-only preview: executive permissions are required to activate or hide modules.',
-                'Aperçu en lecture seule : les droits dirigeant sont requis pour modifier les modules.',
-                'معاينة للقراءة فقط: يلزم صلاحيات الإدارة لتعديل الوحدات.'
-              )}
-            </p>
-          )}
+          </p>
         </div>
-
-        {/* Live Tabular Counter & Square Status Indicator Strip */}
-        <div className="flex flex-col items-start md:items-end gap-2 shrink-0">
-          <div className="flex items-baseline gap-2">
-            <span className="t-kpi-m text-[var(--ink)] tabular-nums">
-              {activeConfigurableCount}
-              <span className="t-unit text-[var(--muted)]">/{totalConfigurableCount}</span>
-            </span>
-            <span className="t-cap font-medium text-[var(--muted)]">
-              {L('modules active', 'modules actifs', 'وحدة مفعّلة')}
-            </span>
-          </div>
-
-          <div
-            aria-label={L('Active module indicator strip', 'Indicateurs visuels des modules', 'مؤشر الوحدات المفعّلة')}
-            className="flex flex-wrap gap-1.5 md:justify-end max-w-[230px]"
-          >
-            {configurableIndicators.map((ind) => {
-              const isPulsing = lastToggledId === ind.id;
-              return (
-                <span
-                  key={ind.id}
-                  title={`${ind.label}: ${
-                    ind.active ? L('Active', 'Actif', 'مفعّل') : L('Hidden', 'Masqué', 'مخفي')
-                  }`}
-                  style={ind.active ? { backgroundColor: sectorContext.accentHex } : undefined}
-                  className={`w-2.5 h-2.5 rounded-[3px] transition-transform duration-300 motion-reduce:transition-none ${
- ind.active ? '' : 'bg-[var(--chip)] border border-[var(--dash)]/40'
- } ${isPulsing ? 'scale-125 ring-2 ring-[var(--ink)]/35' : ''}`}
-                />
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      )}
 
       {/* 1. Core Trade Capabilities (Locked Active) */}
       <SettingsAccordionRow

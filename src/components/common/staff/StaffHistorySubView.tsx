@@ -17,6 +17,7 @@ import { TabTransitionPanel } from '../../ui/skeleton/TabTransitionPanel';
 import { VerticalTabSkeleton } from '../../ui/skeleton/TabSkeletons';
 import { UniversalDataCollection, ColumnDefinition } from '../../ui/collection';
 import { EmptyState } from '../../../atrium/components/EmptyState';
+import { Button } from '@/atrium/core';
 import {
   ScreenPod,
   ScreenCollectionToolbar,
@@ -31,7 +32,6 @@ import {
   KineticRowData,
   KineticRowFanAction,
   KineticDetailAction,
-  ListAdvancedMenuButton,
   extractInitials,
   computeInitialsColor,
 } from '../../ui/kinetic';
@@ -250,10 +250,10 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
         renderCell: (log) => (
           <span
             className={`inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
- log.type === 'in'
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : 'bg-red-500/12 text-[var(--atr-danger)]'
- }`}
+              log.type === 'in'
+                ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                : 'bg-[var(--danger-bg)] text-[var(--danger-fg)]'
+            }`}
           >
             {log.type === 'in' ? (isAr ? 'دخول' : isEn ? 'In' : 'Arrivée') : isAr ? 'خروج' : isEn ? 'Out' : 'Sortie'}
           </span>
@@ -366,56 +366,35 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
 
   return (
     <div className="flex flex-col gap-[var(--s4,16px)]">
-      <div className="sq-elev-card">
-        <div
-          data-sq="card"
-          className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)] p-[var(--card-pad,20px)] card-opt bg-[var(--card)]"
-        >
-        <BeadTabs calm
-          className="min-w-0 flex-1"
-          value={historyMode}
-          onValueChange={(val) => setHistoryMode(val as 'salaires' | 'pointages' | 'annulations')}
-          onTransitionSettle={tabTransition.notifySettled}
-          options={[
-            {
-              value: 'salaires',
-              label: isAr ? 'الرواتب' : isEn ? 'Payroll' : 'Salaires',
-              tooltip: isAr ? 'سجل دفعات الرواتب' : isEn ? 'Payroll runs & slips' : 'Historique des salaires',
-              icon: <FileText size={16} strokeWidth={2} aria-hidden="true" />,
-              count: payrollRuns.length,
-            },
-            {
-              value: 'pointages',
-              label: isAr ? 'الحضور' : isEn ? 'Logs' : 'Pointages',
-              tooltip: isAr ? 'سجل الحضور والانصراف' : isEn ? 'Attendance punch logs' : 'Journal des pointages',
-              icon: <Clock size={16} strokeWidth={2} aria-hidden="true" />,
-              count: attendanceLogs.length,
-            },
-            {
-              value: 'annulations',
-              label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
-              tooltip: isAr ? 'سجل التراجع عن عمليات الموظفين' : isEn ? 'Staff undo & rollback log' : 'Annulations équipe & RH',
-              icon: <Undo2 size={16} strokeWidth={2} aria-hidden="true" />,
-              count: staffUndoCount,
-            },
-          ]}
-          aria-label="Staff History Mode"
-        />
-
-        <div className="flex items-center gap-2 px-[var(--s2,8px)]">
-          <div className="t-label text-[var(--muted)]">
-            {historyMode === 'salaires'
-              ? isAr ? 'أرشيف الرواتب' : isEn ? 'Payroll archive' : 'Archives paie'
-              : historyMode === 'pointages'
-              ? isAr ? 'سجل الحضور' : isEn ? 'Attendance logs' : 'Journal pointages'
-              : isAr ? 'سجل الإلغاءات' : isEn ? 'Staff undo log' : 'Annulations RH'}
-          </div>
-          {historyMode !== 'pointages' && (
-            <ListAdvancedMenuButton language={language} />
-          )}
-        </div>
-        </div>
-      </div>
+      <BeadTabs calm
+        value={historyMode}
+        onValueChange={(val) => setHistoryMode(val as 'salaires' | 'pointages' | 'annulations')}
+        onTransitionSettle={tabTransition.notifySettled}
+        options={[
+          {
+            value: 'salaires',
+            label: isAr ? 'الرواتب' : isEn ? 'Payroll' : 'Salaires',
+            tooltip: isAr ? 'سجل دفعات الرواتب' : isEn ? 'Payroll runs & slips' : 'Historique des salaires',
+            icon: <FileText size={16} strokeWidth={2} aria-hidden="true" />,
+            count: payrollRuns.length,
+          },
+          {
+            value: 'pointages',
+            label: isAr ? 'الحضور' : isEn ? 'Logs' : 'Pointages',
+            tooltip: isAr ? 'سجل الحضور والانصراف' : isEn ? 'Attendance punch logs' : 'Journal des pointages',
+            icon: <Clock size={16} strokeWidth={2} aria-hidden="true" />,
+            count: attendanceLogs.length,
+          },
+          {
+            value: 'annulations',
+            label: isAr ? 'الإلغاءات' : isEn ? 'Undos' : 'Annulations',
+            tooltip: isAr ? 'سجل التراجع عن عمليات الموظفين' : isEn ? 'Staff undo & rollback log' : 'Annulations équipe & RH',
+            icon: <Undo2 size={16} strokeWidth={2} aria-hidden="true" />,
+            count: staffUndoCount,
+          },
+        ]}
+        aria-label="Staff History Mode"
+      />
 
       <TabTransitionPanel
         isSwitching={tabTransition.isSwitching}
@@ -441,91 +420,101 @@ export const StaffHistorySubView: React.FC<StaffHistorySubViewProps> = ({
       {displayHistoryMode === 'salaires' && (
         <div className="flex flex-col gap-[var(--pod-gap,16px)]">
           {payrollRuns.length === 0 ? (
-            <KineticEmptyStateMotion motionKey={`staff-hist-empty-${language}`}>
-              <EmptyState
-                variant="compact"
-                tone="neutral"
-                icon={<FileText size={20} strokeWidth={1.8} aria-hidden="true" />}
-                title={isAr ? 'لا يوجد أرشيف' : isEn ? 'No payroll history' : 'Aucun historique de paie'}
-                description={
-                  isAr
-                    ? 'ستظهر مسيرات الرواتب المعتمدة هنا بعد إغلاقها.'
-                    : isEn
-                    ? 'Approved payroll runs will appear here once finalized.'
-                    : 'Les clôtures de paie validées apparaîtront ici.'
-                }
-              />
-            </KineticEmptyStateMotion>
+            <div className="w-full min-h-[350px] flex flex-col">
+              <KineticEmptyStateMotion motionKey={`staff-hist-empty-${language}`}>
+                <EmptyState
+                  variant="island"
+                  tone="neutral"
+                  width={440}
+                  icon={<FileText size={22} strokeWidth={1.7} aria-hidden="true" />}
+                  title={isAr ? 'لا يوجد أرشيف' : isEn ? 'No payroll history' : 'Aucun historique de paie'}
+                  description={
+                    isAr
+                      ? 'ستظهر مسيرات الرواتب المعتمدة هنا بعد إغلاقها.'
+                      : isEn
+                      ? 'Approved payroll runs will appear here once finalized.'
+                      : 'Les clôtures de paie validées apparaîtront ici.'
+                  }
+                />
+              </KineticEmptyStateMotion>
+            </div>
           ) : (
             payrollRuns.map((run) => {
               const runSlips = payrollSlips.filter((s) => s.payrollRunId === run.id);
-              return (
-                <div key={run.id} className="sq-elev-card">
-                  <div
-                    data-sq="panel"
-                    className="bg-[var(--panel)] p-[var(--pod-pad,12px)] flex flex-col gap-[var(--card-gap,12px)]"
-                  >
-                    <div
-                      className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)] border-b border-[var(--atr-divider)]"
-                      style={{ padding: 'var(--pod-head-pad, 4px 12px 12px)' }}
-                    >
-                      <div className="flex items-center gap-[var(--card-head-gap,12px)]">
-                        <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
-                          <h4 className="t-card text-[var(--ink)] flex items-center gap-[var(--s2,8px)]">
-                            <span>{run.title}</span>
-                            <span className="inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full bg-[var(--ok-bg)] text-[var(--ok-fg)] t-small font-semibold">
-                              {run.status === 'paid' ? (isAr ? 'مدفوعة' : isEn ? 'Paid' : 'Payée') : isAr ? 'مسودة' : isEn ? 'Draft' : 'Brouillon'}
-                            </span>
-                          </h4>
-                          <p className="t-cap text-[var(--muted)] tabular-nums">
-                            {run.slipsCount} {isAr ? 'موظف' : isEn ? 'staff' : 'agents'} · {run.approvedAt?.slice(0, 10) || run.createdAt.slice(0, 10)}
-                          </p>
-                        </div>
-                      </div>
+              const statusTone =
+                run.status === 'paid'
+                  ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                  : run.status === 'approved'
+                  ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+                  : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]';
+              const statusLabel =
+                run.status === 'paid'
+                  ? isAr ? 'مدفوعة' : isEn ? 'Paid' : 'Payée'
+                  : run.status === 'approved'
+                  ? isAr ? 'معتمدة' : isEn ? 'Approved' : 'Validée'
+                  : isAr ? 'مسودة' : isEn ? 'Draft' : 'Brouillon';
 
-                      <div className="flex items-center gap-[var(--s4,16px)] tabular-nums">
-                        <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
-                          <span className="text-[var(--muted)] block t-cap">{isAr ? 'الصافي' : isEn ? 'Net' : 'Net'}</span>
-                          <span className="t-card text-[var(--brand-text)]">{run.totalNet.toLocaleString()} DZD</span>
-                        </div>
-                        <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
-                          <span className="text-[var(--muted)] block t-cap">{isAr ? 'الضمان' : isEn ? 'Social' : 'Social'}</span>
-                          <span className="t-label font-semibold text-[var(--ok-fg)]">{(run.totalCnasSalarial + run.totalCnasPatronal).toLocaleString()} DZD</span>
-                        </div>
-                        <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
-                          <span className="text-[var(--muted)] block t-cap">{isAr ? 'الضريبة' : isEn ? 'Tax' : 'Impôt'}</span>
-                          <span className="t-label font-semibold text-[var(--ink)]">{run.totalIrg.toLocaleString()} DZD</span>
-                        </div>
-                      </div>
+              return (
+                <ScreenPod key={run.id} variant="plain">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[var(--s3,12px)] pb-3 border-b border-[var(--atr-divider)]">
+                    <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
+                      <h4 className="t-pod text-[var(--ink)] flex items-center gap-2">
+                        <span>{run.title}</span>
+                        <span className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${statusTone}`}>
+                          {statusLabel}
+                        </span>
+                      </h4>
+                      <p className="t-cap text-[var(--muted)] tabular-nums">
+                        {run.slipsCount} {isAr ? 'موظف' : isEn ? 'staff' : 'agents'} · {run.approvedAt?.slice(0, 10) || run.createdAt.slice(0, 10)}
+                      </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)]">
+                    <div className="flex items-center gap-[var(--s4,16px)] tabular-nums">
+                      <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
+                        <span className="text-[var(--muted)] block t-cap">{isAr ? 'الصافي' : isEn ? 'Net' : 'Net'}</span>
+                        <span className="t-label font-semibold text-[var(--brand-text)]">{run.totalNet.toLocaleString()} DZD</span>
+                      </div>
+                      <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
+                        <span className="text-[var(--muted)] block t-cap">{isAr ? 'الضمان' : isEn ? 'Social' : 'Social'}</span>
+                        <span className="t-label font-semibold text-[var(--ok-fg)]">{(run.totalCnasSalarial + run.totalCnasPatronal).toLocaleString()} DZD</span>
+                      </div>
+                      <div className="flex flex-col gap-[var(--title-cap-gap,2px)]">
+                        <span className="text-[var(--muted)] block t-cap">{isAr ? 'الضريبة' : isEn ? 'Tax' : 'Impôt'}</span>
+                        <span className="t-label font-semibold text-[var(--ink)]">{run.totalIrg.toLocaleString()} DZD</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {runSlips.length > 0 && (
+                    <div data-sq="card" className="bg-[var(--card)] mt-3 divide-y divide-[var(--atr-divider)] overflow-hidden">
                       {runSlips.map((slip) => (
                         <div
                           key={slip.id}
-                          data-sq="card"
-                          className="p-[var(--card-pad,20px)] card-opt bg-[var(--card)] flex items-center justify-between gap-[var(--s3,12px)]"
+                          className="px-4 py-3 flex items-center justify-between gap-3 hover:bg-[var(--hover)] transition-colors"
                         >
                           <div className="flex flex-col gap-[var(--title-cap-gap,2px)] min-w-0">
                             <div className="t-label font-semibold text-[var(--ink)] truncate">{slip.staffFullName}</div>
                             <div className="t-cap text-[var(--muted)] tabular-nums truncate">{slip.matricule} · {slip.role}</div>
-                            <div className="t-label font-semibold text-[var(--brand-text)] tabular-nums">{slip.netAPayer.toLocaleString()} DZD</div>
                           </div>
-                          <button
-                            type="button"
-                            onClick={() => setActiveSlipForPrint(slip)}
-                            data-sq="ctl-sm"
-                            data-sq-border="none"
-                            className="flex items-center h-[var(--btn-sm-h,32px)] px-[var(--btn-sm-px,12px)] gap-[var(--btn-sm-gap,6px)] t-btn bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--ink)] hover:text-[var(--brand-text)] transition-all cursor-pointer shrink-0"
-                          >
-                            <Printer size={16} strokeWidth={2} aria-hidden="true" />
-                            <span>{isAr ? 'قسيمة' : isEn ? 'Slip' : 'Fiche'}</span>
-                          </button>
+                          <div className="flex items-center gap-3 shrink-0">
+                            <span className="t-label font-semibold text-[var(--brand-text)] tabular-nums">
+                              {slip.netAPayer.toLocaleString()} DZD
+                            </span>
+                            <Button
+                              type="button"
+                              tone="soft"
+                              size={32}
+                              onClick={() => setActiveSlipForPrint(slip)}
+                            >
+                              <Printer size={14} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                              <span>{isAr ? 'قسيمة' : isEn ? 'Slip' : 'Fiche'}</span>
+                            </Button>
+                          </div>
                         </div>
                       ))}
                     </div>
-                  </div>
-                </div>
+                  )}
+                </ScreenPod>
               );
             })
           )}

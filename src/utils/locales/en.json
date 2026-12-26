@@ -3052,7 +3052,7 @@
   "phase2_plat_deliveries_heading": "Webhook Delivery & Retry Log",
   "phase2_plat_no_deliveries": "No webhook deliveries dispatched yet.",
   "phase2_plat_retry_btn": "Retry Now",
-  "phase2_bi_nav": "Reports",
+  "phase2_bi_nav": "Workspace",
   "phase2_bi_title": "Unified BI KPI Registry & Reports",
   "phase2_bi_subtitle": "Cross-vertical canonical KPIs, receivables aging, branch comparison & scheduled snapshots",
   "phase2_bi_tab_overview": "Overview & Aging",

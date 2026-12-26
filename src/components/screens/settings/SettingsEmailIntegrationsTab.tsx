@@ -748,9 +748,6 @@ export const SettingsEmailIntegrationsTab: React.FC<SettingsEmailIntegrationsTab
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <h2 className="t-pod text-[var(--ink)]">
-                {L('Email with Brevo', 'E-mail avec Brevo', 'البريد الإلكتروني عبر Brevo')}
-              </h2>
               <span
                 data-testid="email-integration-status-chip"
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full t-cap font-semibold ${statusMeta.cls}`}

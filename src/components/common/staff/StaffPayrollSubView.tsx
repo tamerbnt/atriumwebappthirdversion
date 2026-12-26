@@ -7,7 +7,6 @@ import {
   Pin,
   Printer,
   CreditCard,
-  AlertTriangle,
   Lock,
   Ban,
 } from 'lucide-react';
@@ -19,13 +18,15 @@ import {
   StaffPayrollSlipRecord,
 } from '../../../types/index';
 import type { StatutoryRateSet } from '../../../lib/supabase/services/referenceDataService';
-import { AtriumButton } from '../../ui/AtriumButton';
+import { Button } from '@/atrium/core';
 import { LiveSelect } from '../../ui/live/LiveSelect';
 import { PayslipPrintModal } from './PayslipPrintModal';
 import { SalaryAdvanceModal } from './SalaryAdvanceModal';
 import { UniversalDataCollection, ColumnDefinition } from '../../ui/collection';
 import { EmptyState } from '../../../atrium/components/EmptyState';
 import {
+  ScreenHeaderKpisPortal,
+  ScreenKpisDropdown,
   ScreenPod,
   ScreenCollectionToolbar,
   ActiveFilterChip,
@@ -176,15 +177,6 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
   const totalIrg = useMemo(() => activeSlips.reduce((sum, s) => sum + s.irgTax, 0), [activeSlips]);
   const totalAdvances = useMemo(() => activeSlips.reduce((sum, s) => sum + s.acomptesDeduits, 0), [activeSlips]);
 
-  const activeVerificationStatus =
-    activeRun?.rateSnapshot?.verificationStatus || effectiveStatutoryRate?.verificationStatus || 'unverified';
-  const activeRateBasis =
-    activeRun?.rateBasis || (effectiveStatutoryRate?.isLegacyBaseline || !effectiveStatutoryRate ? 'legacy' : 'versioned');
-  const activeRoundingMode =
-    activeRun?.roundingMode || activeRun?.rateSnapshot?.roundingMode || effectiveStatutoryRate?.roundingMode || 'half_away_from_zero';
-  const activeRoundingVerified = Boolean(
-    activeRun?.rateSnapshot?.roundingModeVerified ?? effectiveStatutoryRate?.roundingModeVerified
-  );
   const activeSnmgDzd =
     activeRun?.rateSnapshot?.snmgDzd ?? effectiveStatutoryRate?.snmgDzd ?? null;
   const blockedSlips = useMemo(
@@ -383,9 +375,9 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
             return (
               <span
                 data-testid={`slip-blocked-badge-${slip.staffId}`}
-                className="inline-flex items-center gap-1 h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300"
+                className="inline-flex items-center gap-1 h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold bg-[var(--danger-bg)] text-[var(--danger-fg)]"
               >
-                <Ban size={20} strokeWidth={1.8} aria-hidden="true" />
+                <Ban size={14} strokeWidth={2} aria-hidden="true" />
                 {isAr ? 'حساب يدوي مطلوب' : isEn ? 'Manual calculation required' : 'Calcul manuel requis'}
               </span>
             );
@@ -393,10 +385,10 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
           return (
             <span
               className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
- slip.isPaid
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : 'bg-amber-500/12 text-amber-700 dark:text-amber-400'
- }`}
+                slip.isPaid
+                  ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                  : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+              }`}
             >
               {slip.isPaid ? (isAr ? 'مدفوع' : isEn ? 'Paid' : 'Payé') : isAr ? 'معلق' : isEn ? 'Pending' : 'À Payer'}
             </span>
@@ -409,7 +401,7 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
         sortable: true,
         renderCell: (slip) =>
           slip.isBlocked || slip.manualCalculationRequired ? (
-            <span className="t-small font-semibold text-rose-700 dark:text-rose-300">
+            <span className="t-small font-semibold text-[var(--danger-fg)]">
               {isAr ? 'موقوف' : isEn ? 'Blocked' : 'Bloqué'}
             </span>
           ) : (
@@ -535,307 +527,242 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
     return filteredSlips.find((s) => s.id === selectedSlip.id) || selectedSlip;
   }, [selectedSlip, filteredSlips]);
 
+  const payrollWarningCount = blockedSlips.length + belowSnmgStaffCount;
+
   return (
     <div className="flex flex-col gap-[var(--s4,16px)]">
-      <div className="sq-elev-card">
-        <div
-          data-sq="card"
-          className="flex flex-col gap-[var(--s3,12px)] p-[var(--card-pad,20px)] card-opt bg-[var(--card)]"
-        >
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)]">
-            <div className="flex items-center gap-[var(--s3,12px)] flex-wrap">
-              <div className="flex items-center gap-[var(--s2,8px)]">
-                <LiveSelect
-                  size="md"
-                  tone="soft"
-                  value={String(selectedMonth)}
-                  onValueChange={(v) => {
-                    setSelectedMonth(Number(v));
-                    setSelectedRunId(null);
-                  }}
-                  aria-label={isAr ? 'الشهر' : isEn ? 'Month' : 'Mois'}
-                  options={months.map((m) => ({
-                    value: String(m.value),
-                    label: m.label,
-                  }))}
-                />
-                <LiveSelect
-                  size="md"
-                  tone="soft"
-                  value={String(selectedYear)}
-                  onValueChange={(v) => {
-                    setSelectedYear(Number(v));
-                    setSelectedRunId(null);
-                  }}
-                  aria-label={isAr ? 'السنة' : isEn ? 'Year' : 'Année'}
-                  options={[
-                    { value: '2026', label: '2026' },
-                    { value: '2025', label: '2025' },
-                  ]}
-                />
-                {periodRuns.length > 1 && (
-                  <LiveSelect
-                    size="md"
-                    tone="soft"
-                    value={activeRun?.id || periodRuns[0].id}
-                    onValueChange={(v) => setSelectedRunId(v)}
-                    aria-label={isAr ? 'الدفعة' : isEn ? 'Payroll Run' : 'Cycle'}
-                    options={periodRuns.map((r) => ({
-                      value: r.id,
-                      label:
-                        r.runType === 'adjustment' || (r.adjustmentSeq ?? 0) > 0
-                          ? isAr
-                            ? `تسوية #${r.adjustmentSeq ?? 1} (${r.status})`
-                            : isEn
-                            ? `Adjustment #${r.adjustmentSeq ?? 1} (${r.status})`
-                            : `Ajustement #${r.adjustmentSeq ?? 1} (${r.status})`
-                          : isAr
-                          ? `عادي (${r.status})`
-                          : isEn
-                          ? `Regular (${r.status})`
-                          : `Régulière (${r.status})`,
-                    }))}
-                  />
-                )}
-              </div>
+      <ScreenHeaderKpisPortal>
+        <ScreenKpisDropdown
+          language={language}
+          headerTitle={isAr ? 'مؤشرات الرواتب' : isEn ? 'Payroll Overview' : 'Indicateurs Paie'}
+          warningBadgeCount={payrollWarningCount}
+          hasActiveFilter={paidFilter !== 'all'}
+          onReset={paidFilter !== 'all' ? () => setPaidFilter('all') : undefined}
+          primaryRows={[
+            {
+              id: 'net',
+              label: isAr ? 'صافي الأجور' : isEn ? 'Net Pay' : 'Net à Payer',
+              value: `${totalNet > 0 ? totalNet.toLocaleString() : '0'} DZD`,
+              caption: `${activeSlips.length} ${isAr ? 'قسيمة' : isEn ? 'slips' : 'bulletins'}`,
+              tone: 'brand',
+            },
+            {
+              id: 'cnas',
+              label: isAr ? 'الضمان الاجتماعي' : isEn ? 'Social Security' : 'Cotisations',
+              value: `${totalCnas > 0 ? totalCnas.toLocaleString() : '0'} DZD`,
+              caption: isAr ? 'الموظف وصاحب العمل' : isEn ? 'Staff + Employer' : 'Salarial + Patronal',
+              tone: 'ok',
+            },
+          ]}
+          splitRows={[
+            {
+              id: 'irg',
+              label: isAr ? 'ضريبة الدخل' : isEn ? 'Income Tax' : 'Impôt',
+              value: `${totalIrg > 0 ? totalIrg.toLocaleString() : '0'} DZD`,
+              tone: 'neutral',
+            },
+            {
+              id: 'advances',
+              label: isAr ? 'السلفيات' : isEn ? 'Advances' : 'Acomptes',
+              value: `${totalAdvances > 0 ? totalAdvances.toLocaleString() : '0'} DZD`,
+              tone: totalAdvances > 0 ? 'warn' : 'neutral',
+            },
+          ]}
+        />
+      </ScreenHeaderKpisPortal>
 
-              {activeRun ? (
-                <span
-                  data-testid="payroll-run-status-pill"
-                  className={`inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
- activeRun.status === 'paid'
- ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
- : activeRun.status === 'approved'
- ? 'bg-blue-500/12 text-blue-700 dark:text-blue-300'
- : 'bg-amber-500/12 text-amber-800 dark:text-amber-300'
- }`}
-                >
-                  {activeRun.status === 'paid'
-                    ? isAr ? 'رواتب مدفوعة' : isEn ? 'Closed & Paid' : 'Clôturée & Payée'
-                    : activeRun.status === 'approved'
-                    ? isAr ? 'معتمدة (مغلقة)' : isEn ? 'Approved (Locked)' : 'Validée (Verrouillée)'
-                    : isAr ? 'مسودة قيد المراجعة' : isEn ? 'Draft' : 'Brouillon'}
-                </span>
-              ) : (
-                <span className="t-label text-[var(--muted)]">
-                  {isAr ? 'لم يتم احتساب الرواتب بعد' : isEn ? 'Payroll not calculated yet' : 'Paie non encore générée'}
-                </span>
-              )}
-            </div>
-
-            <div className="flex items-center gap-[var(--s2,8px)] flex-wrap">
-              <AtriumButton
-                variant="secondary"
+      <div className="flex flex-col gap-2.5">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-[var(--s3,12px)]">
+          <div className="flex items-center gap-2 flex-wrap">
+            <LiveSelect
+              size="md"
+              tone="soft"
+              value={String(selectedMonth)}
+              onValueChange={(v) => {
+                setSelectedMonth(Number(v));
+                setSelectedRunId(null);
+              }}
+              aria-label={isAr ? 'الشهر' : isEn ? 'Month' : 'Mois'}
+              options={months.map((m) => ({
+                value: String(m.value),
+                label: m.label,
+              }))}
+            />
+            <LiveSelect
+              size="md"
+              tone="soft"
+              value={String(selectedYear)}
+              onValueChange={(v) => {
+                setSelectedYear(Number(v));
+                setSelectedRunId(null);
+              }}
+              aria-label={isAr ? 'السنة' : isEn ? 'Year' : 'Année'}
+              options={[
+                { value: '2026', label: '2026' },
+                { value: '2025', label: '2025' },
+              ]}
+            />
+            {periodRuns.length > 1 && (
+              <LiveSelect
                 size="md"
-                onClick={() => setIsAdvanceModalOpen(true)}
-                icon={<span className="inline-flex items-center justify-center shrink-0 text-[var(--brand-text)]"><Plus size={16} strokeWidth={2} aria-hidden="true" /></span>}
+                tone="soft"
+                value={activeRun?.id || periodRuns[0].id}
+                onValueChange={(v) => setSelectedRunId(v)}
+                aria-label={isAr ? 'الدفعة' : isEn ? 'Payroll Run' : 'Cycle'}
+                options={periodRuns.map((r) => ({
+                  value: r.id,
+                  label:
+                    r.runType === 'adjustment' || (r.adjustmentSeq ?? 0) > 0
+                      ? isAr
+                        ? `تسوية #${r.adjustmentSeq ?? 1} (${r.status})`
+                        : isEn
+                        ? `Adjustment #${r.adjustmentSeq ?? 1} (${r.status})`
+                        : `Ajustement #${r.adjustmentSeq ?? 1} (${r.status})`
+                      : isAr
+                      ? `عادي (${r.status})`
+                      : isEn
+                      ? `Regular (${r.status})`
+                      : `Régulière (${r.status})`,
+                }))}
+              />
+            )}
+
+            {activeRun ? (
+              <span
+                data-testid="payroll-run-status-pill"
+                className={`inline-flex items-center h-[var(--pill-h,24px)] gap-[var(--pill-gap,6px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
+                  activeRun.status === 'paid'
+                    ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
+                    : activeRun.status === 'approved'
+                    ? 'bg-[var(--info-bg)] text-[var(--info-fg)]'
+                    : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                }`}
               >
-                <span>{isAr ? 'سلفة' : isEn ? 'Advance' : 'Acompte'}</span>
-              </AtriumButton>
+                {activeRun.status === 'paid'
+                  ? isAr ? 'رواتب مدفوعة' : isEn ? 'Closed & Paid' : 'Clôturée & Payée'
+                  : activeRun.status === 'approved'
+                  ? isAr ? 'معتمدة (مغلقة)' : isEn ? 'Approved (Locked)' : 'Validée (Verrouillée)'
+                  : isAr ? 'مسودة قيد المراجعة' : isEn ? 'Draft' : 'Brouillon'}
+              </span>
+            ) : (
+              <span className="t-cap text-[var(--muted)] px-1">
+                {isAr ? 'لم يتم احتساب الرواتب بعد' : isEn ? 'Payroll not calculated yet' : 'Paie non encore générée'}
+              </span>
+            )}
+          </div>
 
-              {isLockedRun ? (
-                <AtriumButton
-                  variant="secondary"
-                  size="md"
-                  data-testid="payroll-adjustment-btn"
-                  onClick={handleGenerateAdjustment}
-                  icon={<span className="inline-flex items-center justify-center shrink-0 text-[var(--muted)]"><RefreshCw size={16} strokeWidth={2} aria-hidden="true" /></span>}
+          <div className="flex items-center gap-2 flex-wrap shrink-0">
+            <Button
+              type="button"
+              tone="soft"
+              size={36}
+              onClick={() => setIsAdvanceModalOpen(true)}
+            >
+              <Plus size={16} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+              <span>{isAr ? 'سلفة' : isEn ? 'Advance' : 'Acompte'}</span>
+            </Button>
+
+            {isLockedRun ? (
+              <Button
+                type="button"
+                tone="soft"
+                size={36}
+                data-testid="payroll-adjustment-btn"
+                onClick={handleGenerateAdjustment}
+              >
+                <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                <span>{isAr ? 'دفعة تسوية' : isEn ? 'Adjustment Run' : 'Paie Ajustement'}</span>
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                tone="soft"
+                size={36}
+                data-testid="payroll-calculate-btn"
+                onClick={handleGenerate}
+              >
+                <RefreshCw size={16} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                <span>
+                  {activeSlips.length > 0
+                    ? isAr ? 'إعادة الحساب' : isEn ? 'Recalculate' : 'Recalculer'
+                    : isAr ? 'حساب' : isEn ? 'Calculate' : 'Calculer'}
+                </span>
+              </Button>
+            )}
+
+            {activeRun && activeRun.status === 'draft' && (
+              <>
+                <Button
+                  type="button"
+                  tone="soft"
+                  size={36}
+                  data-testid="payroll-approve-lock-btn"
+                  disabled={activeSlips.length > 0 && unblockedSlipsCount === 0}
+                  onClick={handleApproveLock}
                 >
-                  <span>{isAr ? 'دفعة تسوية' : isEn ? 'Adjustment Run' : 'Paie Ajustement'}</span>
-                </AtriumButton>
-              ) : (
-                <AtriumButton
-                  variant="secondary"
-                  size="md"
-                  data-testid="payroll-calculate-btn"
-                  onClick={handleGenerate}
-                  icon={<span className="inline-flex items-center justify-center shrink-0 text-[var(--muted)]"><RefreshCw size={16} strokeWidth={2} aria-hidden="true" /></span>}
-                >
-                  <span>
-                    {activeSlips.length > 0
-                      ? isAr ? 'إعادة الحساب' : isEn ? 'Recalculate' : 'Recalculer'
-                      : isAr ? 'حساب' : isEn ? 'Calculate' : 'Calculer'}
-                  </span>
-                </AtriumButton>
-              )}
-
-              {activeRun && activeRun.status === 'draft' && (
-                <>
-                  <AtriumButton
-                    variant="secondary"
-                    size="md"
-                    data-testid="payroll-approve-lock-btn"
-                    disabled={activeSlips.length > 0 && unblockedSlipsCount === 0}
-                    onClick={handleApproveLock}
-                    icon={<span className="inline-flex items-center justify-center shrink-0 text-[var(--info-fg)] dark:text-[var(--info-fg)]"><Lock size={16} strokeWidth={2} aria-hidden="true" /></span>}
-                  >
-                    <span>{isAr ? 'اعتماد وقفل' : isEn ? 'Approve (Lock)' : 'Valider (Verrouiller)'}</span>
-                  </AtriumButton>
-                  <AtriumButton
-                    variant="primary"
-                    size="md"
-                    data-testid="payroll-close-pay-btn"
-                    disabled={activeSlips.length > 0 && unblockedSlipsCount === 0}
-                    onClick={handleCloseAndPay}
-                    icon={<CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />}
-                    className="shadow-xs"
-                  >
-                    <span>{isAr ? 'اعتماد ودفع' : isEn ? 'Close & Pay' : 'Valider & Payer'}</span>
-                  </AtriumButton>
-                </>
-              )}
-
-              {activeRun && activeRun.status === 'approved' && (
-                <AtriumButton
-                  variant="primary"
-                  size="md"
-                  data-testid="payroll-mark-all-paid-btn"
+                  <Lock size={15} strokeWidth={2} aria-hidden="true" className="me-1.5 text-[var(--info-fg)]" />
+                  <span>{isAr ? 'اعتماد وقفل' : isEn ? 'Approve (Lock)' : 'Valider (Verrouiller)'}</span>
+                </Button>
+                <Button
+                  type="button"
+                  tone="accent"
+                  size={36}
+                  data-testid="payroll-close-pay-btn"
                   disabled={activeSlips.length > 0 && unblockedSlipsCount === 0}
                   onClick={handleCloseAndPay}
-                  icon={<CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />}
-                  className="shadow-xs"
                 >
-                  <span>{isAr ? 'دفع الكل' : isEn ? 'Mark All Paid' : 'Marquer Tout Payé'}</span>
-                </AtriumButton>
-              )}
-            </div>
-          </div>
+                  <CheckCircle2 size={15} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                  <span>{isAr ? 'اعتماد ودفع' : isEn ? 'Close & Pay' : 'Valider & Payer'}</span>
+                </Button>
+              </>
+            )}
 
-          {/* Statutory verification, legacy basis, rounding, SNMG, and blocked rows advisory badges */}
-          {(activeVerificationStatus !== 'verified' ||
-            activeRateBasis === 'legacy' ||
-            !activeRoundingVerified ||
-            activeSnmgDzd === null ||
-            belowSnmgStaffCount > 0 ||
-            blockedSlips.length > 0) && (
-            <div className="flex items-center gap-2 flex-wrap pt-2 border-t border-[var(--line)] t-cap">
-              {activeVerificationStatus !== 'verified' && (
-                <span
-                  data-testid="payroll-rates-unverified-badge"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold bg-amber-500/15 text-amber-900 dark:text-amber-300"
-                >
-                  <AlertTriangle size={20} strokeWidth={1.8} aria-hidden="true" />
-                  {isAr ? 'المعدلات غير موثقة' : isEn ? 'Rates not verified' : 'Barèmes non vérifiés'}
-                </span>
-              )}
-              {activeRateBasis === 'legacy' && (
-                <span
-                  data-testid="payroll-legacy-basis-badge"
-                  className="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-[var(--chip)] text-[var(--ink)]"
-                >
-                  {isAr ? 'مرجع موروث' : isEn ? 'Legacy basis' : 'Base héritée'}
-                </span>
-              )}
-              {!activeRoundingVerified && (
-                <span
-                  data-testid="payroll-rounding-unverified-badge"
-                  className="inline-flex items-center px-2.5 py-1 rounded-full font-semibold bg-amber-500/12 text-amber-900 dark:text-amber-300"
-                >
-                  {isAr
-                    ? `التقريب (${activeRoundingMode}) غير موثق`
-                    : isEn
-                    ? `Rounding (${activeRoundingMode}) unverified`
-                    : `Arrondi (${activeRoundingMode}) non vérifié`}
-                </span>
-              )}
-              {blockedSlips.length > 0 && (
-                <span
-                  data-testid="payroll-blocked-slips-banner"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-semibold bg-rose-100 text-rose-900 dark:bg-rose-950/60 dark:text-rose-300"
-                >
-                  <Ban size={20} strokeWidth={1.8} aria-hidden="true" />
-                  {isAr
-                    ? `${blockedSlips.length} موظف موقوف — حساب يدوي مطلوب`
-                    : isEn
-                    ? `${blockedSlips.length} held — Manual calculation required`
-                    : `${blockedSlips.length} bloqué(s) — Calcul manuel requis`}
-                </span>
-              )}
-              {activeSnmgDzd === null && (
-                <span
-                  data-testid="payroll-snmg-missing-warning"
-                  className="text-amber-800 dark:text-amber-300 font-medium"
-                >
-                  {isAr
-                    ? 'لم يتم ضبط الحد الأدنى للأجور SNMG — يرجى المراجعة.'
-                    : isEn
-                    ? 'SNMG not configured in active statutory rate set.'
-                    : 'SNMG non configuré dans le barème actif.'}
-                </span>
-              )}
-              {belowSnmgStaffCount > 0 && activeSnmgDzd !== null && (
-                <span
-                  data-testid="payroll-below-snmg-warning"
-                  className="text-rose-700 dark:text-rose-400 font-medium"
-                >
-                  {isAr
-                    ? `${belowSnmgStaffCount} موظف براتب أقل من SNMG (${activeSnmgDzd.toLocaleString()} دج)`
-                    : isEn
-                    ? `${belowSnmgStaffCount} staff below SNMG (${activeSnmgDzd.toLocaleString()} DZD)`
-                    : `${belowSnmgStaffCount} collaborateur(s) sous le SNMG (${activeSnmgDzd.toLocaleString()} DZD)`}
-                </span>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-[var(--card-gap,12px)]">
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'صافي الأجور' : isEn ? 'Net Pay' : 'Net à Payer'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--brand-accent)] tabular-nums flex items-baseline gap-[var(--num-unit-gap,6px)]">
-              <span>{totalNet > 0 ? totalNet.toLocaleString() : '0'}</span>
-              <span className="t-unit text-[var(--muted)]">DZD</span>
-            </p>
-            <p className="t-cap text-[var(--muted)] tabular-nums">{activeSlips.length} {isAr ? 'قسيمة' : isEn ? 'slips' : 'bulletins'}</p>
+            {activeRun && activeRun.status === 'approved' && (
+              <Button
+                type="button"
+                tone="accent"
+                size={36}
+                data-testid="payroll-mark-all-paid-btn"
+                disabled={activeSlips.length > 0 && unblockedSlipsCount === 0}
+                onClick={handleCloseAndPay}
+              >
+                <CheckCircle2 size={15} strokeWidth={2} aria-hidden="true" className="me-1.5" />
+                <span>{isAr ? 'دفع الكل' : isEn ? 'Mark All Paid' : 'Marquer Tout Payé'}</span>
+              </Button>
+            )}
           </div>
         </div>
 
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'الضمان الاجتماعي' : isEn ? 'Social Security' : 'Cotisations'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--ok-fg)] tabular-nums flex items-baseline gap-[var(--num-unit-gap,6px)]">
-              <span>{totalCnas > 0 ? totalCnas.toLocaleString() : '0'}</span>
-              <span className="t-unit text-[var(--muted)]">DZD</span>
-            </p>
-            <p className="t-cap text-[var(--muted)]">{isAr ? 'الموظف وصاحب العمل' : isEn ? 'Staff + Employer' : 'Salarial + Patronal'}</p>
+        {/* Blocked rows and below-SNMG advisory badges */}
+        {(belowSnmgStaffCount > 0 || blockedSlips.length > 0) && (
+          <div className="flex items-center gap-2 flex-wrap t-cap">
+            {blockedSlips.length > 0 && (
+              <span
+                data-testid="payroll-blocked-slips-banner"
+                className="inline-flex items-center gap-1.5 h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full font-semibold bg-[var(--danger-bg)] text-[var(--danger-fg)]"
+              >
+                <Ban size={14} strokeWidth={2} aria-hidden="true" />
+                {isAr
+                  ? `${blockedSlips.length} موظف موقوف — حساب يدوي مطلوب`
+                  : isEn
+                  ? `${blockedSlips.length} held — Manual calculation required`
+                  : `${blockedSlips.length} bloqué(s) — Calcul manuel requis`}
+              </span>
+            )}
+            {belowSnmgStaffCount > 0 && activeSnmgDzd !== null && (
+              <span
+                data-testid="payroll-below-snmg-warning"
+                className="text-[var(--danger-fg)] font-medium"
+              >
+                {isAr
+                  ? `${belowSnmgStaffCount} موظف براتب أقل من SNMG (${activeSnmgDzd.toLocaleString()} دج)`
+                  : isEn
+                  ? `${belowSnmgStaffCount} staff below SNMG (${activeSnmgDzd.toLocaleString()} DZD)`
+                  : `${belowSnmgStaffCount} collaborateur(s) sous le SNMG (${activeSnmgDzd.toLocaleString()} DZD)`}
+              </span>
+            )}
           </div>
-        </div>
-
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'ضريبة الدخل' : isEn ? 'Income Tax' : 'Impôt'}</p>
-            <p className="t-kpi-m mt-auto text-[var(--ink)] tabular-nums flex items-baseline gap-[var(--num-unit-gap,6px)]">
-              <span>{totalIrg > 0 ? totalIrg.toLocaleString() : '0'}</span>
-              <span className="t-unit text-[var(--muted)]">DZD</span>
-            </p>
-            <p className="t-cap text-[var(--muted)]">{isAr ? 'مقتطع' : isEn ? 'Withheld' : 'Retenue'}</p>
-          </div>
-        </div>
-
-        <div className="sq-elev-card">
-          <div
-            data-sq="card"
-            className="p-[var(--card-pad,20px)] card-opt min-h-[var(--kpi-min-h,168px)] flex flex-col justify-between gap-[var(--kpi-gap,12px)] bg-[var(--card)]"
-          >
-            <p className="t-label text-[var(--muted)]">{isAr ? 'السلفيات' : isEn ? 'Advances' : 'Acomptes'}</p>
-            <p className="t-kpi-m mt-auto text-amber-600 dark:text-amber-400 tabular-nums flex items-baseline gap-[var(--num-unit-gap,6px)]">
-              <span>{totalAdvances > 0 ? totalAdvances.toLocaleString() : '0'}</span>
-              <span className="t-unit text-[var(--muted)]">DZD</span>
-            </p>
-            <p className="t-cap text-[var(--muted)]">{isAr ? 'مخصوم' : isEn ? 'Deducted' : 'Déduits'}</p>
-          </div>
-        </div>
+        )}
       </div>
 
       <ScreenPod variant="plain">
@@ -916,36 +843,30 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
         sections={filterSections}
       />
 
-      <div className="sq-elev-card">
-        <div
-          data-sq="panel"
-          className="bg-[var(--pod)] p-[var(--pod-pad,12px)] flex flex-col gap-[var(--card-gap,12px)]"
-        >
-          <div
-            className="flex items-center justify-between border-b border-[var(--atr-divider)]"
-            style={{ padding: 'var(--pod-head-pad, 4px 12px 12px)' }}
+      <ScreenPod variant="plain">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--atr-divider)]">
+          <h4 className="t-pod text-[var(--ink)]">
+            {isAr ? 'السلفيات' : isEn ? 'Salary Advances' : 'Acomptes'}
+          </h4>
+          <Button
+            type="button"
+            tone="soft"
+            size={32}
+            onClick={() => setIsAdvanceModalOpen(true)}
           >
-            <h4 className="t-pod text-[var(--ink)]">
-              {isAr ? 'السلفيات' : isEn ? 'Salary Advances' : 'Acomptes'}
-            </h4>
-            <button
-              type="button"
-              onClick={() => setIsAdvanceModalOpen(true)}
-              data-sq="ctl-sm"
-              data-sq-border="none"
-              className="flex items-center h-[var(--btn-sm-h,32px)] px-[var(--btn-sm-px,12px)] gap-[var(--btn-sm-gap,6px)] t-btn text-[var(--brand-text)] bg-[var(--atr-hl)] hover:bg-[var(--hover)] transition-colors cursor-pointer"
-            >
-              <Plus size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{isAr ? 'سلفة' : isEn ? 'New Advance' : 'Acompte'}</span>
-            </button>
-          </div>
+            <Plus size={16} strokeWidth={2} aria-hidden="true" className="me-1" />
+            <span>{isAr ? 'سلفة' : isEn ? 'New Advance' : 'Acompte'}</span>
+          </Button>
+        </div>
 
-          {salaryAdvances.length === 0 ? (
+        {salaryAdvances.length === 0 ? (
+          <div className="w-full min-h-[240px] flex flex-col pt-3">
             <KineticEmptyStateMotion motionKey={`staff-adv-empty-${language}`}>
               <EmptyState
-                variant="compact"
+                variant="island"
                 tone="neutral"
-                icon={<CreditCard size={20} strokeWidth={1.8} aria-hidden="true" />}
+                width={440}
+                icon={<CreditCard size={22} strokeWidth={1.7} aria-hidden="true" />}
                 title={isAr ? 'لا توجد سلفيات' : isEn ? 'No salary advances' : 'Aucun acompte'}
                 description={
                   isAr
@@ -954,65 +875,66 @@ export const StaffPayrollSubView: React.FC<StaffPayrollSubViewProps> = ({
                     ? 'Record a salary advance to deduct it automatically from payroll.'
                     : 'Enregistrez un acompte sur salaire pour le déduire à la paie.'
                 }
-                secondaryAction={{
+                primaryAction={{
                   label: isAr ? 'سلفة جديدة' : isEn ? 'New Advance' : 'Nouvel acompte',
                   icon: <Plus size={16} strokeWidth={2} aria-hidden="true" />,
                   onClick: () => setIsAdvanceModalOpen(true),
                 }}
               />
             </KineticEmptyStateMotion>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)]">
-              {salaryAdvances.map((adv) => (
-                <div
-                  key={adv.id}
-                  data-sq="card"
-                  className="p-[var(--card-pad,20px)] card-opt bg-[var(--card)] flex items-center justify-between gap-[var(--s3,12px)]"
-                >
-                  <div className="flex flex-col gap-[var(--title-cap-gap,2px)] min-w-0">
-                    <div className="t-label font-semibold text-[var(--ink)] truncate">{adv.staffName}</div>
-                    <div className="t-cap text-[var(--muted)] tabular-nums truncate">
-                      {adv.voucherNumber} · {adv.dateIssued}
-                    </div>
-                    {adv.reason && <div className="t-cap text-[var(--muted)] italic truncate">&quot;{adv.reason}&quot;</div>}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[var(--card-gap,12px)] pt-3">
+            {salaryAdvances.map((adv) => (
+              <div
+                key={adv.id}
+                data-sq="card"
+                className="p-[var(--card-pad,20px)] card-opt bg-[var(--card)] flex items-center justify-between gap-[var(--s3,12px)]"
+              >
+                <div className="flex flex-col gap-[var(--title-cap-gap,2px)] min-w-0">
+                  <div className="t-label font-semibold text-[var(--ink)] truncate">{adv.staffName}</div>
+                  <div className="t-cap text-[var(--muted)] tabular-nums truncate">
+                    {adv.voucherNumber} · {adv.dateIssued}
                   </div>
-                  <div className="text-right flex flex-col items-end gap-[var(--s1,4px)] shrink-0">
-                    <div className="t-label font-semibold text-[var(--brand-text)] tabular-nums">{adv.amountDzd.toLocaleString()} DZD</div>
-                    <div className="flex items-center gap-1.5">
-                      {adv.status === 'pending' && onWaiveAdvance && (
-                        <button
-                          type="button"
-                          data-testid={`waive-advance-${adv.id}`}
-                          onClick={() => onWaiveAdvance(adv.id)}
-                          className="inline-flex items-center gap-1 h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold bg-[var(--chip)] hover:bg-[var(--hover)] text-[var(--muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
-                        >
-                          <Ban size={16} strokeWidth={2} aria-hidden="true" />
-                          <span>{isAr ? 'إلغاء' : isEn ? 'Waive' : 'Annuler'}</span>
-                        </button>
-                      )}
-                      <span
-                        className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
- adv.status === 'deducted'
- ? 'bg-[var(--chip)] text-[var(--ink)]'
- : adv.status === 'waived'
- ? 'bg-[var(--chip)] text-[var(--muted)]'
- : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
- }`}
+                  {adv.reason && <div className="t-cap text-[var(--muted)] italic truncate">&quot;{adv.reason}&quot;</div>}
+                </div>
+                <div className="text-end flex flex-col items-end gap-1.5 shrink-0">
+                  <div className="t-label font-semibold text-[var(--brand-text)] tabular-nums">{adv.amountDzd.toLocaleString()} DZD</div>
+                  <div className="flex items-center gap-1.5">
+                    {adv.status === 'pending' && onWaiveAdvance && (
+                      <Button
+                        type="button"
+                        tone="soft"
+                        size={32}
+                        data-testid={`waive-advance-${adv.id}`}
+                        onClick={() => onWaiveAdvance(adv.id)}
                       >
-                        {adv.status === 'deducted'
-                          ? isAr ? 'مخصومة' : isEn ? 'Deducted' : 'Déduit'
+                        <Ban size={13} strokeWidth={2} aria-hidden="true" className="me-1" />
+                        <span>{isAr ? 'إلغاء' : isEn ? 'Waive' : 'Annuler'}</span>
+                      </Button>
+                    )}
+                    <span
+                      className={`inline-flex items-center h-[var(--pill-h,24px)] px-[var(--pill-px,10px)] rounded-full t-small font-semibold ${
+                        adv.status === 'deducted'
+                          ? 'bg-[var(--ok-bg)] text-[var(--ok-fg)]'
                           : adv.status === 'waived'
-                          ? isAr ? 'ملغاة' : isEn ? 'Waived' : 'Annulé'
-                          : isAr ? 'قيد الانتظار' : isEn ? 'Pending' : 'En Attente'}
-                      </span>
-                    </div>
+                          ? 'bg-[var(--chip)] text-[var(--muted)]'
+                          : 'bg-[var(--warn-bg)] text-[var(--warn-fg)]'
+                      }`}
+                    >
+                      {adv.status === 'deducted'
+                        ? isAr ? 'مخصومة' : isEn ? 'Deducted' : 'Déduit'
+                        : adv.status === 'waived'
+                        ? isAr ? 'ملغاة' : isEn ? 'Waived' : 'Annulé'
+                        : isAr ? 'قيد الانتظار' : isEn ? 'Pending' : 'En Attente'}
+                    </span>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </ScreenPod>
 
       <KineticSlideOverInspector<StaffPayrollSlipRecord>
         isOpen={Boolean(activeInspectedSlip)}

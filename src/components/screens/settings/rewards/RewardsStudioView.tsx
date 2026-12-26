@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Award, ShieldCheck, FlaskConical, BarChart3 } from 'lucide-react';
+import { Award, ShieldCheck, BarChart3 } from 'lucide-react';
 import {
   shallowEqualObjects,
   useAtriumActions,
@@ -18,8 +18,6 @@ import {
   selectCurrentRewardWalletsFromState,
   selectCurrentRewardLedgerEntriesFromState,
   selectCurrentRewardVouchersFromState,
-  selectCurrentRewardEventsFromState,
-  selectCurrentCrmPartiesFromState,
 } from '../../../../services/store';
 import {
   isRegulatedRewardCategory,
@@ -39,7 +37,6 @@ import { useMedicalData } from '../../medical/medicalData';
 import { useGarageData } from '../../garage/garageData';
 import { RewardsProgramsRulesPanel } from './RewardsProgramsRulesPanel';
 import { RewardsPolicyPanel } from './RewardsPolicyPanel';
-import { RewardsSimulatorPanel } from './RewardsSimulatorPanel';
 import { RewardsAnalyticsPanel } from './RewardsAnalyticsPanel';
 
 const MedicalSellableBridge: React.FC<{
@@ -72,7 +69,7 @@ const GarageSellableBridge: React.FC<{
   return <>{children(items)}</>;
 };
 
-type RewardsStudioSubTab = 'programs' | 'policy' | 'simulator' | 'analytics';
+type RewardsStudioSubTab = 'programs' | 'policy' | 'analytics';
 
 export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
   isViewOnly = false,
@@ -82,7 +79,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
     currentBranchId,
     branches,
     language,
-    isSupabaseConfigured,
     rewardsPolicy,
     rewardPrograms,
     rewardRules,
@@ -90,8 +86,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
     rewardWallets,
     rewardLedgerEntries,
     rewardVouchers,
-    rewardEvents,
-    crmParties,
     formules,
     plans,
     services,
@@ -104,7 +98,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
       currentBranchId: s.currentBranchId,
       branches: (s.branches || []).filter((b) => b.businessId === s.currentBusinessId && !b.archivedAt),
       language: s.language,
-      isSupabaseConfigured: Boolean(s.supabaseStatus && s.supabaseStatus !== 'unconfigured'),
       rewardsPolicy: selectCurrentRewardsPolicyFromState(s),
       rewardPrograms: selectCurrentRewardProgramsFromState(s),
       rewardRules: selectCurrentRewardRulesFromState(s),
@@ -112,8 +105,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
       rewardWallets: selectCurrentRewardWalletsFromState(s),
       rewardLedgerEntries: selectCurrentRewardLedgerEntriesFromState(s),
       rewardVouchers: selectCurrentRewardVouchersFromState(s),
-      rewardEvents: selectCurrentRewardEventsFromState(s),
-      crmParties: selectCurrentCrmPartiesFromState(s),
       formules: selectCurrentFormulesFromState(s),
       plans: selectCurrentPlansFromState(s),
       services: selectCurrentServicesFromState(s),
@@ -197,11 +188,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
               value: 'policy',
               icon: <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />,
               label: L('Owner Policy', 'Politique & Contrôles', 'سياسة المالك'),
-            },
-            {
-              value: 'simulator',
-              icon: <FlaskConical size={16} strokeWidth={2} aria-hidden="true" />,
-              label: L('Simulator & Replay', 'Simulateur 90j', 'المحاكاة 90 يوم'),
             },
             {
               value: 'analytics',
@@ -295,23 +281,6 @@ export const RewardsStudioView: React.FC<{ isViewOnly?: boolean }> = ({
             currency={businessCurrency}
             canEdit={canEdit}
             onSavePolicy={(patch) => upsertRewardPolicy(patch)}
-          />
-        )}
-
-        {displaySubTab === 'simulator' && (
-          <RewardsSimulatorPanel
-            businessId={currentBusiness.id}
-            branchId={currentBranchId}
-            category={category}
-            language={language}
-            currency={businessCurrency}
-            policy={rewardsPolicy}
-            programs={rewardPrograms}
-            rules={rewardRules}
-            tiers={rewardTiers}
-            events={rewardEvents}
-            parties={crmParties}
-            isSupabaseConfigured={isSupabaseConfigured}
           />
         )}
 

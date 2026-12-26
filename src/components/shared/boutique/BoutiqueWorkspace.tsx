@@ -169,6 +169,8 @@ export interface BoutiqueWorkspaceProps {
   onDeleteCustomCatalogItem?: (item: BoutiqueCatalogItem) => void;
   onBulkDeleteCustomCatalogItems?: (items: BoutiqueCatalogItem[]) => void;
   hideHeader?: boolean;
+  /** When true, locks the workspace to the Caisse register tab and hides the inner tab strip. */
+  caisseOnly?: boolean;
 }
 
 export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
@@ -202,6 +204,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
   onDeleteCustomCatalogItem,
   onBulkDeleteCustomCatalogItems,
   hideHeader = false,
+  caisseOnly = false,
 }) => {
   const {
     account,
@@ -366,6 +369,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
         icon: <ShoppingBag size={20} strokeWidth={1.8} aria-hidden="true" />,
       });
     }
+    if (caisseOnly) return opts;
     if (perms.canViewCatalogue) {
       opts.push({
         id: 'catalogue',
@@ -391,7 +395,7 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
       });
     });
     return opts;
-  }, [perms, strings, lowStockAlertCount, verticalTabs]);
+  }, [perms, strings, lowStockAlertCount, verticalTabs, caisseOnly]);
 
   const fallbackTabId = useMemo(() => {
     if (
@@ -1504,25 +1508,27 @@ export const BoutiqueWorkspace: React.FC<BoutiqueWorkspaceProps> = ({
       )}
 
       {hideHeader ? (
-        <div className="flex items-center justify-between gap-3 flex-wrap shrink-0">
-          <BeadTabs
-            calm
-            options={tabOptions}
-            value={activeTab}
-            onValueChange={(v) => setActiveTab(v)}
-            onTransitionSettle={tabTransition.notifySettled}
-            onTabHover={(id) => {
-              if (id === 'fournisseurs') void loadFournisseursTab();
-              const vt = verticalTabs.find((v) => v.id === id);
-              vt?.onHover?.();
-            }}
-            aria-label={strings.boutiqueTitle}
-          />
-          <div className="inline-flex items-center gap-[10px] sm:gap-[12px] shrink-0 empty:hidden">
-            <div ref={setKpisSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
-            <div ref={setPrimaryActionSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
+        !caisseOnly && (
+          <div className="flex items-center justify-between gap-3 flex-wrap shrink-0">
+            <BeadTabs
+              calm
+              options={tabOptions}
+              value={activeTab}
+              onValueChange={(v) => setActiveTab(v)}
+              onTransitionSettle={tabTransition.notifySettled}
+              onTabHover={(id) => {
+                if (id === 'fournisseurs') void loadFournisseursTab();
+                const vt = verticalTabs.find((v) => v.id === id);
+                vt?.onHover?.();
+              }}
+              aria-label={strings.boutiqueTitle}
+            />
+            <div className="inline-flex items-center gap-[10px] sm:gap-[12px] shrink-0 empty:hidden">
+              <div ref={setKpisSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
+              <div ref={setPrimaryActionSlotEl} className="inline-flex items-center shrink-0 empty:hidden" />
+            </div>
           </div>
-        </div>
+        )
       ) : (
         <div className="flex flex-col gap-6 sm:gap-8 shrink-0">
           <ScreenHeaderBar
